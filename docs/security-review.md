@@ -238,6 +238,11 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
   form, that leaves the PC before the player's click, or that gathers a macro's text, a whisper
   name, an account name or a key. Known and accepted: names of macros and folders and hotkeys (shown,
   can be edited or left out), and the address staying in the browser's history.
+- **The form to share a pack** (`src/PackShare.*`, `Storage::OpenPackShare`, `Exchange::LibraryCode` and
+  `LibraryFileText`): a third built-in form address, with text the player typed and a folder's name in it. The same
+  questions as for the report address. Also **privacy:** anything of the player's that gets into the code or the
+  file without the window saying so: a hotkey, a link file's path, an id, a favourite, a note without the tick, an import's
+  first line (when and from where), or a whisper to a name that isn't counted (`FactsFor` must agree with what's written).
 - **Threads:** the render thread (owns the tree and ImGui), the sender thread, the WndProc hook,
   Nexus keybind callbacks and the HTTP/map-name workers. Look for shared state without a lock or
   atomic, ImGui calls off the render thread, the tree changed while drawn (it must go through a

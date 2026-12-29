@@ -47,14 +47,38 @@ namespace
         for (auto& c : aNode.Children) ClearHotkeys(*c);
     }
 
-    // An exported item without what a share code leaves out (ShareCodeText). Recurses like
+    // A macro's note as it's shared with the pack library: without the line an import put first, which says
+    // when and from where this player got it. In any language, as PackUpdate::SameNote knows it.
+    std::string NoteToShare(const std::string& aNote)
+    {
+        const size_t end = aNote.find('\n');
+        if (!Exchange::HasSourceTime(aNote.substr(0, end))) return aNote;
+        return end == std::string::npos ? std::string() : aNote.substr(end + 1);
+    }
+
+    // What SlimForCode keeps of what an ordinary share code leaves out.
+    struct Keep
+    {
+        bool Notes = false; // chains' and macros', the macros' as NoteToShare has them
+        bool Mark  = false; // which library pack a folder is
+    };
+
+    // An exported item without what a share code leaves out (ShareCodeText, LibraryCode). Recurses like
     // MacroTree::NodeToJson, which made it from the library's own tree.
-    void SlimForCode(json& aItem)
+    void SlimForCode(json& aItem, const Keep& aKeep)
     {
         // The reader gives new ids and opens folders. Hotkeys and notes are the player's own (an
         // import drops hotkeys unless told otherwise; notes would make most chains' codes too long
         // for a Discord message). The mark of a library pack goes too, for room.
-        for (const char* key : {"id", "expanded", "hotkey", "note", "chain_note", "pack"}) aItem.erase(key);
+        for (const char* key : {"id", "expanded", "hotkey"}) aItem.erase(key);
+        if (!aKeep.Mark) aItem.erase("pack");
+        if (!aKeep.Notes) aItem.erase("chain_note");
+        if (auto note = aItem.find("note"); note != aItem.end())
+        {
+            const std::string text = aKeep.Notes && note->is_string() ? NoteToShare(note->get<std::string>()) : std::string();
+            if (text.empty()) aItem.erase(note);
+            else *note = text;
+        }
         if (auto lines = aItem.find("lines"); lines != aItem.end() && lines->is_array())
             for (json& l : *lines)
             {
@@ -62,7 +86,7 @@ namespace
                 if (auto w = l.find("whisper_to"); w != l.end() && *w == "") l.erase(w);
             }
         if (auto children = aItem.find("children"); children != aItem.end() && children->is_array())
-            for (json& child : *children) SlimForCode(child);
+            for (json& child : *children) SlimForCode(child, aKeep);
     }
 
     // Checks what a source gave: something there, and not too much.
@@ -872,16 +896,67 @@ namespace Exchange
         return ExportPickedJson(aTree, aPick).dump(2, ' ', false, json::error_handler_t::replace);
     }
 
-    std::string ShareCodeText(const Node& aNode, int aFormat)
+    namespace
     {
-        json j = ExportJson({&aNode}, aFormat);
-        j.erase("saved_by");
-        j.erase("kind");
-        for (const char* part : {"root", "chains", "scheduled", "schedule_chains"})
-            if (auto p = j.find(part); p != j.end())
-                for (json& item : (*p)["children"]) SlimForCode(item);
-        // Compact. Text that isn't UTF-8 is written as U+FFFD instead of throwing.
-        return ShareCode::Encode(j.dump(-1, ' ', false, json::error_handler_t::replace));
+        // The export of one item with every item in it slimmed. "saved_by" and "kind" are still in it.
+        json SlimExport(const Node& aNode, int aFormat, const Keep& aKeep)
+        {
+            json j = ExportJson({&aNode}, aFormat);
+            for (const char* part : {"root", "chains", "scheduled", "schedule_chains"})
+                if (auto p = j.find(part); p != j.end())
+                    for (json& item : (*p)["children"]) SlimForCode(item, aKeep);
+            return j;
+        }
+
+        std::string CodeOf(json aExport)
+        {
+            aExport.erase("saved_by");
+            aExport.erase("kind");
+            // Compact. Text that isn't UTF-8 is written as U+FFFD instead of throwing.
+            return ShareCode::Encode(aExport.dump(-1, ' ', false, json::error_handler_t::replace));
+        }
+
+        // aTop: the item that's shared itself.
+        void AddFacts(const Node& aNode, const std::string& aPath, bool aTop, ShareFacts& aFacts)
+        {
+            if (!aNode.Hotkey.Empty()) aFacts.Hotkeys++;
+            if (!aNode.LinkFile.empty()) aFacts.Links++;
+            const std::string note = aNode.IsMacro() ? NoteToShare(aNode.Note) : aNode.IsPlainFolder() ? std::string() : aNode.Note;
+            if (!note.empty()) aFacts.Notes.push_back({aPath, note});
+            // A stage with an earlier one's message is counted there, but shared on its own it takes the message along.
+            if (aTop || !aNode.SameMessage)
+                for (const Line& l : MacroTree::MessageOf(aNode).Lines)
+                    if (l.UnknownChannel.empty() && l.Channel == EChannel::Whisper && HasWrittenName(l.WhisperTo)) aFacts.NamedWhispers++;
+            for (const auto& c : aNode.Children) AddFacts(*c, aPath + " > " + c->Name, false, aFacts);
+        }
+    }
+
+    std::string ShareCodeText(const Node& aNode, int aFormat) { return CodeOf(SlimExport(aNode, aFormat, {})); }
+
+    std::string LibraryCode(const Node& aNode, bool aNotes, int aFormat) { return CodeOf(SlimExport(aNode, aFormat, {aNotes, true})); }
+
+    std::string LibraryFileText(const Node& aNode, bool aNotes, int aFormat)
+    {
+        return SlimExport(aNode, aFormat, {aNotes, true}).dump(2, ' ', false, json::error_handler_t::replace);
+    }
+
+    ShareFacts FactsFor(const Node& aNode)
+    {
+        ShareFacts facts;
+        AddFacts(aNode, aNode.Name, true, facts);
+        return facts;
+    }
+
+    bool HasWrittenName(const std::string& aRecipient)
+    {
+        Placeholders::Context any;
+        any.Random  = [](long long aMin, long long) { return aMin; };
+        any.MapName = [](std::string& aName, std::string&) { aName = "X"; return true; };
+        const Placeholders::Result r = Placeholders::Expand(aRecipient, any);
+        if (!r.Error.empty()) return true; // it can't be sent either
+        for (size_t i = 0; i < r.Text.size(); i++)
+            if (!r.FromValue[i] && r.Text[i] != ' ') return true;
+        return false;
     }
 
     std::string FileNameFor(const std::string& aName, const std::string& aExt)
