@@ -23,7 +23,7 @@ the game" for the address rules.
 1. The owner has approved the design and said to start.
 2. The packs repository's side is live ([its plan](2026-12-28-pack-library-codes-and-ratings.md)): the form's code
    field for PR 1, `rate-a-pack.yml` for PR 2. Its trial gave the biggest code that works: `kMaxPasteCode` below.
-3. The smaller release (todo 1e, 1f, 1h, 1i, 1j) is out. Anything of this merged earlier would go into it and
+3. The smaller release (todo section 7, items bb to ff) is out. Anything of this merged earlier would go into it and
    make it need the full audit.
 4. No other session has unmerged work in `src/Ui.cpp` (`gh pr list`); otherwise the owner says who goes first.
 

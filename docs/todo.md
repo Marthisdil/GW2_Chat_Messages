@@ -31,9 +31,9 @@ Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-m
 
 **Now (2026-12-28):** scheduled macros (section 7, item x), the Get packs window (section 1a, item a)
 and the scheduled macros' sounds (section 7, items z and aa) are released, after a full security audit.
-Next come items i (the cut-off error message) and j (unloading waits for a slow sound file) below,
-which the owner put after this release. The 151 open in-game checks are in `docs/in-game-tests.md`,
-"What to run next". The next release's security scans start from commit `9ea52a3`.
+The follow-ups the owner put after that release are built and merged (section 7, items bb to ff), but not
+released or checked in game yet. The open in-game checks are in `docs/in-game-tests.md`, "What to run
+next": 7 for the next release, then 153. The next release's security scans start from commit `9ea52a3`.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -41,9 +41,6 @@ What's left over from getting there (refreshed 2026-12-23):
 
 Work through `docs/in-game-tests.md`. What is still to run, and where each session stands, is in
 its "Progress" table (not repeated here, so it can't go stale).
-
-One thing to look into from AJ4 (2026-12-13): the error text for a clipboard that holds a picture
-or a file shows on screen but may be cut off at smaller resolutions.
 
 ### b) Cleanup of `Ui.cpp`, in two passes (added 2026-11-24; split in two 2026-12-24, owner)
 
@@ -228,44 +225,7 @@ the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
 
-### e) Get packs: show only the packs you don't have (added 2026-12-28, owner)
-
-**Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner, 2026-12-28).
-
-**The owner's words:** "in the get packs window, have a checkbox where the user can select to have
-the window only show packs they do NOT have. when unchecked it shows all packs"
-
-A third tick in the Get packs window, next to **Only for the map I'm on** and **Only my packs**.
-Ticked, the list leaves out the packs that are in your library; unticked, it shows all packs.
-
-**To decide:**
-- It's the opposite of **Only my packs**: what happens when both are ticked? For example, ticking
-  one unticks the other.
-- The tick's text.
-- Is it remembered? The two ticks there now aren't, so the window never opens nearly empty.
-
-**Advanced option?** Suggested, not confirmed by the owner: **no**. It's an everyday feature with
-nothing surprising in it.
-
-### f) A Get packs button in the library's toolbar (added 2026-12-28, owner)
-
-**Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner, 2026-12-28).
-
-**The owner's words:** "have a Get Packs button at the top alongside the other buttons"
-
-Read as: a **Get packs** button in the library window's toolbar, next to the buttons already there.
-Today the window opens from **Import and export** > **Get packs...** and from the right-click menu
-of **Chains** (**Get packs...**).
-
-**To decide:**
-- Do those two entries stay once there's a button?
-- Where in the toolbar it goes. The toolbar has to wrap well in a narrow window and at the biggest
-  text size.
-
-**Advanced option?** Suggested, not confirmed by the owner: **no**. It's an everyday feature with
-nothing surprising in it.
-
-### g) Brainstorm: chained, scheduled macros (added 2026-12-26, owner; with "Scheduled chains", added 2026-12-23, owner) (moved from sections 3 and 6 to section 1, 2026-12-28, owner; was 3h; was 3j; was 6n)
+### e) Brainstorm: chained, scheduled macros (added 2026-12-26, owner; with "Scheduled chains", added 2026-12-23, owner) (moved from sections 3 and 6 to section 1, 2026-12-28, owner; was 3h; was 3j; was 6n; was 1g)
 
 **Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner, 2026-12-28).
 It's for a brainstorm session: nothing here is a decided design.
@@ -319,88 +279,6 @@ decided): treat them as two features, and design the timed chain first, as it fi
 **Advanced option?** No (proposed): nothing is sent without a click, and chains and scheduled macros
 already work with the box off. A time on a step only changes when a box is due. Reconsider only if
 steps would ever send by themselves, which is not proposed (ArenaNet's macro policy).
-
-### h) Show a button on the screen from the library's right-click menu (added 2026-12-28, owner)
-
-**Waited for release 2026.12.28.2303,** which is out: it's a new feature, and only fixes went in before
-it (owner, 2026-12-28).
-
-**The owner's words:** "when right clicking a macro or folder in the library, add show a button on
-the screen"
-
-**Show a button on the screen** is today a box in the macro's editor and in a folder's details, and
-**New** > **Button** picks one from a list. New: the same choice in the library's right-click menu,
-as an item with a tick, like **Favourite** there. It goes through the same function as the box
-(`SetScreenButton`), so the limit on buttons and its error window stay the same.
-
-**To decide:**
-- A chain has the same box (it shows the chain's window). Suggested: its right-click menu gets the
-  item too. Macros inside a chain or in Scheduled can't have a button, so it isn't shown there.
-
-**Advanced option?** Suggested, not confirmed by the owner: **no**. It's an existing everyday feature
-in one more place.
-
-### i) Error alerts get cut off on the right side of the screen (added 2026-12-28, owner; a bug)
-
-**Reminder, do this after the next Rel release** (owner, 2026-12-28: "the error message fix we can
-do after"). Once the Rel release with Get packs and sounds is published, remind the owner that this
-fix is next. It doesn't go into that release, although "only fixes before the next release" would
-have allowed it. **That release is out (2026.12.28.2303), so this can be done now.**
-
-**The owner's words:** "the yellow, on-screen message, when there's an error gets cut off on the
-right side of the screen. make sure that that error message shows and is properly wrapped based on
-the side of the screen/window"
-
-These messages are Nexus alerts (found in the code, not tested in game). `Alert()` in `src/Ui.cpp`
-puts "Chat Messages: " in front and passes one text to Nexus' `GUI_SendAlert`, and Nexus draws it.
-That function takes only the text: no width, wrapping or position. Alerts are used when a hotkey,
-quick menu or on-screen button send fails, for cooldowns, for a dropped waiting macro and for
-hotkeys that do nothing. See also the clipboard note under item a (AJ4).
-
-**Ways to look at (to decide):**
-- (a) Put line breaks into the text ourselves, worked out from the game window's width and the text.
-  First check in game whether Nexus' alert shows line breaks, which font it uses and where it sits.
-- (b) Draw our own message instead of Nexus' alert, wrapped to the window. It must never take the
-  mouse or keyboard from the game.
-- (c) Shorter texts. It helps with either, but isn't enough alone: macro names and translations can
-  be long.
-- Also worth doing: ask Nexus' author to wrap alerts.
-
-It has to hold at small game windows, big text sizes and in all four languages, with a long macro
-name.
-
-**To find out from the owner:** the full text of a message that was cut off, or a screenshot, and the
-game's resolution and Nexus' text size.
-
-**Advanced option?** Suggested, not confirmed by the owner: **no**. It fixes a message everyone sees.
-
-### j) Unloading the addon can wait for a slow sound file (added 2026-12-28, owner; a bug)
-
-To do in the next update or bug-fix session, after the Rel release with Get packs and sounds. That
-release is out (2026.12.28.2303), so this can be done now.
-
-**The owner's words:** "accept it and note the fix to be done for the next update/bug fix/feature
-session work"
-
-**What happens:** `SoundPlayer::Shutdown` (`src/SoundPlayer.cpp`) waits for its thread. If the game or
-the addon's `sounds` folder is on a network drive that stops answering, that thread sits in a Windows
-call, and unloading or updating the addon can look frozen until Windows gives up. Found by reading the
-code, not reproduced. Library changes are saved before the wait. A pack, an import or a downloaded
-sound file can't cause it.
-
-**Ways to fix it (to decide):**
-- Let `Shutdown` stop the waiting call with `CancelSynchronousIo`, and look at the stop flag (`s_Stop`)
-  in the loop that lists the folder.
-- Maybe also don't use a `sounds` folder on a network drive, as Windows' default sound already isn't
-  used from one.
-
-**To test:** a drive that really stops answering. The change is in area A of the security audit, so
-that area needs a scan of it before the next release.
-
-It was accepted for this release in the security log (`docs/security-findings.md`, the release's
-audit).
-
-**Advanced option?** Suggested, not confirmed by the owner: **no**. It fixes a wait and adds no option.
 
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
@@ -538,7 +416,7 @@ The limit is 50 buttons (`OnScreenButtons::kMaxButtons`), not 6, so the six or s
 user are well within it. The case for a container is screen clutter and placement, not the limit.
 (The 6-folder limit is a different thing and doesn't change.)
 
-Related ideas, so they can share one design: section 1, item h (show a button from the right-click
+Related ideas, so they can share one design: section 7, item dd (show a button from the right-click
 menu), section 3, item e (a compact chain window), item f (show all steps in a chain window), item g
 (an on-screen icon bar for macros), and section 4, item g (themes): a container would share their look
 and where it sits on the screen.
@@ -1913,6 +1791,33 @@ Details: `docs/design.md`, "Sounds for scheduled macros". Built together with it
 
 Details: `docs/design.md`, "Sounds for scheduled macros". PR #370 is the choice and the volume, PR #371 fixes two
 problems found in review, PR #376 the player's own WAV files. Advanced options: no.
+
+### bb) ~~Get packs: show only the packs you don't have~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1e)
+
+Details: `docs/design.md`, "The Get packs window": the **Only packs I don't have** tick. In-game check AW22.
+Advanced options: no.
+
+### cc) ~~A Get packs button in the library's toolbar~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1f)
+
+Details: `docs/design.md`, "The Get packs window". The button sits just before **Import and export**, and the two
+older ways to open the window stay. Advanced options: no.
+
+### dd) ~~Show a button on the screen from the library's right-click menu~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1h)
+
+Details: `docs/design.md`, "On-screen buttons". Chains have the item too; for a scheduled macro it takes the place
+of **Open box**. In-game checks AN13, AN14 and AW21. Advanced options: no.
+
+### ee) ~~Error alerts get cut off on the right side of the screen~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #424](https://github.com/Marthisdil/GW2_Chat_Messages/pull/424); was 1i)
+
+Details: `docs/design.md`, "Alerts on the screen": Nexus draws an alert on one line, so the addon puts the line
+breaks in. **Still owed:** in-game checks N6 and N7 haven't been run. Not done: asking Nexus' author to wrap
+alerts, which the item also suggested. Advanced options: no.
+
+### ff) ~~Unloading the addon can wait for a slow sound file~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #423](https://github.com/Marthisdil/GW2_Chat_Messages/pull/423); was 1j)
+
+Details: `docs/design.md`, "A sounds folder on a network drive" (SEC-087): the addon no longer uses a `sounds`
+folder on a network drive. **Still owed:** in-game checks L5 and AV30, and area A's security scan before the next
+release; a network drive that dies while in use wasn't tried. Advanced options: no.
 
 ## 8. Removed
 

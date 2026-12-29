@@ -3928,7 +3928,7 @@ folder**.)*
 
 ## Chain packs in four languages (PR 1, the move and the scripts, built 2026-12-24)
 
-`docs/todo.md`, section 1, item e. The meta chain packs (12 packs, 117 chains, 535 macros, 538
+`docs/todo.md`, section 7, item y. The meta chain packs (12 packs, 117 chains, 535 macros, 538
 messages) in German, French and Spanish too, for commanders who lead in those languages. Files to
 download and import: nothing changes in the addon. How the packs are made:
 `tools/meta_pack/README.md`.
