@@ -24,6 +24,7 @@ void RunTrashTests();
 void RunSearchTests();
 void RunChainTests();
 void RunScheduleTests();
+void RunScheduleChainTests();
 void RunSoundTests();
 void RunSoundPlayerTests();
 void RunScheduleBoxesTests();
@@ -97,6 +98,7 @@ int main()
     RunSearchTests();
     RunChainTests();
     RunScheduleTests();
+    RunScheduleChainTests();
     RunSoundTests();
     RunSoundPlayerTests();
     RunScheduleBoxesTests();
