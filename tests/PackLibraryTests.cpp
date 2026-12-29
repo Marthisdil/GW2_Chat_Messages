@@ -647,9 +647,24 @@ static void TestForImport()
     CHECK(!ForImport(nullptr, pack).Ok()); // nothing to import, and it says so
 }
 
+// Get packs doesn't take schedule chains yet (docs/design.md, "Schedule chains", "Packs, later"): a pack
+// with one is refused whole, never half shown.
+static void TestScheduleChainsRefused()
+{
+    const std::string head = R"({"format":4,"kind":"export","root":{"children":[{"type":"folder","name":"A","children":[]}]})";
+    const auto refused = [](const std::string& aText) {
+        Exchange::Package out;
+        return !CheckFile(aText, "two-parts", 2, 0, "", out).empty() && out.Items.Root().Children.empty();
+    };
+    CHECK(!refused(head + "}"));
+    CHECK(refused(head + R"(,"schedule_chains":{"children":[{"type":"folder","name":"A","children":[]}]}})"));
+    CHECK(refused(head + R"(,"schedule_chains":{"children":[{"type":"schedule_chain","name":"C","children":[]}]}})"));
+}
+
 void RunPackLibraryTests()
 {
     TestForImport();
+    TestScheduleChainsRefused();
     TestSettings();
     TestOwned();
     TestNameRows();

@@ -344,8 +344,10 @@ namespace PackLibrary
         }
 
         // At most one item at the top of each section, a plain folder, and at least one in all.
+        // Schedule chains aren't taken yet (docs/design.md, "Schedule chains", "Packs, later").
         bool HasPackShape(const MacroTree::Tree& aItems)
         {
+            if (!aItems.ScheduleChains().Children.empty()) return false;
             size_t folders = 0;
             for (const MacroTree::ESection section : kSections)
             {

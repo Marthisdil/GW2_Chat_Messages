@@ -293,7 +293,8 @@ A ticked stage has no lines of its own in memory. `SendsRandomLine` and `HasUnkn
 
 ### Task 8: Import preview, export window, texts, and the pull request
 
-- [ ] **Step 1:** The import preview lists them under **Schedule Chains** with the start time, "your local time" and every stage's timer; the export window lists them after Scheduled.
+- [ ] **Step 1:** Take out `Exchange::LeaveOutScheduleChains`, its call in `LoadImport` and its test (SEC-089: until now imports leave
+  schedule chains out, as the preview couldn't show them). The import preview lists them under **Schedule Chains** with the start time, "your local time" and every stage's timer; the export window lists them after Scheduled.
 - [ ] **Step 2:** Translations. In-game checks AY1 to AY7 (below), and re-test labels on the AU checks whose screens changed. No wiki page, picture or changelog line yet: the feature isn't usable before PR 3. **`docs/design.md`** says that no release goes out between PR 2 and PR 3.
 - [ ] **Step 3:** Verify and ask as in task 5; code review **medium**. The PR body names the "Render-thread budget" (the tree's rows, the pages' cached texts) and says "Pictures: come with the next PR".
 

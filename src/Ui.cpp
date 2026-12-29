@@ -10119,6 +10119,7 @@ namespace
         s_ImportOpt.Unselected.clear();
         s_ImportOpt.KeepHotkeys = false; // every import starts with hotkeys off, even after one that kept them
         s_ImportNoteSource = true;       // and with where it came from noted
+        Exchange::LeaveOutScheduleChains(aPkg); // the preview can't show them yet
         if (!aPkg.Ok())
         {
             if (aPkg.Source.empty()) ShowError(T("Opened it in the Import window"), std::string(T("It can't be imported.")) + " " + aPkg.Error);
@@ -15357,7 +15358,8 @@ namespace
         if (!Backups::IsDue(Backups::Newest(s_BackupNames, kind), std::time(nullptr), Backups::UnitInEffect(s_Backup),
                             Backups::EveryInEffect(s_Backup)))
             return;
-        if (s_Tree.Root().Children.empty() && !s_Tree.HasChains() && !s_Tree.HasScheduled() && s_Tree.Trash().empty())
+        if (s_Tree.Root().Children.empty() && !s_Tree.HasChains() && !s_Tree.HasScheduled() &&
+            !s_Tree.HasScheduleChains() && s_Tree.Trash().empty())
         {
             s_BackupSkipGen = s_TreeGen; // an empty library isn't worth a copy
             s_BackupSkipKind = kind;

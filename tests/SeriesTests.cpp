@@ -640,6 +640,53 @@ namespace
         CHECK(pk.Ok() && pk.Items.ScheduleChains().Children.size() == 1 && !pk.Items.ScheduleChains().Children[0]->Pack);
     }
 
+    // Too deep for the library: left out whole and said, never taken apart. Its stages can't be anywhere else.
+    void TestImportTooDeep()
+    {
+        for (const bool chain : {false, true})
+        {
+            Tree from;
+            Node* at = chain ? &from.Chains() : &from.ScheduleChains();
+            for (int i = 1; i < kMaxFolderDepth; i++) at = from.AddFolder(at, "L" + std::to_string(i)).Target;
+            Node* deep = chain ? from.AddChain(at, "Deep").Target : from.AddSeries(at, "Deep").Target;
+            from.AddMacro(deep, "One");
+            from.AddMacro(deep, "Two");
+            Exchange::Package lib = Exchange::FromJsonText(from.ToJson().dump());
+            Exchange::WrapInFolder(lib, "From Alex"); // one level more
+            for (const bool flatten : {false, true})
+            {
+                Tree to;
+                Exchange::Options o;
+                o.Flatten = flatten;
+                const Exchange::Plan plan = Exchange::BuildPlan(to, to.Root(), lib.Items, o);
+                CHECK(plan.TooDeep == 3 && plan.NewMacros == 0 && plan.NewFolders == static_cast<size_t>(kMaxFolderDepth));
+                CHECK(Exchange::Apply(to, to.Root(), plan, o) == plan.Changes() && Clean(to));
+            }
+        }
+    }
+
+    // Until the preview shows them they're taken out of an import, and that's said.
+    void TestLeftOut()
+    {
+        Msg m;
+        Node* loose = m.t.AddMacro(nullptr, "Loose").Target;
+        Exchange::Package both = Exchange::FromJsonText(Exchange::ExportJson({loose, m.s}).dump());
+        CHECK(both.Ok() && both.Warnings.empty());
+        Exchange::LeaveOutScheduleChains(both);
+        CHECK(both.Ok() && !both.Items.HasScheduleChains() && both.Items.Root().Children.size() == 1 && both.Warnings.size() == 1);
+        Exchange::LeaveOutScheduleChains(both);
+        CHECK(both.Ok() && both.Warnings.size() == 1); // nothing left to take out
+        Exchange::Package only = Exchange::FromJsonText(Exchange::ExportJson({m.s}).dump());
+        Exchange::LeaveOutScheduleChains(only);
+        CHECK(!only.Ok()); // nothing else in it
+        Exchange::Package bad = Exchange::FromJsonText("{");
+        const std::string error = bad.Error;
+        Exchange::LeaveOutScheduleChains(bad);
+        CHECK(!bad.Ok() && bad.Error == error);
+        // A stage as text has the message it shows.
+        CHECK(Exchange::ExportText(*m.b) == Exchange::ExportText(*m.a) && !Exchange::ExportText(*m.b).empty());
+    }
+
     void TestCopier()
     {
         Lib l;
@@ -672,5 +719,7 @@ void RunSeriesTests()
     TestSameMessage();
     TestTextsStay();
     TestExchange();
+    TestImportTooDeep();
+    TestLeftOut();
     TestCopier();
 }

@@ -418,7 +418,8 @@ namespace
             // Nothing can exist that deep, so there's no name conflict to look at.
             if (level > kMaxFolderDepth)
             {
-                if (Opt.Flatten)
+                // A chain's macros and a schedule chain's stages can't be anywhere else: left out whole.
+                if (Opt.Flatten && aSrc.IsPlainFolder())
                 {
                     aItem.Outcome = EOutcome::Flattened;
                     Children(aSrc, aDest, aItem.Children); // its contents go where it would have gone
@@ -742,7 +743,7 @@ namespace Exchange
         return ExportJson(aNodes, aFormat).dump(2, ' ', false, json::error_handler_t::replace);
     }
 
-    std::string ExportText(const Node& aMacro) { return ChatLine::SerializeRaw(aMacro.Lines); }
+    std::string ExportText(const Node& aMacro) { return ChatLine::SerializeRaw(MacroTree::MessageOf(aMacro).Lines); }
 
     namespace
     {
@@ -1233,6 +1234,15 @@ namespace Exchange
         Node* series    = WrapTop(aPkg.Items, aPkg.Items.ScheduleChains(), name);
         if (!root.Children.empty()) return WrapTop(aPkg.Items, root, name);
         return chains ? chains : scheduled ? scheduled : series;
+    }
+
+    void LeaveOutScheduleChains(Package& aPkg)
+    {
+        auto& chains = aPkg.Items.ScheduleChains().Children;
+        if (!aPkg.Ok() || chains.empty()) return;
+        chains.clear();
+        aPkg.Warnings.push_back(TR("Skipped the schedule chains: they weren't saved in a form this version can read."));
+        Finish(aPkg); // maybe there was nothing else in it
     }
 
     const char* ChoiceLabel(EChoice aChoice)
