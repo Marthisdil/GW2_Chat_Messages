@@ -24,6 +24,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - Unloading or updating the addon could look frozen, from 21 seconds to more than a minute, when the `sounds` folder was on a network drive
   that had stopped answering.
+- **On-screen alerts are no longer cut off at the sides of the game.** A long one is broken into lines that
+  fit your game window. One that would take more than three lines says that the rest is in the error window,
+  which opens with it.
 
 ## [2026.12.28.2303] - 2026-12-28 (Rel)
 

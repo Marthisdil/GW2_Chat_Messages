@@ -3175,6 +3175,40 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
   are about (line length, whisper recipient, hotkey conflicts, link state, import notes), and the
   "couldn't be saved, retrying" line, which stays until a save works.
 
+## Alerts on the screen
+
+*(Built 2026-12-28 from the todo list (1i). Owner: wrapped, and at most three lines. In-game checks N6 and N7.)*
+
+The yellow messages in the game are Nexus alerts (`Alert()` in `Ui.cpp`, `GUI_SendAlert`). Nexus takes
+only the text and draws it on one line, centred, without wrapping (read in the source of Nexus
+2026.12.8, `Alerts.cpp`; its unreleased `main` lays it out the same way). A text wider than the game is
+cut on both sides, and about twice as much on the right, because ImGui also limits the alert's box to
+the screen's width. The clipboard message (AJ4) is 415 characters, 3825 px at Interface Size Normal.
+
+- **Our own line breaks.** The text is broken at spaces before it goes to Nexus, measured with the font
+  Nexus draws alerts in (`NexusLink->FontBig`, read fresh each time). Its size follows the game's
+  Interface Size and Windows' display scaling, not Nexus' text size or ours. A word wider than a line is
+  broken inside, never in the middle of a character.
+- **The width** is 80% of the game window, at most 40 times the font's height, so lines stay readable
+  on a wide screen.
+- **At most three lines** when the error window opens with the alert, since that has the whole text and
+  stays until it's closed: a longer text shows its first two lines, ending in "...", then "The rest is
+  in the error window."
+- **In full, however many lines,** when no error window opens (a cooldown, a dropped waiting macro, a
+  blocked macro's hotkey): these are short, and there's nowhere else to read them.
+- **When it's worked out:** once, when an alert is sent. Nothing runs per frame.
+- **Where:** `src/AlertText.*` has the rules and gets the measuring as a function (no Nexus or ImGui
+  dependency, `tests/AlertTextTests.cpp`); `Ui.cpp` measures and sends.
+- **Advanced options:** no, everyone sees these alerts.
+- **Known limits:** Nexus aligns the lines left inside a centred block, and shows an alert for about
+  7.5 seconds. A window resized while an alert is up doesn't break it again. With a very long macro name
+  and the largest text in a small window, the name can fill most of the two lines.
+
+**Approaches:** wrap and stop after three lines (picked: an alert is gone before 415 characters can be
+read); wrap and always show it all (5 or 6 lines at common sizes, and past the bottom of a 1280x720
+window at the largest text); our own message window (more code, and it could overlap other addons'
+alerts). Shorter texts alone don't fix it: names and translations can still be long.
+
 ## Check my setup
 
 *(Built 2026-12-02 from the todo list (2.2); `src/SetupCheck.*` (the list, unit tested in

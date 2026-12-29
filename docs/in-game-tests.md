@@ -69,22 +69,23 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 158 checks that are left, across the sessions: the 6 the next release waits for, then rounds, the
+order to run the 160 checks that are left, across the sessions: the 7 the next release waits for, then rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 6 checks
+### Before the next release: 7 checks
 
 | Checks | Why the release waits for them | Setup |
 |---|---|---|
 | AN14, AN13, AW22, AW21 | New on 2026-12-28: **Show a button on the screen** in the right-click menu opens and cancels a scheduled macro's box (nothing may be sent), the toolbar every player sees has a new button, and Get packs has a third tick. | AU3's `Advert` (or any scheduled macro with a schedule), a chain, and one pack in your library. About 15 minutes. |
 | L5, AV30 | The sounds can no longer hold up unloading the addon (SEC-087), and your own sounds must still play. | About 10 minutes, one after the other: both use a link in place of the `sounds` folder. |
+| N6 | New on 2026-12-28: on-screen alerts have line breaks now, and only the game can show that Nexus draws them. | A macro with a `★` and a hotkey, and a picture on your clipboard. About 5 minutes. |
 
 All 14 checks release 2026.12.28.2303 waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
 `233e5e4`, and L2, AW8, AW9, AW13 to AW16 and AW19 with `cd8f408`. The release has **Get packs**, the scheduled macros'
 sounds, the name box fix and the **Discord Post** link. It was published on 2026-12-28 as 2026.12.28.2303, after the full
 security audit.
 
-### After the release: 152 checks
+### After the release: 153 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -99,7 +100,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
-| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AR10, AI7, AC4, AC5, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
+| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
 Outside the rounds:
 
@@ -160,6 +161,9 @@ other people's macros into your library. **A8** (typing as soon as the name box 
 **Before** for the release that ships its fix: it's about where typed letters go. The scheduled macros' sounds ship in the same release (owner,
 2026-12-27), so their checks, **AV12** and **AV22 to AV29**, are **Before** too: a new thread has to stop when the
 addon or the game does.
+
+**N6** (an alert's line breaks, new 2026-12-28) is **Before** for the release that ships them: every player sees these
+alerts, and whether Nexus draws the lines can only be seen in the game.
 
 **The owner's decision (2026-12-28):** a shorter round is enough before that release: A8, L2, AV12, AV26, AV27, AW1,
 AW5, AW8, AW9, AW13 to AW16 and AW19. The other 17 (AV22 to AV25, AV28, AV29, AW2 to AW4, AW6, AW7, AW10 to AW12,
@@ -222,7 +226,7 @@ current build.
 | 33 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
-| 36 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | N1 to N3 and N5 passed (`2ca43dd`, in Done). N4 re-test (2026-12-23: the form in the game). | Can wait |
+| 36 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). N6, N7: a macro with a `★` and a hotkey, a picture to copy. N7 also a windowed game, the game's Interface Size and the addon's language, and Advanced options on for its last part. N6 and N7 new (2026-12-28). | N1 to N3 and N5 passed (`2ca43dd`, in Done). N4 re-test (2026-12-23: the form in the game). N6 and N7 not run yet. | Before (N6) |
 | 37 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | I1 to I4 and I7 to I9 passed (`2ca43dd`), I6 after its rewrite (`6baa4ee`, 2026-12-13), all in Done. I5 to re-test (2026-12-26): downloads work differently inside. | Can wait |
 | 38 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Can wait |
 | 39 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
@@ -1455,7 +1459,7 @@ favourite or pinned. Open `macros.json` (game closed) in a text editor: a top-le
 list of ids, in your order. Take the line out and start the game: the favourites are in library
 order, nothing else lost.
 
-### N. The error window
+### N. The error window (before release: N6)
 
 N1 to N3 and N5 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). N4 is due again.
 
@@ -1480,6 +1484,26 @@ Then:
 - make a duplicate name in the **New folder** box (the error shows inside it), **Copy to
   clipboard**: the question waits until you click **OK** in that error, then opens;
 - at the biggest text size: the question and its buttons fit.
+
+**N6. [P3] A long alert fits the screen.** *(new, 2026-12-28)* Advanced options off. Make a macro `Star` with
+the line `Hello ★`, give it a hotkey and close the library. Copy a picture (Windows+Shift+S, then drag over
+something) and press the hotkey: nothing is sent. Look at the yellow alert near the top of the screen:
+- it's on three lines, one under the other, and nothing is cut off on the left or the right;
+- the second line ends in "...", and the third says "The rest is in the error window.";
+- the error window opens without taking focus, and has the whole message.
+
+Then a short one: press a hotkey that's set on two active macros. That alert takes one or two
+lines, and doesn't mention the error window. Note your game window's size and the game's Interface Size.
+
+**N7. [P4] Alerts in a small window, in German, with a long name.** *(new, 2026-12-28)* Play in a window,
+make it as small as it goes, and set the game's Interface Size to **Larger** and the addon to German. Rename `Star` to a name
+as long as the box takes, with spaces in it. Then:
+- copy a picture and press its hotkey: no line is cut off on the left or the right, and it ends with "Der Rest steht
+  im Fehlerfenster.";
+- with **Advanced options** on, give it a cooldown of 10 seconds, copy some text, and press its hotkey twice, two seconds apart: the
+  cooldown alert shows all of its text, and doesn't mention the error window.
+
+Put the window, Interface Size, language and Advanced options back.
 
 ### I. Placeholders
 
@@ -1916,7 +1940,7 @@ H3  H1  H2  H5  H6  H9  H10  H4 (map: mode, map id):  H7  H8
 AR5  AR6  AR8  AR2 (did a macro row take a drop?):  AR3  AR4  AR9  AR7  AR10 (the Sort A-Z? window's text):
 U2  U1  U4 (did the name clash show an error?):  U5  U6  U7  U3
 AL1  AL2  AL3  AL4  AL6  AL7  AL8  AL5  AL9
-N4
+N4  N6 (how many lines, anything cut off? window and Interface Size):  N7
 I5
 Y5  Y7  Y10  Y11
 K1  K6  K8  K2  K3  K4  K5  K7  K9
@@ -1964,7 +1988,7 @@ Progress table.
 | AJ1 | Passed | `107273f` | The editor's red lines, Advanced options off and on. |
 | AJ2 | Passed after a re-test | `11a9624` | Sent with Send now and the hotkey, the clipboard back both times, no key stuck (after SEC-079 and SEC-080). |
 | AJ3 | Passed | `a5a22d0` | Keys held: it waited for F2, refused after 2 s with F2 or the right mouse button held, nothing sent or pasted, no key stuck. |
-| AJ4 | Passed | `107273f` | A picture and a file on the clipboard refused, nothing lost. Note: the error text shows on screen, but may be cut off at smaller resolutions (owner, 2026-12-13; to look into). |
+| AJ4 | Passed | `107273f` | A picture and a file on the clipboard refused, nothing lost. Note: the error text shows on screen, but may be cut off at smaller resolutions (owner, 2026-12-13). Alerts have line breaks since 2026-12-28: N6. |
 | AJ5 | Passed after a re-test | `11a9624` | An empty clipboard: sent, and empty again afterwards. |
 | AJ6 | Passed after a re-test | `11a9624` | Text copied in Windows 11 Notepad and in a browser: sent, and the text is back. |
 | AJ7 | Passed | `107273f` | Kept out of clipboard history. |

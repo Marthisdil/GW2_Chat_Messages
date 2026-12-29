@@ -36,6 +36,7 @@
 #include "Localization.h"
 
 #include "Advanced.h"
+#include "AlertText.h"
 #include "Backups.h"
 #include "ButtonPicker.h"
 #include "ChainSteps.h"
@@ -1271,10 +1272,13 @@ namespace
             LogF(LOGL_WARNING, "The recently sent list couldn't be saved.");
     }
 
-    // A short Nexus on-screen alert: the only feedback a hotkey has when the library is closed.
-    void Alert(const std::string& aText)
+    // A short Nexus on-screen alert: the only feedback a hotkey has when the library is closed. Nexus
+    // draws it on one line, so its line breaks are put in here (AlertText.h). aInErrorWindow: ShowError
+    // was called with the same text, so a long one can stop early and say where the rest is.
+    void Alert(const std::string& aText, bool aInErrorWindow)
     {
-        const std::string text = std::string(kAddonName) + ": " + aText;
+        const std::string text = AlertText::Fit(std::string(kAddonName) + ": " + aText, UiFont::AlertMaxWidth(),
+                                                UiFont::AlertWidth, aInErrorWindow);
         g_Api->GUI_SendAlert(text.c_str());
     }
 
@@ -1499,7 +1503,7 @@ namespace
             e.Detail  = detail;
             s_SendLog.Add(std::move(e));
         }
-        if (aAlert) Alert(Fmt(ChatWait::DropAlert(aResult.Why), ("\"" + s_ChatWaitName + "\"").c_str()));
+        if (aAlert) Alert(Fmt(ChatWait::DropAlert(aResult.Why), ("\"" + s_ChatWaitName + "\"").c_str()), false);
     }
 
     // aWaitedSec >= 0: a macro held by ChatWait, now due (it's never held again).
@@ -1544,7 +1548,7 @@ namespace
             if (wait.Seconds > 0.0)
             {
                 if (wait.ByCooldown && s_Cooldowns.TakeAlert(aMacro.Id))
-                    Alert(Fmt(T("%s: cooldown, wait %d s."), aMacro.Name.c_str(), Cooldown::WholeSeconds(wait.Seconds)));
+                    Alert(Fmt(T("%s: cooldown, wait %d s."), aMacro.Name.c_str(), Cooldown::WholeSeconds(wait.Seconds)), false);
                 LogSend(aMacro, aFrom, SendLog::EResult::Ignored,
                         wait.ByCooldown ? std::string(T("Its cooldown wasn't over yet."))
                                         : std::string(T("Pressed again within a second of its last send.")));
@@ -1565,7 +1569,7 @@ namespace
                                                       : Fmt(T("%s is waiting for chat. Cancel it first."), waiting.c_str());
             LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
             ShowError(action, error, !alert);
-            if (alert) Alert(aMacro.Name + ": " + error);
+            if (alert) Alert(aMacro.Name + ": " + error, true);
             return false;
         }
         if (IsBlocked(aMacro))
@@ -1575,7 +1579,7 @@ namespace
             if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
             else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
             ShowError(action, error, !alert, false, true);
-            if (alert) Alert(aMacro.Name + ": " + error);
+            if (alert) Alert(aMacro.Name + ": " + error, true);
             return false;
         }
         // Typing in chat: held until the player is done, instead of refused (never a hotkey: its
@@ -1640,7 +1644,7 @@ namespace
         if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
         else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
         ShowError(action, error, !alert, true);
-        if (alert) Alert(aMacro.Name + ": " + error);
+        if (alert) Alert(aMacro.Name + ": " + error, true);
         return false;
     }
 
@@ -1692,7 +1696,7 @@ namespace
             if (s_SendAlertOnFail)
             {
                 const Node* m = s_Tree.Find(st.MacroId);
-                Alert((m ? m->Name + ": " : std::string()) + st.Message);
+                Alert((m ? m->Name + ": " : std::string()) + st.Message, true);
             }
         }
         if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed)
@@ -1908,7 +1912,7 @@ namespace
                     s_BlockedAlertId = macros[0]->Id;
                     s_BlockedAlertAt = now;
                     Alert(Fmt(T("%s is linked to a text file, an advanced option that's off, so its hotkey does nothing."),
-                              macros[0]->Name.c_str()));
+                              macros[0]->Name.c_str()), false);
                 }
                 continue;
             }
@@ -1917,7 +1921,7 @@ namespace
                 const std::string why = Fmt(T("%s is set on %zu macros, so nothing was sent. Give each macro its own hotkey."),
                                             Hotkey::Display(combo).c_str(), macros.size());
                 ShowError(Fmt(T("Pressed the hotkey %s"), Hotkey::Display(combo).c_str()), why, false);
-                Alert(why);
+                Alert(why, true);
                 continue;
             }
             SendMacro(*macros[0], ESendFrom::Hotkey);
