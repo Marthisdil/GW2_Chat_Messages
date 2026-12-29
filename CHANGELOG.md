@@ -27,6 +27,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **On-screen alerts are no longer cut off at the sides of the game.** A long one is broken into lines that
   fit your game window. One that would take more than three lines says that the rest is in the error window,
   which opens with it.
+- A damaged or made-up library file could list thousands of folders for a macro in the trash bin, and restoring it
+  could freeze or crash the game. Such a list is left out now, and the macro can be put at the top level.
 
 ## [2026.12.28.2303] - 2026-12-28 (Rel)
 

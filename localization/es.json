@@ -1823,6 +1823,7 @@
     "There was already a macro called \"%s\" there, so it was restored as \"%s\".": "Ya había una macro llamada \"%s\" ahí, así que se restauró como \"%s\".",
     "Skipped the chains: they weren't saved in a form this version can read.": "Se omitieron las cadenas: no se guardaron de una forma que esta versión pueda leer.",
     "Skipped the scheduled macros: they weren't saved in a form this version can read.": "Se omitieron las macros programadas: no se guardaron de una forma que esta versión pueda leer.",
+    "\"%s\" in the trash bin: the list of folders it came from was too long and was removed.": "\"%s\" en la papelera: la lista de carpetas de las que venía era demasiado larga y se eliminó.",
     "Gave new ids to %zu item(s) with a missing or repeated id.": "Se dieron ID nuevos a %zu elemento(s) con un ID ausente o repetido.",
     "...and %zu more problem(s) like these.": "...y %zu problema(s) más como estos.",
     "the GW2 API couldn't be reached: %s": "no se pudo contactar con la API de GW2: %s",

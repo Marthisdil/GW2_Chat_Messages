@@ -2007,7 +2007,8 @@ namespace MacroTree
         {
             // The old path's folders keep their old levels, so the item fits as it did. Walk down it:
             // reuse a folder with the same id, or else the same name, or else recreate it.
-            if (item.IsFolder() && static_cast<int>(t.FromIds.size()) + FolderHeight(item) > kMaxFolderDepth)
+            // A macro has no height, but a file can list more folders for it than there can be (SEC-090).
+            if (static_cast<int>(t.FromIds.size()) + FolderHeight(item) > kMaxFolderDepth)
                 return Result::Fail(Localization::Fmt(TR("Restored there, folders would be nested more than %d levels deep. "
                                                          "Restore it to the top level instead."), kMaxFolderDepth));
             if (chainMacro && t.FromIds.empty())
@@ -2223,7 +2224,9 @@ namespace MacroTree
                 TrashItem t;
                 auto ids   = je.find("from_ids");
                 auto names = je.find("from_names");
-                if (ids != je.end() && ids->is_array() && names != je.end() && names->is_array() && ids->size() == names->size())
+                const bool paired  = ids != je.end() && ids->is_array() && names != je.end() && names->is_array() && ids->size() == names->size();
+                const bool tooLong = paired && ids->size() > static_cast<size_t>(kMaxParseDepth); // more than a file's folders are read to
+                if (paired && !tooLong)
                 {
                     for (size_t i = 0; i < ids->size(); i++)
                     {
@@ -2251,6 +2254,9 @@ namespace MacroTree
                 if (holder.Children.empty()) continue;
                 t.Item = std::move(holder.Children.front());
                 t.Item->Parent = nullptr;
+                if (tooLong)
+                    p.Warn(Localization::Fmt(TR("\"%s\" in the trash bin: the list of folders it came from was too long and was removed."),
+                                             t.Item->Name.c_str()));
                 aOut.push_back(std::move(t));
             }
         };
