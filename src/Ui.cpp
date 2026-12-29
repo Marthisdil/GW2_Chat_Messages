@@ -122,6 +122,8 @@ namespace
     constexpr char kChainMoveTitle[]     = TX("Move it into the chain?###chatmsg_section_move");
     constexpr char kScheduledMoveTitle[] = TX("Move it to Scheduled?###chatmsg_section_move");
     constexpr char kUnscheduleTitle[]    = TX("Move it out of Scheduled?###chatmsg_section_move");
+    constexpr char kSeriesMoveTitle[]    = TX("Move it into the schedule chain?###chatmsg_section_move");
+    constexpr char kOutOfSeriesTitle[]   = TX("Move it out of the schedule chain?###chatmsg_section_move");
     constexpr char kExamplesReplacePopup[] = TX("Replace the examples?###chatmsg_examples_replace");
     constexpr char kExamplesAgainPopup[]   = TX("Add the examples again?###chatmsg_examples_again");
     constexpr char kKeyClashPopup[]        = TX("This key is already used###chatmsg_key_clash");
@@ -249,7 +251,7 @@ namespace
             s_WarmGen = gen;
             s_WarmPos = 0;
             s_WarmList.clear();
-            std::vector<const MacroTree::Node*> todo{&s_Tree.Root(), &s_Tree.Chains(), &s_Tree.Scheduled()};
+            std::vector<const MacroTree::Node*> todo{&s_Tree.Root(), &s_Tree.Chains(), &s_Tree.Scheduled(), &s_Tree.ScheduleChains()};
             while (!todo.empty())
             {
                 const MacroTree::Node* n = todo.back();
@@ -268,17 +270,17 @@ namespace
     }
 
     // Runs a search with the fold cache, timed on its own for the frame recorder. aAllTrees: the
-    // Chains and Scheduled trees too (the library's search; the quick menu's and the button
-    // picker's don't).
+    // Chains, Scheduled and Schedule Chains trees too (the library's search; the quick menu's and the
+    // button picker's don't).
     void RunSearch(const std::string& aQuery, const Search::Where& aWhere, Search::Result& aOut, bool aAllTrees = false)
     {
         const PerfRec::Scope perf(Perf::Section::Search);
         s_FoldCache.SetGen(FoldGen());
-        // Only the library's search, which looks at all three trees, prunes the shared cache: the
+        // Only the library's search, which looks at all four trees, prunes the shared cache: the
         // others would drop every chained and scheduled macro's entry, folded again at the next
         // library search.
         if (aAllTrees)
-            Search::Run(s_Tree.Root(), {&s_Tree.Chains(), &s_Tree.Scheduled()}, aQuery, aWhere, aOut, &s_FoldCache, true);
+            Search::Run(s_Tree.Root(), {&s_Tree.Chains(), &s_Tree.Scheduled(), &s_Tree.ScheduleChains()}, aQuery, aWhere, aOut, &s_FoldCache, true);
         else Search::Run(s_Tree.Root(), std::initializer_list<const Node*>{}, aQuery, aWhere, aOut, &s_FoldCache, false);
     }
     const ImU32    kSearchHighlight = IM_COL32(255, 215, 0, 80);
@@ -304,6 +306,7 @@ namespace
         std::string Text;
         bool        Highlight = false;
         size_t      At = 0, Len = 0; // the match in the name
+        size_t      NameAt = 0;       // where the name begins in Text (a stage's number comes first)
         std::string Tag;              // "[Party + Say]": the channels, in grey after the text (setting on)
         float       TextW = 0.0f;     // Text's and Tag's widths at TextFont (for where Tag goes)
         float       TagW = 0.0f;
@@ -323,7 +326,7 @@ namespace
     constexpr const char* kChannelTagsSetting = "channel_tags";
 
     // Name popup (new folder, new macro, rename).
-    enum class ENameMode { NewFolder, NewMacro, Rename, NewChain };
+    enum class ENameMode { NewFolder, NewMacro, Rename, NewChain, NewSeries };
     ENameMode   s_NameMode     = ENameMode::NewFolder;
     uint64_t    s_NameTargetId = 0; // parent folder for New*, the node for Rename (0 = root)
     char        s_NameBuf[256] = {};
@@ -348,7 +351,7 @@ namespace
     // Requests raised while drawing the tree, handled after it (never change the tree mid-draw).
     enum class EAction { None, Move, Shift, Sort, OpenName, OpenDelete, ExpandAll,
                          Trash, OpenRestore, RestoreNow, OpenPurge, OpenEmpty, Favourite, Duplicate,
-                         MakeChain, CopyToChain, CopyToScheduled, OpenCancelBoxes };
+                         MakeChain, CopyToChain, CopyToScheduled, CopyToSeries, OpenCancelBoxes };
     struct Action
     {
         EAction  Type   = EAction::None;
@@ -682,6 +685,7 @@ namespace
         a.RootHasActive = FillActive(s_Tree.Root(), aHere, a);
         a.HasActive[kChainsNodeId]    = FillActive(s_Tree.Chains(), aHere, a); // the Chains tree, in the same walk
         a.HasActive[kScheduledNodeId] = FillActive(s_Tree.Scheduled(), aHere, a); // and the Scheduled tree
+        a.HasActive[kScheduleChainsNodeId] = FillActive(s_Tree.ScheduleChains(), aHere, a); // and the Schedule Chains tree
         return a;
     }
 
@@ -1178,7 +1182,23 @@ namespace
     // The tag after a random macro's name in the library and the quick menu: "random (5)".
     std::string RandomTag(const Node& aMacro)
     {
-        return Fmt(T("random (%zu)"), RandomLine::Choices(aMacro.Lines));
+        return Fmt(T("random (%zu)"), RandomLine::Choices(MessageOf(aMacro).Lines));
+    }
+
+    // The channel a macro's name takes its colour from: its first line's.
+    EChannel FirstChannel(const Node& aMacro)
+    {
+        const std::vector<Line>& lines = MessageOf(aMacro).Lines;
+        return lines.empty() ? EChannel::Current : lines.front().Channel;
+    }
+
+    // The chain a macro is in, or the schedule chain a stage is in: lists and the send log name it
+    // "Chain: macro". nullptr for any other macro, and for a folder.
+    const Node* ChainOrSeriesOf(const Node& aNode)
+    {
+        if (!aNode.IsMacro()) return nullptr;
+        const Node* chain = ChainOf(aNode);
+        return chain ? chain : SeriesOf(aNode);
     }
 
     size_t RollBelow(size_t aCount)
@@ -1312,11 +1332,11 @@ namespace
         SendLog::Entry e;
         e.Time     = ClockText();
         e.MacroId  = aMacro.Id;
-        const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr; // a chain's macro: "Chain: macro"
+        const Node* chain = ChainOrSeriesOf(aMacro); // a chain's macro, or a stage: "Chain: macro"
         e.Macro    = chain ? Fmt(T("%s: %s"), chain->Name.c_str(), aMacro.Name.c_str()) : aMacro.Name;
         e.From     = LogFrom(aFrom);
         if (aFrom == ESendFrom::Hotkey) e.Hotkey = Hotkey::Display(aMacro.Hotkey);
-        e.Channels = SendLog::ChannelSummary(aMacro.Lines, false); // no whisper names: the log can be copied
+        e.Channels = SendLog::ChannelSummary(MessageOf(aMacro).Lines, false); // no whisper names: the log can be copied
         e.Result   = aResult;
         e.Detail   = aDetail;
         s_SendLog.Add(std::move(e));
@@ -1513,6 +1533,8 @@ namespace
     bool SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window, double aWaitedSec = -1.0)
     {
         const bool held = aWaitedSec >= 0.0;
+        // What it sends: a stage with "Same message as the stage before" has no lines of its own.
+        const std::vector<Line>& lines = MessageOf(aMacro).Lines;
         // A send that ended since this frame's poll is taken in first, so a new start can't
         // overwrite its status unseen (its log entry would stay "Sending", its cooldown unended).
         // Busy is read before that poll (SEC-083): idle here means the last send's result is already
@@ -1589,7 +1611,7 @@ namespace
         {
             if (s_ChatWait.Hold(aMacro.Id, WaitSource(aFrom), s_Mumble->Context.MapID, ImGui::GetTime()))
             {
-                const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr; // "Chain: macro", as the send log names it
+                const Node* chain = ChainOrSeriesOf(aMacro); // "Chain: macro", as the send log names it
                 s_ChatWaitName   = chain ? Fmt(T("%s: %s"), chain->Name.c_str(), aMacro.Name.c_str()) : aMacro.Name;
                 s_ChatWaitBox    = aFrom == ESendFrom::Box || aFrom == ESendFrom::BoxStart;
                 s_ChatWaitGen    = ~0ull; // looked up again on the next tick
@@ -1607,13 +1629,13 @@ namespace
         const bool random = SendsRandomLine(aMacro); // never a chain's step: it sends every line
         if (random)
         {
-            const SendPlan::Plan check = SendPlan::Build(aMacro.Lines, false, {});
+            const SendPlan::Plan check = SendPlan::Build(lines, false, {});
             if (!check.Error.empty()) error = check.Error;
             else
             {
                 const auto last = s_LastPick.find(aMacro.Id);
-                pick = RandomLine::Pick(aMacro.Lines, last == s_LastPick.end() ? RandomLine::kNone : last->second, RollBelow);
-                pickedLines = RandomLine::Only(aMacro.Lines, pick);
+                pick = RandomLine::Pick(lines, last == s_LastPick.end() ? RandomLine::kNone : last->second, RollBelow);
+                pickedLines = RandomLine::Only(lines, pick);
             }
         }
         // The key files read again now, whatever the last read's age: a macro with a pasted line
@@ -1621,14 +1643,14 @@ namespace
         // game a moment ago counts (in-game check AJ9). Only file dates are looked at unless one
         // changed, and that on the writer thread.
         if (error.empty()) KeyFiles::Refresh(ImGui::GetTime(), 0.0);
-        if (error.empty() && Sender::Start(aMacro.Id, random ? pickedLines : aMacro.Lines,
+        if (error.empty() && Sender::Start(aMacro.Id, random ? pickedLines : lines,
                                           Advanced::ClearClipboard(s_ClearClipboard, s_AdvancedOn), error))
         {
             s_SendPick = {};
             if (random)
             {
                 s_LastPick[aMacro.Id] = pick;
-                s_SendPick = {aMacro.Id, pick + 1, aMacro.Lines.size()};
+                s_SendPick = {aMacro.Id, pick + 1, lines.size()};
             }
             if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Sending, {});
             else LogSend(aMacro, aFrom, SendLog::EResult::Sending, {});
@@ -2565,7 +2587,7 @@ namespace
     // selected macro's chain), else the library's top level; a folder into the selected folder of
     // chains (or the folder a selected chain or chain's macro is in), else the top of Chains.
     // In the Scheduled tree both go into the selected folder (the Scheduled node itself: its top),
-    // or the selected macro's folder.
+    // or the selected macro's folder. The Schedule Chains tree does as the Chains tree.
     Node& InsertParent(bool aMacro)
     {
         Node* sel = s_Tree.Find(s_SelectedId);
@@ -2573,26 +2595,27 @@ namespace
         const ESection section = SectionOf(*sel);
         if (section == ESection::Library) return InsertFolder();
         if (section == ESection::Scheduled) return sel->IsFolder() ? *sel : *sel->Parent;
-        Node* chain = sel->IsChain() ? sel : sel->IsMacro() ? sel->Parent : nullptr;
+        Node* chain = sel->IsMacro() ? sel->Parent : sel->IsPlainFolder() ? nullptr : sel;
         if (aMacro) return chain ? *chain : s_Tree.Root();
         Node* at = chain ? chain->Parent : sel;
-        return at ? *at : s_Tree.Chains();
+        return at ? *at : s_Tree.Top(section);
     }
 
-    // The name of the Chains or Scheduled tree's top node, which has none of its own; nullptr for
-    // the library's.
+    // The name of the Chains, Scheduled or Schedule Chains tree's top node, which has none of its own;
+    // nullptr for the library's.
     const char* SectionName(ESection aSection)
     {
         switch (aSection)
         {
         case ESection::Chains:    return T("Chains");
         case ESection::Scheduled: return T("Scheduled");
+        case ESection::ScheduleChains: return T("Schedule Chains");
         case ESection::Library:   break;
         }
         return nullptr;
     }
 
-    // A folder's name, with the three top nodes' ("Top level", "Chains", "Scheduled").
+    // A folder's name, with the four top nodes' ("Top level", "Chains", "Scheduled", "Schedule Chains").
     std::string FolderName(const Node& aFolder)
     {
         if (aFolder.Parent) return aFolder.Name;
@@ -2644,17 +2667,23 @@ namespace
     bool HasScreenButton(uint64_t aId); // with the on-screen buttons, below
     void HideScreenButton(uint64_t aId);
     size_t ChainCount(); // with the Chains node, below
+    size_t SeriesCount(); // with the Schedule Chains node, below
 
     // Whether moving this macro to aDest (a folder or a chain) takes something away: into a chain or
     // Scheduled its hotkey, cooldown, favourite mark (and pin) and on-screen button, into a chain
-    // also "Send one line at random", and out of Scheduled its schedule. Only then the move asks
-    // first.
+    // also "Send one line at random", out of Scheduled its schedule, and out of a schedule chain its
+    // timer. A schedule of only minutes and a count, with General's sound, goes into a schedule chain
+    // whole (FitSection). Only when something is lost the move asks first.
     bool LosesOnMove(const Node& aNode, const Node& aDest)
     {
         const ESection from = SectionOf(aNode), to = SectionOf(aDest);
         if (!aNode.IsMacro() || from == to) return false;
-        if (from == ESection::Scheduled && aNode.Schedule.Kind != Schedule::EKind::NotSet) return true;
-        if (to == ESection::Chains && aNode.RandomLine) return true;
+        const Schedule::Setting& s = aNode.Schedule;
+        if (from == ESection::Scheduled && to == ESection::ScheduleChains && s.Kind == Schedule::EKind::Every && !s.Hours && s.Times > 0)
+            return s.Sound.Use != Sound::EUse::AsGeneral;
+        if (from == ESection::Scheduled && s.Kind != Schedule::EKind::NotSet) return true;
+        if (from == ESection::ScheduleChains && aNode.Stage.Set) return true;
+        if (to == ESection::Chains && MessageOf(aNode).RandomLine) return true;
         return to != ESection::Library && (!aNode.Hotkey.Empty() || aNode.CooldownSec > 0 || aNode.Favourite ||
                                            s_Tree.IsPinned(aNode.Id) || HasScreenButton(aNode.Id));
     }
@@ -2665,24 +2694,47 @@ namespace
     {
         std::vector<std::string> out;
         const ESection from = SectionOf(aNode), to = SectionOf(aDest);
+        const bool allLines = to == ESection::Chains && MessageOf(aNode).RandomLine;
+        const char* const allLinesText = T("It no longer sends one line at random: in a chain, all its lines are sent.");
+        if (from == ESection::Scheduled && to == ESection::ScheduleChains)
+        {
+            const Schedule::Setting& s = aNode.Schedule;
+            if (s.Kind == Schedule::EKind::Every)
+            {
+                const int times = s.Times > 0 ? s.Times : ScheduleChain::kDefaultTimes;
+                out.push_back(Fmt(T("Its schedule becomes a stage's timer: %s."),
+                                  ScheduleChain::StageWords({true, s.EveryMin, times, nullptr}).c_str()));
+                if (s.Hours) out.push_back(T("Its hours and days are removed: a stage follows the one before it."));
+            }
+            else out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(s, s_12Hours).c_str()));
+            if (s.Sound.Use != Sound::EUse::AsGeneral)
+                out.push_back(T("Its own sound is removed: a schedule chain has one sound for all its stages."));
+            return out;
+        }
         if (from == ESection::Scheduled)
         {
             out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(aNode.Schedule, s_12Hours).c_str()));
-            if (to == ESection::Chains && aNode.RandomLine)
-                out.push_back(T("It no longer sends one line at random: in a chain, all its lines are sent."));
+            if (allLines) out.push_back(allLinesText);
             out.push_back(T("Moving it back to Scheduled later starts a new schedule."));
+            return out;
+        }
+        if (from == ESection::ScheduleChains)
+        {
+            if (aNode.Stage.Set) out.push_back(Fmt(T("Its timer is removed: %s."), ScheduleChain::StageWords(aNode.Stage).c_str()));
+            if (allLines) out.push_back(allLinesText);
             return out;
         }
         if (!aNode.Hotkey.Empty())
             out.push_back(Fmt(to == ESection::Scheduled
                                   ? T("Its hotkey, %s, is removed: scheduled macros have no hotkeys.")
+                              : to == ESection::ScheduleChains
+                                  ? T("Its hotkey, %s, is removed: the stages of a schedule chain have no hotkeys.")
                                   : T("Its hotkey, %s, is removed: macros in a chain have no hotkeys, so they're never sent out of order."),
                               Hotkey::Display(aNode.Hotkey).c_str()));
         if (aNode.CooldownSec > 0) out.push_back(Fmt(T("Its cooldown of %d s is removed."), aNode.CooldownSec));
         if (aNode.Favourite || s_Tree.IsPinned(aNode.Id)) out.push_back(T("It's no longer a favourite."));
         if (HasScreenButton(aNode.Id)) out.push_back(T("Its on-screen button is hidden."));
-        if (to == ESection::Chains && aNode.RandomLine)
-            out.push_back(T("It no longer sends one line at random: in a chain, all its lines are sent."));
+        if (allLines) out.push_back(allLinesText);
         out.push_back(to == ESection::Scheduled ? T("Moving it out of Scheduled later doesn't bring these back.")
                                                 : T("Moving it out of the chain later doesn't bring these back."));
         return out;
@@ -2733,7 +2785,7 @@ namespace
 
     std::string RandomTextNote(const std::vector<const Node*>& aNodes, bool aAsText)
     {
-        if (!aAsText || aNodes.empty() || !aNodes.front() || !aNodes.front()->RandomLine) return {};
+        if (!aAsText || aNodes.empty() || !aNodes.front() || !MessageOf(*aNodes.front()).RandomLine) return {};
         return std::string(" ") + RandomTextWarning();
     }
 
@@ -2812,20 +2864,22 @@ namespace
         s_StatusUntil = ImGui::GetTime() + 2.0 * kStatusShowSec; // two or three sentences to read
     }
 
-    // Nothing in the library, Chains or Scheduled (the trash bin aside).
+    // Nothing in the library, Chains, Scheduled or Schedule Chains (the trash bin aside).
     bool LibraryEmpty()
     {
-        return s_Tree.Root().Children.empty() && s_Tree.Chains().Children.empty() && s_Tree.Scheduled().Children.empty();
+        return s_Tree.Root().Children.empty() && s_Tree.Chains().Children.empty() && s_Tree.Scheduled().Children.empty() &&
+               s_Tree.ScheduleChains().Children.empty();
     }
 
-    // Export all: the library's top level, every chain and every scheduled macro (the Chains and
-    // Scheduled nodes stand for all of theirs).
+    // Export all: the library's top level, every chain, scheduled macro and schedule chain (their
+    // sections' nodes stand for all of theirs).
     std::vector<const Node*> TopLevelNodes()
     {
         std::vector<const Node*> nodes;
         for (const auto& c : s_Tree.Root().Children) nodes.push_back(c.get());
         if (!s_Tree.Chains().Children.empty()) nodes.push_back(&s_Tree.Chains());
         if (!s_Tree.Scheduled().Children.empty()) nodes.push_back(&s_Tree.Scheduled());
+        if (!s_Tree.ScheduleChains().Children.empty()) nodes.push_back(&s_Tree.ScheduleChains());
         return nodes;
     }
 
@@ -2839,8 +2893,9 @@ namespace
     bool        s_ShowMoveTo   = false;
     // What the window does: Move to... (a folder; for a chain's macro also a chain), Move to
     // chain... or Copy to chain... (a chain: docs/design.md, "Chained macros"), Move to Scheduled...
-    // or Copy to Scheduled... (its top or a folder in it: "Scheduled macros").
-    enum class EMoveTo : uint8_t { Move, ToChain, CopyToChain, ToScheduled, CopyToScheduled };
+    // or Copy to Scheduled... (its top or a folder in it: "Scheduled macros"), Move to schedule chain...
+    // or Copy to schedule chain... ("Schedule chains").
+    enum class EMoveTo : uint8_t { Move, ToChain, CopyToChain, ToScheduled, CopyToScheduled, ToSeries, CopyToSeries };
     EMoveTo     s_MoveToMode   = EMoveTo::Move;
     uint64_t    s_MoveToId     = 0;     // the folder or macro being moved
     uint64_t    s_MoveToPick   = 0;     // the folder picked (0: the top level)
@@ -2929,21 +2984,38 @@ namespace
         ImGui::SetKeyboardFocusHere(); // it has it in the next frame
     }
 
+    // What a new stage is called at first: its number, "Stage 3".
+    std::string StageName(size_t aStagesBefore) { return Fmt(T("Stage %zu"), aStagesBefore + 1); }
+
     void OpenNamePopup(ENameMode aMode, uint64_t aTargetId)
     {
         s_NameMode     = aMode;
         s_NameTargetId = aTargetId;
         s_NameFocus    = kFocusTries;
         const Node* target = NodeOrRoot(aTargetId);
-        const char* initial = aMode == ENameMode::Rename && target ? target->Name.c_str()
+        const bool  stage  = aMode == ENameMode::NewMacro && target && target->IsSeries();
+        const std::string stageName = stage ? StageName(target->Children.size()) : std::string();
+        const char* initial = stage ? stageName.c_str()
+                            : aMode == ENameMode::Rename && target ? target->Name.c_str()
                             : aMode == ENameMode::NewFolder        ? T("New folder")
                             : aMode == ENameMode::NewChain         ? T("New chain")
+                            : aMode == ENameMode::NewSeries        ? T("New schedule chain")
                                                                    : T("New macro");
         std::snprintf(s_NameBuf, sizeof(s_NameBuf), "%s", initial);
         // A folder's game modes can be ticked here too (its maps are in its details).
         s_NameModes = aMode == ENameMode::Rename && target && target->IsFolder() && target->GameModes != GM_None
                           ? target->GameModes : static_cast<uint8_t>(GM_All);
         ImGui::OpenPopup(kNamePopup);
+    }
+
+    // Opens aNode and every folder it's in, so what's in it shows. Schedule Chains is drawn in Scheduled.
+    void OpenDownTo(Node* aNode)
+    {
+        for (Node* f = aNode; f; f = f->Parent)
+        {
+            f->Expanded = true;
+            if (f == &s_Tree.ScheduleChains()) s_Tree.Scheduled().Expanded = true;
+        }
     }
 
     void SetAllExpanded(Node& aNode, bool aOpen)
@@ -3045,6 +3117,20 @@ namespace
                  "the box waits for your click on Start or Send.");
     }
 
+    // A stage's place in its schedule chain, from 0.
+    size_t StageIndex(const Node& aSeries, const Node& aStage)
+    {
+        size_t at = 0;
+        while (at + 1 < aSeries.Children.size() && aSeries.Children[at].get() != &aStage) at++;
+        return at;
+    }
+
+    bool SeriesFull(const Node& aSeries) { return aSeries.Children.size() >= ScheduleChain::kMaxStages; }
+    std::string SeriesFullText()
+    {
+        return Fmt(T("A schedule chain can have at most %d stages."), static_cast<int>(ScheduleChain::kMaxStages));
+    }
+
     void DrawContextMenu(Node& aNode)
     {
         if (!ImGui::BeginPopupContextItem("##ctx")) return;
@@ -3052,15 +3138,26 @@ namespace
         const ESection section = SectionOf(aNode);
         const bool inChains    = section == ESection::Chains;
         const bool scheduled   = section == ESection::Scheduled;
+        const bool inSeries    = section == ESection::ScheduleChains;
+        const bool stage       = inSeries && aNode.IsMacro();
         if (aNode.IsFolder())
         {
             const bool canNest = Tree::FolderLevel(aNode) < kMaxFolderDepth;
-            if (!aNode.IsChain() && ImGui::MenuItem(T("New folder inside"), nullptr, false, canNest))
-                s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::NewFolder};
+            if (aNode.IsPlainFolder() && ImGui::MenuItem(T("New folder inside"), nullptr, false, canNest))
+                AskNewName(ENameMode::NewFolder, aNode.Id);
             if (inChains && !aNode.IsChain())
             {
-                if (ImGui::MenuItem(T("New chain inside"), nullptr, false, canNest))
-                    s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::NewChain};
+                if (ImGui::MenuItem(T("New chain inside"), nullptr, false, canNest)) AskNewName(ENameMode::NewChain, aNode.Id);
+            }
+            else if (aNode.IsSeries())
+            {
+                const bool full = SeriesFull(aNode);
+                if (ImGui::MenuItem(T("Add a stage"), nullptr, false, !full)) AskNewName(ENameMode::NewMacro, aNode.Id);
+                if (full && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", SeriesFullText().c_str());
+            }
+            else if (inSeries)
+            {
+                if (ImGui::MenuItem(T("New schedule chain inside"), nullptr, false, canNest)) AskNewName(ENameMode::NewSeries, aNode.Id);
             }
             else if (ImGui::MenuItem(T("New macro inside")))
                 s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::NewMacro};
@@ -3078,9 +3175,13 @@ namespace
                                                     : T("The chain's on-screen button and the quick menu send this macro next.\n"
                                                         "Nothing is sent now."));
             }
-            if (ImGui::MenuItem(T("Duplicate"))) s_Pending = {EAction::Duplicate, aNode.Id};
-            if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", scheduled ? T("Makes a copy right below it, with the same schedule, lines, filters and note.\n"
+            const bool full = stage && SeriesFull(*aNode.Parent);
+            if (ImGui::MenuItem(T("Duplicate"), nullptr, false, !full)) s_Pending = {EAction::Duplicate, aNode.Id};
+            if (full && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", SeriesFullText().c_str());
+            else if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", stage     ? T("Makes a copy right below it, with the same timer, lines, filters and note.\n"
+                                                      "The copy isn't linked to a file.")
+                                      : scheduled ? T("Makes a copy right below it, with the same schedule, lines, filters and note.\n"
                                                       "The copy isn't linked to a file.")
                                                   : T("Makes a copy right below it, with the same lines, filters and note.\n"
                                                       "The copy has no hotkey, isn't a favourite and isn't linked to a file."));
@@ -3101,8 +3202,8 @@ namespace
         // level, there's nowhere to go.
         {
             const auto& sib   = aNode.Parent->Children;
-            // A chain's macro never steps out of its chain (Tree::Step): its ends are like the top level's.
-            const bool  top   = aNode.Parent->Parent == nullptr || aNode.Parent->IsChain();
+            // A chain's macro (or a stage) never steps out of its chain (Tree::Step): its ends are like the top level's.
+            const bool  top   = aNode.Parent->Parent == nullptr || !aNode.Parent->IsPlainFolder();
             const bool  first = sib.front().get() == &aNode;
             const bool  last  = sib.back().get() == &aNode;
             const bool  sorted = SortedHere(*aNode.Parent); // greyed: its place is its name's
@@ -3126,6 +3227,7 @@ namespace
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("%s", anyChain && scheduled
                                                  ? T("Moves it to the end of a chain. Its schedule is removed: a chain's macros have none.")
+                                        : anyChain && stage ? T("Moves it to the end of a chain. Its timer is removed: a chain's macros have none.")
                                         : anyChain ? T("Moves it to the end of a chain. Its hotkey and cooldown are removed: a chain's macros have none.")
                                                  : T("There are no chains yet: right-click Chains, at the bottom of the tree, to make one."));
         }
@@ -3152,6 +3254,24 @@ namespace
                                                   : T("Puts a copy in Scheduled, where it gets times to send it at (every 15 minutes to start with).\n"
                                                       "This macro stays where it is."));
         }
+        // Schedule chains (docs/design.md, "Schedule chains"): a macro, or a copy of it, as the last stage of one.
+        if (aNode.IsMacro())
+        {
+            const bool  anySeries = SeriesCount() > 0;
+            const char* none      = T("There are no schedule chains yet: right-click Schedule Chains, in Scheduled, to make one.");
+            if (!stage)
+            {
+                if (ImGui::MenuItem(T("Move to schedule chain..."), nullptr, false, anySeries)) OpenMoveTo(aNode, EMoveTo::ToSeries);
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                    ImGui::SetTooltip("%s", !anySeries ? none
+                                            : scheduled ? T("Makes it the last stage of a schedule chain. Its minutes and count become the stage's.")
+                                                        : T("Makes it the last stage of a schedule chain, with a timer to send it by.\n"
+                                                            "Its hotkey and cooldown are removed: stages have none."));
+            }
+            if (ImGui::MenuItem(T("Copy to schedule chain..."), nullptr, false, anySeries)) OpenMoveTo(aNode, EMoveTo::CopyToSeries);
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", anySeries ? T("Puts a copy at the end of a schedule chain, as its last stage. This macro stays where it is.") : none);
+        }
         if (aNode.IsFolder() && section == ESection::Library)
         {
             if (ImGui::MenuItem(T("Make a chain from this folder"))) s_Pending = {EAction::MakeChain, aNode.Id};
@@ -3162,6 +3282,7 @@ namespace
         if (ImGui::BeginMenu(T("Export")))
         {
             const std::vector<const Node*> one{&aNode};
+            const bool random = aNode.IsMacro() && MessageOf(aNode).RandomLine;
             if (ImGui::MenuItem(T("Copy share code"))) CopyShareCode(aNode);
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("Copies it as one line of text to paste into Discord. Whoever gets it copies the line and clicks\n"
@@ -3169,10 +3290,10 @@ namespace
                                           "It's too long for the game's chat, and a big folder or chain for a Discord message: use a file then."));
             if (ImGui::MenuItem(T("Save as a .json file"))) ExportToFile(one, aNode.Name, false);
             if (aNode.IsMacro() && ImGui::MenuItem(T("Save as a .txt file"))) ExportToFile(one, aNode.Name, true);
-            if (aNode.RandomLine && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
+            if (random && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
             if (ImGui::MenuItem(T("Copy to the clipboard"))) ExportToClipboard(one, false);
             if (aNode.IsMacro() && ImGui::MenuItem(T("Copy the lines as text"))) ExportToClipboard(one, true);
-            if (aNode.RandomLine && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
+            if (random && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
             ImGui::Separator();
             if (ImGui::MenuItem(T("Choose more to export..."))) OpenExport(&aNode); // opens a window; the tree is untouched
             if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens the Export window with this ticked, to add other folders and macros to the same file."));
@@ -3192,7 +3313,7 @@ namespace
                 ImGui::SetTooltip("%s", T("This folder is from the macro pack library. Loads the library's list again and shows the pack\n"
                                           "in the Get packs window, where you can update it. Nothing changes by itself."));
         }
-        if (aNode.IsFolder() && !aNode.IsChain()) // a chain's order is the order it's sent in
+        if (aNode.IsPlainFolder()) // a chain's order is the order it's sent in
         {
             if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, aNode.Id}; // sorted already otherwise
             if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, aNode.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
@@ -3213,7 +3334,7 @@ namespace
         if (!aNode.Hotkey.Empty() && Search::FindRange(Hotkey::Display(aNode.Hotkey), s_SearchBuf, at, len))
             return std::string("  ") + T("(found in its hotkey)");
         bool inLines = false;
-        for (const Line& l : aNode.Lines)
+        for (const Line& l : MessageOf(aNode).Lines)
             if (Search::FindRange(l.Message, s_SearchBuf, at, len) || Search::FindRange(l.WhisperTo, s_SearchBuf, at, len))
             {
                 inLines = true;
@@ -3232,7 +3353,8 @@ namespace
         const char* name = aNode.Name.c_str();
         const size_t at  = std::min(aLabel.At, aNode.Name.size());
         const size_t end = std::min(aLabel.At + aLabel.Len, aNode.Name.size());
-        const float x0 = min.x + ImGui::GetTreeNodeToLabelSpacing() + ImGui::CalcTextSize(name, name + at).x;
+        const char* text = aLabel.Text.c_str(); // the name comes after a stage's number
+        const float x0 = min.x + ImGui::GetTreeNodeToLabelSpacing() + ImGui::CalcTextSize(text, text + std::min(aLabel.NameAt + at, aLabel.Text.size())).x;
         const float x1 = x0 + ImGui::CalcTextSize(name + at, name + end).x;
         ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(x0, min.y), ImVec2(x1, max.y), kSearchHighlight, 2.0f);
     }
@@ -3246,7 +3368,7 @@ namespace
         if (!ImGui::BeginDragDropSource()) return;
         ImGui::SetDragDropPayload(kDragPayload, &aNode.Id, sizeof(aNode.Id));
         UiFont::PushTooltipWrap();
-        ImGui::Text("%s %s", aNode.IsChain() ? T("Chain:") : aNode.IsFolder() ? T("Folder:") : T("Macro:"), aNode.Name.c_str());
+        ImGui::Text("%s %s", aNode.IsChain() ? T("Chain:") : aNode.IsSeries() ? T("Schedule chain:") : aNode.IsFolder() ? T("Folder:") : T("Macro:"), aNode.Name.c_str());
         if (!s_DragError.empty()) ImGui::TextColored(kErrorColor, "%s", s_DragError.c_str());
         else if (!s_DragHint.empty()) ImGui::TextDisabled("%s", s_DragHint.c_str());
         ImGui::PopTextWrapPos();
@@ -3266,7 +3388,16 @@ namespace
         if (aNode.IsMacro())
             if (const Node* chain = ChainOf(aNode); chain && ChainCurrent(*chain) == &aNode)
                 suffix += std::string("  ") + T("(current step)"); // the chain's main button sends this one
+        const Node* series = SeriesOf(aNode); // of a stage
         if (aNode.IsChain()) l.Text = aNode.Name + "  " + Fmt(T("(chain, %zu)"), aNode.Children.size()) + suffix;
+        else if (aNode.IsSeries())
+            l.Text = aNode.Name + "  " + (aNode.Children.size() == 1 ? std::string(T("(1 stage)")) : Fmt(T("(%zu stages)"), aNode.Children.size())) + suffix;
+        else if (series)
+        {
+            const std::string number = std::to_string(StageIndex(*series, aNode) + 1) + "  ";
+            l.NameAt = number.size();
+            l.Text   = number + aNode.Name + suffix;
+        }
         else if (aNode.IsFolder() || aNode.Hotkey.Empty()) l.Text = aNode.Name + suffix;
         else if (Hotkey::NeedsModifier(aNode.Hotkey))
             l.Text = Fmt(T("%s  [%s: off, needs Ctrl/Alt/Shift]%s"), aNode.Name.c_str(), Hotkey::Display(aNode.Hotkey).c_str(), suffix.c_str());
@@ -3274,12 +3405,17 @@ namespace
         if (s_Search.Active && s_Search.Matches.count(aNode.Id))
             l.Highlight = Search::FindRange(aNode.Name, s_SearchBuf, l.At, l.Len);
         // "random (5)": shown with the channel tags off too, since it changes what a send does.
-        const std::string random = aNode.IsMacro() && aNode.RandomLine ? RandomTag(aNode) : std::string();
-        if (s_ChannelTags && aNode.IsMacro() && !aNode.Lines.empty())
-            l.Tag = "[" + (random.empty() ? std::string() : random + ", ") + SendLog::ChannelSummary(aNode.Lines, true) + "]";
+        const Node& message = MessageOf(aNode);
+        const std::string random = aNode.IsMacro() && message.RandomLine ? RandomTag(aNode) : std::string();
+        if (s_ChannelTags && aNode.IsMacro() && !message.Lines.empty())
+            l.Tag = "[" + (random.empty() ? std::string() : random + ", ") + SendLog::ChannelSummary(message.Lines, true) + "]";
         else if (!random.empty()) l.Tag = "[" + random + "]";
         // A scheduled macro's row ends with its schedule: "7:30 pm to 10:00 pm, every 15 min".
         if (aNode.IsMacro() && InScheduled(aNode)) l.Tag += (l.Tag.empty() ? "" : "  ") + Schedule::Title(aNode.Schedule, s_12Hours, true);
+        // A stage's with its timer, "every 10 min, 6 times", a schedule chain's with its start time.
+        if (series) l.Tag += (l.Tag.empty() ? "" : "  ") + ScheduleChain::StageWords(aNode.Stage, true) +
+                             (aNode.SameMessage ? std::string("  ") + T("(same message)") : std::string());
+        if (aNode.IsSeries()) l.Tag = ScheduleChain::StartWords(aNode.Start, s_12Hours);
         return s_RowLabels.emplace(aNode.Id, std::move(l)).first->second;
     }
 
@@ -3309,6 +3445,39 @@ namespace
         const ImGuiWindow* w = ImGui::GetCurrentWindow();
         const float y = ImGui::GetCursorScreenPos().y;
         return y + s_TreeRowH < w->ClipRect.Min.y || y > w->ClipRect.Max.y;
+    }
+
+    // In grey after the name of the row just drawn: its tag (the channels, a schedule) and, for a blocked
+    // macro, why it's dimmed. Drawn, not items, so the row stays the last item for the click, drag and
+    // menu below. Only these rows measure text, and the label's width is kept with it (RowLabel).
+    void DrawRowTag(const Node& aNode, bool aBlocked)
+    {
+        RowLabel& l = s_RowLabels[aNode.Id];
+        if (!aBlocked && l.Tag.empty()) return;
+        if (l.TextFont != ImGui::GetFontSize())
+        {
+            l.TextW    = ImGui::CalcTextSize(l.Text.c_str()).x;
+            l.TagW     = l.Tag.empty() ? 0.0f : ImGui::CalcTextSize(l.Tag.c_str()).x;
+            l.TextFont = ImGui::GetFontSize();
+        }
+        const ImVec2 min = ImGui::GetItemRectMin();
+        const ImVec2 max = ImGui::GetItemRectMax();
+        float x = min.x + ImGui::GetTreeNodeToLabelSpacing() + l.TextW + ImGui::GetStyle().ItemSpacing.x;
+        const ImU32 grey = ImGui::GetColorU32(ImGuiCol_TextDisabled);
+        const float y = (min.y + max.y - ImGui::GetFontSize()) * 0.5f;
+        if (!l.Tag.empty())
+        {
+            ImGui::GetWindowDrawList()->AddText(ImVec2(x, y), grey, l.Tag.c_str());
+            x += l.TagW + ImGui::GetStyle().ItemSpacing.x;
+        }
+        if (aBlocked)
+        {
+            const char* note = T("(advanced option)");
+            ImGui::GetWindowDrawList()->AddText(ImVec2(x, y), grey, note);
+            x += ImGui::CalcTextSize(note).x;
+        }
+        ImGuiWindow* tree = ImGui::GetCurrentWindow(); // the sideways scrollbar reaches it
+        tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, x);
     }
 
     void DrawNode(Node& aNode)
@@ -3373,6 +3542,7 @@ namespace
             ImGui::PushStyleColor(ImGuiCol_Text, folderColor);
             open = ImGui::TreeNodeEx("##node", flags, "%s", label.Text.c_str());
             ImGui::PopStyleColor();
+            DrawRowTag(aNode, false);
             if (!forced && open != aNode.Expanded && !aNode.Children.empty())
             {
                 aNode.Expanded = open;
@@ -3383,45 +3553,13 @@ namespace
         {
             flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen | ImGuiTreeNodeFlags_Bullet;
             // Macros take their first line's channel colour, like in bhm-chat-macros.
-            const EChannel first = aNode.Lines.empty() ? EChannel::Current : aNode.Lines.front().Channel;
-            ImVec4 color = ChannelColorVec(first);
+            ImVec4 color = ChannelColorVec(FirstChannel(aNode));
             // Filtered out here, or uses an advanced option that's off: dimmed.
             if (!IsActiveHere(aNode, WhereAmI()) || IsBlocked(aNode)) color.w *= 0.45f;
             ImGui::PushStyleColor(ImGuiCol_Text, color);
             ImGui::TreeNodeEx("##node", flags, "%s", label.Text.c_str());
             ImGui::PopStyleColor();
-            // In grey after the name: the channels (setting on) and why a blocked row is dimmed.
-            // Drawn, not items, so the row stays the last item for the click, drag and menu below.
-            // Only these rows measure text, and the label's width is kept with it (RowLabel).
-            const bool blocked = IsBlocked(aNode);
-            if (blocked || !label.Tag.empty())
-            {
-                RowLabel& l = s_RowLabels[aNode.Id]; // label refers to it: the same entry
-                if (l.TextFont != ImGui::GetFontSize())
-                {
-                    l.TextW    = ImGui::CalcTextSize(l.Text.c_str()).x;
-                    l.TagW     = l.Tag.empty() ? 0.0f : ImGui::CalcTextSize(l.Tag.c_str()).x;
-                    l.TextFont = ImGui::GetFontSize();
-                }
-                const ImVec2 min = ImGui::GetItemRectMin();
-                const ImVec2 max = ImGui::GetItemRectMax();
-                float x = min.x + ImGui::GetTreeNodeToLabelSpacing() + l.TextW + ImGui::GetStyle().ItemSpacing.x;
-                const ImU32 grey = ImGui::GetColorU32(ImGuiCol_TextDisabled);
-                const float y = (min.y + max.y - ImGui::GetFontSize()) * 0.5f;
-                if (!l.Tag.empty())
-                {
-                    ImGui::GetWindowDrawList()->AddText(ImVec2(x, y), grey, l.Tag.c_str());
-                    x += l.TagW + ImGui::GetStyle().ItemSpacing.x;
-                }
-                if (blocked)
-                {
-                    const char* note = T("(advanced option)");
-                    ImGui::GetWindowDrawList()->AddText(ImVec2(x, y), grey, note);
-                    x += ImGui::CalcTextSize(note).x;
-                }
-                ImGuiWindow* tree = ImGui::GetCurrentWindow(); // the sideways scrollbar reaches it
-                tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, x);
-            }
+            DrawRowTag(aNode, IsBlocked(aNode));
         }
         s_TreeRowH = ImGui::GetCursorScreenPos().y - rowTop; // the row's step, for rows out of view
         HighlightSearch(aNode, label);
@@ -3462,9 +3600,11 @@ namespace
         if (!aItem.Item->IsFolder())
             return aItem.From == ESection::Chains      ? aItem.Item->Name + "  " + T("(from a chain)")
                  : aItem.From == ESection::Scheduled ? aItem.Item->Name + "  " + T("(scheduled)")
+                 : aItem.From == ESection::ScheduleChains ? aItem.Item->Name + "  " + T("(from a schedule chain)")
                                                      : aItem.Item->Name;
         const size_t inside = Tree::CountDescendants(*aItem.Item);
         if (aItem.Item->IsChain()) return aItem.Item->Name + " (" + Fmt(T("chain, %zu inside"), inside) + ")";
+        if (aItem.Item->IsSeries()) return aItem.Item->Name + " (" + Fmt(T("schedule chain, %zu inside"), inside) + ")";
         return aItem.Item->Name + " (" + (inside ? Fmt(T("folder, %zu inside"), inside) : std::string(T("folder"))) + ")";
     }
 
@@ -3599,6 +3739,7 @@ namespace
         }
         s_SelectedId = r.Target ? r.Target->Id : 0;
         s_TrashSelId = 0;
+        if (r.Target) OpenDownTo(r.Target->Parent);
         MarkDirty();
         SetInfo(r.Note.empty() ? Fmt(T("Restored \"%s\" to %s."), name.c_str(), (r.Target ? PathOf(*r.Target) : std::string(T("the library"))).c_str()) : r.Note);
     }
@@ -3607,9 +3748,11 @@ namespace
     {
         const Node& n = *aItem.Item;
         ImGui::TextDisabled("%s", n.IsChain() ? T("Chain in the trash bin")
+                                  : n.IsSeries() ? T("Schedule chain in the trash bin")
                                   : n.IsFolder() ? T("Folder in the trash bin")
                                   : aItem.From == ESection::Chains    ? T("Macro from a chain, in the trash bin")
                                   : aItem.From == ESection::Scheduled ? T("Scheduled macro in the trash bin")
+                                  : aItem.From == ESection::ScheduleChains ? T("Stage of a schedule chain, in the trash bin")
                                                                       : T("Macro in the trash bin"));
         ImGui::TextWrapped("%s", n.Name.c_str());
         ImGui::TextDisabled(T("Deleted %s from %s"), DeletedText(aItem).c_str(), Tree::FromPathText(aItem).c_str());
@@ -3617,6 +3760,8 @@ namespace
         if (idx >= 0 && !s_Tree.OriginalFolderExists(static_cast<size_t>(idx)))
             ImGui::TextColored(kWarnColor, "%s", aItem.From == ESection::Chains && !n.IsFolder()
                                                      ? T("That chain no longer exists. Restoring asks where to put it.")
+                                               : aItem.From == ESection::ScheduleChains && !n.IsFolder()
+                                                     ? T("That schedule chain no longer exists. Restoring asks where to put it.")
                                                      : T("That folder no longer exists. Restoring asks where to put it."));
         UiFont::Row row;
         if (ImGui::SmallButton(T("Restore"))) s_Pending = {EAction::OpenRestore, n.Id};
@@ -3636,6 +3781,7 @@ namespace
             if (n.Lines.empty()) ImGui::TextDisabled(T("No lines."));
             for (const Line& l : n.Lines) DrawLinePreview(l);
             if (aItem.From == ESection::Scheduled) ImGui::TextDisabled(T("Schedule: %s"), Schedule::Title(n.Schedule, s_12Hours).c_str());
+            if (aItem.From == ESection::ScheduleChains) ImGui::TextDisabled(T("Timer: %s"), ScheduleChain::StageWords(n.Stage).c_str());
             if (!n.Hotkey.Empty()) ImGui::TextDisabled(T("Hotkey (not active in the bin): %s"), Hotkey::Display(n.Hotkey).c_str());
         }
     }
@@ -3662,8 +3808,11 @@ namespace
         // out to the library's top level; a chain or a folder of chains to the top of Chains. From
         // the Scheduled tree: to the top of Scheduled.
         const bool chainMacro = t.From == ESection::Chains && !t.Item->IsFolder();
-        const char* recreate = chainMacro ? T("Recreate the chain") : T("Recreate the folders");
-        const char* toTop = chainMacro ? T("Put it at the library's top level")
+        // From the Schedule Chains tree: as from Chains.
+        const bool stage = t.From == ESection::ScheduleChains && !t.Item->IsFolder();
+        const char* recreate = chainMacro ? T("Recreate the chain") : stage ? T("Recreate the schedule chain") : T("Recreate the folders");
+        const char* toTop = chainMacro || stage ? T("Put it at the library's top level")
+                          : t.From == ESection::ScheduleChains ? T("Put it at the top of Schedule Chains")
                           : t.From == ESection::Chains    ? T("Put it at the top of Chains")
                           : t.From == ESection::Scheduled ? T("Put it at the top of Scheduled") : T("Put it at the top level");
         if (ImGui::Button(recreate))
@@ -3673,6 +3822,7 @@ namespace
         }
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", chainMacro ? T("Makes the chain again (by name, with the folders it was in) and puts the macro back inside.")
+                                    : stage    ? T("Makes the schedule chain again (by name, without its start time) and puts the stage back inside.")
                                                : T("Makes the missing folders again (by name) and puts it back inside."));
         row.Next(UiFont::ButtonWidth(toTop));
         if (ImGui::Button(toTop))
@@ -3755,24 +3905,29 @@ namespace
         const char* Label  = nullptr; // with a %zu for Count
         size_t      Count  = 0;
         const char* Hint   = nullptr; // the tooltip
+        const Node* Inner  = nullptr; // the section drawn inside this one, first (Schedule Chains in Scheduled)
+        bool        Nested = false;   // this is such a section
     };
 
-    // Draws aTop, the top of Chains or Scheduled, with what's in it. aMenu draws its right-click menu's items.
-    template <typename F>
-    void DrawSectionNode(Node& aTop, const SectionNode& aLook, F&& aMenu)
+    // Draws aTop, the top of Chains, Scheduled or Schedule Chains, with what's in it. aMenu draws its
+    // right-click menu's items, aInner the section inside it.
+    template <typename F, typename G>
+    void DrawSectionNode(Node& aTop, const SectionNode& aLook, F&& aMenu, G&& aInner)
     {
-        if (s_Search.Active && !s_Search.Shows(aTop.Id)) return;
-        ImGui::Spacing();
+        const bool inner = aLook.Inner && s_Search.Shows(aLook.Inner->Id);
+        if (s_Search.Active && !inner && !s_Search.Shows(aTop.Id)) return;
+        const bool leaf = aTop.Children.empty() && !aLook.Inner;
+        if (!aLook.Nested) ImGui::Spacing();
         ImGui::PushID(aLook.Id);
         ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
         if (aTop.Id == s_SelectedId) flags |= ImGuiTreeNodeFlags_Selected;
-        if (aTop.Children.empty()) flags |= ImGuiTreeNodeFlags_Leaf;
-        const bool forced = s_Search.ForcedOpen(aTop.Id);
-        ImGui::SetNextItemOpen(forced || (aTop.Expanded && !aTop.Children.empty()), ImGuiCond_Always);
+        if (leaf) flags |= ImGuiTreeNodeFlags_Leaf;
+        const bool forced = s_Search.ForcedOpen(aTop.Id) || (s_Search.Active && inner);
+        ImGui::SetNextItemOpen(forced || (aTop.Expanded && !leaf), ImGuiCond_Always);
         ImGui::PushStyleColor(ImGuiCol_Text, aLook.Colour);
         const bool open = ImGui::TreeNodeEx(aLook.NodeId, flags, aLook.Label, aLook.Count);
         ImGui::PopStyleColor();
-        if (!forced && !aTop.Children.empty()) aTop.Expanded = open; // not saved
+        if (!forced && !leaf) aTop.Expanded = open; // not saved
         if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) { s_SelectedId = aTop.Id; s_TrashSelId = 0; }
         if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload()) ImGui::SetTooltip("%s", aLook.Hint);
         if (!s_Search.Active) HandleDropTarget(aTop, true);
@@ -3785,6 +3940,7 @@ namespace
         }
         if (open)
         {
+            aInner();
             for (auto& child : aTop.Children) DrawNode(*child);
             ImGui::TreePop();
         }
@@ -3814,14 +3970,14 @@ namespace
                                                                   "Opening it downloads the library's list."));
             ImGui::Separator();
             DrawSectionSortItems(chains);
-        });
+        }, [] {});
     }
 
     // --- Scheduled node (docs/design.md, "Scheduled macros") ---------------------------------------
     // As the Chains node: drawn like a folder between Chains and the trash bin, always; it can't be
     // renamed, moved or deleted, and its open state isn't saved.
 
-    // How many scheduled macros there are.
+    // How many scheduled macros there are, without the schedule chains.
     size_t ScheduledCount()
     {
         static TreeValue<size_t> count;
@@ -3830,6 +3986,44 @@ namespace
             Tree::CountDescendants(s_Tree.Scheduled(), nullptr, &n);
             return n;
         });
+    }
+
+    // --- Schedule Chains node (docs/design.md, "Schedule chains") ------------------------------------
+    // The first thing in Scheduled, always: only schedule chains and folders of them go in it. As the
+    // Chains node: it can't be renamed, moved, dragged or deleted.
+
+    void CountSeries(const Node& aFolder, size_t& aCount)
+    {
+        for (const auto& c : aFolder.Children)
+            if (c->IsSeries()) aCount++;
+            else if (c->IsFolder()) CountSeries(*c, aCount);
+    }
+
+    // How many schedule chains there are.
+    size_t SeriesCount()
+    {
+        static TreeValue<size_t> count;
+        return count.Get([] {
+            size_t n = 0;
+            CountSeries(s_Tree.ScheduleChains(), n);
+            return n;
+        });
+    }
+
+    void DrawScheduleChainsNode()
+    {
+        Node& top = s_Tree.ScheduleChains();
+        SectionNode look{"##schedulechains", "##schedulechainsnode", "##schedulechainsctx", kScheduledColor, T("Schedule Chains (%zu)"), SeriesCount(),
+                         T("Schedule chains: one event made of stages, each with a message, a timer and a count.\n"
+                           "Right-click to make one; drag macros into it to add stages.")};
+        look.Nested = true;
+        DrawSectionNode(top, look, [&] {
+            if (ImGui::MenuItem(T("New schedule chain"))) AskNewName(ENameMode::NewSeries, top.Id);
+            if (ImGui::MenuItem(T("New folder"))) AskNewName(ENameMode::NewFolder, top.Id);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Schedule Chains. It can hold schedule chains and other folders."));
+            ImGui::Separator();
+            DrawSectionSortItems(top);
+        }, [] {});
     }
 
     // "Cancel all" on the Scheduled node.
@@ -3862,9 +4056,10 @@ namespace
     void DrawScheduledNode()
     {
         Node& top = s_Tree.Scheduled();
-        const SectionNode look{"##scheduled", "##schedulednode", "##scheduledctx", kScheduledColor, T("Scheduled (%zu)"), ScheduledCount(),
-                               T("Scheduled: macros with times. A box on the screen reminds you; your click sends them.\n"
-                                 "Right-click to make one, or drag a macro here.")};
+        SectionNode look{"##scheduled", "##schedulednode", "##scheduledctx", kScheduledColor, T("Scheduled (%zu)"), ScheduledCount() + SeriesCount(),
+                         T("Scheduled: macros with times. A box on the screen reminds you; your click sends them.\n"
+                           "Right-click to make one, or drag a macro here.")};
+        look.Inner = &s_Tree.ScheduleChains();
         DrawSectionNode(top, look, [&] {
             if (ImGui::MenuItem(T("New scheduled macro"))) AskNewName(ENameMode::NewMacro, top.Id);
             if (ImGui::MenuItem(T("New folder"))) AskNewName(ENameMode::NewFolder, top.Id);
@@ -3876,7 +4071,7 @@ namespace
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("%s", s_Boxes.Empty() ? T("No scheduled macro's box is open.")
                                                         : T("Closes every open box, which turns their schedules off. It asks first."));
-        });
+        }, DrawScheduleChainsNode);
     }
 
     void DrawTree()
@@ -3929,6 +4124,9 @@ namespace
             if (ImGui::MenuItem(T("New scheduled macro")))
                 AskNewName(ENameMode::NewMacro, kScheduledNodeId);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A new macro with times at the top of Scheduled, at the bottom of the tree."));
+            if (ImGui::MenuItem(T("New schedule chain")))
+                AskNewName(ENameMode::NewSeries, kScheduleChainsNodeId);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A new schedule chain at the top of Schedule Chains, in Scheduled."));
             ImGui::Separator();
             if (ImGui::MenuItem(T("Expand all")))   AskExpandAll(0, true);
             if (ImGui::MenuItem(T("Collapse all"))) AskExpandAll(0, false);
@@ -3997,7 +4195,7 @@ namespace
                 ImGui::OpenPopup(kSectionMovePopup);
                 break;
             }
-            // In a chain or Scheduled a macro has no on-screen button and no hotkey.
+            // In a chain, Scheduled or a schedule chain a macro has no on-screen button and no hotkey.
             const bool hadButton = crosses && SectionOf(*dest) != ESection::Library && HasScreenButton(node->Id);
             if (crosses && s_CaptureFor == node->Id) CancelCapture();
             Result r = s_Tree.Move(*node, *target, a.Drop);
@@ -4006,7 +4204,7 @@ namespace
                 s_SelectedId = a.Id;
                 if (hadButton) HideScreenButton(node->Id);
                 if (a.Flag || crosses) // open the folders down to it, so it shows where it went
-                    for (Node* f = node->Parent; f; f = f->Parent) f->Expanded = true;
+                    OpenDownTo(node->Parent);
                 MarkDirty();
             }
             else if (a.Flag) ShowError(Fmt(T("Moved \"%s\" with Move to..."), node->Name.c_str()), r.Error);
@@ -4036,8 +4234,8 @@ namespace
             {
                 if (a.Id != 0) node->Expanded = a.Flag;
                 SetAllExpanded(*node, a.Flag);
-                if (a.Id == 0) // the toolbar's and the empty space's Expand all: the Chains and Scheduled trees too
-                    for (Node* top : {&s_Tree.Chains(), &s_Tree.Scheduled()})
+                if (a.Id == 0) // the toolbar's and the empty space's Expand all: the other sections too
+                    for (Node* top : {&s_Tree.Chains(), &s_Tree.Scheduled(), &s_Tree.ScheduleChains()})
                     {
                         top->Expanded = a.Flag;
                         SetAllExpanded(*top, a.Flag);
@@ -4138,12 +4336,29 @@ namespace
             else ShowError(Fmt(T("Copied \"%s\" with Copy to Scheduled..."), node->Name.c_str()), r.Error);
             break;
         }
+        case EAction::CopyToSeries:
+        {
+            Node* node   = s_Tree.Find(a.Id);
+            Node* series = s_Tree.Find(a.Target);
+            if (!node || !series || !series->IsSeries()) break;
+            Result r = s_Tree.CopyToSeries(*node, *series);
+            if (r.Ok && r.Target)
+            {
+                s_SelectedId = r.Target->Id;
+                OpenDownTo(series);
+                MarkDirty();
+                SetInfo(r.Note.empty() ? Fmt(T("Copied \"%s\" to the end of the schedule chain \"%s\"."), node->Name.c_str(), series->Name.c_str())
+                                       : r.Note);
+            }
+            else ShowError(Fmt(T("Copied \"%s\" with Copy to schedule chain..."), node->Name.c_str()), r.Error);
+            break;
+        }
         }
     }
 
-    // "Move it into the chain?", "Move it to Scheduled?", "Move it out of Scheduled?": a macro
-    // dragged (or moved) there loses its hotkey, cooldown, favourite mark and on-screen button, or
-    // its schedule. Move applies it; nothing comes back if it's moved back again.
+    // "Move it into the chain?", "Move it to Scheduled?", "Move it out of Scheduled?", and the same for a
+    // schedule chain: a macro dragged (or moved) there loses its hotkey, cooldown, favourite mark and
+    // on-screen button, or its schedule or timer. Move applies it; nothing comes back if it's moved back again.
     void DrawSectionMovePopup()
     {
         Node* node   = s_Tree.Find(s_SectionAsk.Id);
@@ -4151,8 +4366,12 @@ namespace
         Node* dest   = target ? (s_SectionAsk.Drop == EDrop::Into ? target : target->Parent) : nullptr;
         const ESection to = dest ? SectionOf(*dest) : ESection::Library;
         ImGui::SetNextWindowSize(ImVec2(Px(440.0f), 0.0f), ImGuiCond_Always);
-        // The title follows the move; the id after "###" is the same for all three.
-        const char* title = to == ESection::Chains ? T(kChainMoveTitle) : to == ESection::Scheduled ? T(kScheduledMoveTitle) : T(kUnscheduleTitle);
+        // The title follows the move; the id after "###" is the same for all.
+        const bool fromSeries = node && InScheduleChains(*node);
+        const char* title = to == ESection::Chains         ? T(kChainMoveTitle)
+                          : to == ESection::Scheduled      ? T(kScheduledMoveTitle)
+                          : to == ESection::ScheduleChains ? T(kSeriesMoveTitle)
+                          : fromSeries                     ? T(kOutOfSeriesTitle) : T(kUnscheduleTitle);
         if (!ImGui::BeginPopupModal(title, nullptr, ImGuiWindowFlags_NoResize))
             return;
         if (!node || !dest || !LosesOnMove(*node, *dest)) // changed meanwhile: nothing left to ask
@@ -4165,12 +4384,17 @@ namespace
         ImGui::PushTextWrapPos(0.0f);
         if (to == ESection::Chains) ImGui::TextWrapped(T("Move \"%s\" into the chain \"%s\"?"), node->Name.c_str(), dest->Name.c_str());
         else if (to == ESection::Scheduled) ImGui::TextWrapped(T("Move \"%s\" to Scheduled?"), node->Name.c_str());
+        else if (to == ESection::ScheduleChains)
+            ImGui::TextWrapped(T("Move \"%s\" into the schedule chain \"%s\"?"), node->Name.c_str(), dest->Name.c_str());
+        else if (fromSeries) ImGui::TextWrapped(T("Move \"%s\" out of the schedule chain, into the library?"), node->Name.c_str());
         else ImGui::TextWrapped(T("Move \"%s\" out of Scheduled, into the library?"), node->Name.c_str());
         for (const std::string& line : MoveLossLines(*node, *dest)) ImGui::TextColored(kWarnColor, "%s", line.c_str());
         if (to == ESection::Chains)
             ImGui::TextDisabled("%s", T("Copy to chain... in its right-click menu puts a copy in the chain instead, and keeps this one as it is."));
         else if (to == ESection::Scheduled)
             ImGui::TextDisabled("%s", T("Copy to Scheduled... in its right-click menu puts a copy there instead, and keeps this one as it is."));
+        else if (to == ESection::ScheduleChains)
+            ImGui::TextDisabled("%s", T("Copy to schedule chain... in its right-click menu adds a copy instead, and keeps this one as it is."));
         UiFont::Row row;
         if (ImGui::Button(T("Move")))
         {
@@ -4202,6 +4426,8 @@ namespace
         const Node* named = NodeOrRoot(s_NameTargetId);
         const char* title = s_NameMode == ENameMode::NewFolder ? T("New folder name:")
                           : s_NameMode == ENameMode::NewMacro && named && InScheduled(*named) ? T("New scheduled macro title:")
+                          : s_NameMode == ENameMode::NewMacro && named && named->IsSeries() ? T("New stage name:")
+                          : s_NameMode == ENameMode::NewSeries ? T("New schedule chain name:")
                           : s_NameMode == ENameMode::NewMacro  ? T("New macro title:")
                           : s_NameMode == ENameMode::NewChain  ? T("New chain name:")
                                                                : T("New name:");
@@ -4212,7 +4438,7 @@ namespace
                                             ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_AutoSelectAll);
 
         // A folder: where it's active (game modes). At least one stays ticked.
-        const bool forFolder = s_NameMode == ENameMode::NewFolder || s_NameMode == ENameMode::NewChain ||
+        const bool forFolder = s_NameMode == ENameMode::NewFolder || s_NameMode == ENameMode::NewChain || s_NameMode == ENameMode::NewSeries ||
                                (s_NameMode == ENameMode::Rename && named && named->IsFolder());
         if (forFolder)
         {
@@ -4245,17 +4471,23 @@ namespace
                      : s_NameMode == ENameMode::NewFolder ? s_Tree.AddFolder(target, s_NameBuf)
                      : s_NameMode == ENameMode::NewMacro  ? s_Tree.AddMacro(target, s_NameBuf)
                      : s_NameMode == ENameMode::NewChain  ? s_Tree.AddChain(target == &s_Tree.Chains() ? nullptr : target, s_NameBuf)
+                     : s_NameMode == ENameMode::NewSeries ? s_Tree.AddSeries(target == &s_Tree.ScheduleChains() ? nullptr : target, s_NameBuf)
                                                           : s_Tree.Rename(*target, s_NameBuf);
             if (r.Ok)
             {
                 if (r.Target) s_SelectedId = r.Target->Id;
                 if (r.Target && s_NameMode != ENameMode::Rename && SectionOf(*r.Target) != ESection::Library) // show where it went
-                    for (Node* f = r.Target->Parent; f; f = f->Parent) f->Expanded = true;
+                    OpenDownTo(r.Target->Parent);
                 if (s_NameMode == ENameMode::NewMacro && r.Target && r.Target->Lines.empty())
                 {
                     r.Target->Lines.emplace_back(); // Current, empty: an empty line is never sent
                     s_FocusLineMacro = r.Target->Id;
                     s_FocusLineFrame = ImGui::GetFrameCount();
+                }
+                if (s_NameMode == ENameMode::NewSeries && r.Target) // it starts with one stage, ready to type in
+                {
+                    r.Target->Expanded = true;
+                    if (const Result first = s_Tree.AddMacro(r.Target, StageName(0)); first.Ok && first.Target) first.Target->Lines.emplace_back();
                 }
                 if (forFolder)
                 {
@@ -4272,6 +4504,7 @@ namespace
                                                                                     : std::string(T("the top level"));
                 const std::string action = s_NameMode == ENameMode::NewFolder ? Fmt(T("Created a folder named \"%s\" in %s"), s_NameBuf, where.c_str())
                                          : s_NameMode == ENameMode::NewChain  ? Fmt(T("Created a chain named \"%s\" in %s"), s_NameBuf, where.c_str())
+                                         : s_NameMode == ENameMode::NewSeries ? Fmt(T("Created a schedule chain named \"%s\" in %s"), s_NameBuf, where.c_str())
                                          : s_NameMode == ENameMode::NewMacro  ? Fmt(T("Created a macro named \"%s\" in %s"), s_NameBuf, where.c_str())
                                          : Fmt(T("Renamed %s to \"%s\""), (target ? "\"" + target->Name + "\"" : std::string(T("an item"))).c_str(), s_NameBuf);
                 ShowError(action, r.Error);
@@ -4389,6 +4622,12 @@ namespace
             ImGui::TextWrapped(T("Delete the chain \"%s\"?"), node->Name.c_str());
             if (!node->Children.empty())
                 ImGui::TextColored(kWarnColor, T("Its %zu macro(s) are deleted too."), node->Children.size());
+        }
+        else if (node->IsSeries())
+        {
+            ImGui::TextWrapped(T("Delete the schedule chain \"%s\"?"), node->Name.c_str());
+            if (!node->Children.empty())
+                ImGui::TextColored(kWarnColor, T("Its %zu stage(s) are deleted too."), node->Children.size());
         }
         else if (node->IsFolder())
         {
@@ -5656,16 +5895,17 @@ namespace
     void MakePreview(const Node& aMacro)
     {
         s_Preview = {};
-        const SendPlan::Plan plan = Sender::Preview(aMacro.Lines);
+        const std::vector<Line>& lines = MessageOf(aMacro).Lines;
+        const SendPlan::Plan plan = Sender::Preview(lines);
         if (!plan.Error.empty())
         {
             ShowError(Fmt(T("Clicked Preview for \"%s\" (nothing was sent)"), aMacro.Name.c_str()), plan.Error);
             return;
         }
         s_Preview.MacroId = aMacro.Id;
-        s_Preview.Lines   = aMacro.Lines;
-        for (SendPlan::Typed& t : SendPlan::Describe(plan, aMacro.Lines)) s_Preview.Shown.push_back({std::move(t), {}, {}, {}});
-        for (const Line& l : aMacro.Lines)
+        s_Preview.Lines   = lines;
+        for (SendPlan::Typed& t : SendPlan::Describe(plan, lines)) s_Preview.Shown.push_back({std::move(t), {}, {}, {}});
+        for (const Line& l : lines)
             if (Placeholders::HasPlaceholders(l.Message) || Placeholders::HasPlaceholders(l.WhisperTo))
                 s_Preview.HasPlaceholders = true;
     }
@@ -5677,14 +5917,15 @@ namespace
     {
         PreviewState& p = s_Preview;
         if (p.MacroId != aMacro.Id) return;
-        if (!SameLines(p.Lines, aMacro.Lines))
+        const Node& message = MessageOf(aMacro);
+        if (!SameLines(p.Lines, message.Lines))
         {
             p = {};
             return;
         }
         ImGui::BeginGroup();
         ImGui::TextDisabled("%s", T("Preview: how it reads in chat, with what's typed in grey under it (nothing was sent)"));
-        if (aMacro.RandomLine) ImGui::TextDisabled("%s", T("One of these lines is sent, picked at random."));
+        if (message.RandomLine) ImGui::TextDisabled("%s", T("One of these lines is sent, picked at random."));
 
         const float size  = ImGui::GetFontSize();
         const float small = std::max(std::floor(size * 0.85f), std::min(size, 13.0f)); // never too small to read
@@ -6062,13 +6303,14 @@ namespace
         }
     }
 
-    // Every linked macro, in tree order: the library, Chains, Scheduled.
+    // Every linked macro, in tree order: the library, Chains, Scheduled, Schedule Chains.
     void ListLinked(std::vector<Node*>& aOut)
     {
         aOut.clear();
         CollectLinked(s_Tree.Root(), aOut);
         CollectLinked(s_Tree.Chains(), aOut);
         CollectLinked(s_Tree.Scheduled(), aOut);
+        CollectLinked(s_Tree.ScheduleChains(), aOut);
     }
 
     // A link path that CheckPath refuses (only one loaded from macros.json or a backup: typed
@@ -6361,7 +6603,10 @@ namespace
             s_NoteEditing = false;
         }
         ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-        ImGui::TextWrapped(aItem.IsChain()
+        ImGui::TextWrapped(aItem.IsSeries()
+                               ? T("What the schedule chain is for, or when to use it. Never typed into chat: it's found by the "
+                                   "library's search. At most %zu lines and %zu bytes.")
+                           : aItem.IsChain()
                                ? T("What the chain is for, or when to use it. Never typed into chat: it's shown when you hover "
                                    "the chain in its on-screen window or the quick menu, and found by the library's search. "
                                    "At most %zu lines and %zu bytes.")
@@ -6465,7 +6710,7 @@ namespace
     // A time box: what's typed stays while it's being typed, and until it's a time this can use.
     struct TimeBox
     {
-        uint64_t    For    = 0;  // the macro it's for (0: none yet)
+        uint64_t    For    = 0;  // the macro or schedule chain it's for (0: none yet)
         int         Value  = -1; // the time it was filled in from
         std::string Text;
         bool        Active = false;
@@ -6479,13 +6724,13 @@ namespace
     float TimeBoxWidth() { return UiFont::TextWidth("00:00 pm") + ImGui::GetStyle().FramePadding.x * 2.0f; }
 
     // aOther: the other end of the hours, which may not be the same time (-1: none).
-    void DrawTimeBox(const char* aId, uint64_t aMacroId, TimeBox& aBox, int& aValue, int aOther)
+    void DrawTimeBox(const char* aId, uint64_t aFor, TimeBox& aBox, int& aValue, int aOther)
     {
         // Another macro, or the time changed elsewhere: what was typed is forgotten. Once it isn't
         // being edited, a good time is shown in Windows' form.
-        if (aBox.For != aMacroId || aBox.Value != aValue || (!aBox.Active && !aBox.Problem))
+        if (aBox.For != aFor || aBox.Value != aValue || (!aBox.Active && !aBox.Problem))
         {
-            aBox.For     = aMacroId;
+            aBox.For     = aFor;
             aBox.Value   = aValue;
             aBox.Text    = Schedule::Clock(aValue, s_12Hours);
             aBox.Problem = nullptr;
@@ -6523,11 +6768,11 @@ namespace
 
     // "Days: [Every day]" and, for chosen days, a tick box each (at least one stays ticked).
     // aRow: the row it goes on with; nullptr: it starts a line.
-    void DrawScheduleDays(Schedule::Setting& aSchedule, UiFont::Row* aRow)
+    void DrawScheduleDays(Schedule::EDays& aDays, uint8_t& aMask, UiFont::Row* aRow)
     {
         using Schedule::EDays;
-        const auto name = [](EDays aDays)
-        { return aDays == EDays::Once ? T("Once") : aDays == EDays::Daily ? T("Every day") : T("Chosen days"); };
+        const auto name = [](EDays d)
+        { return d == EDays::Once ? T("Once") : d == EDays::Daily ? T("Every day") : T("Chosen days"); };
         const float arrow = ImGui::GetFrameHeight();
         const float comboW = std::max({UiFont::TextWidth(T("Once")), UiFont::TextWidth(T("Every day")), UiFont::TextWidth(T("Chosen days"))}) +
                              ImGui::GetStyle().FramePadding.x * 2.0f + arrow;
@@ -6536,31 +6781,31 @@ namespace
         ImGui::TextUnformatted(T("Days:"));
         ImGui::SameLine();
         ImGui::SetNextItemWidth(comboW);
-        if (ImGui::BeginCombo("##schedule_days", name(aSchedule.Days)))
+        if (ImGui::BeginCombo("##schedule_days", name(aDays)))
         {
             for (const EDays d : {EDays::Once, EDays::Daily, EDays::Chosen})
-                if (ImGui::Selectable(name(d), d == aSchedule.Days) && d != aSchedule.Days)
+                if (ImGui::Selectable(name(d), d == aDays) && d != aDays)
                 {
-                    aSchedule.Days = d;
+                    aDays = d;
                     MarkDirty();
                 }
             ImGui::EndCombo();
         }
-        if (aSchedule.Days != EDays::Chosen) return;
+        if (aDays != EDays::Chosen) return;
         UiFont::Row dayRow;
         for (int i = 0; i < Schedule::kDayCount; ++i)
         {
             const char* day = Localization::Lookup(Schedule::DayName(i));
             dayRow.Next(UiFont::CheckboxWidth(day));
             const uint8_t bit = static_cast<uint8_t>(1u << i);
-            bool on = (aSchedule.DayMask & bit) != 0;
+            bool on = (aMask & bit) != 0;
             ImGui::PushID(i);
             if (ImGui::Checkbox(day, &on))
             {
-                const uint8_t next = on ? static_cast<uint8_t>(aSchedule.DayMask | bit) : static_cast<uint8_t>(aSchedule.DayMask & ~bit);
+                const uint8_t next = on ? static_cast<uint8_t>(aMask | bit) : static_cast<uint8_t>(aMask & ~bit);
                 if (next != Schedule::D_None) // the last one can't be unticked
                 {
-                    aSchedule.DayMask = next;
+                    aMask = next;
                     MarkDirty();
                 }
             }
@@ -6568,29 +6813,30 @@ namespace
         }
     }
 
-    // "Every 15 minutes": the number, and whether it's typed in minutes or hours.
-    void DrawEvery(Node& aMacro)
+    // "Every 15 minutes" of the macro or stage aFor: the number, and whether it's typed in minutes or
+    // hours. True when it was changed.
+    bool DrawEvery(uint64_t aFor, int& aMinutes, UiFont::Row& row)
     {
-        Schedule::Setting& s = aMacro.Schedule;
-        if (s_EveryFor != aMacro.Id)
+        if (s_EveryFor != aFor)
         {
-            s_EveryFor   = aMacro.Id;
-            s_EveryHours = s.EveryMin % 60 == 0;
+            s_EveryFor   = aFor;
+            s_EveryHours = aMinutes % 60 == 0;
         }
-        if (s.EveryMin % 60 != 0) s_EveryHours = false; // changed elsewhere (an undone import)
-        UiFont::Row row;
+        if (aMinutes % 60 != 0) s_EveryHours = false; // changed elsewhere (an undone import)
+        bool changed = false;
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T("Every"));
         const float w = Px(60.0f);
         row.Next(w);
         ImGui::SetNextItemWidth(w);
         const int unit = s_EveryHours ? 60 : 1;
-        int every = s.EveryMin / unit;
-        const auto set = [&s](int aMinutes)
+        int every = aMinutes / unit;
+        const auto set = [&](int aNew)
         {
-            const int next = std::clamp(aMinutes, Schedule::kMinEvery, Schedule::kMaxEvery);
-            if (next == s.EveryMin) return;
-            s.EveryMin = next;
+            const int next = std::clamp(aNew, Schedule::kMinEvery, Schedule::kMaxEvery);
+            if (next == aMinutes) return;
+            aMinutes = next;
+            changed  = true;
             MarkDirty();
         };
         if (ImGui::InputInt("##schedule_every", &every, 0, 0)) set(std::clamp(every, 1, Schedule::kMaxEvery / unit) * unit);
@@ -6605,10 +6851,11 @@ namespace
             if (ImGui::Selectable(T("hours"), s_EveryHours) && !s_EveryHours)
             {
                 s_EveryHours = true;
-                set((s.EveryMin + 59) / 60 * 60); // whole hours, rounded up
+                set((aMinutes + 59) / 60 * 60); // whole hours, rounded up
             }
             ImGui::EndCombo();
         }
+        return changed;
     }
 
     // "Only between 7:00 pm and 11:00 pm", with the days.
@@ -6631,7 +6878,7 @@ namespace
             DrawTimeProblem(s_TimeFrom);
             DrawTimeProblem(s_TimeTo);
             ImGui::Indent();
-            DrawScheduleDays(s, nullptr);
+            DrawScheduleDays(s.Days, s.DayMask, nullptr);
             ImGui::Unindent();
         }
     }
@@ -6852,11 +7099,10 @@ namespace
         return picked;
     }
 
-    // The macro's own choice, or as in General. A changed sound never ends a run of its box.
-    void DrawScheduleSound(Node& aMacro)
+    // A scheduled macro's or a schedule chain's own choice, or as in General. A changed sound never ends a run of its box.
+    void DrawScheduleSound(uint64_t aFor, Sound::Choice& choice)
     {
         using Sound::EUse;
-        Sound::Choice& choice = aMacro.Schedule.Sound;
         const bool own = choice.Use != EUse::AsGeneral; // as it's drawn: a click below counts from the next frame
         bool on = own ? choice.Use == EUse::On : s_Sound.On;
         ImGui::PushID("schedule_sound");
@@ -6867,7 +7113,7 @@ namespace
             MarkDirty();
         }
         std::string name = own ? choice.Name : std::string(Sound::kDefault);
-        if (DrawSoundPicker(aMacro.Id, name, true, on, row))
+        if (DrawSoundPicker(aFor, name, true, on, row))
         {
             choice = {EUse::On, name};
             MarkDirty();
@@ -6919,7 +7165,8 @@ namespace
         {
             if (s.Kind == EKind::Every)
             {
-                DrawEvery(aMacro);
+                UiFont::Row every;
+                DrawEvery(aMacro.Id, s.EveryMin, every);
                 DrawHours(aMacro);
                 DrawTimes(aMacro);
             }
@@ -6930,11 +7177,11 @@ namespace
                 ImGui::TextUnformatted(T("At"));
                 row.Next(TimeBoxWidth());
                 DrawTimeBox("##schedule_at", aMacro.Id, s_TimeAt, s.At, -1);
-                DrawScheduleDays(s, &row);
+                DrawScheduleDays(s.Days, s.DayMask, &row);
                 DrawTimeProblem(s_TimeAt);
             }
             ImGui::TextWrapped("%s", Schedule::Words(s, s_12Hours).c_str());
-            DrawScheduleSound(aMacro);
+            DrawScheduleSound(aMacro.Id, s.Sound);
             ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
             ImGui::TextWrapped("%s", s.Kind == EKind::Every
                                          ? T("Start sends the first message, then each turn waits for your click. Nothing is sent by itself.")
@@ -6945,9 +7192,303 @@ namespace
         ImGui::Spacing();
     }
 
+    // --- A schedule chain's page and a stage's (docs/design.md, "Schedule chains") -----------------
+
+    // What the page of a schedule chain shows about its stages, worked out again only when the library,
+    // the times' form or the language changes (and at least every kCacheRefreshSec: a linked file can
+    // change a stage's text). The stages' own pages use their row's times.
+    struct SeriesPage
+    {
+        struct Row
+        {
+            std::string Name;  // "1. Form Up"
+            std::string Timer; // "every 3 min, 6 times"
+            std::string When;  // "7:45 pm to 8:00 pm", "0:15 to 1:15 after Start"; empty while it can't be known
+            ImVec4      Color;
+        };
+        uint64_t         For = 0;
+        const Localization::Catalog* Lang = nullptr;
+        std::vector<Row> Rows;
+        std::string      End;     // how many messages, and when the last one comes
+        std::string      Problem; // why its box can't be opened
+        std::string      NoText;  // the stages without a text
+    };
+
+    // "8:10 pm" or "0:25 after Start", for a turn so many minutes after the first.
+    std::string TurnWords(const ScheduleChain::Start& aStart, int aMinutes)
+    {
+        if (aStart.Kind == ScheduleChain::EStart::At) return Schedule::Clock((aStart.At + aMinutes) % (24 * 60), s_12Hours);
+        return Fmt(T("%d:%02d after Start"), aMinutes / 60, aMinutes % 60);
+    }
+
+    std::string SpanWords(const ScheduleChain::Start& aStart, const ScheduleChain::Between& aTimes)
+    {
+        if (aTimes.From == aTimes.To) return TurnWords(aStart, aTimes.From);
+        if (aStart.Kind == ScheduleChain::EStart::At)
+            return Fmt(T("%s to %s"), TurnWords(aStart, aTimes.From).c_str(), TurnWords(aStart, aTimes.To).c_str());
+        return Fmt(T("%d:%02d to %d:%02d after Start"), aTimes.From / 60, aTimes.From % 60, aTimes.To / 60, aTimes.To % 60);
+    }
+
+    bool HasText(const Node& aMacro)
+    {
+        for (const Line& l : MessageOf(aMacro).Lines)
+            if (!l.Message.empty()) return true;
+        return false;
+    }
+
+    std::shared_ptr<const SeriesPage> SeriesPageOf(const Node& aSeries)
+    {
+        using ScheduleChain::EProblem;
+        static TreeValue<std::shared_ptr<const SeriesPage>> cache;
+        if (!cache.Value || cache.Value->For != aSeries.Id || cache.Value->Lang != Localization::Active()) cache.Gen = ~0ull;
+        return cache.Get([&] {
+            auto page = std::make_shared<SeriesPage>();
+            page->For  = aSeries.Id;
+            page->Lang = Localization::Active();
+            const ScheduleChain::Plan plan = MacroTree::PlanOf(aSeries);
+            size_t stage = 0;
+            const EProblem problem = ScheduleChain::Check(plan, &stage);
+            if (problem != EProblem::None) page->Problem = ScheduleChain::Why(problem, stage);
+            const std::vector<ScheduleChain::Between> times = ScheduleChain::Times(plan);
+            const bool timed = problem == EProblem::None || problem == EProblem::TooLong; // else the times aren't known
+            for (size_t i = 0; i < aSeries.Children.size(); i++)
+            {
+                const Node& n = *aSeries.Children[i];
+                SeriesPage::Row row;
+                row.Name  = std::to_string(i + 1) + ". " + n.Name;
+                row.Timer = ScheduleChain::StageWords(n.Stage, true);
+                if (timed && i < times.size()) row.When = SpanWords(plan.Begin, times[i]);
+                row.Color = ChannelColorVec(FirstChannel(n));
+                page->Rows.push_back(std::move(row));
+                if (!HasText(n)) page->NoText += (page->NoText.empty() ? "" : ", ") + n.Name;
+            }
+            if (timed)
+                page->End = Fmt(T("%d message(s) in all. The last one: %s."), ScheduleChain::Total(plan),
+                                TurnWords(plan.Begin, ScheduleChain::SpanMinutes(plan)).c_str());
+            return std::shared_ptr<const SeriesPage>(std::move(page));
+        });
+    }
+
+    // When it begins: at a set time with its days, or with the click on Start.
+    void DrawSeriesStart(Node& aSeries)
+    {
+        using ScheduleChain::EStart;
+        ScheduleChain::Start& s = aSeries.Start;
+        if (s.Kind == EStart::NotSet)
+            ImGui::TextColored(kWarnColor, "%s", T("The start time of this schedule chain isn't set, so its box can't be opened. Pick one:"));
+        else if (s.Kind == EStart::Unknown)
+            ImGui::TextColored(kWarnColor, "%s",
+                               Fmt(T("This version doesn't know this kind of start time (\"%s\"). It's kept as it is, and the box can't "
+                                     "be opened. Update the addon to use it, or pick one here to replace it:"), s.UnknownKind.c_str()).c_str());
+        const auto pick = [&s](EStart aKind)
+        {
+            if (s.Kind == aKind) return;
+            if (s.Kind == EStart::NotSet || s.Kind == EStart::Unknown) s = {}; // a fresh one
+            s.Kind = aKind;
+            MarkDirty();
+        };
+        UiFont::Row kinds;
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("It begins:"));
+        kinds.Next(UiFont::CheckboxWidth(T("At a set time")));
+        if (ImGui::RadioButton(T("At a set time"), s.Kind == EStart::At)) pick(EStart::At);
+        kinds.Next(UiFont::CheckboxWidth(T("When I click Start")));
+        if (ImGui::RadioButton(T("When I click Start"), s.Kind == EStart::None)) pick(EStart::None);
+        if (s.Kind == EStart::At)
+        {
+            UiFont::Row row;
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(T("At"));
+            row.Next(TimeBoxWidth());
+            DrawTimeBox("##series_at", aSeries.Id, s_TimeAt, s.At, -1);
+            DrawScheduleDays(s.Days, s.DayMask, &row);
+            DrawTimeProblem(s_TimeAt);
+            ImGui::TextDisabled("%s", T("Your local time. A late click on Start keeps the times below."));
+        }
+        else if (s.Kind == EStart::None) ImGui::TextDisabled("%s", T("The times below count from that click."));
+    }
+
+    // A schedule chain's page: when it begins, its sound, its stages with their times, then what a chain's has.
+    void DrawSeriesDetails(Node& aSeries)
+    {
+        const std::shared_ptr<const SeriesPage> page = SeriesPageOf(aSeries);
+        DrawSeriesStart(aSeries);
+        DrawScheduleSound(aSeries.Id, aSeries.SeriesSound);
+        ImGui::Separator();
+        ImGui::TextDisabled(T("Schedule chain with %zu stage(s), one after another:"), aSeries.Children.size());
+        for (size_t i = 0; i < page->Rows.size() && i < aSeries.Children.size(); i++)
+        {
+            const SeriesPage::Row& r = page->Rows[i];
+            UiFont::Row row;
+            ImGui::TextColored(r.Color, "%s", r.Name.c_str());
+            const auto grey = [&row](const std::string& aText)
+            {
+                if (aText.empty()) return;
+                row.Next(UiFont::TextWidth(aText.c_str()));
+                ImGui::TextDisabled("%s", aText.c_str());
+            };
+            grey(r.Timer);
+            if (!r.When.empty())
+            {
+                row.Next(UiFont::TextWidth(r.When.c_str()));
+                ImGui::TextUnformatted(r.When.c_str());
+            }
+            if (aSeries.Children[i]->SameMessage) grey(T("(same message)"));
+        }
+        if (!page->End.empty()) ImGui::TextWrapped("%s", page->End.c_str());
+        if (!page->Problem.empty())
+            ImGui::TextColored(kErrorColor, "%s", Fmt(T("The box can't be opened: %s"), page->Problem.c_str()).c_str());
+        if (!page->NoText.empty()) ImGui::TextColored(kWarnColor, "%s", Fmt(T("No text yet in: %s"), page->NoText.c_str()).c_str());
+
+        const bool full = SeriesFull(aSeries);
+        if (full) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        if (ImGui::Button(T("Add a stage")) && !full) AskNewName(ENameMode::NewMacro, aSeries.Id);
+        if (full) ImGui::PopStyleVar();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", full ? SeriesFullText().c_str() : T("A new last stage, with the timer of the one before it."));
+        ImGui::TextDisabled("%s", T("Click a stage in the tree to change its text and timer. Drag stages, or use Move up and Move "
+                                    "down, to change the order."));
+        DrawFolderColourRow(aSeries);
+        DrawFilters(aSeries);
+        DrawNoteSection(aSeries);
+    }
+
+    // The question before a stage's own text is replaced. Opened at the window's level.
+    constexpr const char* kSameMessageTitle = TX("Replace this stage's text?###chatmsg_same_message");
+    uint64_t s_SameAskId   = 0;     // the stage
+    bool     s_SameAskOpen = false; // open it at the end of this frame
+
+    void SetSameMessage(Node& aStage, bool aOn)
+    {
+        const Result r = s_Tree.SetSameMessage(aStage, aOn);
+        s_RawForId = 0;
+        if (r.Ok) MarkDirty();
+        else ShowError(Fmt(T("Clicked \"Same message as the stage before\" for \"%s\""), aStage.Name.c_str()), r.Error);
+    }
+
+    void DrawSameMessagePopup()
+    {
+        if (s_SameAskOpen) ImGui::OpenPopup(Localization::Lookup(kSameMessageTitle));
+        s_SameAskOpen = false;
+        ImGui::SetNextWindowSize(ImVec2(Px(440.0f), 0.0f), ImGuiCond_Always);
+        if (!ImGui::BeginPopupModal(Localization::Lookup(kSameMessageTitle), nullptr, ImGuiWindowFlags_NoResize)) return;
+        Node* stage = s_Tree.Find(s_SameAskId);
+        const Node* series = stage ? SeriesOf(*stage) : nullptr;
+        const size_t at = series ? StageIndex(*series, *stage) : 0;
+        if (!series || at == 0 || stage->SameMessage) // changed meanwhile: nothing left to ask
+        {
+            ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextWrapped(T("\"%s\" gets the message of \"%s\". Its own text is deleted."), stage->Name.c_str(),
+                           MessageOf(*series->Children[at - 1]).Name.c_str());
+        if (!stage->LinkFile.empty()) ImGui::TextWrapped("%s", T("Its link to a text file is removed too. The file stays."));
+        UiFont::Row row;
+        if (ImGui::Button(T("Replace")))
+        {
+            SetSameMessage(*stage, true);
+            ImGui::CloseCurrentPopup();
+        }
+        row.Next(UiFont::ButtonWidth(T("Cancel")));
+        if (ImGui::Button(T("Cancel"))) ImGui::CloseCurrentPopup();
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
+    }
+
+    // First on a stage's page: its timer and count.
+    void DrawStageSection(Node& aStage, const Node& aSeries, size_t aAt)
+    {
+        ScheduleChain::Stage& s = aStage.Stage;
+        const std::string words = ScheduleChain::StageWords(s);
+        // Folds together with a scheduled macro's Schedule section.
+        if (!Section(Fmt(T("Stage: %s"), words.c_str()), s.Set ? nullptr : "", s_Sections.Schedule, "##sec_schedule")) return;
+        ImGui::Indent();
+        if (!s.Set) ImGui::TextColored(kWarnColor, "%s", T("This stage's timer isn't set, so the schedule chain's box can't be opened."));
+        UiFont::Row row;
+        if (DrawEvery(aStage.Id, s.EveryMin, row)) s.Set = true;
+        const float w = Px(50.0f);
+        row.Next(w);
+        ImGui::SetNextItemWidth(w);
+        int times = s.Times;
+        if (ImGui::InputInt("##stage_times", &times, 0, 0))
+        {
+            times = std::clamp(times, Schedule::kMinTimes, Schedule::kMaxTimes);
+            if (times != s.Times)
+            {
+                s.Times = times;
+                s.Set   = true;
+                MarkDirty();
+            }
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("From 1 to 99. Skipped and missed ones count too."));
+        row.Next(UiFont::TextWidth(T("times")));
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("times"));
+        if (!s.Set)
+        {
+            row.Next(UiFont::ButtonWidth(T("Use this timer")));
+            if (ImGui::Button(T("Use this timer")))
+            {
+                s.Set = true;
+                MarkDirty();
+            }
+        }
+        else
+        {
+            ImGui::TextWrapped("%s", Fmt(aAt == 0 ? T("Its message comes %s. The first time is at the start.")
+                                                  : T("Its message comes %s. The timer starts at the last message of the stage before."),
+                                         words.c_str()).c_str());
+            const std::shared_ptr<const SeriesPage> page = SeriesPageOf(aSeries);
+            if (aAt < page->Rows.size() && !page->Rows[aAt].When.empty())
+                ImGui::TextWrapped("%s", Fmt(T("When: %s."), page->Rows[aAt].When.c_str()).c_str());
+        }
+        ImGui::Unindent();
+        ImGui::Spacing();
+    }
+
+    // "Same message as the stage before", above the lines of every stage but the first.
+    void DrawSameMessageRow(Node& aStage)
+    {
+        bool same = aStage.SameMessage;
+        if (ImGui::Checkbox(T("Same message as the stage before"), &same))
+        {
+            if (same && HasText(aStage)) // text of its own: ask first
+            {
+                s_SameAskId   = aStage.Id;
+                s_SameAskOpen = true;
+            }
+            else SetSameMessage(aStage, same);
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("This stage sends what the stage before it sends, also after you change it there.\n"
+                                      "Untick it to keep that text here and change it."));
+    }
+
+    // The lines of a stage with that tick: greyed, to be changed only where they come from.
+    void DrawSameMessageLines(const Node& aStage)
+    {
+        const Node& from = MessageOf(aStage);
+        ImGui::TextWrapped("%s", Fmt(T("These lines come from the stage \"%s\". Change them there."), from.Name.c_str()).c_str());
+        if (ImGui::SmallButton(T("Go to that stage"))) s_SelectedId = from.Id;
+        ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        if (from.RandomLine) ImGui::TextUnformatted(T("Each send picks one of these lines."));
+        if (from.Lines.empty()) ImGui::TextUnformatted(T("No lines yet."));
+        for (size_t i = 0; i < from.Lines.size(); i++)
+        {
+            ImGui::Text("%zu", i + 1);
+            ImGui::SameLine();
+            DrawLinePreview(from.Lines[i]);
+        }
+        ImGui::PopStyleVar();
+    }
+
     void DrawMacroEditor(Node& aMacro)
     {
         const ESection section = SectionOf(aMacro);
+        const Node* series = SeriesOf(aMacro); // of a stage
+        const size_t at    = series ? StageIndex(*series, aMacro) : 0;
         // The Raw text choice is an advanced option: while they're off, the editor is always Lines.
         if (!s_AdvancedOn && s_EditMode == EEditMode::Raw)
         {
@@ -6955,11 +7496,21 @@ namespace
             s_RawForId = 0;
         }
         if (section == ESection::Scheduled) DrawScheduleSection(aMacro);
+        if (series)
+        {
+            DrawStageSection(aMacro, *series, at);
+            if (at > 0) DrawSameMessageRow(aMacro);
+        }
+        const bool same = aMacro.SameMessage; // its lines are another stage's: nothing here changes them
         ImGui::BeginGroup();
-        DrawLinesHeader(aMacro);
-        if (!InChains(aMacro)) DrawRandomLine(aMacro); // a chain's step always sends every line
-        if (s_EditMode == EEditMode::Lines) DrawLinesEditor(aMacro);
-        else DrawRawEditor(aMacro);
+        DrawLinesHeader(MessageOf(aMacro));
+        if (same) DrawSameMessageLines(aMacro);
+        else
+        {
+            if (!InChains(aMacro)) DrawRandomLine(aMacro); // a chain's step always sends every line
+            if (s_EditMode == EEditMode::Lines) DrawLinesEditor(aMacro);
+            else DrawRawEditor(aMacro);
+        }
         ImGui::EndGroup();
         TourMark(Welcome::ETarget::Lines);
         ImGui::Spacing();
@@ -6973,6 +7524,8 @@ namespace
         else if (section == ESection::Chains)
             ImGui::TextDisabled("%s", T("In a chain: no hotkey, cooldown, favourite or on-screen button. A chain's macros are "
                                         "sent from the chain, one after another."));
+        else if (series)
+            ImGui::TextDisabled("%s", T("In a schedule chain: no hotkey, cooldown, favourite or on-screen button."));
         else if (s_CaptureFor == aMacro.Id && Hotkeys::IsCapturing() && !s_Sections.Hotkey) // keep the prompt in view
         {
             s_Sections.Hotkey = true;
@@ -6992,7 +7545,7 @@ namespace
         ImGui::EndGroup();
         TourMark(Welcome::ETarget::Sections);
 
-        if (s_AdvancedOn) DrawAdvanced(aMacro);
+        if (s_AdvancedOn && !same) DrawAdvanced(aMacro); // raw text and the link are the lines' own
     }
 
     // --- Details pane -------------------------------------------------------------------------
@@ -7052,7 +7605,10 @@ namespace
         if (ImGui::BeginPopup("##more"))
         {
             if (ImGui::MenuItem(T("Rename"))) s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::Rename};
-            if (macro && ImGui::MenuItem(T("Duplicate"))) s_Pending = {EAction::Duplicate, aNode.Id};
+            const Node* series = macro ? SeriesOf(aNode) : nullptr;
+            const bool  full   = series && SeriesFull(*series);
+            if (macro && ImGui::MenuItem(T("Duplicate"), nullptr, false, !full)) s_Pending = {EAction::Duplicate, aNode.Id};
+            if (full && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", SeriesFullText().c_str());
             if (ImGui::MenuItem(s_TrashOn ? T("Delete") : T("Delete..."))) s_Pending = {EAction::OpenDelete, aNode.Id};
             if (s_TrashOn && ImGui::IsItemHovered()) ImGui::SetTooltip(T("Moves it to the trash bin, where it can be restored."));
             ImGui::EndPopup();
@@ -7060,6 +7616,8 @@ namespace
 
         // Whole sentences: "In Examples > Basics. Hotkey Ctrl+F1. Active everywhere."
         std::string summary = HeaderWhere(aNode);
+        if (const Node* series = macro ? SeriesOf(aNode) : nullptr)
+            summary += " " + Fmt(T("Stage %zu of %zu."), StageIndex(*series, aNode) + 1, series->Children.size());
         if (macro && !aNode.Hotkey.Empty()) summary += " " + Fmt(T("Hotkey %s."), Hotkey::Display(aNode.Hotkey).c_str());
         summary += " " + ActiveSentence(aNode);
         ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
@@ -7115,8 +7673,7 @@ namespace
         const Node* current = ChainCurrent(aChain);
         for (const auto& c : aChain.Children)
         {
-            const EChannel first = c->Lines.empty() ? EChannel::Current : c->Lines.front().Channel;
-            ImGui::TextColored(ChannelColorVec(first), "%d. %s", ++i, c->Name.c_str());
+            ImGui::TextColored(ChannelColorVec(FirstChannel(*c)), "%d. %s", ++i, c->Name.c_str());
             if (c.get() == current)
             {
                 ImGui::SameLine();
@@ -7159,13 +7716,33 @@ namespace
         ImGui::TextWrapped("%s", T("Make a new one here, or drag a macro in from the library (or use Move to Scheduled... or Copy to "
                                    "Scheduled... in its right-click menu). Scheduled macros have no hotkeys and aren't favourites."));
         ImGui::Separator();
-        ImGui::TextDisabled(T("Contains %zu scheduled macro(s)"), ScheduledCount());
+        ImGui::TextDisabled(T("Contains %zu scheduled macro(s) and %zu schedule chain(s)"), ScheduledCount(), SeriesCount());
         ImGui::Spacing();
         UiFont::Row row;
         if (ImGui::Button(T("New scheduled macro")))
             AskNewName(ENameMode::NewMacro, kScheduledNodeId);
+        row.Next(UiFont::ButtonWidth(T("New schedule chain")));
+        if (ImGui::Button(T("New schedule chain"))) AskNewName(ENameMode::NewSeries, kScheduleChainsNodeId);
         row.Next(UiFont::ButtonWidth(T("New folder")));
         if (ImGui::Button(T("New folder"))) AskNewName(ENameMode::NewFolder, kScheduledNodeId);
+    }
+
+    // The Schedule Chains node's details (docs/design.md, "Schedule chains"), as those above.
+    void DrawScheduleChainsDetails()
+    {
+        ImGui::TextUnformatted(T("Schedule Chains"));
+        ImGui::TextWrapped("%s", T("A schedule chain is one event made of stages, one after another. Each stage has a message, a timer and "
+                                   "a count: every 3 minutes, 6 times, say, and then the next stage takes over. One box on the screen "
+                                   "follows the whole event. Nothing is sent without your click."));
+        ImGui::TextWrapped("%s", T("Make one here, then add its stages, or drag macros into it (or use Move to schedule chain... or Copy "
+                                   "to schedule chain... in a macro's right-click menu)."));
+        ImGui::Separator();
+        ImGui::TextDisabled(T("Contains %zu schedule chain(s)"), SeriesCount());
+        ImGui::Spacing();
+        UiFont::Row row;
+        if (ImGui::Button(T("New schedule chain"))) AskNewName(ENameMode::NewSeries, kScheduleChainsNodeId);
+        row.Next(UiFont::ButtonWidth(T("New folder")));
+        if (ImGui::Button(T("New folder"))) AskNewName(ENameMode::NewFolder, kScheduleChainsNodeId);
     }
 
     // Whose a marked folder is, as CC BY asks. The names come from a file: drawn as a "%s" argument only.
@@ -7214,22 +7791,39 @@ namespace
             DrawScheduledDetails();
             return;
         }
+        if (node == &s_Tree.ScheduleChains())
+        {
+            DrawScheduleChainsDetails();
+            return;
+        }
         DrawDetailsHeader(*node);
         if (node->IsChain())
         {
             DrawChainDetails(*node);
             return;
         }
+        if (node->IsSeries())
+        {
+            DrawSeriesDetails(*node);
+            return;
+        }
         if (node->IsFolder())
         {
             const int level = Tree::FolderLevel(*node);
             const bool inChains = InChains(*node);
+            const bool inSeries = InScheduleChains(*node);
             ImGui::TextDisabled(T("Folder level %d of %d"), level, kMaxFolderDepth);
             if (inChains)
             {
                 size_t chains = 0;
                 CountChains(*node, chains);
                 ImGui::TextDisabled(T("Contains %zu chain(s)"), chains);
+            }
+            else if (inSeries)
+            {
+                size_t series = 0;
+                CountSeries(*node, series);
+                ImGui::TextDisabled(T("Contains %zu schedule chain(s)"), series);
             }
             else
             {
@@ -7254,6 +7848,11 @@ namespace
             {
                 if (level < kMaxFolderDepth && ImGui::Button(T("New chain inside")))
                     AskNewName(ENameMode::NewChain, node->Id);
+            }
+            else if (inSeries)
+            {
+                if (level < kMaxFolderDepth && ImGui::Button(T("New schedule chain inside")))
+                    AskNewName(ENameMode::NewSeries, node->Id);
             }
             else if (ImGui::Button(T("New macro inside")))
                 AskNewName(ENameMode::NewMacro, node->Id);
@@ -7333,15 +7932,16 @@ namespace
             ImGui::TextDisabled("%s", aMacro.Note.c_str()); // never sent: grey, above the lines
             ImGui::Separator();
         }
-        if (aMacro.Lines.empty()) ImGui::TextDisabled(T("No lines yet."));
-        else if (aMacro.RandomLine) ImGui::TextDisabled("%s", T("Sends one of these lines, picked at random."));
-        for (size_t i = 0; i < aMacro.Lines.size() && i < kPreviewLines; i++)
+        const Node& message = MessageOf(aMacro);
+        if (message.Lines.empty()) ImGui::TextDisabled(T("No lines yet."));
+        else if (message.RandomLine) ImGui::TextDisabled("%s", T("Sends one of these lines, picked at random."));
+        for (size_t i = 0; i < message.Lines.size() && i < kPreviewLines; i++)
         {
-            const Line& l = aMacro.Lines[i];
+            const Line& l = message.Lines[i];
             DrawLinePreview(l);
         }
-        if (aMacro.Lines.size() > kPreviewLines)
-            ImGui::TextDisabled(T("...and %zu more line(s)"), aMacro.Lines.size() - kPreviewLines);
+        if (message.Lines.size() > kPreviewLines)
+            ImGui::TextDisabled(T("...and %zu more line(s)"), message.Lines.size() - kPreviewLines);
     }
 
     // A macro's hover preview. aInactive adds the line saying it isn't set for this map (the quick menu; clicking
@@ -7375,8 +7975,9 @@ namespace
         const auto hit = s_MenuTags.find(aMacro.Id);
         if (hit != s_MenuTags.end()) return hit->second;
         // "random (5)" shows with the channel tags off too, since it changes what a send does.
-        std::string tag = aMacro.RandomLine ? RandomTag(aMacro) : std::string();
-        if (s_ChannelTags) tag += (tag.empty() ? "" : ", ") + SendLog::ChannelSummary(aMacro.Lines, true);
+        const Node& message = MessageOf(aMacro);
+        std::string tag = message.RandomLine ? RandomTag(aMacro) : std::string();
+        if (s_ChannelTags) tag += (tag.empty() ? "" : ", ") + SendLog::ChannelSummary(message.Lines, true);
         return s_MenuTags.emplace(aMacro.Id, "  [" + tag + "]").first->second;
     }
 
@@ -7460,16 +8061,16 @@ namespace
     // chat); s_MenuSent says so too.
     bool DrawMenuMacro(const Node& n, const char* aName, bool aBusy, bool aDim = false)
     {
-        const EChannel first = n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel;
+        const Node& message = MessageOf(n);
         const std::string keys = Hotkey::Fires(n.Hotkey) ? Hotkey::Display(n.Hotkey) : std::string(); // an off hotkey isn't shown
         const bool blocked = IsBlocked(n);
-        ImVec4 color = ChannelColorVec(first);
+        ImVec4 color = ChannelColorVec(FirstChannel(n));
         if (aDim || blocked) color.w *= kDimAlpha;
         ImGui::PushStyleColor(ImGuiCol_Text, color);
         // The channels after the name (setting on), and a blocked one says why it's greyed out
         // ("Name (advanced option)"); only those entries build a string.
         std::string text;
-        if ((s_ChannelTags || n.RandomLine) && !n.Lines.empty()) text = aName + MenuTagOf(n);
+        if ((s_ChannelTags || message.RandomLine) && !message.Lines.empty()) text = aName + MenuTagOf(n);
         if (blocked) text = Fmt(T("%s (advanced option)"), text.empty() ? aName : text.c_str());
         // A "##" in the name, or in a whisper recipient in its tag, would cut the rest off as an
         // ImGui label (SEC-052): the whole label goes through LabelText. The saved texts are unchanged.
@@ -7666,8 +8267,7 @@ namespace
         const bool can = OnScreenButtons::Acts(state);
         const std::string label = LabelText::Label(Fmt(T("%s: %s %s"), aChain.Name.c_str(),
                                                        ChainSteps::Counter(step, aChain.Children.size()).c_str(), cur->Name.c_str()));
-        const EChannel first = cur->Lines.empty() ? EChannel::Current : cur->Lines.front().Channel;
-        ImVec4 color = ChannelColorVec(first);
+        ImVec4 color = ChannelColorVec(FirstChannel(*cur));
         if (!can) color.w *= kDimAlpha;
         ImGui::PushStyleColor(ImGuiCol_Text, color);
         const bool clicked = ImGui::MenuItem(label.c_str(), nullptr, false, can && !aBusy) && PressStartedOnItem();
@@ -7827,7 +8427,7 @@ namespace
     {
         const ScheduleBoxes::Box* box = s_Boxes.Find(n.Id);
         const bool active = IsActiveHere(n, aHere);
-        ImVec4 color = ChannelColorVec(n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel);
+        ImVec4 color = ChannelColorVec(FirstChannel(n));
         if (!active) color.w *= kDimAlpha;
         const std::string& when = box ? BoxWhen(*box) : MenuScheduleOf(n);
         ImGui::PushStyleColor(ImGuiCol_Text, color);
@@ -8118,8 +8718,8 @@ namespace
         const bool busy = Sender::IsBusy();
         const auto label = [](const Node& n)
         {
-            // Recently sent: a chain's macro as "Chain: macro" (docs/design.md, "Chained macros").
-            if (const Node* chain = n.IsMacro() ? ChainOf(n) : nullptr) return Fmt(T("%s: %s"), chain->Name.c_str(), n.Name.c_str());
+            // Recently sent: a chain's macro as "Chain: macro" (docs/design.md, "Chained macros"), a stage too.
+            if (const Node* chain = ChainOrSeriesOf(n)) return Fmt(T("%s: %s"), chain->Name.c_str(), n.Name.c_str());
             const std::string path = InScheduled(n) ? FoldersAbove(n) : MenuPath(n); // a scheduled one's starts with "Scheduled"
             return path.empty() ? n.Name : n.Name + "  (" + path + ")";
         };
@@ -8692,6 +9292,7 @@ namespace
             return;
         }
         if (section == ESection::Chains && !aNode.IsChain()) return; // a chain's macros and the folders of chains have none
+        if (section == ESection::ScheduleChains) return; // nor have schedule chains, their stages and folders
         const bool on = s_Buttons.IsShown(aNode.Id);
         if (ImGui::MenuItem(label, nullptr, on)) SetScreenButton(aNode, !on, what); // doesn't change the tree
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", ScreenButtonHint(aNode));
@@ -8788,11 +9389,12 @@ namespace
         }
         ImGui::Separator();
         size_t shown = 0, withText = 0;
-        if (aMacro.Lines.empty()) ImGui::TextDisabled("%s", T("No lines yet."));
-        else if (aMacro.RandomLine) ImGui::TextDisabled("%s", T("One of these, at random:"));
-        for (const Line& l : aMacro.Lines)
+        const Node& message = MessageOf(aMacro);
+        if (message.Lines.empty()) ImGui::TextDisabled("%s", T("No lines yet."));
+        else if (message.RandomLine) ImGui::TextDisabled("%s", T("One of these, at random:"));
+        for (const Line& l : message.Lines)
         {
-            if (aMacro.RandomLine && l.Message.empty()) continue; // never picked (RandomLine::Choices)
+            if (message.RandomLine && l.Message.empty()) continue; // never picked (RandomLine::Choices)
             withText++;
             if (shown >= kButtonTipLines) continue;
             DrawLinePreview(l);
@@ -8894,7 +9496,7 @@ namespace
         float x = pos.x;
         if (!folder)
         {
-            const EChannel first = n && !n->Lines.empty() ? n->Lines.front().Channel : EChannel::Current;
+            const EChannel first = n ? FirstChannel(*n) : EChannel::Current;
             ImVec4 bar = n ? ChannelColorVec(first) : style.Colors[ImGuiCol_TextDisabled];
             bar.w *= alpha;
             dl->AddRectFilled(pos, ImVec2(pos.x + barW, pos.y + size.y), ImGui::GetColorU32(bar), style.FrameRounding,
@@ -9582,7 +10184,7 @@ namespace
             e.MacroId = ev.Id;
             e.Macro   = n ? n->Name : w != s_BoxWins.end() ? w->second.Name : std::string();
             e.From    = SendLog::EFrom::Box;
-            if (n) e.Channels = SendLog::ChannelSummary(n->Lines, false); // no whisper names: the log can be copied
+            if (n) e.Channels = SendLog::ChannelSummary(MessageOf(*n).Lines, false); // no whisper names: the log can be copied
             e.Result  = ev.Kind == ScheduleBoxes::EEvent::Skipped  ? SendLog::EResult::Skipped
                       : ev.Kind == ScheduleBoxes::EEvent::Missed   ? SendLog::EResult::Missed
                                                                    : SendLog::EResult::Cancelled;
@@ -9792,7 +10394,7 @@ namespace
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(pos, ImVec2(pos.x + size.x, pos.y + size.y), ImGui::GetColorU32(bg), style.FrameRounding);
         const float barW = std::max(Px(3.0f), std::floor(font * 0.2f));
-        ImVec4 bar = ChannelColorVec(aMacro.Lines.empty() ? EChannel::Current : aMacro.Lines.front().Channel);
+        ImVec4 bar = ChannelColorVec(FirstChannel(aMacro));
         bar.w *= alpha;
         dl->AddRectFilled(pos, ImVec2(pos.x + barW, pos.y + size.y), ImGui::GetColorU32(bar), style.FrameRounding, ImDrawCornerFlags_Left);
         const ImVec2 t = ImGui::CalcTextSize(aWord);
@@ -10081,6 +10683,7 @@ namespace
         bool expanded = false;
         for (Node* p = n->Parent; p && p->Parent; p = p->Parent)
             if (!p->Expanded) { p->Expanded = true; expanded = true; }
+        OpenDownTo(n->Parent); // the section too, whose state isn't saved
         if (expanded) MarkDirty(); // folders' open state is saved
     }
 
@@ -10225,12 +10828,13 @@ namespace
     MoveToRow MoveToRowFor(const Node& aNode, const Node& aFolder, int aLevel, std::string aLabel)
     {
         MoveToRow row;
-        row.Id    = &aFolder == &s_Tree.Root() ? 0 : aFolder.Id; // the Chains and Scheduled nodes keep their ids
+        row.Id    = &aFolder == &s_Tree.Root() ? 0 : aFolder.Id; // the other sections' nodes keep their ids
         row.Level = aLevel;
         row.Label = std::move(aLabel);
         if (aFolder.IsChain()) row.Label += "  " + std::string(T("(chain)"));
+        if (aFolder.IsSeries()) row.Label += "  " + std::string(T("(schedule chain)"));
         row.Colour = &aFolder == &s_Tree.Chains() ? kChainsColor
-                   : &aFolder == &s_Tree.Scheduled() ? kScheduledColor
+                   : &aFolder == &s_Tree.Scheduled() || &aFolder == &s_Tree.ScheduleChains() ? kScheduledColor
                    : aFolder.Parent ? FolderColourVec(aFolder) : ImGui::GetStyleColorVec4(ImGuiCol_Text);
         if (s_MoveToMode == EMoveTo::CopyToChain)
         {
@@ -10238,9 +10842,17 @@ namespace
             row.Ok  = aFolder.IsChain();
             row.Why = row.Ok ? std::string() : std::string(T("Pick a chain: a copy goes at the end of it."));
         }
+        else if (s_MoveToMode == EMoveTo::CopyToSeries)
+        {
+            const bool full = aFolder.IsSeries() && SeriesFull(aFolder);
+            row.Ok  = aFolder.IsSeries() && !full;
+            row.Why = row.Ok ? std::string() : full ? SeriesFullText() : std::string(T("Pick a schedule chain: a copy goes at the end of it."));
+        }
         else if (s_MoveToMode == EMoveTo::CopyToScheduled) row.Ok = true; // the list is Scheduled's; a taken name gets " (2)"
         else if (aNode.Parent == &aFolder)
-            row.Why = aFolder.IsChain() ? T("It's in this chain now.") : aFolder.Parent ? T("It's in this folder now.")
+            row.Why = aFolder.IsChain() ? T("It's in this chain now.") : aFolder.IsSeries() ? T("It's in this schedule chain now.")
+                    : aFolder.Parent ? T("It's in this folder now.")
+                    : &aFolder == &s_Tree.ScheduleChains() ? T("It's at the top of Schedule Chains now.")
                     : &aFolder == &s_Tree.Scheduled() ? T("It's at the top of Scheduled now.") : T("It's at the top level now.");
         else
         {
@@ -10280,12 +10892,13 @@ namespace
         const std::string folded = Search::Fold(Search::Trim(s_MoveToQuery));
         // The library's folders: for a library item, and for a chain's or a scheduled macro on Move
         // to... (it may leave). The Chains tree: for anything from it, and for Move / Copy to chain.
-        // The Scheduled tree: the same.
+        // The Scheduled and Schedule Chains trees: the same.
         const ESection from = SectionOf(aNode);
         const bool move      = s_MoveToMode == EMoveTo::Move;
         const bool library   = move && (from == ESection::Library || aNode.IsMacro());
         const bool chains    = move ? from == ESection::Chains : s_MoveToMode == EMoveTo::ToChain || s_MoveToMode == EMoveTo::CopyToChain;
         const bool scheduled = move ? from == ESection::Scheduled : s_MoveToMode == EMoveTo::ToScheduled || s_MoveToMode == EMoveTo::CopyToScheduled;
+        const bool series    = move ? from == ESection::ScheduleChains : s_MoveToMode == EMoveTo::ToSeries || s_MoveToMode == EMoveTo::CopyToSeries;
         if (library)
         {
             c.Rows.push_back(MoveToRowFor(aNode, s_Tree.Root(), 0, T("Top level"))); // always there
@@ -10301,6 +10914,11 @@ namespace
             c.Rows.push_back(MoveToRowFor(aNode, s_Tree.Scheduled(), 0, T("Scheduled")));
             FillMoveTo(aNode, s_Tree.Scheduled(), 1, folded, c.Rows);
         }
+        if (series)
+        {
+            c.Rows.push_back(MoveToRowFor(aNode, s_Tree.ScheduleChains(), 0, T("Schedule Chains")));
+            FillMoveTo(aNode, s_Tree.ScheduleChains(), 1, folded, c.Rows);
+        }
         return c.Rows;
     }
 
@@ -10312,22 +10930,32 @@ namespace
         bool        Warn;
     };
 
+    // Whether the window copies the macro, and leaves it where it is.
+    bool MoveToCopies()
+    {
+        return s_MoveToMode == EMoveTo::CopyToChain || s_MoveToMode == EMoveTo::CopyToScheduled || s_MoveToMode == EMoveTo::CopyToSeries;
+    }
+
     std::vector<MoveToNote> MoveToNotes(const Node& aNode, const Node* aDest)
     {
         std::vector<MoveToNote> out;
         const bool toChain     = s_MoveToMode == EMoveTo::ToChain || s_MoveToMode == EMoveTo::CopyToChain;
         const bool toScheduled = s_MoveToMode == EMoveTo::ToScheduled || s_MoveToMode == EMoveTo::CopyToScheduled;
-        const bool copies      = s_MoveToMode == EMoveTo::CopyToChain || s_MoveToMode == EMoveTo::CopyToScheduled;
-        // Into a chain or Scheduled, or out of Scheduled: what the macro loses, said before the
-        // button that does it (the confirmation).
+        const bool copies      = MoveToCopies();
+        // Into another section: what the macro loses, said before the button that does it (the
+        // confirmation).
         if (!copies && aDest && LosesOnMove(aNode, *aDest))
             for (std::string& line : MoveLossLines(aNode, *aDest)) out.push_back({std::move(line), true});
         if (InScheduled(aNode) && copies && toChain)
             out.push_back({T("The copy has no schedule: a chain's macros have none."), true});
+        if (s_MoveToMode == EMoveTo::CopyToSeries && InScheduled(aNode))
+            out.push_back({T("The copy takes its minutes and count from the schedule. Change them in its Stage section."), false});
+        else if (s_MoveToMode == EMoveTo::ToSeries || (s_MoveToMode == EMoveTo::CopyToSeries && !InScheduleChains(aNode)))
+            out.push_back({T("Change when it comes in its Stage section."), false});
         if (!InScheduled(aNode) && toScheduled)
             out.push_back({T("It starts as every 15 minutes. Change its times in its Schedule section."), false});
         // A copy leaves the macro as it is, but the copy sends more than it does: say so.
-        if (copies && toChain && aDest && aNode.RandomLine)
+        if (copies && toChain && aDest && MessageOf(aNode).RandomLine)
             out.push_back({T("The copy doesn't send one line at random: in a chain, all its lines are sent."), true});
         return out;
     }
@@ -10350,11 +10978,13 @@ namespace
         // Never lower than what it has to show, so Move and Cancel are always in view.
         UiFont::BeforeBegin(s_MoveToFit, ImVec2(420.0f, 460.0f), ImVec2(300.0f, std::max(260.0f, s_MoveToLeastH)));
         // The item's name is in the text below, not the title: ImGui would cut a title at a "##".
-        const bool copies = s_MoveToMode == EMoveTo::CopyToChain || s_MoveToMode == EMoveTo::CopyToScheduled;
+        const bool copies = MoveToCopies();
         const char* title = s_MoveToMode == EMoveTo::ToChain         ? T("Move to chain...###chatmsg_moveto")
                           : s_MoveToMode == EMoveTo::CopyToChain     ? T("Copy to chain...###chatmsg_moveto")
                           : s_MoveToMode == EMoveTo::ToScheduled     ? T("Move to Scheduled...###chatmsg_moveto")
                           : s_MoveToMode == EMoveTo::CopyToScheduled ? T("Copy to Scheduled...###chatmsg_moveto")
+                          : s_MoveToMode == EMoveTo::ToSeries        ? T("Move to schedule chain...###chatmsg_moveto")
+                          : s_MoveToMode == EMoveTo::CopyToSeries    ? T("Copy to schedule chain...###chatmsg_moveto")
                                                                    : T("Move to...###chatmsg_moveto");
         const bool shown = ImGui::Begin(title, &s_ShowMoveTo, ImGuiWindowFlags_NoCollapse);
         UiFont::AfterBegin(s_MoveToFit);
@@ -10369,6 +10999,12 @@ namespace
                           : s_MoveToMode == EMoveTo::CopyToChain ? T("Pick the chain a copy of the macro \"%s\" goes into. It's added at the end of the chain; the macro stays where it is.")
                           : s_MoveToMode == EMoveTo::ToScheduled ? T("Pick where the macro \"%s\" goes: the top of Scheduled, or a folder there.")
                           : s_MoveToMode == EMoveTo::CopyToScheduled ? T("Pick where a copy of the macro \"%s\" goes: the top of Scheduled, or a folder there. The macro stays where it is.")
+                          : s_MoveToMode == EMoveTo::ToSeries ? T("Pick the schedule chain the macro \"%s\" goes into. It becomes its last stage.")
+                          : s_MoveToMode == EMoveTo::CopyToSeries ? T("Pick the schedule chain a copy of the macro \"%s\" goes into. It becomes its last stage; the macro stays where it is.")
+                          : node->IsSeries() ? (sorted ? T("Pick where the schedule chain \"%s\" goes. It's put in its A-Z place in that folder, with its stages.")
+                                                       : T("Pick where the schedule chain \"%s\" goes. It's added at the end of that folder, with its stages."))
+                          : SectionOf(*node) == ESection::ScheduleChains && node->IsMacro() // its list has schedule chains too
+                              ? T("Pick where the stage \"%s\" goes: another schedule chain, where it becomes the last stage, or a folder of the library.")
                           : sorted && node->IsChain()  ? T("Pick where the chain \"%s\" goes. It's put in its A-Z place in that folder, with its macros.")
                           : sorted && node->IsFolder() ? T("Pick where the folder \"%s\" goes. It's put in its A-Z place in that folder, with everything in it.")
                           : sorted && SectionOf(*node) == ESection::Chains // its list has chains too, and those are never sorted
@@ -10391,6 +11027,7 @@ namespace
         // The most there can be is for the tree the item isn't in yet.
         const Node& elsewhere = s_MoveToMode == EMoveTo::Move                                                    ? s_Tree.Root()
                               : s_MoveToMode == EMoveTo::ToChain || s_MoveToMode == EMoveTo::CopyToChain ? s_Tree.Chains()
+                              : s_MoveToMode == EMoveTo::ToSeries || s_MoveToMode == EMoveTo::CopyToSeries ? s_Tree.ScheduleChains()
                                                                                                          : s_Tree.Scheduled();
         const ImVec2 room = ImGui::GetContentRegionAvail();
         float notesH = 0.0f;
@@ -10453,7 +11090,9 @@ namespace
         if (!canMove) ImGui::PopStyleVar();
         if (!canMove && ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", s_MoveToMode == EMoveTo::ToChain || s_MoveToMode == EMoveTo::CopyToChain
-                                        ? T("Pick a chain in the list first.") : T("Pick a folder in the list first."));
+                                        ? T("Pick a chain in the list first.")
+                                    : s_MoveToMode == EMoveTo::ToSeries || s_MoveToMode == EMoveTo::CopyToSeries
+                                        ? T("Pick a schedule chain in the list first.") : T("Pick a folder in the list first."));
         ImGui::SameLine();
         if (ImGui::Button(T("Cancel"))) s_ShowMoveTo = false;
         ImGui::PopTextWrapPos();
@@ -10462,7 +11101,8 @@ namespace
         if (doMove)
         {
             // The window said what the move takes away: that's the confirmation.
-            if (copies) s_Pending = {s_MoveToMode == EMoveTo::CopyToChain ? EAction::CopyToChain : EAction::CopyToScheduled, s_MoveToId, s_MoveToPick};
+            if (copies) s_Pending = {s_MoveToMode == EMoveTo::CopyToChain    ? EAction::CopyToChain
+                                     : s_MoveToMode == EMoveTo::CopyToSeries ? EAction::CopyToSeries : EAction::CopyToScheduled, s_MoveToId, s_MoveToPick};
             else s_Pending = {EAction::Move, s_MoveToId, s_MoveToPick, EDrop::Into, 0, ENameMode::NewFolder, true, true};
             ApplyPending();
         }
@@ -10780,8 +11420,7 @@ namespace
             ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth;
             if (hasChildren) flags |= ImGuiTreeNodeFlags_DefaultOpen;
             else flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen | (n.IsMacro() ? ImGuiTreeNodeFlags_Bullet : 0);
-            const EChannel first = n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel;
-            ImGui::PushStyleColor(ImGuiCol_Text, n.IsFolder() ? FolderColourVec(n) : ChannelColorVec(first));
+            ImGui::PushStyleColor(ImGuiCol_Text, n.IsFolder() ? FolderColourVec(n) : ChannelColorVec(FirstChannel(n)));
             const bool open = ImGui::TreeNodeEx("##item", flags, "%s", n.Name.c_str());
             ImGui::PopStyleColor();
             if (Exchange::IsPartlyPicked(s_ExportPick, n))
@@ -12838,7 +13477,7 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", T("Make a macro or a folder (it goes into the folder that's selected),\n"
                                       "or put a button on the screen for one you have."));
-        enum class ENew { None, Macro, Folder, Button, Chain, Scheduled };
+        enum class ENew { None, Macro, Folder, Button, Chain, Scheduled, Series };
         ENew pick = ENew::None;
         if (ImGui::BeginPopup("##new_menu"))
         {
@@ -12861,6 +13500,10 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("A new macro with times: a box on the screen reminds you, and your click sends it.\n"
                                           "It goes into the folder of Scheduled that's selected, else at the top of Scheduled."));
+            if (ImGui::MenuItem(T("Schedule chain"))) pick = ENew::Series;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("One event made of stages, each with a message, a timer and a count: one box follows them all.\n"
+                                          "It goes into the folder of Schedule Chains that's selected, else at the top of Schedule Chains."));
             ImGui::EndPopup();
         }
         switch (pick)
@@ -12886,6 +13529,15 @@ namespace
         {
             const Node* sel = s_Tree.Find(s_SelectedId);
             OpenNamePopup(ENameMode::NewMacro, sel && InScheduled(*sel) ? intoMacro.Id : kScheduledNodeId);
+            break;
+        }
+        case ENew::Series:
+        {
+            const Node* sel = s_Tree.Find(s_SelectedId);
+            const Node& at  = sel && InScheduleChains(*sel) ? into : s_Tree.ScheduleChains();
+            if (Tree::FolderLevel(at) < kMaxFolderDepth) OpenNamePopup(ENameMode::NewSeries, at.Id);
+            else ShowError(Fmt(T("Clicked New > Schedule chain with \"%s\" selected"), at.Name.c_str()),
+                           Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
             break;
         }
         case ENew::None:   break;
@@ -13150,6 +13802,7 @@ namespace
         ApplyPending();
         DrawNamePopup();
         DrawSectionMovePopup();
+        DrawSameMessagePopup();
         DrawDeletePopup();
         DrawRestorePopup();
         DrawPurgePopup();
@@ -15263,13 +15916,14 @@ namespace
                         "by hand\" stays ticked. Check the Nexus log, then try again."));
     }
 
-    // The whole library, the Chains node's folders and Scheduled, A-Z (never inside a chain).
+    // The whole library, the folders of Chains, Scheduled and Schedule Chains, A-Z (never inside a chain).
     void SortWholeLibrary()
     {
         const bool a = LibraryOrder::Sort(s_Tree.Root(), true);
         const bool b = LibraryOrder::Sort(s_Tree.Chains(), true);
         const bool c = LibraryOrder::Sort(s_Tree.Scheduled(), true);
-        if (a || b || c) MarkDirty();
+        const bool d = LibraryOrder::Sort(s_Tree.ScheduleChains(), true);
+        if (a || b || c || d) MarkDirty();
     }
 
     // Asks before the library is sorted while it's arranged by hand: the toolbar's (or the empty
@@ -15646,7 +16300,7 @@ namespace
                     MacroTree::Tree tree;
                     bi.Ok = Storage::ReadBackup(name, tree, bi.Error);
                     if (bi.Ok)
-                        for (const ESection s : {ESection::Library, ESection::Chains, ESection::Scheduled})
+                        for (const ESection s : {ESection::Library, ESection::Chains, ESection::Scheduled, ESection::ScheduleChains})
                             Tree::CountDescendants(tree.Top(s), &bi.Folders, &bi.Macros);
                 }
                 catch (const std::exception&)
