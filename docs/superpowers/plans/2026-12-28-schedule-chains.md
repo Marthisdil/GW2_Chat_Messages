@@ -276,6 +276,7 @@ A ticked stage has no lines of its own in memory. `SendsRandomLine` and `HasUnkn
   `StageWords(..., true)` and "(same message)". The Scheduled count adds the schedule chains.
 - [ ] **Step 2:** Making and moving: **New** > **Schedule chain** (a name, then one stage called `TR("Stage 1")`), **Copy to schedule chain...**, **Move to schedule chain...**, drags in, out and within, **Move up/down**, **Duplicate**, delete and restore. `DrawSectionMovePopup` lists what's lost: into one, a scheduled macro's times and sound; out of one,
   the timer. The Move to window gets a mode that lists only the Schedule Chains tree.
+  If sharing packs from the game is built by then (its design was merged in #420), it isn't offered on schedule chains, their folders and stages: the packs repository would refuse them.
 - [ ] **Step 3:** Search, "only active here", the trash bin's texts, the warm-up of the fold cache and every other list of the three trees (`&s_Tree.Scheduled()`) get the fourth.
 - [ ] **Step 4:** The tests and a Release build. **Commit** "Show schedule chains in the library".
 
