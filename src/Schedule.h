@@ -100,6 +100,15 @@ namespace Schedule
     // A kind's name: 1 to kMaxKindLen of a-z, 0-9, '_' and '-'.
     bool ValidKindName(const std::string& aName);
 
+    // --- Its parts, also used by schedule chains (src/ScheduleChain.*) ---
+    // A whole number from aMin to aMax. False: missing, of another type or out of its limits.
+    bool ReadInt(const nlohmann::json& aObj, const char* aKey, int aMin, int aMax, int& aOut);
+    bool ReadTime(const nlohmann::json& aObj, const char* aKey, int& aOut);
+    // "days": "once", "daily", or a list of day names, at least one and no unknown one. aMask is only
+    // set for a list.
+    bool ReadDays(const nlohmann::json& aObj, EDays& aDays, uint8_t& aMask);
+    nlohmann::json DaysJson(EDays aDays, uint8_t aMask);
+
     // "HH:MM", 24 hours, exactly.
     bool        ParseTime(const std::string& aText, int& aMinutes);
     std::string TimeToText(int aMinutes);
@@ -116,6 +125,7 @@ namespace Schedule
     std::string Clock(int aMinutes, bool a12Hours);            // "7:30 pm" or "19:30"
     std::string EveryText(int aMinutes, bool aShort = false);  // "every 15 minutes", "every 2 hours"; short: "every 15 min"
     std::string DaysText(const Setting& aSetting);             // "every day", "once", "Mon, Thu"
+    std::string DaysText(EDays aDays, uint8_t aMask);
     const char* DayName(int aDay);                             // 0 = Monday: "Mon" (a TX text)
     // One line without a full stop, for the section's header and (short) the macro's row in the
     // library: "7:30 pm to 10:00 pm, every 15 minutes", "7:15 pm, every day", "not set".

@@ -1,0 +1,89 @@
+{
+  "format": 4,
+  "saved_by": "2026.12.29.0000",
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro", "id": "00000000000000a1", "name": "Hello",
+        "lines": [{ "channel": "say", "message": "Hello!" }]
+      }
+    ]
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "folder", "id": "00000000000000b1", "name": "Commander", "colour": "blue", "expanded": true,
+        "children": [
+          {
+            "type": "schedule_chain", "id": "00000000000000b2", "name": "WvW rally", "expanded": true,
+            "game_modes": ["wvw"],
+            "chain_note": "Reset nights",
+            "start": { "kind": "at", "at": "19:45", "days": ["tue", "thu"] },
+            "sound": "chimes",
+            "children": [
+              {
+                "type": "macro", "id": "00000000000000b3", "name": "Form up",
+                "stage": { "every_min": 3, "times": 6 },
+                "lines": [
+                  { "channel": "guild", "message": "Forming up at the keep, 8 pm start!" },
+                  { "channel": "guild", "message": "Join us for WvW at 8 pm." }
+                ],
+                "random_line": true
+              },
+              {
+                "type": "macro", "id": "00000000000000b4", "name": "1st hour", "note": "Every ten minutes",
+                "stage": { "every_min": 10, "times": 6 },
+                "lines": [{ "channel": "guild", "message": "We're on {map}, come and join!" }]
+              },
+              {
+                "type": "macro", "id": "00000000000000b5", "name": "2nd hour",
+                "stage": { "every_min": 15, "times": 2 },
+                "same_message": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "schedule_chain", "id": "00000000000000b6", "name": "Boss training", "expanded": false,
+        "children": [
+          {
+            "type": "macro", "id": "00000000000000b7", "name": "Stage 1",
+            "stage": { "every_min": 60, "times": 1 },
+            "lines": [{ "channel": "squad", "message": "First try!", "squad_broadcast": true }]
+          },
+          {
+            "type": "macro", "id": "00000000000000b8", "name": "Stage 2",
+            "lines": []
+          }
+        ]
+      },
+      {
+        "type": "schedule_chain", "id": "00000000000000b9", "name": "Every two hours", "expanded": true,
+        "start": { "kind": "utc", "every_min": 120, "offset_min": 45 },
+        "children": []
+      }
+    ],
+    "trash": [
+      {
+        "item": {
+          "type": "macro", "id": "00000000000000c1", "name": "3rd hour",
+          "stage": { "every_min": 20, "times": 3 },
+          "lines": [{ "channel": "guild", "message": "Last call!" }]
+        },
+        "from_ids": ["00000000000000b1", "00000000000000b2"],
+        "from_names": ["Commander", "WvW rally"],
+        "from_index": 3,
+        "deleted_at": "2026-12-28T20:00:00Z"
+      }
+    ]
+  },
+  "trash": [
+    {
+      "item": { "type": "macro", "id": "00000000000000c2", "name": "Old", "lines": [] },
+      "from_ids": [], "from_names": [], "from_index": 0,
+      "deleted_at": "2026-12-27T20:00:00Z"
+    }
+  ]
+}

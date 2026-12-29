@@ -488,13 +488,13 @@ static void TestJsonFormat()
         CHECK(ReadWithFormat(t, known, &w, threw) && !threw);
         CHECK(w.empty() && t.Root().Children.size() == 1);
     }
-    for (const char* newer : {"4", "4.5"})
+    for (const char* newer : {"5", "5.5"})
     {
         Tree t;
         w.clear();
         CHECK(ReadWithFormat(t, newer, &w, threw) && !threw);
         // Read, and marked as a newer version's (the caller tells the user: read-only, or a warning).
-        CHECK(w.empty() && t.Root().Children.size() == 1 && t.FromNewerVersion() && t.Format() == 4);
+        CHECK(w.empty() && t.Root().Children.size() == 1 && t.FromNewerVersion() && t.Format() == 5);
     }
 }
 

@@ -219,7 +219,7 @@ namespace
         Tree t;
         t.AddMacro(nullptr, "M");
         CHECK(t.Format() == 1 && !t.HasScheduled() && !t.ToJson().contains("scheduled"));
-        CHECK(kFormatVersion == 3 && kFormatWithScheduled == 3);
+        CHECK(kFormatWithScheduled == 3);
         const json before = t.ToJson();
         Node* s = t.AddMacro(&t.Scheduled(), "S").Target;
         CHECK(t.HasScheduled() && t.Format() == 3 && t.ToJson()["format"] == 3 && !t.ToJson().contains("chains"));
@@ -235,7 +235,7 @@ namespace
         CHECK(t.Format() == 3 && t.Move(*s, t.Root(), EDrop::Into).Ok && t.Format() == 2 && t.ToJson()["format"] == 2);
         // A newer version's file keeps its number and is read-only.
         Tree newer;
-        CHECK(newer.FromJson(json::parse(R"({"format":4,"root":{"children":[]},"scheduled":{"children":[]}})")) && newer.FromNewerVersion() && newer.Format() == 4);
+        CHECK(newer.FromJson(json::parse(R"({"format":5,"root":{"children":[]},"scheduled":{"children":[]}})")) && newer.FromNewerVersion() && newer.Format() == 5);
         // Read as 3 and left without any: what's written is 1, and the file read was 3.
         Tree three;
         CHECK(three.FromJson(json::parse(R"({"format":3,"root":{"children":[]},"scheduled":{"children":[]}})")) && !three.FromNewerVersion());

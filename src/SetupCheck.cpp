@@ -14,7 +14,7 @@ namespace SetupCheck
         {
             if (aNode.IsMacro())
             {
-                for (const MacroTree::Line& l : aNode.Lines)
+                for (const MacroTree::Line& l : MacroTree::MessageOf(aNode).Lines)
                     if (l.Channel == MacroTree::EChannel::Squad && l.SquadBroadcast)
                     {
                         aCount++;
@@ -245,6 +245,7 @@ namespace SetupCheck
         CountIn(aTree.Root(), n);
         CountIn(aTree.Chains(), n); // a chain's macros send the same way
         CountIn(aTree.Scheduled(), n); // and scheduled ones
+        CountIn(aTree.ScheduleChains(), n); // and stages
         return n;
     }
 }

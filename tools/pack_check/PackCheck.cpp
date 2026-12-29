@@ -56,7 +56,7 @@ namespace
         size_t                   m_More = 0;
     };
 
-    constexpr ESection kSections[] = {ESection::Library, ESection::Chains, ESection::Scheduled};
+    constexpr ESection kSections[] = {ESection::Library, ESection::Chains, ESection::Scheduled, ESection::ScheduleChains};
 
     // Every item below aTop with its path ("Raids > Pull"). Called only for a tree the import read
     // without a warning, so it's at most kMaxFolderDepth folders deep.
@@ -101,17 +101,29 @@ namespace
         return false;
     }
 
+    // A scheduled macro's or a schedule chain's sound.
+    void CheckSound(const Sound::Choice& aSound, const std::string& aPath, ErrorList& aErrors)
+    {
+        if (aSound.Use != Sound::EUse::On) return;
+        if (Sound::IsNewer(aSound.Name)) aErrors.Add(aPath + ": its sound is from a newer version of the addon.");
+        else if (Sound::IsFile(aSound.Name))
+            aErrors.Add(aPath + ": its sound is a file of yours (" + Sound::Label(aSound.Name) + "), and nobody else has it. "
+                        "Pick Default or one of Windows' sounds.");
+    }
+
+    void CheckSeries(const Node& aSeries, const std::string& aPath, ErrorList& aErrors)
+    {
+        if (aSeries.Start.Kind == ScheduleChain::EStart::Unknown)
+            aErrors.Add(aPath + ": its start time is from a newer version of the addon.");
+        CheckSound(aSeries.SeriesSound, aPath, aErrors);
+    }
+
     void CheckMacro(const Node& aMacro, const std::string& aPath, ErrorList& aErrors)
     {
+        if (aMacro.SameMessage) return; // its message is an earlier stage's, checked there
         if (aMacro.Schedule.Kind == Schedule::EKind::Unknown)
             aErrors.Add(aPath + ": its schedule is from a newer version of the addon.");
-        if (const Sound::Choice& sound = aMacro.Schedule.Sound; aMacro.Schedule.IsSet() && sound.Use == Sound::EUse::On)
-        {
-            if (Sound::IsNewer(sound.Name)) aErrors.Add(aPath + ": its sound is from a newer version of the addon.");
-            else if (Sound::IsFile(sound.Name))
-                aErrors.Add(aPath + ": its sound is a file of yours (" + Sound::Label(sound.Name) + "), and nobody else has it. "
-                            "Pick Default or one of Windows' sounds.");
-        }
+        if (aMacro.Schedule.IsSet()) CheckSound(aMacro.Schedule.Sound, aPath, aErrors);
         bool anyText = false;
         for (size_t i = 0; i < aMacro.Lines.size(); i++)
         {
@@ -170,6 +182,8 @@ namespace
             if (HasUnknownColour(aItem)) { colours++; aItem.Colour.clear(); }
             drop(aItem.Extra);
             drop(aItem.Schedule.Extra);
+            drop(aItem.Stage.Extra);
+            drop(aItem.Start.Extra);
             for (Line& l : aItem.Lines) drop(l.Extra);
         });
         if (hotkeys > 0) aCleaned.push_back(CountText(hotkeys, "hotkey") + " taken out: players choose their own.");
@@ -184,7 +198,7 @@ namespace
     {
         Node& top = aTree.Top(aSection);
         if (top.Children.empty()) return true;
-        if (Node& only = *top.Children.front(); top.Children.size() == 1 && only.IsFolder() && !only.IsChain())
+        if (Node& only = *top.Children.front(); top.Children.size() == 1 && only.IsPlainFolder())
         {
             if (only.Name == aName) return true;
             aCleaned.push_back("The folder \"" + only.Name + "\" was renamed to the pack's name.");
@@ -221,7 +235,7 @@ namespace
             if (const auto children = aHolder.find("children"); children != aHolder.end())
                 for (json& c : *children) stack.push_back(&c);
         };
-        for (const char* section : {"root", "chains", "scheduled"})
+        for (const char* section : {"root", "chains", "scheduled", "schedule_chains"})
             if (const auto part = out.find(section); part != out.end()) push(*part);
         while (!stack.empty())
         {
@@ -292,6 +306,7 @@ PackCheck::Result PackCheck::Run(const std::string& aJson, const std::string& aN
 
     size_t macros = 0;
     ForEachItem(static_cast<const Tree&>(pack.Items), [&](const Node& aItem, const std::string& aPath) {
+        if (aItem.IsSeries()) CheckSeries(aItem, aPath, errors);
         if (!aItem.IsMacro()) return;
         macros++;
         CheckMacro(aItem, aPath, errors);
@@ -312,7 +327,7 @@ PackCheck::Result PackCheck::Run(const std::string& aJson, const std::string& aN
 
     const json out = ExportAll(pack.Items);
     if (const int format = out["format"].get<int>(); format > aMaxFormat)
-        errors.Add("It needs a newer version of the addon than the released one (scheduled macros, for example).");
+        errors.Add("It needs a newer version of the addon than the released one (scheduled macros or schedule chains, for example).");
     std::string text = out.dump(2, ' ', false, json::error_handler_t::replace) + "\n";
     if (text.size() > kMaxFileBytes) errors.Add("The pack is over 1 MB.");
     if (refused()) return result;

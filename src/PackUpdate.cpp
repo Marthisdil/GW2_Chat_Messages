@@ -545,7 +545,7 @@ namespace PackUpdate
                 if (!aPack) return nullptr;
                 Node* parent = aKey.empty() ? &m_Tree.Top(m_Top.Section) : Added(ParentKey(aKey), aPack->Parent);
                 if (!parent || (aPack->IsFolder() && Tree::FolderLevel(*parent) >= MacroTree::kMaxFolderDepth)) return nullptr;
-                Node* made = m_Tree.AddKnownFree(parent, aPack->Type, FreeName(*parent, *aPack), aPack->IsChain()).Target;
+                Node* made = m_Tree.AddKnownFree(parent, aPack->Type, FreeName(*parent, *aPack), MacroTree::GroupOf(*aPack)).Target;
                 if (!made) return nullptr;
                 made->GameModes = aPack->GameModes;
                 made->MapIds    = aPack->MapIds;

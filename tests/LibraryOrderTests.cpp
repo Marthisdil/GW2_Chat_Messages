@@ -152,6 +152,19 @@ namespace
             CHECK(LibraryOrder::FirstStartManual(t));
         }
         {
+            Tree t; // made by hand in Schedule Chains; the stages' order never counts
+            Node* s = t.AddSeries(nullptr, "Rally").Target;
+            Macro(t, s, "b");
+            Macro(t, s, "a");
+            CHECK(!LibraryOrder::FirstStartManual(t));
+            t.AddSeries(nullptr, "Evening");
+            CHECK(LibraryOrder::FirstStartManual(t));
+            Folder(t, &t.ScheduleChains(), "Zulu");
+            LibraryOrder::Keeper k;
+            CHECK(k.Run(t) && Names(t.ScheduleChains()) == "Zulu,Evening,Rally" && Names(*s) == "b,a");
+            CHECK(!LibraryOrder::Sortable(*s) && !LibraryOrder::Sort(*s, true) && !LibraryOrder::FirstStartManual(t));
+        }
+        {
             Tree t; // a chain's own order never counts
             Node* chain = t.AddChain(&t.Chains(), "Meta").Target;
             Macro(t, chain, "b");

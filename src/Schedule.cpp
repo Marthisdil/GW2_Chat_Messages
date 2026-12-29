@@ -22,69 +22,6 @@ namespace Schedule
 
         bool InDay(int aMinutes) { return aMinutes >= 0 && aMinutes < kDayMinutes; }
 
-        // A whole number from aMin to aMax. Never narrowed before it's checked.
-        bool ReadInt(const json& aObj, const char* aKey, int aMin, int aMax, int& aOut)
-        {
-            const auto it = aObj.find(aKey);
-            if (it == aObj.end() || !it->is_number_integer()) return false;
-            if (it->is_number_unsigned())
-            {
-                const uint64_t v = it->get<uint64_t>();
-                if (v < static_cast<uint64_t>(aMin) || v > static_cast<uint64_t>(aMax)) return false;
-                aOut = static_cast<int>(v);
-                return true;
-            }
-            const int64_t v = it->get<int64_t>();
-            if (v < aMin || v > aMax) return false;
-            aOut = static_cast<int>(v);
-            return true;
-        }
-
-        bool ReadTime(const json& aObj, const char* aKey, int& aOut)
-        {
-            const auto it = aObj.find(aKey);
-            return it != aObj.end() && it->is_string() && ParseTime(it->get_ref<const std::string&>(), aOut);
-        }
-
-        // "once", "daily", or a list of day names: at least one, no unknown one.
-        bool ReadDays(const json& aObj, Setting& aOut)
-        {
-            const auto it = aObj.find("days");
-            if (it == aObj.end()) return false;
-            if (it->is_string())
-            {
-                const std::string& s = it->get_ref<const std::string&>();
-                if (s == "once") aOut.Days = EDays::Once;
-                else if (s == "daily") aOut.Days = EDays::Daily;
-                else return false;
-                return true;
-            }
-            if (!it->is_array() || it->empty() || it->size() > static_cast<size_t>(kDayCount)) return false;
-            uint8_t mask = D_None;
-            for (const json& d : *it)
-            {
-                if (!d.is_string()) return false;
-                const std::string& s = d.get_ref<const std::string&>();
-                int day = 0;
-                while (day < kDayCount && s != kDays[day].Key) day++;
-                if (day == kDayCount) return false;
-                mask = static_cast<uint8_t>(mask | (1u << day));
-            }
-            aOut.Days    = EDays::Chosen;
-            aOut.DayMask = mask;
-            return true;
-        }
-
-        json DaysJson(const Setting& s)
-        {
-            if (s.Days == EDays::Once) return "once";
-            if (s.Days == EDays::Daily) return "daily";
-            json list = json::array();
-            for (int d = 0; d < kDayCount; d++)
-                if (s.DayMask & (1u << d)) list.push_back(kDays[d].Key);
-            return list;
-        }
-
         // The known fields of a known kind. False: something's missing or wrong.
         bool ReadEvery(const json& aJson, Setting& aOut)
         {
@@ -96,8 +33,70 @@ namespace Schedule
             if (!any) return true;
             aOut.Hours = true;
             return ReadTime(aJson, "from", aOut.From) && ReadTime(aJson, "to", aOut.To) && aOut.From != aOut.To &&
-                   ReadDays(aJson, aOut);
+                   ReadDays(aJson, aOut.Days, aOut.DayMask);
         }
+    }
+
+    // Never narrowed before it's checked.
+    bool ReadInt(const json& aObj, const char* aKey, int aMin, int aMax, int& aOut)
+    {
+        const auto it = aObj.find(aKey);
+        if (it == aObj.end() || !it->is_number_integer()) return false;
+        if (it->is_number_unsigned())
+        {
+            const uint64_t v = it->get<uint64_t>();
+            if (v < static_cast<uint64_t>(aMin) || v > static_cast<uint64_t>(aMax)) return false;
+            aOut = static_cast<int>(v);
+            return true;
+        }
+        const int64_t v = it->get<int64_t>();
+        if (v < aMin || v > aMax) return false;
+        aOut = static_cast<int>(v);
+        return true;
+    }
+
+    bool ReadTime(const json& aObj, const char* aKey, int& aOut)
+    {
+        const auto it = aObj.find(aKey);
+        return it != aObj.end() && it->is_string() && ParseTime(it->get_ref<const std::string&>(), aOut);
+    }
+
+    bool ReadDays(const json& aObj, EDays& aDays, uint8_t& aMask)
+    {
+        const auto it = aObj.find("days");
+        if (it == aObj.end()) return false;
+        if (it->is_string())
+        {
+            const std::string& s = it->get_ref<const std::string&>();
+            if (s == "once") aDays = EDays::Once;
+            else if (s == "daily") aDays = EDays::Daily;
+            else return false;
+            return true;
+        }
+        if (!it->is_array() || it->empty() || it->size() > static_cast<size_t>(kDayCount)) return false;
+        uint8_t mask = D_None;
+        for (const json& d : *it)
+        {
+            if (!d.is_string()) return false;
+            const std::string& s = d.get_ref<const std::string&>();
+            int day = 0;
+            while (day < kDayCount && s != kDays[day].Key) day++;
+            if (day == kDayCount) return false;
+            mask = static_cast<uint8_t>(mask | (1u << day));
+        }
+        aDays = EDays::Chosen;
+        aMask = mask;
+        return true;
+    }
+
+    json DaysJson(EDays aDays, uint8_t aMask)
+    {
+        if (aDays == EDays::Once) return "once";
+        if (aDays == EDays::Daily) return "daily";
+        json list = json::array();
+        for (int d = 0; d < kDayCount; d++)
+            if (aMask & (1u << d)) list.push_back(kDays[d].Key);
+        return list;
     }
 
     Setting Default()
@@ -171,7 +170,7 @@ namespace Schedule
         else if (name == "at")
         {
             s.Kind = EKind::At;
-            if (!ReadTime(aJson, "at", s.At) || !ReadDays(aJson, s)) return notSet();
+            if (!ReadTime(aJson, "at", s.At) || !ReadDays(aJson, s.Days, s.DayMask)) return notSet();
         }
         else if (ValidKindName(name))
         {
@@ -197,7 +196,7 @@ namespace Schedule
         case EKind::NotSet: return j;
         case EKind::Unknown: return json{{"kind", s.UnknownKind}};
         case EKind::At:
-            j = json{{"kind", "at"}, {"at", TimeToText(s.At)}, {"days", DaysJson(s)}};
+            j = json{{"kind", "at"}, {"at", TimeToText(s.At)}, {"days", DaysJson(s.Days, s.DayMask)}};
             break;
         case EKind::Every:
             j = json{{"kind", "every"}, {"every_min", s.EveryMin}};
@@ -206,7 +205,7 @@ namespace Schedule
             {
                 j["from"] = TimeToText(s.From);
                 j["to"]   = TimeToText(s.To);
-                j["days"] = DaysJson(s);
+                j["days"] = DaysJson(s.Days, s.DayMask);
             }
             break;
         }
@@ -332,11 +331,11 @@ namespace Schedule
     namespace
     {
         // "Mon, Thu"; all seven ticked is every day.
-        bool ChosenList(const Setting& s, std::string& aOut)
+        bool ChosenList(EDays aDays, uint8_t aMask, std::string& aOut)
         {
-            if (s.Days != EDays::Chosen || (s.DayMask & D_All) == D_All) return false;
+            if (aDays != EDays::Chosen || (aMask & D_All) == D_All) return false;
             for (int d = 0; d < kDayCount; d++)
-                if (s.DayMask & (1u << d)) aOut += (aOut.empty() ? "" : ", ") + std::string(Localization::Translate(kDays[d].Label));
+                if (aMask & (1u << d)) aOut += (aOut.empty() ? "" : ", ") + std::string(Localization::Translate(kDays[d].Label));
             return true;
         }
 
@@ -344,7 +343,7 @@ namespace Schedule
         std::string DaysStart(const Setting& s)
         {
             std::string list;
-            if (ChosenList(s, list)) return list;
+            if (ChosenList(s.Days, s.DayMask, list)) return list;
             return s.Days == EDays::Once ? TR("Once") : TR("Every day");
         }
 
@@ -358,12 +357,14 @@ namespace Schedule
         }
     }
 
-    std::string DaysText(const Setting& s)
+    std::string DaysText(EDays aDays, uint8_t aMask)
     {
         std::string list;
-        if (ChosenList(s, list)) return list;
-        return s.Days == EDays::Once ? TR("once") : TR("every day");
+        if (ChosenList(aDays, aMask, list)) return list;
+        return aDays == EDays::Once ? TR("once") : TR("every day");
     }
+
+    std::string DaysText(const Setting& s) { return DaysText(s.Days, s.DayMask); }
 
     std::string Title(const Setting& s, bool a12Hours, bool aShort)
     {

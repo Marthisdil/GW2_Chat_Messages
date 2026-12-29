@@ -182,6 +182,11 @@ static void TestFindSections()
     CHECK(f);
     Put(wrong, three, nullptr, ESection::Scheduled);
     CHECK(Found(wrong, {three}).empty());
+
+    Tree chains; // the same names in Schedule Chains: packs have none yet
+    Node* s = chains.AddSeries(chains.AddFolder(&chains.ScheduleChains(), "Three").Target, "Three").Target;
+    CHECK(s && chains.AddMacro(s, "Reminder").Ok && chains.AddMacro(s, "Boss").Ok);
+    CHECK(Found(chains, {three}).empty());
 }
 
 static void TestCompare()

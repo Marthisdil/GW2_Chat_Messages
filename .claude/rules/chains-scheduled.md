@@ -1,7 +1,7 @@
 ---
 paths:
-  - "src/{ChainSteps,Schedule,ScheduleBoxes,Sound,SoundPlayer,MacroTree}.*"
-  - "tests/{Chain,ChainSteps,Schedule,ScheduleBoxes,Scheduled,Sound,SoundPlayer}Tests.cpp"
+  - "src/{ChainSteps,Schedule,ScheduleChain,ScheduleBoxes,Sound,SoundPlayer,MacroTree}.*"
+  - "tests/{Chain,ChainSteps,Schedule,ScheduleChain,ScheduleBoxes,Scheduled,Sound,SoundPlayer}Tests.cpp"
   - "src/Ui.cpp"
 ---
 
@@ -23,6 +23,11 @@ paths:
   `tests/ScheduleTests.cpp`. Nothing here ever sends: a schedule may only lead to a box the player clicks. `Ui.cpp` draws the node
   (`DrawScheduledNode`), the section (`DrawScheduleSection`) and the question before a move that loses
   something (`DrawSectionMovePopup`, for chains too).
+- `src/ScheduleChain.*`: schedule chains' rules (`docs/design.md`, "Schedule chains"): a stage's timer and count, the
+  start time, their strict JSON (untrusted: a wrong timer is "not set", a wrong start is written as `{"kind":"unset"}` so it
+  never turns into "no start time"), the limits (`Check`, `Why`), the turns (`First`, `Next`, `Join`: which turn a late Start
+  stands in for) and the words. A run is only its current turn, so edits never need a list of turns. No Nexus, ImGui or
+  windows.h dependency. Tested by `tests/ScheduleChainTests.cpp`. It never sends.
 - `src/ScheduleBoxes.*`: the boxes of scheduled macros (`docs/design.md`, "Scheduled macros", "As built:
   the boxes"): the open boxes (`List`), their runs, turns and states (`Tick`, once a second), what Skip
   and Cancel do, the events for the send log, `"scheduled_boxes"` (an untrusted input),

@@ -45,6 +45,20 @@ static void TestBlockedAndCooldown()
     CHECK(t.MacrosWithHotkey(linked->Hotkey).size() == 1);
 }
 
+// A stage that shows a linked stage's message is linked too (docs/design.md, "Schedule chains").
+static void TestStages()
+{
+    Tree t;
+    Node* s = t.AddSeries(nullptr, "Rally").Target;
+    Node* a = t.AddMacro(s, "A").Target;
+    Node* b = t.AddMacro(s, "B").Target;
+    Node* c = t.AddMacro(s, "C").Target;
+    CHECK(t.SetSameMessage(*b, true).Ok && t.SetSameMessage(*c, true).Ok && !Advanced::Blocks(*b) && !Advanced::AnyUses(t));
+    a->LinkFile = "a.txt";
+    CHECK(Advanced::Blocks(*b) && Advanced::Blocked(*c, false) && !Advanced::Blocked(*c, true) && Advanced::Count(t).Linked == 3);
+    CHECK(t.SetSameMessage(*b, false).Ok && Advanced::Count(t).Linked == 1);
+}
+
 static void TestCount()
 {
     Tree t;
@@ -106,6 +120,7 @@ void RunAdvancedTests()
     TestPlaces();
     TestBlockedAndCooldown();
     TestCount();
+    TestStages();
     TestFromSettings();
     TestClearClipboard();
 }

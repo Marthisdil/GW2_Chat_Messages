@@ -1,0 +1,22 @@
+{
+  "must_fail_at": "$.schedule_chains.children[0].type",
+  "format": 4,
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000001",
+        "name": "Stage 1",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ]
+      }
+    ]
+  }
+}

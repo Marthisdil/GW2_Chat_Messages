@@ -1,0 +1,145 @@
+{
+  "must_fail_at": "$.schedule_chains.children[0].children",
+  "format": 4,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "schedule_chain",
+        "id": "0000000000000020",
+        "name": "Rally",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000001",
+            "name": "Stage 1",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000002",
+            "name": "Stage 2",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000003",
+            "name": "Stage 3",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000004",
+            "name": "Stage 4",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000005",
+            "name": "Stage 5",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000006",
+            "name": "Stage 6",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000007",
+            "name": "Stage 7",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000008",
+            "name": "Stage 8",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000009",
+            "name": "Stage 9",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "000000000000000a",
+            "name": "Stage 10",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "000000000000000b",
+            "name": "Stage 11",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "000000000000000c",
+            "name": "Stage 12",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "000000000000000d",
+            "name": "Stage 13",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "000000000000000e",
+            "name": "Stage 14",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "000000000000000f",
+            "name": "Stage 15",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000010",
+            "name": "Stage 16",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000011",
+            "name": "Stage 17",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000012",
+            "name": "Stage 18",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000013",
+            "name": "Stage 19",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000014",
+            "name": "Stage 20",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000015",
+            "name": "Stage 21",
+            "lines": []
+          }
+        ]
+      }
+    ]
+  }
+}

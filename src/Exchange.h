@@ -136,6 +136,9 @@ namespace Exchange
     // Moves everything at the package's top level into one new folder called aName (cleaned;
     // LibraryFolderFallback() if empty). Returns that folder, or nullptr if the package is empty.
     Node* WrapInFolder(Package& aPkg, const std::string& aName);
+    // Takes a package's schedule chains out, with a warning. Until the library and the import preview show
+    // them, so nothing is imported that the player can't see (SEC-089).
+    void LeaveOutScheduleChains(Package& aPkg);
 
     // --- From Blish HUD (Chat Shorts' macros.db) -------------------------------------------------
     // Read like any import (src/ChatShorts.*, src/LiteDb.*), and the UI puts the macros into one
@@ -151,7 +154,7 @@ namespace Exchange
     enum class EChoice : uint8_t { Rename, Skip, Replace, Merge /* folders only */ };
     const char* ChoiceLabel(EChoice aChoice);
     // Whether Merge is a choice for this item of a package: a folder of the library or of chains
-    // (not a macro, a chain or a folder of scheduled macros, which are kept apart instead).
+    // (not a macro, a chain, or anything in Scheduled or Schedule Chains, which are kept apart instead).
     bool CanMerge(const Node& aSrc);
 
     enum class EOutcome : uint8_t
@@ -231,6 +234,9 @@ namespace Exchange
         // The package's scheduled macros and their folders: always planned into the top of
         // Scheduled (docs/design.md, "Scheduled macros"), and never merged either.
         std::vector<PlanItem> ScheduledItems;
+        // The package's schedule chains and their folders: always planned into the top of Schedule
+        // Chains (docs/design.md, "Schedule chains"), and never merged.
+        std::vector<PlanItem> ScheduleChainItems;
         size_t NewFolders = 0, NewMacros = 0, Merged = 0, Renamed = 0, Replaced = 0, Skipped = 0, TooDeep = 0;
         size_t NotSelected = 0; // folders and macros unticked in the preview
         size_t Conflicts = 0;

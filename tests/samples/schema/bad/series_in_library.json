@@ -1,0 +1,13 @@
+{
+  "must_fail_at": "$.root.children[0].type",
+  "format": 4,
+  "root": {
+    "children": [
+      {
+        "type": "schedule_chain",
+        "name": "Rally",
+        "children": []
+      }
+    ]
+  }
+}

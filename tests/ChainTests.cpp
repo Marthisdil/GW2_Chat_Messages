@@ -90,7 +90,7 @@ namespace
         CHECK(!l.t.AddFolder(l.formup, "Inside").Ok);       // nothing but macros in a chain
         CHECK(!l.t.AddChain(l.formup, "Nested").Ok);
         CHECK(!l.t.AddChain(l.raids, "Lost").Ok);            // chains only in the Chains tree
-        CHECK(!l.t.AddKnownFree(&l.t.Root(), ENodeType::Folder, "Lost", true).Ok);
+        CHECK(!l.t.AddKnownFree(&l.t.Root(), ENodeType::Folder, "Lost", EGroup::Chain).Ok);
         CHECK(l.t.AddChain(l.metas, "Second").Ok);
         CHECK(!l.t.AddChain(l.metas, "formups").Ok);         // names are unique among siblings
         CHECK(!l.t.AddFolder(l.metas, "Formups").Ok);        // a chain and a folder share names
@@ -451,7 +451,7 @@ namespace
         CHECK(!l.t.HasChains() && l.t.Format() == kFormatWithoutChains && l.t.ToJson().value("format", 0) == 1);
         // A newer version's file keeps its own number, chains or not.
         Tree newer;
-        CHECK(newer.FromJson(json::parse(R"({"format":4,"root":{"children":[]}})")) && newer.FromNewerVersion() && newer.Format() == 4);
+        CHECK(newer.FromJson(json::parse(R"({"format":5,"root":{"children":[]}})")) && newer.FromNewerVersion() && newer.Format() == 5);
         // Format 2 is read by this build: not a newer version's.
         Tree two;
         CHECK(two.FromJson(json::parse(R"({"format":2,"root":{"children":[]}})")) && !two.FromNewerVersion() && two.Format() == 1);

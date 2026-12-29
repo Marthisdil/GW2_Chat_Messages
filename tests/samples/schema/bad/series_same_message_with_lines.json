@@ -1,0 +1,42 @@
+{
+  "must_fail_at": "$.schedule_chains.children[0].children[1]",
+  "format": 4,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "schedule_chain",
+        "id": "0000000000000020",
+        "name": "Rally",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000001",
+            "name": "Stage 1",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "Hello!"
+              }
+            ]
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000002",
+            "name": "Stage 2",
+            "same_message": true,
+            "lines": [
+              {
+                "channel": "say",
+                "message": "Hello!"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

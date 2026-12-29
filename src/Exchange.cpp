@@ -77,23 +77,24 @@ namespace
     }
 
     // A file's own mark (docs/design.md, "Macro pack library"): it means the pack's one folder in each
-    // section, so a section with more, or with something else, gets none.
+    // section, so a section with more, or with something else, gets none. Schedule Chains never has one:
+    // packs don't have schedule chains yet (docs/design.md, "Schedule chains", "Packs, later").
     void MarkTopFolders(Tree& aItems, const std::shared_ptr<const PackMark::Mark>& aMark)
     {
         if (!aMark) return;
         for (const ESection s : {ESection::Library, ESection::Chains, ESection::Scheduled})
         {
             const auto& top = aItems.Top(s).Children;
-            if (top.size() == 1 && top[0]->IsFolder() && !top[0]->IsChain()) top[0]->Pack = aMark;
+            if (top.size() == 1 && top[0]->IsPlainFolder()) top[0]->Pack = aMark;
         }
     }
 
-    // Everything a package holds: its library part, its chains and its scheduled macros
-    // (docs/design.md, "Chained macros", "Scheduled macros").
+    // Everything a package holds: its library part, its chains, its scheduled macros and
+    // its schedule chains (docs/design.md, "Chained macros", "Scheduled macros", "Schedule chains").
     size_t ItemCount(const Tree& aItems)
     {
         return Tree::CountDescendants(aItems.Root()) + Tree::CountDescendants(aItems.Chains()) +
-               Tree::CountDescendants(aItems.Scheduled());
+               Tree::CountDescendants(aItems.Scheduled()) + Tree::CountDescendants(aItems.ScheduleChains());
     }
 
     void Finish(Exchange::Package& aPkg)
@@ -300,7 +301,7 @@ namespace
 
     bool UsesRemoved(const Node& aMacro)
     {
-        for (const Line& l : aMacro.Lines)
+        for (const Line& l : MacroTree::MessageOf(aMacro).Lines)
             if (Placeholders::UsesRemoved(l.Message) || Placeholders::UsesRemoved(l.WhisperTo)) return true;
         return false;
     }
@@ -361,11 +362,11 @@ namespace
             if (aItem.HotkeyCleared || aItem.LosesOwnHotkey) Out.HotkeysChanged++;
         }
 
-        // Something from a newer version: a macro's own fields or lines, a folder's own fields (what's
+        // Something from a newer version: a macro's own fields or lines, a folder's or chain's own fields (what's
         // inside a folder is flagged on its own items).
         void FlagNewer(const Node& aSrc, Exchange::PlanItem& aItem)
         {
-            aItem.FromNewer = aSrc.IsMacro() ? MacroTree::HasNewerData(aSrc) : (aSrc.Extra != nullptr || MacroTree::HasUnknownColour(aSrc));
+            aItem.FromNewer = MacroTree::HasNewerDataItself(aSrc);
             if (aItem.FromNewer) Out.FromNewer++;
         }
 
@@ -374,7 +375,7 @@ namespace
             auto it = Opt.PerItem.find(&aSrc);
             Exchange::EChoice c = it != Opt.PerItem.end() ? it->second : aSrc.IsFolder() ? Opt.FolderConflict : Opt.MacroConflict;
             // A chain is never merged (two lists in one order make no sense): kept apart instead.
-            // Neither is a folder of scheduled macros.
+            // Neither is a folder of scheduled macros, a schedule chain or a folder of them.
             if (c == Exchange::EChoice::Merge && !Exchange::CanMerge(aSrc)) c = Exchange::EChoice::Rename;
             return c;
         }
@@ -417,7 +418,8 @@ namespace
             // Nothing can exist that deep, so there's no name conflict to look at.
             if (level > kMaxFolderDepth)
             {
-                if (Opt.Flatten)
+                // A chain's macros and a schedule chain's stages can't be anywhere else: left out whole.
+                if (Opt.Flatten && aSrc.IsPlainFolder())
                 {
                     aItem.Outcome = EOutcome::Flattened;
                     Children(aSrc, aDest, aItem.Children); // its contents go where it would have gone
@@ -438,8 +440,8 @@ namespace
                 const Node* existing = aDest.Find(ENodeType::Folder, aSrc.Name);
                 EChoice choice = aItem.Choice;
                 // Clashing with a folder this import adds itself: only a new name works. So does a
-                // chain clashing with a folder of chains (or the other way round).
-                if ((!existing || existing->IsChain() != aSrc.IsChain()) && (choice == EChoice::Merge || choice == EChoice::Replace))
+                // chain (or a schedule chain) clashing with a folder of them (or the other way round).
+                if ((!existing || MacroTree::GroupOf(*existing) != MacroTree::GroupOf(aSrc)) && (choice == EChoice::Merge || choice == EChoice::Replace))
                     choice = EChoice::Rename;
                 switch (choice)
                 {
@@ -541,37 +543,49 @@ namespace
 
     void CopyMacro(const Node& aSrc, Node& aDst, bool aKeepHotkey, const std::string& aSourceNote)
     {
-        aDst.Lines     = aSrc.Lines;
+        aDst.Lines     = MacroTree::MessageOf(aSrc).Lines; // a stage with the message of the one before: FollowMessage
         aDst.GameModes = aSrc.GameModes;
         aDst.MapIds    = aSrc.MapIds;
         aDst.LinkFile.clear();
         aDst.Hotkey    = aKeepHotkey ? aSrc.Hotkey : Hotkey::Combo();
         aDst.CooldownSec = aSrc.CooldownSec;
-        aDst.RandomLine  = aSrc.RandomLine;
+        aDst.RandomLine  = MacroTree::MessageOf(aSrc).RandomLine;
+        aDst.SameMessage = false;
         aDst.Schedule    = aSrc.Schedule;
+        aDst.Stage       = aSrc.Stage;
         aDst.Note      = aSourceNote.empty() ? aSrc.Note : Exchange::NoteWithSource(aSrc.Note, aSourceNote);
         aDst.Colour    = aSrc.Colour; // a newer version's macro colour, kept as it came
         aDst.Extra     = aSrc.Extra; // a newer version's fields come along (the lines keep theirs)
     }
 
+    // A schedule chain's start time and sound.
+    void CopySeries(const Node& aSrc, Node& aDst)
+    {
+        aDst.Start       = aSrc.Start;
+        aDst.SeriesSound = aSrc.SeriesSound;
+    }
+
     // What the imported macro can't have in aDest: in a chain no hotkey, cooldown or random line, in
-    // Scheduled no hotkey or cooldown (and always a schedule), in the library no schedule.
+    // Scheduled no hotkey or cooldown (and always a schedule), in a schedule chain none of these, in the
+    // library no schedule.
     void FitInto(const Node& aDest, const Node& aSrc, Node& aDst)
     {
         MacroTree::FitSection(aDst, aDest, MacroTree::SectionOf(aSrc));
         if (aDest.IsChain()) MacroTree::StripForChain(aDst);
+        else if (aDest.IsSeries()) MacroTree::StripForSeries(aDst);
         else if (MacroTree::InScheduled(aDest)) MacroTree::StripForScheduled(aDst);
     }
 
     // Adds a folder, chain or macro, with "Name (2)" if the plan's name is taken after all.
-    Node* AddNamed(Tree& aTree, Node& aDest, NameIndex& aIndex, ENodeType aType, const std::string& aName, bool aChain = false)
+    Node* AddNamed(Tree& aTree, Node& aDest, NameIndex& aIndex, ENodeType aType, const std::string& aName,
+                   MacroTree::EGroup aGroup = MacroTree::EGroup::Folder)
     {
         if (aType == ENodeType::Folder && Tree::FolderLevel(aDest) + 1 > kMaxFolderDepth) return nullptr;
         auto& names = aIndex.Of(aType);
         // NumberedName gives a new name for every n, so this ends.
         std::string name = Tree::CleanName(aName);
         for (int n = 2; name.empty() || names.count(Lower(name)); n++) name = Tree::NumberedName(aName, n);
-        Result r = aTree.AddKnownFree(&aDest, aType, name, aChain);
+        Result r = aTree.AddKnownFree(&aDest, aType, name, aGroup);
         if (!r.Ok) return nullptr;
         names.emplace(Lower(r.Target->Name), r.Target);
         return r.Target;
@@ -601,7 +615,7 @@ namespace
                 }
                 break; // gone since the plan was made: add it instead
             case EOutcome::Replaced:
-                if (Node* existing = index.Find(src.Type, item.Name); existing && existing->IsChain() == src.IsChain())
+                if (Node* existing = index.Find(src.Type, item.Name); existing && MacroTree::GroupOf(*existing) == MacroTree::GroupOf(src))
                 {
                     aCount++;
                     if (src.IsFolder())
@@ -614,6 +628,7 @@ namespace
                         existing->Pack      = src.Pack;   // and which library pack it is, or none
                         existing->Note      = src.Note;   // a chain's, as it came (its macros say where they're from)
                         existing->Extra     = src.Extra;
+                        CopySeries(src, *existing);
                         ApplyItems(aTree, *existing, item.Children, aOpt, aCount);
                     }
                     else
@@ -629,7 +644,7 @@ namespace
                 break;
             }
 
-            Node* added = AddNamed(aTree, aDest, index, src.Type, item.Name, src.IsChain());
+            Node* added = AddNamed(aTree, aDest, index, src.Type, item.Name, MacroTree::GroupOf(src));
             if (!added) continue;
             aCount++;
             if (src.IsFolder())
@@ -641,12 +656,15 @@ namespace
                 added->Pack      = src.Pack;   // and which library pack it is
                 added->Note      = src.Note;   // a chain's, as it came (its macros say where they're from)
                 added->Extra     = src.Extra;
+                CopySeries(src, *added);
                 ApplyItems(aTree, *added, item.Children, aOpt, aCount);
             }
             else
             {
                 CopyMacro(src, *added, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
                 FitInto(aDest, src, *added);
+                // "Same message as the stage before" comes along, unless that stage was left out.
+                if (src.SameMessage) MacroTree::FollowMessage(*added);
             }
         }
     }
@@ -654,16 +672,30 @@ namespace
 
 namespace Exchange
 {
+    namespace
+    {
+        // Gives an exported stage aFrom's message as its own, instead of "same_message".
+        void WriteMessage(const Node& aFrom, json& aStage)
+        {
+            const json from = MacroTree::NodeToJson(aFrom);
+            aStage.erase("same_message");
+            for (const char* key : {"lines", "random_line"})
+                if (const auto it = from.find(key); it != from.end()) aStage[key] = *it;
+        }
+    }
+
     json ExportJson(const std::vector<const Node*>& aNodes, int aFormat)
     {
         // Library items go under "root", the Chains tree's under "chains" (a chain's macro on its
         // own is an ordinary macro: under "root"), the Scheduled tree's under "scheduled" (a macro
-        // on its own too: it has its schedule). The Chains or Scheduled node stands for everything in it.
-        json children = json::array(), chains = json::array(), scheduled = json::array();
+        // on its own too: it has its schedule), the Schedule Chains tree's under "schedule_chains" (a
+        // stage on its own is an ordinary macro too, with the text it shows). A top node stands for
+        // everything in it.
+        json children = json::array(), chains = json::array(), scheduled = json::array(), series = json::array();
         std::vector<const Node*> nodes;
         for (const Node* n : aNodes)
         {
-            if (n && (n->Id == MacroTree::kChainsNodeId || n->Id == MacroTree::kScheduledNodeId) && !n->Parent)
+            if (n && !n->Parent && (n->Id == MacroTree::kChainsNodeId || n->Id == MacroTree::kScheduledNodeId || n->Id == MacroTree::kScheduleChainsNodeId))
                 for (const auto& c : n->Children) nodes.push_back(c.get());
             else nodes.push_back(n);
         }
@@ -671,6 +703,11 @@ namespace Exchange
         {
             if (!n) continue;
             json j = MacroTree::NodeToJson(*n);
+            if (MacroTree::SeriesOf(*n))
+            {
+                if (n->SameMessage) WriteMessage(MacroTree::MessageOf(*n), j);
+                j.erase("stage");
+            }
             // Link files are paths on this PC; they mean nothing elsewhere. Favourites are your own.
             std::vector<json*> stack{&j};
             while (!stack.empty())
@@ -685,15 +722,18 @@ namespace Exchange
             }
             const MacroTree::ESection from = MacroTree::SectionOf(*n);
             (from == MacroTree::ESection::Scheduled                 ? scheduled
+             : from == MacroTree::ESection::ScheduleChains && !n->IsMacro() ? series
              : from == MacroTree::ESection::Chains && !n->IsMacro() ? chains : children).push_back(std::move(j));
         }
         const int format = aFormat > MacroTree::kFormatVersion ? aFormat
+                         : !series.empty() ? MacroTree::kFormatWithScheduleChains
                          : !scheduled.empty() ? MacroTree::kFormatWithScheduled
                          : chains.empty() ? MacroTree::kFormatWithoutChains : MacroTree::kFormatWithChains;
         json out{{"format", format}, {"saved_by", CHATMSG_VER_TEXT}, {"kind", "export"},
                  {"root", {{"children", std::move(children)}}}};
         if (!chains.empty()) out["chains"] = {{"children", std::move(chains)}};
         if (!scheduled.empty()) out["scheduled"] = {{"children", std::move(scheduled)}};
+        if (!series.empty()) out["schedule_chains"] = {{"children", std::move(series)}};
         return out;
     }
 
@@ -703,7 +743,7 @@ namespace Exchange
         return ExportJson(aNodes, aFormat).dump(2, ' ', false, json::error_handler_t::replace);
     }
 
-    std::string ExportText(const Node& aMacro) { return ChatLine::SerializeRaw(aMacro.Lines); }
+    std::string ExportText(const Node& aMacro) { return ChatLine::SerializeRaw(MacroTree::MessageOf(aMacro).Lines); }
 
     namespace
     {
@@ -740,15 +780,20 @@ namespace Exchange
         }
 
         // Drops the unticked items from an exported node (j was made from n, so its "children"
-        // are n's children in the same order).
+        // are n's children in the same order). A stage keeps "same message as the stage before" only while
+        // the one now before it shows the same message.
         void Prune(json& j, const Node& n, const Pick& aPick)
         {
             auto it = j.find("children");
             if (it == j.end() || !it->is_array() || it->size() != n.Children.size()) return;
             json kept = json::array();
+            const Node* message = nullptr; // whose message the last kept stage shows
             for (size_t i = 0; i < n.Children.size(); i++)
             {
                 if (!IsPicked(aPick, *n.Children[i])) continue;
+                const Node& from = MacroTree::MessageOf(*n.Children[i]);
+                if (n.Children[i]->SameMessage && message != &from) WriteMessage(from, (*it)[i]);
+                message = &from;
                 Prune((*it)[i], *n.Children[i], aPick);
                 kept.push_back(std::move((*it)[i]));
             }
@@ -777,6 +822,7 @@ namespace Exchange
             for (const auto& c : aTree.Root().Children) SetPickedSubtree(aPick, *c, true);
             for (const auto& c : aTree.Chains().Children) SetPickedSubtree(aPick, *c, true);
             for (const auto& c : aTree.Scheduled().Children) SetPickedSubtree(aPick, *c, true);
+            for (const auto& c : aTree.ScheduleChains().Children) SetPickedSubtree(aPick, *c, true);
         }
     }
 
@@ -791,6 +837,7 @@ namespace Exchange
         CountIn(aPick, aTree.Root(), aFolders, aMacros);
         CountIn(aPick, aTree.Chains(), aFolders, aMacros); // chains count as folders
         CountIn(aPick, aTree.Scheduled(), aFolders, aMacros);
+        CountIn(aPick, aTree.ScheduleChains(), aFolders, aMacros);
     }
 
     json ExportPickedJson(const Tree& aTree, const Pick& aPick)
@@ -802,10 +849,11 @@ namespace Exchange
             return out;
         };
         const std::vector<const Node*> top = ticked(aTree.Root()), topChains = ticked(aTree.Chains()),
-                                       topScheduled = ticked(aTree.Scheduled());
+                                       topScheduled = ticked(aTree.Scheduled()), topSeries = ticked(aTree.ScheduleChains());
         std::vector<const Node*> all = top;
         all.insert(all.end(), topChains.begin(), topChains.end());
         all.insert(all.end(), topScheduled.begin(), topScheduled.end());
+        all.insert(all.end(), topSeries.begin(), topSeries.end());
         json j = ExportJson(all, aTree.Format());
         const auto prune = [&](const char* aSection, const std::vector<const Node*>& aTop) {
             if (aTop.empty()) return;
@@ -815,6 +863,7 @@ namespace Exchange
         prune("root", top);
         prune("chains", topChains);
         prune("scheduled", topScheduled);
+        prune("schedule_chains", topSeries);
         return j;
     }
 
@@ -828,7 +877,7 @@ namespace Exchange
         json j = ExportJson({&aNode}, aFormat);
         j.erase("saved_by");
         j.erase("kind");
-        for (const char* part : {"root", "chains", "scheduled"})
+        for (const char* part : {"root", "chains", "scheduled", "schedule_chains"})
             if (auto p = j.find(part); p != j.end())
                 for (json& item : (*p)["children"]) SlimForCode(item);
         // Compact. Text that isn't UTF-8 is written as U+FFFD instead of throwing.
@@ -906,6 +955,7 @@ namespace Exchange
             ClearLinkFiles(p.Items.Root());
             ClearLinkFiles(p.Items.Chains());
             ClearLinkFiles(p.Items.Scheduled());
+            ClearLinkFiles(p.Items.ScheduleChains());
             Finish(p);
             return p;
         }
@@ -1172,16 +1222,27 @@ namespace Exchange
     Node* WrapInFolder(Package& aPkg, const std::string& aName)
     {
         Node& root = aPkg.Items.Root();
-        if (root.Children.empty() && aPkg.Items.Chains().Children.empty() && aPkg.Items.Scheduled().Children.empty())
+        if (root.Children.empty() && aPkg.Items.Chains().Children.empty() && aPkg.Items.Scheduled().Children.empty() &&
+            aPkg.Items.ScheduleChains().Children.empty())
             return nullptr;
         std::string name = Tree::CleanName(aName);
         if (name.empty()) name = LibraryFolderFallback();
-        // Their chains and scheduled macros too, each into a folder of the same name at the top of
+        // Their chains, scheduled macros and schedule chains too, each into a folder of the same name at the top of
         // that tree.
         Node* chains    = WrapTop(aPkg.Items, aPkg.Items.Chains(), name);
         Node* scheduled = WrapTop(aPkg.Items, aPkg.Items.Scheduled(), name);
+        Node* series    = WrapTop(aPkg.Items, aPkg.Items.ScheduleChains(), name);
         if (!root.Children.empty()) return WrapTop(aPkg.Items, root, name);
-        return chains ? chains : scheduled;
+        return chains ? chains : scheduled ? scheduled : series;
+    }
+
+    void LeaveOutScheduleChains(Package& aPkg)
+    {
+        auto& chains = aPkg.Items.ScheduleChains().Children;
+        if (!aPkg.Ok() || chains.empty()) return;
+        chains.clear();
+        aPkg.Warnings.push_back(TR("Skipped the schedule chains: they weren't saved in a form this version can read."));
+        Finish(aPkg); // maybe there was nothing else in it
     }
 
     const char* ChoiceLabel(EChoice aChoice)
@@ -1196,7 +1257,7 @@ namespace Exchange
         return "";
     }
 
-    bool CanMerge(const Node& aSrc) { return aSrc.IsFolder() && !aSrc.IsChain() && !MacroTree::InScheduled(aSrc); }
+    bool CanMerge(const Node& aSrc) { return aSrc.IsPlainFolder() && !MacroTree::InScheduled(aSrc) && !MacroTree::InScheduleChains(aSrc); }
 
     bool IsSelected(const Options& aOptions, const Node& aNode) { return !aOptions.Unselected.count(&aNode); }
 
@@ -1243,6 +1304,7 @@ namespace Exchange
             for (const auto& c : aPackage.Root().Children) SetSubtree(aOptions, *c, false);
             for (const auto& c : aPackage.Chains().Children) SetSubtree(aOptions, *c, false);
             for (const auto& c : aPackage.Scheduled().Children) SetSubtree(aOptions, *c, false);
+            for (const auto& c : aPackage.ScheduleChains().Children) SetSubtree(aOptions, *c, false);
         }
     }
 
@@ -1270,6 +1332,12 @@ namespace Exchange
         {
             Dest scheduled(&aTree.Scheduled(), 0);
             planner.Children(aPackage.Scheduled(), scheduled, plan.ScheduledItems);
+        }
+        // And schedule chains and their folders to the top of Schedule Chains.
+        if (!aPackage.ScheduleChains().Children.empty())
+        {
+            Dest series(&aTree.ScheduleChains(), 0);
+            planner.Children(aPackage.ScheduleChains(), series, plan.ScheduleChainItems);
         }
         return plan;
     }
@@ -1376,6 +1444,9 @@ namespace Exchange
         before = count;
         ApplyItems(aTree, aTree.Scheduled(), aPlan.ScheduledItems, aOptions, count);
         if (count > before) aTree.Scheduled().Expanded = true;
+        before = count;
+        ApplyItems(aTree, aTree.ScheduleChains(), aPlan.ScheduleChainItems, aOptions, count);
+        if (count > before) aTree.ScheduleChains().Expanded = aTree.Scheduled().Expanded = true; // it's drawn in Scheduled
         return count;
     }
 }

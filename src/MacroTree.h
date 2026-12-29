@@ -10,6 +10,7 @@
 #include <memory>
 #include <string>
 #include <set>
+#include <unordered_map>
 #include <vector>
 
 #include <nlohmann/json_fwd.hpp>
@@ -17,6 +18,7 @@
 #include "Hotkey.h"
 #include "PackMark.h"
 #include "Schedule.h"
+#include "ScheduleChain.h"
 
 namespace MacroTree
 {
@@ -29,7 +31,7 @@ namespace MacroTree
     // build would read wrongly. A new field is not breaking: older builds keep fields they don't
     // know (Extra) and write them back. Every older format stays readable: FromJson reads it by
     // its number (Parser::Format), and tests/FormatTests.cpp loads a saved file of each one.
-    constexpr int kFormatVersion = 3;
+    constexpr int kFormatVersion = 4;
     // Format 2 (2026-12-16) is format 1 plus the "chains" section (docs/design.md, "Saved files"):
     // reading it needs no upgrade step. A library or export is written as format 2 only while it
     // has chains, so an older build opens it read-only instead of dropping chains too big for its
@@ -40,6 +42,9 @@ namespace MacroTree
     // macros"), by the same rule: no upgrade step, and written only while there's something in
     // Scheduled or its part of the bin.
     constexpr int kFormatWithScheduled = 3;
+    // Format 4 (2026-12-29) is format 3 plus the "schedule_chains" section (docs/design.md, "Schedule
+    // chains"), by the same rule.
+    constexpr int kFormatWithScheduleChains = 4;
     // Unknown fields kept per object: at most this many keys, nested this deep, with this many
     // values in all. More is dropped with a warning, so a crafted file can't make every save slow
     // or nest deep enough to overflow the stack when it's written back.
@@ -78,6 +83,9 @@ namespace MacroTree
     // The id of the Scheduled node, the top of the scheduled macros' own tree (docs/design.md,
     // "Scheduled macros"), by the same rules.
     constexpr uint64_t kScheduledNodeId = 0x5343484544303031ull; // "SCHED001"
+    // The id of the Schedule Chains node, the top of the schedule chains' own tree (docs/design.md,
+    // "Schedule chains"), by the same rules.
+    constexpr uint64_t kScheduleChainsNodeId = 0x53434843484E3031ull; // "SCHCHN01"
 
     enum class ENodeType : uint8_t { Folder, Macro };
 
@@ -146,20 +154,39 @@ namespace MacroTree
         // as a folder level, like a folder; IsFolder() is true for it. (Next to RandomLine: no
         // extra padding.)
         bool              Chain = false;
+        // A schedule chain (docs/design.md, "Schedule chains"): a folder-type node in the Schedule Chains
+        // tree that holds its stages, macros in the order they come. Called a series in the code, so it
+        // can't be mixed up with a chain. Saved as "type": "schedule_chain". Counts as a folder level.
+        bool              Series = false;
+        // A stage's "Same message as the stage before": it has no lines, random line or link file of its
+        // own then, and MessageOf says whose are used. Never on the first stage. Saved as "same_message".
+        bool              SameMessage = false;
         // When a scheduled macro is due (docs/design.md, "Scheduled macros"): only for a macro in
         // the Scheduled tree, where it can also be not set. Saved as "schedule".
         Schedule::Setting Schedule;
+        ScheduleChain::Stage Stage;       // a stage's timer and count; saved as "stage"
+        ScheduleChain::Start Start;       // a schedule chain's start time; saved as "start"
+        Sound::Choice        SeriesSound; // a schedule chain's sound, for all its stages; saved as "sound"
 
         MacroTree::Extra  Extra; // fields from a newer version (the root's: the file's own)
 
         bool IsFolder() const { return Type == ENodeType::Folder; }
         bool IsMacro() const  { return Type == ENodeType::Macro; }
         bool IsChain() const  { return Type == ENodeType::Folder && Chain; }
+        bool IsSeries() const { return Type == ENodeType::Folder && Series; }
+        bool IsPlainFolder() const { return Type == ENodeType::Folder && !Chain && !Series; }
     };
 
-    // The library's three trees (docs/design.md, "Chained macros", "Scheduled macros"), told by
-    // the top node's id. Walks up at most a few levels.
-    enum class ESection : uint8_t { Library, Chains, Scheduled };
+    // What a folder-type node is.
+    enum class EGroup : uint8_t { Folder, Chain, Series };
+    inline EGroup GroupOf(const Node& aNode)
+    {
+        return aNode.IsChain() ? EGroup::Chain : aNode.IsSeries() ? EGroup::Series : EGroup::Folder;
+    }
+
+    // The library's four trees (docs/design.md, "Chained macros", "Scheduled macros", "Schedule
+    // chains"), told by the top node's id. Walks up at most a few levels.
+    enum class ESection : uint8_t { Library, Chains, Scheduled, ScheduleChains };
     ESection SectionOf(const Node& aNode);
 
     // --- Chained macros (docs/design.md, "Chained macros") ---
@@ -182,10 +209,47 @@ namespace MacroTree
     // What a macro loses on going into Scheduled: its hotkey, cooldown and favourite mark (the
     // caller unpins it). "Send one line at random" stays.
     void StripForScheduled(Node& aMacro);
-    // After a macro was put into aPlace's tree from another one: takes away what it can't have
-    // there, a schedule included, and gives one going into Scheduled a new one (every 15 minutes).
+
+    // --- Schedule chains (docs/design.md, "Schedule chains") ---
+    // Whether a node is in the Schedule Chains tree (its top node, folders, schedule chains and stages).
+    bool InScheduleChains(const Node& aNode);
+    // The schedule chain a stage is in, or nullptr.
+    const Node* SeriesOf(const Node& aNode);
+    // What a macro loses on going into a schedule chain: as into Scheduled, and its schedule.
+    void StripForSeries(Node& aMacro);
+    // The timer of a stage put at aAt in aSeries: as the stage before it, or the default.
+    ScheduleChain::Stage NewStage(const Node& aSeries, size_t aAt);
+    // Whose lines, link file and random line a send of aNode uses: for a stage with "Same message as
+    // the stage before", the nearest earlier stage without it; else aNode itself. Ask this wherever a
+    // macro's message is needed (sending, a preview, the search): such a stage has no lines of its own.
+    const Node& MessageOf(const Node& aNode);
+    const Node& MessageOf(const Node&& aNode) = delete; // it may give aNode back, so never one that's about to go
+    // Gives such a stage the text it shows, to keep as its own (never the link file: one file, one macro).
+    void OwnMessage(Node& aStage);
+    // Ticks a stage whose own text is the one the stage before it shows. Never the first one.
+    void FollowMessage(Node& aStage);
+    // Keeps what every stage says while the stages of a schedule chain are moved, added or removed. Make it
+    // before the change and call Restore after it: a stage whose text would have become another one gets
+    // its text as its own, and so does a first one. Does nothing for any other node, or none.
+    class KeptMessages
+    {
+    public:
+        explicit KeptMessages(Node* aSeries);
+        void Restore();
+
+    private:
+        struct Text { std::vector<Line> Lines; bool RandomLine = false; };
+        Node*                              m_Series;
+        std::unordered_map<uint64_t, Text> m_Texts; // per stage with the tick, by id
+    };
+    // What a box runs: its start time and its stages, in order.
+    ScheduleChain::Plan PlanOf(const Node& aSeries);
+
+    // For a macro put into aPlace's tree from another one: takes away what it can't have there, a
+    // schedule or a stage's timer included. One going into Scheduled gets a new schedule (every 15
+    // minutes), one going into a schedule chain its schedule's minutes and count, else NewStage(aAt).
     // aFrom: the tree it was in (nothing changes when it's the same one).
-    void FitSection(Node& aMacro, const Node& aPlace, ESection aFrom);
+    void FitSection(Node& aMacro, const Node& aPlace, ESection aFrom, size_t aAt = SIZE_MAX);
 
     // Result of an edit. On failure, Error says why in words the user can read.
     struct Result
@@ -243,7 +307,7 @@ namespace MacroTree
     // The field names this build reads and writes in each object of macros.json and exports (any
     // other is a newer version's: Extra). tests/SchemaTests.cpp checks docs/macros.schema.json
     // against them. Item: a folder, chain or macro.
-    enum class ESavedObject : uint8_t { File, Root, Chains, Scheduled, Item, Pack, Schedule, Line, TrashItem };
+    enum class ESavedObject : uint8_t { File, Root, Chains, Scheduled, ScheduleChains, Item, Pack, Schedule, Stage, Start, Line, TrashItem };
     std::vector<std::string> SavedFields(ESavedObject aObject);
 
     // One folder (with everything inside) or macro, in the macros.json format. Used by export.
@@ -254,6 +318,8 @@ namespace MacroTree
     // a folder anywhere inside it.
     bool HasUnknownChannel(const Node& aMacro);
     bool HasNewerData(const Node& aNode);
+    // The same, without what's inside it.
+    bool HasNewerDataItself(const Node& aNode);
 
     // Times in the files are UTC, "2026-11-21T14:03:00Z". False if aText isn't one.
     std::string UtcStamp(std::time_t aWhen);
@@ -270,8 +336,8 @@ namespace MacroTree
         size_t                   FromIndex = 0; // its place in that folder
         std::string              DeletedAt; // UTC, "2026-11-21T14:03:00Z" (UtcStamp)
         MacroTree::Extra         Extra;     // the entry's fields from a newer version
-        // The tree it came from: FromIds are in that tree, and an item from the Chains or the
-        // Scheduled tree is saved in the "trash" list of that section.
+        // The tree it came from: FromIds are in that tree, and an item from any tree but the
+        // library's is saved in the "trash" list of that section.
         ESection                 From = ESection::Library;
     };
 
@@ -280,8 +346,8 @@ namespace MacroTree
         Original,        // back into the folder (or chain) it came from (fails if that is gone)
         RecreateFolders, // recreate the missing folders (by name), and a chain's macro its chain
         TopLevel,        // at the top level: a chain or a folder of chains at the top of the Chains
-                         // tree, a chain's macro at the library's top level, and anything from
-                         // Scheduled at the top of Scheduled
+                         // tree (a schedule chain of its own tree), a chain's macro and a stage at the
+                         // library's top level, and anything from Scheduled at the top of Scheduled
     };
 
     class Tree // NOLINT(bugprone-exception-escape): SEC-030, accepted (MSVC set move allocates)
@@ -303,11 +369,18 @@ namespace MacroTree
         const Node& Scheduled() const { return *m_Scheduled; }
         // Whether there's anything in the Scheduled tree or its part of the bin (saved only then).
         bool HasScheduled() const;
-        // The top node of a tree: Root(), Chains() or Scheduled().
+        // The Schedule Chains node: the top of the schedule chains' own tree (id
+        // kScheduleChainsNodeId, no parent), drawn inside Scheduled. Its children are folders and
+        // schedule chains; a schedule chain's are its stages, at most ScheduleChain::kMaxStages.
+        Node&       ScheduleChains()       { return *m_ScheduleChains; }
+        const Node& ScheduleChains() const { return *m_ScheduleChains; }
+        // Whether there's anything in the Schedule Chains tree or its part of the bin (saved only then).
+        bool HasScheduleChains() const;
+        // The top node of a tree: Root(), Chains(), Scheduled() or ScheduleChains().
         Node&       Top(ESection aSection);
         const Node& Top(ESection aSection) const;
 
-        // A node in any of the three trees (kChainsNodeId, kScheduledNodeId: their top nodes).
+        // A node in any of the four trees (k...NodeId: their top nodes).
         Node* Find(uint64_t aId) const;
 
         // Folder level of a node: root = 0, its folders = 1. A macro reports its parent's level.
@@ -319,7 +392,8 @@ namespace MacroTree
 
         // aParent must be a folder (nullptr = root). In the Chains tree a folder goes into the
         // Chains node or a folder (never a chain), and a macro only into a chain. A macro added in
-        // the Scheduled tree starts as "every 15 minutes".
+        // the Scheduled tree starts as "every 15 minutes". The Schedule Chains tree has the Chains
+        // tree's rules, and a stage added there starts with NewStage's timer.
         Result AddFolder(Node* aParent, const std::string& aName);
         Result AddMacro(Node* aParent, const std::string& aTitle);
         // A new empty chain in aParent: the Chains node (nullptr) or a folder in the Chains tree.
@@ -332,6 +406,15 @@ namespace MacroTree
         // folder in the Scheduled tree. As CopyToChain, but it keeps "Send one line at random", and
         // a scheduled macro's schedule (any other starts as "every 15 minutes").
         Result CopyToScheduled(const Node& aMacro, Node* aFolder);
+        // A new schedule chain in aParent: the Schedule Chains node (nullptr) or a folder there. It
+        // has no stage yet.
+        Result AddSeries(Node* aParent, const std::string& aName);
+        // A copy of a macro (from any tree) as the last stage of aSeries. As CopyToScheduled; its timer
+        // is its own (a stage), its schedule's minutes and count, or NewStage's.
+        Result CopyToSeries(const Node& aMacro, Node& aSeries);
+        // A stage's "Same message as the stage before". On: its own lines, random line and link file go.
+        // Off: it keeps the text it showed. Fails for the first stage and for anything but a stage.
+        Result SetSameMessage(Node& aStage, bool aOn);
         // "Make a chain from this folder": a new chain in aParent (the Chains node if nullptr)
         // with a copy of every macro in aFolder, in the library's order (sub-folders' macros where
         // they come, the sub-folders' filters added to the copies' own). The chain takes the
@@ -341,7 +424,7 @@ namespace MacroTree
         // already be clean (CleanName) and not taken by a sibling of this type. Skips the scan of
         // every sibling, which made adding N items to one folder cost N² (SEC-027). Still refuses
         // an empty name, a non-folder parent and a folder that would nest too deep.
-        Result AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName, bool aChain = false);
+        Result AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName, EGroup aGroup = EGroup::Folder);
         Result Rename(Node& aNode, const std::string& aName);
         Result Delete(Node& aNode);
         // Move aNode before/after aTarget (in aTarget's folder) or into aTarget (a folder, appended).
@@ -349,7 +432,7 @@ namespace MacroTree
         // its hotkey, cooldown, favourite mark and random line, into Scheduled all but the last, and
         // coming out gets none back; its schedule goes when it leaves Scheduled); folders and chains
         // stay in their own tree, a chain holds only macros and a macro in the Chains tree is
-        // always in a chain.
+        // always in a chain. The same goes for schedule chains (FitSection: a stage's timer).
         Result Move(Node& aNode, Node& aTarget, EDrop aDrop);
         // Checks a move without doing it (used to show the drop indicator while dragging).
         Result CanMove(const Node& aNode, const Node& aTarget, EDrop aDrop) const;
@@ -393,13 +476,14 @@ namespace MacroTree
         // aWarnings collects what was fixed. Returns false (tree unchanged) if aJson isn't a tree at all.
         bool FromJson(const nlohmann::json& aJson, std::vector<std::string>* aWarnings = nullptr);
 
-        // The format it's written in: kFormatWithScheduled while it has scheduled macros
-        // (HasScheduled), else kFormatWithChains while it has chains (HasChains), else
+        // The format it's written in: kFormatWithScheduleChains while it has schedule chains, else
+        // kFormatWithScheduled while it has scheduled macros (HasScheduled), else kFormatWithChains while it has chains (HasChains), else
         // kFormatWithoutChains (an older file is upgraded as it's read), or a newer version's
         // number. Newer: it's read-only (Storage never saves it over the file).
         int  Format() const
         {
             return m_FormatRead > kFormatVersion ? m_FormatRead
+                 : HasScheduleChains() ? kFormatWithScheduleChains
                  : HasScheduled() ? kFormatWithScheduled : HasChains() ? kFormatWithChains : kFormatWithoutChains;
         }
         bool FromNewerVersion() const { return m_FormatRead > kFormatVersion; }
@@ -460,6 +544,8 @@ namespace MacroTree
         Extra                 m_ChainsExtra; // the "chains" object's own fields from a newer version
         std::unique_ptr<Node> m_Scheduled; // the Scheduled node (kScheduledNodeId)
         Extra                 m_ScheduledExtra; // the "scheduled" object's own fields from a newer version
+        std::unique_ptr<Node> m_ScheduleChains; // the Schedule Chains node (kScheduleChainsNodeId)
+        Extra                 m_ScheduleChainsExtra;
         std::vector<TrashItem> m_Trash;
         std::vector<uint64_t>  m_Pinned;
         Extra                  m_RootExtra; // the "root" object's own fields from a newer version
@@ -474,7 +560,7 @@ namespace MacroTree
         bool     IdInUse(uint64_t aId) const; // in the tree or the bin
         std::string FreeName(const Node& aFolder, ENodeType aType, const std::string& aName) const;
         Result   CheckName(const Node& aParent, ENodeType aType, const std::string& aName, const Node* aIgnore) const;
-        Result   Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName = true, bool aChain = false);
+        Result   Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName = true, EGroup aGroup = EGroup::Folder);
         // A copy of aMacro for a chain (new id, stripped, no link file), not yet in the tree.
         std::unique_ptr<Node> ChainCopy(const Node& aMacro, Node& aChain) const;
         // Whether the bin has an item from this tree.

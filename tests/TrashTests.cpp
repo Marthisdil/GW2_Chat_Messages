@@ -209,6 +209,41 @@ namespace
         CHECK(b.Trash().size() == 1);
     }
 
+    // A made-up file gives a deleted macro far more folders to go back into than there can be (SEC-090).
+    void TestLongPath()
+    {
+        const auto read = [](size_t aFolders, const char* aType, Tree& aOut, std::vector<std::string>& aWarnings) {
+            json ids = json::array(), names = json::array();
+            for (size_t i = 0; i < aFolders; i++) { ids.push_back("00000000000" + std::to_string(10000 + i)); names.push_back("F" + std::to_string(i)); }
+            json item{{"type", aType}, {"name", "Hello"}, {"id", "0000000000000abc"}};
+            aWarnings.clear();
+            item[std::string(aType) == "macro" ? "lines" : "children"] = json::array();
+            return aOut.FromJson(json{{"format", 1}, {"root", {{"children", json::array()}}},
+                                      {"trash", json::array({{{"item", item}, {"from_ids", ids}, {"from_names", names}, {"from_index", 0}}})}}, &aWarnings);
+        };
+        const size_t max = static_cast<size_t>(kMaxFolderDepth);
+        std::vector<std::string> w;
+        {
+            Tree t; // as deep as a macro can be: its folders are made again
+            CHECK(read(max, "macro", t, w) && w.empty() && t.Restore(0, ERestoreTo::RecreateFolders).Ok);
+            CHECK(Tree::FolderHeight(t.Root()) == kMaxFolderDepth + 1);
+        }
+        {
+            Tree t; // one more: refused, nothing made, and the top level still takes it
+            CHECK(read(max + 1, "macro", t, w) && w.empty() && t.Trash().size() == 1);
+            CHECK(!t.Restore(0, ERestoreTo::RecreateFolders).Ok && t.Root().Children.empty() && t.Trash().size() == 1);
+            CHECK(t.Restore(0, ERestoreTo::TopLevel).Ok && t.Root().Children.size() == 1);
+        }
+        for (const char* type : {"macro", "folder"})
+        {
+            Tree t; // more than a file's folders are read to: said, and the item stays without its path
+            CHECK(read(500, type, t, w) && w.size() == 1 && t.Trash().size() == 1);
+            if (t.Trash().size() != 1) continue;
+            CHECK(t.Trash()[0].FromIds.empty() && t.Trash()[0].FromNames.empty() && t.Restore(0, ERestoreTo::RecreateFolders).Ok);
+            CHECK(t.Root().Children.size() == 1 && t.Root().Children[0]->Name == "Hello");
+        }
+    }
+
     // A hostile file nests a value in a bin entry very deeply. Reading it must not copy that
     // json (a copy recurses once per level and would overflow the stack).
     void TestDeepItem()
@@ -233,5 +268,6 @@ void RunTrashTests()
     TestNameTaken();
     TestDepth();
     TestJson();
+    TestLongPath();
     TestDeepItem();
 }

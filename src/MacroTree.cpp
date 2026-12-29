@@ -88,7 +88,20 @@ namespace MacroTree
             return v;
         }
 
-        const char* TypeWord(const Node& n) { return n.IsChain() ? "chain" : n.IsFolder() ? "folder" : "macro"; }
+        const char* TypeWord(const Node& n) { return n.IsChain() ? "chain" : n.IsSeries() ? "schedule_chain" : n.IsFolder() ? "folder" : "macro"; }
+
+        // The other trees' top nodes: ids nothing else may have.
+        bool IsTopNodeId(uint64_t aId)
+        {
+            return aId == kChainsNodeId || aId == kScheduledNodeId || aId == kScheduleChainsNodeId;
+        }
+
+        // Why no stage more fits into aDest. Empty: it isn't a full schedule chain.
+        std::string FullRefusal(const Node& aDest)
+        {
+            if (!aDest.IsSeries() || aDest.Children.size() < ScheduleChain::kMaxStages) return {};
+            return Localization::Fmt(TR("A schedule chain can have at most %d stages."), static_cast<int>(ScheduleChain::kMaxStages));
+        }
 
         Node* FindIn(const Node& aNode, uint64_t aId)
         {
@@ -120,14 +133,16 @@ namespace MacroTree
         // The fields each object of the format knows. Anything else is a newer version's, kept in
         // Extra and written back. A new one also goes into docs/macros.schema.json (SavedFields).
         constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned", "chains", "scheduled",
-                                             "pack"}; // read by an import (Exchange::FromJsonText)
+                                             "schedule_chains", "pack"}; // read by an import (Exchange::FromJsonText)
         constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "pack", "expanded", "game_modes", "map_ids",
                                              "children", "lines", "link_file", "hotkey", "cooldown_sec", "note",
-                                             "random_line", "chain_note", Schedule::kField};
+                                             "random_line", "chain_note", Schedule::kField, Sound::kField,
+                                             ScheduleChain::kStartField, ScheduleChain::kStageField, ScheduleChain::kSameField};
         constexpr const char* kLineKeys[] = {"channel", "message", "whisper_to", "squad_broadcast"};
         constexpr const char* kRootKeys[] = {"children"}; // the "root" object itself
         constexpr const char* kChainsKeys[] = {"children", "trash"}; // the "chains" object itself
         constexpr const char* kScheduledKeys[] = {"children", "trash"}; // the "scheduled" object itself
+        constexpr const char* kScheduleChainsKeys[] = {"children", "trash"}; // the "schedule_chains" object itself
         constexpr const char* kTrashKeys[] = {"item", "from_ids", "from_names", "from_index", "deleted_at"};
 
         // aKnown: one of the lists above, or Schedule::FieldsOf.
@@ -182,7 +197,7 @@ namespace MacroTree
             j["name"] = n.Name;
             if (n.Favourite) j["favourite"] = true;
             if (!n.Colour.empty()) j["colour"] = n.Colour;
-            if (n.Pack && n.IsFolder() && !n.IsChain()) j["pack"] = PackMark::ToJson(*n.Pack);
+            if (n.Pack && n.IsPlainFolder()) j["pack"] = PackMark::ToJson(*n.Pack);
             // Filters (folders and macros): left out when they don't limit anything.
             if (n.GameModes != GM_All) j["game_modes"] = ModesJson(n.GameModes);
             if (!n.MapIds.empty()) j["map_ids"] = n.MapIds;
@@ -191,7 +206,16 @@ namespace MacroTree
                 // Not "note": the versions with chains but without this (up to 2026.12.17.1920) know that
                 // name as a macro's, so they'd drop it from a chain and save without it. One they
                 // don't know is kept (Extra).
-                if (n.IsChain() && !n.Note.empty()) j["chain_note"] = n.Note;
+                if (!n.IsPlainFolder() && !n.Note.empty()) j["chain_note"] = n.Note;
+                if (n.IsSeries())
+                {
+                    if (json js = ScheduleChain::ToJson(n.Start); !js.is_null())
+                    {
+                        MergeExtra(js, n.Start.Extra);
+                        j[ScheduleChain::kStartField] = std::move(js);
+                    }
+                    if (json js = Sound::ToJson(n.SeriesSound); !js.is_null()) j[Sound::kField] = std::move(js);
+                }
                 j["expanded"] = n.Expanded;
                 json children = json::array();
                 for (const auto& c : n.Children) children.push_back(NodeJson(*c));
@@ -211,7 +235,9 @@ namespace MacroTree
                     MergeExtra(jl, l.Extra);
                     lines.push_back(std::move(jl));
                 }
-                j["lines"] = std::move(lines);
+                // A stage with the message of the one before has none of its own.
+                if (n.SameMessage) j[ScheduleChain::kSameField] = true;
+                else j["lines"] = std::move(lines);
                 if (!n.LinkFile.empty()) j["link_file"] = n.LinkFile;
                 if (!n.Hotkey.Empty()) j["hotkey"] = Hotkey::ToString(n.Hotkey);
                 if (n.CooldownSec > 0) j["cooldown_sec"] = n.CooldownSec;
@@ -221,6 +247,11 @@ namespace MacroTree
                 {
                     MergeExtra(js, n.Schedule.Extra);
                     j[Schedule::kField] = std::move(js);
+                }
+                if (json js = ScheduleChain::ToJson(n.Stage); !js.is_null()) // only a stage has one
+                {
+                    MergeExtra(js, n.Stage.Extra);
+                    j[ScheduleChain::kStageField] = std::move(js);
                 }
             }
             MergeExtra(j, n.Extra);
@@ -247,9 +278,12 @@ namespace MacroTree
             // in a chain, a folder can't be, and a macro there keeps no hotkey, cooldown or
             // favourite mark (docs/design.md, "Chained macros"). "scheduled": folders and macros as
             // in the library, but without those three, and a macro there can have a schedule.
+            // "schedule_chains": as chains, with schedule chains and their stages.
             ESection                     Section = ESection::Library;
             bool                         WarnedChainHotkey = false;
             bool                         WarnedScheduledHotkey = false;
+            bool                         WarnedStageHotkey = false;
+            const Node*                  FullSeries = nullptr; // the last one with too many stages
 
             size_t                       Dropped = 0; // warnings past kMaxWarnings
 
@@ -303,10 +337,11 @@ namespace MacroTree
                 if (!jc.is_object()) { Warn(TR("Skipped an entry that isn't a folder or macro.")); return; }
                 const std::string type = StringField(jc, "type");
                 ENodeType t;
-                bool chain = false;
+                bool chain = false, series = false;
                 if (type == "folder") t = ENodeType::Folder;
                 else if (type == "macro") t = ENodeType::Macro;
                 else if (type == "chain") { t = ENodeType::Folder; chain = true; }
+                else if (type == "schedule_chain") { t = ENodeType::Folder; series = true; }
                 else { Warn(Localization::Fmt(TR("Skipped an entry of unknown type \"%s\"."), type.c_str())); return; }
                 // Where each kind may be (docs/design.md, "Chained macros"). Only a hand-edited
                 // file breaks these: such an entry is left out, with a warning.
@@ -321,6 +356,33 @@ namespace MacroTree
                     Warn(TR("Skipped a macro in the Chains section that isn't in a chain."));
                     return;
                 }
+                // The same for schedule chains (docs/design.md, "Schedule chains"), with a limit.
+                if (series && Section != ESection::ScheduleChains)
+                {
+                    Warn(TR("Skipped a schedule chain outside the Schedule Chains section."));
+                    return;
+                }
+                if (Section == ESection::ScheduleChains && aFolder.Series)
+                {
+                    if (t == ENodeType::Folder)
+                    {
+                        Warn(series ? TR("Skipped a schedule chain inside another one.") : TR("Skipped a folder inside a schedule chain."));
+                        return;
+                    }
+                    if (aFolder.Children.size() >= ScheduleChain::kMaxStages)
+                    {
+                        if (FullSeries != &aFolder)
+                            Warn(Localization::Fmt(TR("\"%s\" has more than %d stages. Only the first %d were kept."), aFolder.Name.c_str(),
+                                                   static_cast<int>(ScheduleChain::kMaxStages), static_cast<int>(ScheduleChain::kMaxStages)));
+                        FullSeries = &aFolder;
+                        return;
+                    }
+                }
+                else if (Section == ESection::ScheduleChains && t == ENodeType::Macro)
+                {
+                    Warn(TR("Skipped a macro in the Schedule Chains section that isn't in a schedule chain."));
+                    return;
+                }
 
                 if (t == ENodeType::Folder && aLevel + 1 > kMaxParseDepth)
                 {
@@ -331,14 +393,15 @@ namespace MacroTree
                 auto node = std::make_unique<Node>();
                 node->Type   = t;
                 node->Chain  = chain;
+                node->Series = series;
                 node->Parent = &aFolder;
                 node->Name   = Tree::CleanName(StringField(jc, "name"));
-                if (node->Name.empty()) node->Name = chain ? TR("New chain") : t == ENodeType::Folder ? TR("New folder") : TR("New macro");
+                if (node->Name.empty()) node->Name = chain ? TR("New chain") : series ? TR("New schedule chain") : t == ENodeType::Folder ? TR("New folder") : TR("New macro");
 
                 const uint64_t id = IdFromString(StringField(jc, "id"));
                 // The reserved Examples id is kept only on a library folder (and only once, like
-                // any id); the Chains and Scheduled nodes' ids never on an item.
-                const bool allowed = id != 0 && id != kChainsNodeId && id != kScheduledNodeId &&
+                // any id); the other trees' top nodes' ids never on an item.
+                const bool allowed = id != 0 && !IsTopNodeId(id) &&
                                      (id != kReservedExamplesId || (t == ENodeType::Folder && Section == ESection::Library));
                 if (allowed && SeenIds.insert(id).second) node->Id = id;
                 else NeedIdNodes.push_back(node.get());
@@ -354,7 +417,7 @@ namespace MacroTree
                     // Not value(): it throws on a wrongly typed key. Missing or not a bool = open.
                     auto ex = jc.find("expanded");
                     node->Expanded = ex == jc.end() || !ex->is_boolean() || ex->get<bool>();
-                    if (chain)
+                    if (chain || series)
                     {
                         // Maybe someone else's: never sent, but drawn, so it's cleaned and capped.
                         bool cut = false;
@@ -388,9 +451,10 @@ namespace MacroTree
                 }
                 // "pack" (plain folders): dropped without a word anywhere else, or when it isn't valid. It
                 // only tells where the folder came from.
-                if (const auto pack = jc.find("pack"); pack != jc.end() && node->IsFolder() && !chain)
+                if (const auto pack = jc.find("pack"); pack != jc.end() && node->IsPlainFolder() && Section != ESection::ScheduleChains)
                     node->Pack = PackMark::FromJson(*pack);
                 ParseSchedule(jc, *node);
+                ParseSeries(jc, *node, aFolder.Children.empty());
                 if (Section == ESection::Scheduled)
                 {
                     // The same for a scheduled macro, but it may pick one line at random.
@@ -417,6 +481,17 @@ namespace MacroTree
                         WarnedChainHotkey = true;
                     }
                     if (node->IsMacro()) StripForChain(*node);
+                }
+                if (Section == ESection::ScheduleChains)
+                {
+                    node->Favourite = false;
+                    if (node->IsMacro() && !node->Hotkey.Empty() && !WarnedStageHotkey)
+                    {
+                        Warn(Localization::Fmt(TR("Macro \"%s\" is in a schedule chain, so its hotkey was removed (schedule chains have no hotkeys)."),
+                                               node->Name.c_str()));
+                        WarnedStageHotkey = true;
+                    }
+                    if (node->IsMacro()) StripForSeries(*node);
                 }
                 aFolder.Children.push_back(std::move(node));
             }
@@ -445,6 +520,56 @@ namespace MacroTree
                     Warn(Localization::Fmt(TR("Macro \"%s\": its sound isn't valid and was removed. It uses the one from the settings."),
                                            n.Name.c_str()));
                 n.Schedule.Extra = KeepExtra(*it, Schedule::FieldsOf(n.Schedule.Kind), &n.Name);
+            }
+
+            // "start" and "sound" (a schedule chain's), "stage" and "same_message" (a stage's). What can't be
+            // read is "not set", never a lost message, and a wrong start time never "no start time".
+            // aFirst: the first stage of its chain, which has no stage before it.
+            void ParseSeries(const json& j, Node& n, bool aFirst)
+            {
+                const bool stage = Section == ESection::ScheduleChains && n.IsMacro();
+                const auto start = j.find(ScheduleChain::kStartField), sound = j.find(Sound::kField),
+                           timer = j.find(ScheduleChain::kStageField), same = j.find(ScheduleChain::kSameField);
+                if ((!n.IsSeries() && (start != j.end() || sound != j.end())) || (!stage && (timer != j.end() || same != j.end())))
+                    Warn(Localization::Fmt(TR("\"%s\": its schedule chain settings were removed (only a schedule chain and its stages can have them)."),
+                                           n.Name.c_str()));
+                bool problem = false;
+                if (n.IsSeries() && start != j.end())
+                {
+                    n.Start = ScheduleChain::StartFromJson(*start, problem);
+                    if (problem)
+                        Warn(Localization::Fmt(TR("Schedule chain \"%s\": its start time isn't valid and was removed. Set it again in the library."),
+                                               n.Name.c_str()));
+                    else n.Start.Extra = KeepExtra(*start, ScheduleChain::StartFields(n.Start.Kind), &n.Name);
+                }
+                if (n.IsSeries() && sound != j.end())
+                {
+                    n.SeriesSound = Sound::FromJson(*sound, problem = false);
+                    if (problem)
+                        Warn(Localization::Fmt(TR("Schedule chain \"%s\": its sound isn't valid and was removed. It uses the one from the settings."),
+                                               n.Name.c_str()));
+                }
+                if (!stage) return;
+                if (timer != j.end())
+                {
+                    n.Stage = ScheduleChain::StageFromJson(*timer, problem);
+                    if (problem)
+                        Warn(Localization::Fmt(TR("Stage \"%s\": its timer isn't valid and was removed. Set it again in the library."), n.Name.c_str()));
+                    else n.Stage.Extra = KeepExtra(*timer, ScheduleChain::StageFields(), &n.Name);
+                }
+                if (same == j.end()) return;
+                if (!same->is_boolean())
+                    Warn(Localization::Fmt(TR("Stage \"%s\": its \"same message\" setting isn't true or false and was removed."), n.Name.c_str()));
+                else if (same->get<bool>() && aFirst)
+                    Warn(Localization::Fmt(TR("Stage \"%s\": it's the first stage, so it can't have the message of the stage before. It keeps its own lines."),
+                                           n.Name.c_str()));
+                else if (same->get<bool>())
+                {
+                    n.SameMessage = true;
+                    n.Lines.clear(); // lines beside it aren't used (MessageOf)
+                    n.RandomLine = false;
+                    n.LinkFile.clear();
+                }
             }
 
             // "game_modes" and "map_ids" (folders and macros). Missing = everywhere.
@@ -612,6 +737,7 @@ namespace MacroTree
                             if (taken[ti].insert(Lower(candidate)).second) { a.Name = std::move(candidate); named = true; }
                         }
                         Warn(Localization::Fmt(a.IsChain() ? TR("Renamed duplicate chain \"%s\" to \"%s\".")
+                                               : a.IsSeries() ? TR("Renamed duplicate schedule chain \"%s\" to \"%s\".")
                                                : a.Type == ENodeType::Folder ? TR("Renamed duplicate folder \"%s\" to \"%s\".")
                                                                              : TR("Renamed duplicate macro \"%s\" to \"%s\"."),
                                                old.c_str(), a.Name.c_str()));
@@ -649,6 +775,9 @@ namespace MacroTree
             case ESavedObject::Root:      return {std::begin(kRootKeys), std::end(kRootKeys)};
             case ESavedObject::Chains:    return {std::begin(kChainsKeys), std::end(kChainsKeys)};
             case ESavedObject::Scheduled: return {std::begin(kScheduledKeys), std::end(kScheduledKeys)};
+            case ESavedObject::ScheduleChains: return {std::begin(kScheduleChainsKeys), std::end(kScheduleChainsKeys)};
+            case ESavedObject::Stage:     return ScheduleChain::StageFields();
+            case ESavedObject::Start:     return ScheduleChain::StartFields(ScheduleChain::EStart::At);
             case ESavedObject::Schedule:  return Schedule::Fields();
             case ESavedObject::Pack:      return PackMark::Fields();
             case ESavedObject::Item:      return {std::begin(kNodeKeys), std::end(kNodeKeys)};
@@ -672,19 +801,27 @@ namespace MacroTree
 
     bool HasUnknownChannel(const Node& aMacro)
     {
-        for (const Line& l : aMacro.Lines)
+        for (const Line& l : MessageOf(aMacro).Lines)
             if (!l.UnknownChannel.empty()) return true;
+        return false;
+    }
+
+    bool HasNewerDataItself(const Node& aNode)
+    {
+        if (aNode.Extra) return true;
+        if (HasUnknownColour(aNode)) return true;
+        if (aNode.Schedule.Extra || aNode.Schedule.Kind == Schedule::EKind::Unknown) return true;
+        if (aNode.Stage.Extra || aNode.Start.Extra || aNode.Start.Kind == ScheduleChain::EStart::Unknown) return true;
+        if (aNode.SeriesSound.Use == Sound::EUse::On && Sound::IsNewer(aNode.SeriesSound.Name)) return true;
+        if (aNode.Schedule.IsSet() && aNode.Schedule.Sound.Use == Sound::EUse::On && Sound::IsNewer(aNode.Schedule.Sound.Name)) return true;
+        for (const Line& l : aNode.Lines)
+            if (l.Extra || !l.UnknownChannel.empty()) return true;
         return false;
     }
 
     bool HasNewerData(const Node& aNode)
     {
-        if (aNode.Extra) return true;
-        if (HasUnknownColour(aNode)) return true;
-        if (aNode.Schedule.Extra || aNode.Schedule.Kind == Schedule::EKind::Unknown) return true;
-        if (aNode.Schedule.IsSet() && aNode.Schedule.Sound.Use == Sound::EUse::On && Sound::IsNewer(aNode.Schedule.Sound.Name)) return true;
-        for (const Line& l : aNode.Lines)
-            if (l.Extra || !l.UnknownChannel.empty()) return true;
+        if (HasNewerDataItself(aNode)) return true;
         for (const auto& c : aNode.Children)
             if (HasNewerData(*c)) return true;
         return false;
@@ -737,7 +874,7 @@ namespace MacroTree
 
     namespace
     {
-        // The Chains or Scheduled node.
+        // The Chains, Scheduled or Schedule Chains node.
         std::unique_ptr<Node> NewTopNode(uint64_t aId)
         {
             auto n = std::make_unique<Node>();
@@ -748,7 +885,8 @@ namespace MacroTree
         }
     }
 
-    Tree::Tree() : m_Root(std::make_unique<Node>()), m_Chains(NewTopNode(kChainsNodeId)), m_Scheduled(NewTopNode(kScheduledNodeId))
+    Tree::Tree() : m_Root(std::make_unique<Node>()), m_Chains(NewTopNode(kChainsNodeId)), m_Scheduled(NewTopNode(kScheduledNodeId)),
+                   m_ScheduleChains(NewTopNode(kScheduleChainsNodeId))
     {
         m_Root->Type = ENodeType::Folder;
         m_Root->Expanded = true;
@@ -759,9 +897,11 @@ namespace MacroTree
         if (aId == 0) return nullptr;
         if (aId == kChainsNodeId) return m_Chains.get();
         if (aId == kScheduledNodeId) return m_Scheduled.get();
+        if (aId == kScheduleChainsNodeId) return m_ScheduleChains.get();
         if (Node* n = FindIn(*m_Root, aId)) return n;
         if (Node* n = FindIn(*m_Chains, aId)) return n;
-        return FindIn(*m_Scheduled, aId);
+        if (Node* n = FindIn(*m_Scheduled, aId)) return n;
+        return FindIn(*m_ScheduleChains, aId);
     }
 
     bool Tree::TrashHas(ESection aSection) const
@@ -778,21 +918,31 @@ namespace MacroTree
         return !m_Scheduled->Children.empty() || m_ScheduledExtra || TrashHas(ESection::Scheduled);
     }
 
-    const Node& Tree::Top(ESection aSection) const
+    bool Tree::HasScheduleChains() const
     {
-        return aSection == ESection::Chains ? *m_Chains : aSection == ESection::Scheduled ? *m_Scheduled : *m_Root;
+        return !m_ScheduleChains->Children.empty() || m_ScheduleChainsExtra || TrashHas(ESection::ScheduleChains);
     }
+
+    const Node& Tree::Top(ESection aSection) const { return const_cast<Tree*>(this)->Top(aSection); }
 
     Node& Tree::Top(ESection aSection)
     {
-        return aSection == ESection::Chains ? *m_Chains : aSection == ESection::Scheduled ? *m_Scheduled : *m_Root;
+        switch (aSection)
+        {
+        case ESection::Library:        break;
+        case ESection::Chains:         return *m_Chains;
+        case ESection::Scheduled:      return *m_Scheduled;
+        case ESection::ScheduleChains: return *m_ScheduleChains;
+        }
+        return *m_Root;
     }
 
     ESection SectionOf(const Node& aNode)
     {
         const Node* n = &aNode;
         while (n->Parent) n = n->Parent;
-        return n->Id == kChainsNodeId ? ESection::Chains : n->Id == kScheduledNodeId ? ESection::Scheduled : ESection::Library;
+        return n->Id == kChainsNodeId ? ESection::Chains : n->Id == kScheduledNodeId ? ESection::Scheduled
+             : n->Id == kScheduleChainsNodeId ? ESection::ScheduleChains : ESection::Library;
     }
 
     bool InChains(const Node& aNode) { return SectionOf(aNode) == ESection::Chains; }
@@ -804,6 +954,145 @@ namespace MacroTree
         return aNode.IsMacro() && aNode.Parent && aNode.Parent->IsChain() ? aNode.Parent : nullptr;
     }
 
+    bool InScheduleChains(const Node& aNode) { return SectionOf(aNode) == ESection::ScheduleChains; }
+
+    const Node* SeriesOf(const Node& aNode)
+    {
+        return aNode.IsMacro() && aNode.Parent && aNode.Parent->IsSeries() ? aNode.Parent : nullptr;
+    }
+
+    ScheduleChain::Stage NewStage(const Node& aSeries, size_t aAt)
+    {
+        ScheduleChain::Stage s;
+        s.Set = true;
+        const size_t at = std::min(aAt, aSeries.Children.size());
+        if (at > 0 && aSeries.Children[at - 1]->Stage.Set)
+        {
+            s.EveryMin = aSeries.Children[at - 1]->Stage.EveryMin;
+            s.Times    = aSeries.Children[at - 1]->Stage.Times;
+        }
+        return s;
+    }
+
+    const Node& MessageOf(const Node& aNode)
+    {
+        if (!aNode.SameMessage || !SeriesOf(aNode)) return aNode;
+        const auto& stages = aNode.Parent->Children;
+        const Node* own = &aNode;
+        for (const auto& c : stages)
+        {
+            if (c.get() == &aNode) break;
+            if (!c->SameMessage) own = c.get();
+        }
+        return *own;
+    }
+
+    void OwnMessage(Node& aStage)
+    {
+        if (!aStage.SameMessage) return;
+        const Node& from = MessageOf(aStage);
+        if (&from != &aStage)
+        {
+            aStage.Lines      = from.Lines;
+            aStage.RandomLine = from.RandomLine;
+        }
+        aStage.SameMessage = false;
+    }
+
+    namespace
+    {
+        bool SameLine(const Line& a, const Line& b)
+        {
+            return a.Channel == b.Channel && a.Message == b.Message && a.WhisperTo == b.WhisperTo && a.SquadBroadcast == b.SquadBroadcast &&
+                   a.UnknownChannel == b.UnknownChannel && (a.Extra == b.Extra || (a.Extra && b.Extra && *a.Extra == *b.Extra));
+        }
+
+        bool SameLines(const std::vector<Line>& a, const std::vector<Line>& b)
+        {
+            return std::equal(a.begin(), a.end(), b.begin(), b.end(), SameLine);
+        }
+    }
+
+    void FollowMessage(Node& aStage)
+    {
+        if (aStage.SameMessage || !SeriesOf(aStage)) return;
+        const Node* before = nullptr;
+        for (const auto& c : aStage.Parent->Children)
+        {
+            if (c.get() == &aStage) break;
+            before = c.get();
+        }
+        if (!before) return;
+        const Node& from = MessageOf(*before);
+        if (from.RandomLine != aStage.RandomLine || !SameLines(from.Lines, aStage.Lines)) return;
+        aStage.SameMessage = true;
+        aStage.Lines.clear();
+        aStage.RandomLine = false;
+        aStage.LinkFile.clear();
+    }
+
+    KeptMessages::KeptMessages(Node* aSeries) : m_Series(aSeries && aSeries->IsSeries() ? aSeries : nullptr)
+    {
+        if (!m_Series) return;
+        for (const auto& c : m_Series->Children)
+            if (c->SameMessage) m_Texts[c->Id] = {MessageOf(*c).Lines, MessageOf(*c).RandomLine};
+    }
+
+    void KeptMessages::Restore()
+    {
+        if (!m_Series) return;
+        for (const auto& c : m_Series->Children) // in order: a stage given its text here is the next one's
+        {
+            const auto text = m_Texts.find(c->Id);
+            if (!c->SameMessage || text == m_Texts.end()) continue;
+            const Node& from = MessageOf(*c);
+            if (&from != c.get() && from.RandomLine == text->second.RandomLine && SameLines(from.Lines, text->second.Lines)) continue;
+            c->Lines       = std::move(text->second.Lines);
+            c->RandomLine  = text->second.RandomLine;
+            c->SameMessage = false;
+        }
+    }
+
+    ScheduleChain::Plan PlanOf(const Node& aSeries)
+    {
+        ScheduleChain::Plan p;
+        p.Begin = aSeries.Start;
+        for (const auto& c : aSeries.Children) p.Stages.push_back({c->Id, c->Stage});
+        return p;
+    }
+
+    namespace
+    {
+        // A stage's own fields, which mean nothing anywhere else.
+        void StripStage(Node& aMacro)
+        {
+            aMacro.Stage       = {};
+            aMacro.SameMessage = false;
+        }
+
+        // The timer a macro brings into a schedule chain, before place aAt: a stage's own, a scheduled
+        // macro's minutes and count, else as the stage before.
+        ScheduleChain::Stage StageFor(const Node& aMacro, const Node& aSeries, size_t aAt)
+        {
+            if (aMacro.Stage.Set) return aMacro.Stage;
+            ScheduleChain::Stage s = NewStage(aSeries, aAt);
+            if (aMacro.Schedule.Kind == Schedule::EKind::Every)
+            {
+                s.EveryMin = aMacro.Schedule.EveryMin;
+                s.Times    = aMacro.Schedule.Times > 0 ? aMacro.Schedule.Times : ScheduleChain::kDefaultTimes;
+            }
+            return s;
+        }
+    }
+
+    void StripForSeries(Node& aMacro)
+    {
+        aMacro.Hotkey      = Hotkey::Combo();
+        aMacro.CooldownSec = 0;
+        aMacro.Favourite   = false;
+        aMacro.Schedule    = {};
+    }
+
     void StripForChain(Node& aMacro)
     {
         aMacro.Hotkey      = Hotkey::Combo();
@@ -811,6 +1100,7 @@ namespace MacroTree
         aMacro.Favourite   = false;
         aMacro.RandomLine  = false;
         aMacro.Schedule    = {};
+        StripStage(aMacro);
     }
 
     void StripForScheduled(Node& aMacro)
@@ -818,16 +1108,24 @@ namespace MacroTree
         aMacro.Hotkey      = Hotkey::Combo();
         aMacro.CooldownSec = 0;
         aMacro.Favourite   = false;
+        StripStage(aMacro);
     }
 
-    void FitSection(Node& aMacro, const Node& aPlace, ESection aFrom)
+    void FitSection(Node& aMacro, const Node& aPlace, ESection aFrom, size_t aAt)
     {
         const ESection to = SectionOf(aPlace);
         if (to == aFrom) return;
         switch (to)
         {
-        case ESection::Library: aMacro.Schedule = {}; break;
-        case ESection::Chains:  StripForChain(aMacro); break;
+        case ESection::Library:
+            aMacro.Schedule = {};
+            StripStage(aMacro);
+            break;
+        case ESection::Chains: StripForChain(aMacro); break;
+        case ESection::ScheduleChains:
+            aMacro.Stage = StageFor(aMacro, aPlace, aAt);
+            StripForSeries(aMacro);
+            break;
         case ESection::Scheduled:
             StripForScheduled(aMacro);
             aMacro.Schedule = Schedule::Default();
@@ -835,7 +1133,7 @@ namespace MacroTree
         }
     }
 
-    bool SendsRandomLine(const Node& aMacro) { return aMacro.RandomLine && !InChains(aMacro); }
+    bool SendsRandomLine(const Node& aMacro) { return MessageOf(aMacro).RandomLine && !InChains(aMacro); }
 
     int Tree::FolderLevel(const Node& aNode)
     {
@@ -956,6 +1254,7 @@ namespace MacroTree
                 base.resize(open);
             }
         }
+        if (const std::string full = FullRefusal(parent); !full.empty()) return Result::Fail(full);
         // NumberedName gives a new name for every n, so this ends.
         std::string name = NumberedName(base, n);
         while (!CheckName(parent, ENodeType::Macro, name, nullptr).Ok) name = NumberedName(base, ++n);
@@ -972,6 +1271,8 @@ namespace MacroTree
         copy->Note        = aMacro.Note;
         copy->RandomLine  = aMacro.RandomLine;
         copy->Schedule    = aMacro.Schedule;
+        copy->Stage       = aMacro.Stage;
+        copy->SameMessage = aMacro.SameMessage;
         copy->Colour      = aMacro.Colour; // a newer version's, kept
         copy->Extra       = aMacro.Extra;
         // Left out: Hotkey (unique), Favourite (at most 10, your choice), LinkFile (one file, one macro).
@@ -1019,6 +1320,7 @@ namespace MacroTree
             CollectIds(*m_Root, m_UsedIds);
             CollectIds(*m_Chains, m_UsedIds);
             CollectIds(*m_Scheduled, m_UsedIds);
+            CollectIds(*m_ScheduleChains, m_UsedIds);
             for (const TrashItem& t : m_Trash)
             {
                 m_UsedIds.insert(t.Item->Id);
@@ -1029,8 +1331,7 @@ namespace MacroTree
         for (;;)
         {
             const uint64_t id = rng();
-            if (id != 0 && id != kReservedExamplesId && id != kChainsNodeId && id != kScheduledNodeId &&
-                m_UsedIds.insert(id).second)
+            if (id != 0 && id != kReservedExamplesId && !IsTopNodeId(id) && m_UsedIds.insert(id).second)
                 return id;
         }
     }
@@ -1085,6 +1386,7 @@ namespace MacroTree
         for (const auto& c : aParent.Children)
             if (c.get() != aIgnore && c->Type == aType && Lower(c->Name) == lower)
                 return Result::Fail(Localization::Fmt(c->IsChain() ? TR("There is already a chain called \"%s\" here.")
+                                                      : c->IsSeries() ? TR("There is already a schedule chain called \"%s\" here.")
                                                       : aType == ENodeType::Folder ? TR("There is already a folder called \"%s\" here.")
                                                                                    : TR("There is already a macro called \"%s\" here."),
                                                       c->Name.c_str()));
@@ -1093,12 +1395,20 @@ namespace MacroTree
 
     namespace
     {
-        // Whether a node of this kind may be put into aDest (docs/design.md, "Chained macros").
-        // Empty: it may; else why not. aIsChain/aType: the node's kind.
-        const char* PlaceRefusal(const Node& aDest, ENodeType aType, bool aIsChain)
+        // Whether a node of this kind may be put into aDest (docs/design.md, "Chained macros", "Schedule
+        // chains"). Null: it may; else why not. aGroup: which kind of folder-type node.
+        const char* PlaceRefusal(const Node& aDest, ENodeType aType, EGroup aGroup)
         {
-            const bool inChains = InChains(aDest);
-            if (aIsChain)
+            const ESection in = SectionOf(aDest);
+            const bool inChains = in == ESection::Chains;
+            if (aType == ENodeType::Folder && aGroup == EGroup::Series)
+            {
+                if (in != ESection::ScheduleChains)
+                    return TR("A schedule chain can only be in the Schedule Chains section, at its top or in a folder there.");
+                if (aDest.IsSeries()) return TR("A schedule chain can't be put inside another one.");
+                return nullptr;
+            }
+            if (aType == ENodeType::Folder && aGroup == EGroup::Chain)
             {
                 if (!inChains) return TR("A chain can only be in the Chains section, at its top or in a folder there.");
                 if (aDest.IsChain()) return TR("A chain can't be put inside another chain.");
@@ -1107,18 +1417,22 @@ namespace MacroTree
             if (aType == ENodeType::Folder)
             {
                 if (inChains && aDest.IsChain()) return TR("A folder can't be put inside a chain.");
+                if (aDest.IsSeries()) return TR("A folder can't be put inside a schedule chain.");
                 return nullptr;
             }
             if (inChains && !aDest.IsChain()) return TR("In the Chains section, a macro has to be inside a chain.");
+            if (in == ESection::ScheduleChains && !aDest.IsSeries())
+                return TR("In the Schedule Chains section, a macro has to be inside a schedule chain.");
             return nullptr;
         }
     }
 
-    Result Tree::Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName, bool aChain)
+    Result Tree::Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName, EGroup aGroup)
     {
         Node& parent = aParent ? *aParent : *m_Root;
         if (!parent.IsFolder()) return Result::Fail(TR("Items can only be added to a folder."));
-        if (const char* why = PlaceRefusal(parent, aType, aChain && aType == ENodeType::Folder)) return Result::Fail(why);
+        if (const char* why = PlaceRefusal(parent, aType, aGroup)) return Result::Fail(why);
+        if (const std::string full = FullRefusal(parent); !full.empty()) return Result::Fail(full);
         if (aType == ENodeType::Folder && FolderLevel(parent) + 1 > kMaxFolderDepth)
             return Result::Fail(Localization::Fmt(TR("Folders can be nested at most %d levels deep."), kMaxFolderDepth));
 
@@ -1133,10 +1447,12 @@ namespace MacroTree
         auto node = std::make_unique<Node>();
         node->Id     = NewId();
         node->Type   = aType;
-        node->Chain  = aChain && aType == ENodeType::Folder;
+        node->Chain  = aGroup == EGroup::Chain && aType == ENodeType::Folder;
+        node->Series = aGroup == EGroup::Series && aType == ENodeType::Folder;
         node->Name   = name;
         node->Parent = &parent;
         if (node->IsMacro() && InScheduled(parent)) node->Schedule = Schedule::Default();
+        if (node->IsMacro() && parent.IsSeries()) node->Stage = NewStage(parent, parent.Children.size());
         Result r;
         r.Target = node.get();
         parent.Children.push_back(std::move(node));
@@ -1148,11 +1464,15 @@ namespace MacroTree
     Result Tree::AddMacro(Node* aParent, const std::string& aTitle) { return Add(aParent, ENodeType::Macro, aTitle); }
     Result Tree::AddChain(Node* aParent, const std::string& aName)
     {
-        return Add(aParent ? aParent : m_Chains.get(), ENodeType::Folder, aName, true, true);
+        return Add(aParent ? aParent : m_Chains.get(), ENodeType::Folder, aName, true, EGroup::Chain);
     }
-    Result Tree::AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName, bool aChain)
+    Result Tree::AddSeries(Node* aParent, const std::string& aName)
     {
-        return Add(aParent, aType, aName, false, aChain);
+        return Add(aParent ? aParent : m_ScheduleChains.get(), ENodeType::Folder, aName, true, EGroup::Series);
+    }
+    Result Tree::AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName, EGroup aGroup)
+    {
+        return Add(aParent, aType, aName, false, aGroup);
     }
 
     std::unique_ptr<Node> Tree::ChainCopy(const Node& aMacro, Node& aChain) const
@@ -1164,7 +1484,7 @@ namespace MacroTree
         copy->Parent     = &aChain;
         copy->GameModes  = aMacro.GameModes;
         copy->MapIds     = aMacro.MapIds;
-        copy->Lines      = aMacro.Lines;
+        copy->Lines      = MessageOf(aMacro).Lines; // a stage's, as it shows it
         copy->Note       = aMacro.Note;
         copy->Colour     = aMacro.Colour; // a newer version's, kept
         copy->Extra      = aMacro.Extra;
@@ -1200,7 +1520,7 @@ namespace MacroTree
         copy->Parent     = &folder;
         copy->GameModes  = aMacro.GameModes;
         copy->MapIds     = aMacro.MapIds;
-        copy->Lines      = aMacro.Lines;
+        copy->Lines      = MessageOf(aMacro).Lines; // a stage's, as it shows it
         copy->Note       = aMacro.Note;
         copy->RandomLine = SendsRandomLine(aMacro); // never a chain's macro's
         copy->Schedule   = InScheduled(aMacro) ? aMacro.Schedule : Schedule::Default();
@@ -1215,6 +1535,52 @@ namespace MacroTree
         r.Target = copy.get();
         folder.Children.push_back(std::move(copy));
         for (Node* f = &folder; f; f = f->Parent) f->Expanded = true;
+        return r;
+    }
+
+    Result Tree::SetSameMessage(Node& aStage, bool aOn)
+    {
+        if (!SeriesOf(aStage)) return Result::Fail(TR("Only a stage of a schedule chain can have the message of the stage before it."));
+        if (aOn && aStage.Parent->Children.front().get() == &aStage) return Result::Fail(TR("The first stage has no stage before it."));
+        if (!aOn) OwnMessage(aStage);
+        else
+        {
+            aStage.SameMessage = true;
+            aStage.Lines.clear();
+            aStage.RandomLine = false;
+            aStage.LinkFile.clear();
+        }
+        Result r;
+        r.Target = &aStage;
+        return r;
+    }
+
+    Result Tree::CopyToSeries(const Node& aMacro, Node& aSeries)
+    {
+        if (!aMacro.IsMacro()) return Result::Fail(TR("Only a macro can be copied to a schedule chain."));
+        if (!aSeries.IsSeries() || !InScheduleChains(aSeries)) return Result::Fail(TR("That schedule chain no longer exists."));
+        if (const std::string full = FullRefusal(aSeries); !full.empty()) return Result::Fail(full);
+        auto copy = std::make_unique<Node>();
+        copy->Id         = NewId();
+        copy->Type       = ENodeType::Macro;
+        copy->Name       = FreeName(aSeries, ENodeType::Macro, aMacro.Name);
+        copy->Parent     = &aSeries;
+        copy->GameModes  = aMacro.GameModes;
+        copy->MapIds     = aMacro.MapIds;
+        copy->Lines      = MessageOf(aMacro).Lines; // a stage's, as it shows it
+        copy->Note       = aMacro.Note;
+        copy->RandomLine = SendsRandomLine(aMacro); // never a chain's macro's
+        copy->Stage      = StageFor(aMacro, aSeries, aSeries.Children.size());
+        copy->Colour     = aMacro.Colour; // a newer version's, kept
+        copy->Extra      = aMacro.Extra;
+        // Left out: as StripForSeries, and LinkFile (one file, one macro).
+        Result r;
+        if (copy->Name != aMacro.Name)
+            r.Note = Localization::Fmt(TR("There was already a macro called \"%s\" there, so the copy is called \"%s\"."),
+                                       aMacro.Name.c_str(), copy->Name.c_str());
+        r.Target = copy.get();
+        aSeries.Children.push_back(std::move(copy));
+        for (Node* f = &aSeries; f; f = f->Parent) f->Expanded = true;
         return r;
     }
 
@@ -1364,8 +1730,10 @@ namespace MacroTree
     {
         if (!aNode.Parent) return Result::Fail(TR("The top level can't be deleted."));
         if (!m_Pinned.empty()) UnpinSubtree(*this, aNode);
+        KeptMessages kept(aNode.Parent);
         auto& siblings = aNode.Parent->Children;
         siblings.erase(siblings.begin() + static_cast<std::ptrdiff_t>(IndexInParent(aNode)));
+        kept.Restore();
         return {};
     }
 
@@ -1378,9 +1746,12 @@ namespace MacroTree
         if (&aNode == &aTarget) return aDrop == EDrop::Into ? Result::Fail(TR("A folder can't be moved into itself.")) : Result();
         if (dest == &aNode || IsAncestorOf(aNode, *dest))
             return Result::Fail(TR("A folder can't be moved into one of its own subfolders."));
-        if (const char* why = PlaceRefusal(*dest, aNode.Type, aNode.IsChain())) return Result::Fail(why);
-        if (const ESection from = SectionOf(aNode), to = SectionOf(*dest); aNode.IsFolder() && !aNode.IsChain() && from != to)
-            return Result::Fail(from == ESection::Scheduled ? TR("A folder in Scheduled can't be moved out of it. Move its macros instead.")
+        if (const char* why = PlaceRefusal(*dest, aNode.Type, GroupOf(aNode))) return Result::Fail(why);
+        if (const std::string full = FullRefusal(*dest); dest != aNode.Parent && !full.empty()) return Result::Fail(full);
+        if (const ESection from = SectionOf(aNode), to = SectionOf(*dest); aNode.IsPlainFolder() && from != to)
+            return Result::Fail(from == ESection::ScheduleChains ? TR("A folder of schedule chains can't be moved out of Schedule Chains.")
+                                : to == ESection::ScheduleChains ? TR("A folder can't be moved into Schedule Chains.")
+                                : from == ESection::Scheduled ? TR("A folder in Scheduled can't be moved out of it. Move its macros instead.")
                                 : to == ESection::Scheduled ? TR("A folder can't be moved into Scheduled. Move its macros instead.")
                                 : from == ESection::Chains  ? TR("A folder of chains can't be moved into the library.")
                                                             : TR("A folder can't be moved into the Chains section. Right-click it and use "
@@ -1403,6 +1774,9 @@ namespace MacroTree
 
         Node* dest = aDrop == EDrop::Into ? &aTarget : aTarget.Parent;
 
+        // The stages of the schedule chains it leaves and goes into keep their texts, and so does it.
+        KeptMessages keptFrom(aNode.Parent), keptTo(dest);
+        if (dest != aNode.Parent) OwnMessage(aNode);
         const ESection fromSection = SectionOf(aNode); // before it's taken out
         auto& from = aNode.Parent->Children;
         const size_t fromIndex = IndexInParent(aNode);
@@ -1418,16 +1792,19 @@ namespace MacroTree
         }
         moving->Parent = dest;
         // Into a chain: no hotkey, cooldown, favourite mark or random line; into Scheduled no hotkey,
-        // cooldown or favourite mark, and a new schedule; out of it no schedule (the UI asks first).
+        // cooldown or favourite mark, and a new schedule; out of it no schedule (the UI asks first). Into
+        // a schedule chain as into Scheduled, with a timer instead.
         // Coming out, nothing comes back.
         if (moving->IsMacro())
         {
-            FitSection(*moving, *dest, fromSection);
+            FitSection(*moving, *dest, fromSection, at);
             if (SectionOf(*dest) != ESection::Library) Unpin(moving->Id);
         }
         Result r;
         r.Target = moving.get();
         to.insert(to.begin() + static_cast<std::ptrdiff_t>(at), std::move(moving));
+        keptFrom.Restore();
+        keptTo.Restore();
         if (aDrop == EDrop::Into) dest->Expanded = true;
         return r;
     }
@@ -1439,7 +1816,9 @@ namespace MacroTree
         const size_t i = IndexInParent(aNode);
         const long long j = static_cast<long long>(i) + aDelta;
         if (j < 0 || j >= static_cast<long long>(siblings.size())) return false;
+        KeptMessages kept(aNode.Parent);
         std::swap(siblings[i], siblings[static_cast<size_t>(j)]);
+        kept.Restore();
         return true;
     }
 
@@ -1449,7 +1828,7 @@ namespace MacroTree
         if (Shift(aNode, aDelta)) { Result r; r.Target = &aNode; return r; }
         Node& folder = *aNode.Parent;
         if (!folder.Parent) return {}; // first or last at the top level: nowhere to go
-        if (folder.IsChain()) return {}; // first or last in a chain: a chain's macro stays in it
+        if (!folder.IsPlainFolder()) return {}; // first or last in a chain (or schedule chain): its macro stays in it
         Result r = Move(aNode, folder, aDelta < 0 ? EDrop::Before : EDrop::After);
         if (r.Ok) r.Target = &aNode;
         return r;
@@ -1457,7 +1836,7 @@ namespace MacroTree
 
     void Tree::SortChildren(Node& aFolder, bool aRecursive)
     {
-        if (aFolder.IsChain()) return; // a chain's order is the order it's sent in
+        if (!aFolder.IsPlainFolder()) return; // a chain's order is the order it's sent in, and so are the stages
         std::stable_sort(aFolder.Children.begin(), aFolder.Children.end(),
             [](const std::unique_ptr<Node>& a, const std::unique_ptr<Node>& b)
             {
@@ -1466,7 +1845,7 @@ namespace MacroTree
             });
         if (aRecursive)
             for (auto& c : aFolder.Children)
-                if (c->IsFolder() && !c->IsChain()) SortChildren(*c, true);
+                if (c->IsPlainFolder()) SortChildren(*c, true);
     }
 
     namespace
@@ -1493,6 +1872,11 @@ namespace MacroTree
             n->RandomLine  = aSrc.RandomLine;
             n->Chain       = aSrc.Chain;
             n->Schedule    = aSrc.Schedule; // its Extra is shared too
+            n->Series      = aSrc.Series;
+            n->Start       = aSrc.Start;
+            n->SeriesSound = aSrc.SeriesSound;
+            n->Stage       = aSrc.Stage;
+            n->SameMessage = aSrc.SameMessage;
             n->Extra       = aSrc.Extra; // shared and never changed
             n->Children.reserve(aSrc.Children.size());
             return n;
@@ -1525,10 +1909,14 @@ namespace MacroTree
         }
         t.FromIndex = IndexInParent(aNode);
         t.DeletedAt = aWhen;
-        auto& siblings = aNode.Parent->Children;
+        Node& parent = *aNode.Parent;
+        KeptMessages kept(&parent);
+        OwnMessage(aNode); // in the bin there's no stage before it
+        auto& siblings = parent.Children;
         t.Item = std::move(siblings[t.FromIndex]);
         siblings.erase(siblings.begin() + static_cast<std::ptrdiff_t>(t.FromIndex));
         t.Item->Parent = nullptr;
+        kept.Restore();
         m_Trash.insert(m_Trash.begin(), std::move(t));
         return {};
     }
@@ -1542,6 +1930,12 @@ namespace MacroTree
         copy->Hotkey    = {};
         copy->LinkFile.clear();
         copy->Pack.reset();
+        if (copy->SameMessage) // in the bin there's no stage before it
+        {
+            copy->Lines       = MessageOf(aNode).Lines;
+            copy->RandomLine  = MessageOf(aNode).RandomLine;
+            copy->SameMessage = false;
+        }
         TrashItem t;
         t.From = SectionOf(aNode);
         for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent)
@@ -1567,19 +1961,23 @@ namespace MacroTree
     {
         if (aIndex >= m_Trash.size()) return false;
         const TrashItem& t = m_Trash[aIndex];
-        // A chain's macro always came from a chain (never from the Chains node itself).
-        if (t.FromIds.empty()) return !(t.From == ESection::Chains && t.Item->IsMacro());
+        // A chain's macro always came from a chain (never from the Chains node itself), and a stage from
+        // a schedule chain.
+        const bool grouped = t.From == ESection::Chains || t.From == ESection::ScheduleChains;
+        if (t.FromIds.empty()) return !(grouped && t.Item->IsMacro());
         const Node* f = Find(t.FromIds.back());
         if (!f || !f->IsFolder() || SectionOf(*f) != t.From) return false;
-        return t.From != ESection::Chains || f->IsChain() == t.Item->IsMacro();
+        return !grouped || !f->IsPlainFolder() == t.Item->IsMacro();
     }
 
     std::string Tree::FromPathText(const TrashItem& aItem)
     {
         if (aItem.FromNames.empty())
             return aItem.From == ESection::Chains      ? TR("the top of Chains")
+                 : aItem.From == ESection::ScheduleChains ? TR("the top of Schedule Chains")
                  : aItem.From == ESection::Scheduled ? TR("the top of Scheduled") : TR("the top level");
         std::string s = aItem.From == ESection::Chains      ? TR("Chains")
+                      : aItem.From == ESection::ScheduleChains ? TR("Schedule Chains")
                       : aItem.From == ESection::Scheduled ? TR("Scheduled") : "";
         for (const std::string& n : aItem.FromNames) s += (s.empty() ? "" : " > ") + n;
         return s;
@@ -1590,9 +1988,9 @@ namespace MacroTree
         if (aIndex >= m_Trash.size()) return Result::Fail(TR("That item is no longer in the trash bin."));
         TrashItem& t = m_Trash[aIndex];
         Node& item = *t.Item;
-        // A chain's macro sent to the top level goes to the library's (it can't be loose in the
-        // Chains tree); everything else goes back into its own tree.
-        const bool chainMacro = t.From == ESection::Chains && item.IsMacro();
+        // A chain's macro (or a stage) sent to the top level goes to the library's (it can't be loose
+        // in the Chains tree); everything else goes back into its own tree.
+        const bool chainMacro = (t.From == ESection::Chains || t.From == ESection::ScheduleChains) && item.IsMacro();
         Node* top  = chainMacro && aTo == ERestoreTo::TopLevel ? m_Root.get() : &Top(t.From);
         Node* dest = top;
         bool atOriginalPlace = false;
@@ -1609,23 +2007,26 @@ namespace MacroTree
         {
             // The old path's folders keep their old levels, so the item fits as it did. Walk down it:
             // reuse a folder with the same id, or else the same name, or else recreate it.
-            if (item.IsFolder() && static_cast<int>(t.FromIds.size()) + FolderHeight(item) > kMaxFolderDepth)
+            // A macro has no height, but a file can list more folders for it than there can be (SEC-090).
+            if (static_cast<int>(t.FromIds.size()) + FolderHeight(item) > kMaxFolderDepth)
                 return Result::Fail(Localization::Fmt(TR("Restored there, folders would be nested more than %d levels deep. "
                                                          "Restore it to the top level instead."), kMaxFolderDepth));
             if (chainMacro && t.FromIds.empty())
                 return Result::Fail(TR("It has no chain to go back into. Restore it to the top level instead."));
             for (size_t i = 0; i < t.FromIds.size(); i++)
             {
-                // A chain's macro: the last one on its way is its chain.
-                const bool wantChain = chainMacro && i + 1 == t.FromIds.size();
+                // A chain's macro: the last one on its way is its chain (a stage's: its schedule chain).
+                const EGroup wanted = !chainMacro || i + 1 != t.FromIds.size() ? EGroup::Folder
+                                    : t.From == ESection::Chains ? EGroup::Chain : EGroup::Series;
                 const std::string want = !CleanName(t.FromNames[i]).empty() ? CleanName(t.FromNames[i])
-                                       : wantChain ? std::string(TR("Restored chain")) : std::string(TR("Restored folder"));
+                                       : wanted == EGroup::Chain ? std::string(TR("Restored chain"))
+                                       : wanted == EGroup::Series ? std::string(TR("Restored schedule chain")) : std::string(TR("Restored folder"));
                 Node* next = nullptr;
                 for (const auto& c : dest->Children)
-                    if (c->IsFolder() && c->IsChain() == wantChain && c->Id == t.FromIds[i]) next = c.get();
+                    if (c->IsFolder() && GroupOf(*c) == wanted && c->Id == t.FromIds[i]) next = c.get();
                 if (!next)
                     for (const auto& c : dest->Children)
-                        if (c->IsFolder() && c->IsChain() == wantChain && Lower(c->Name) == Lower(want)) next = c.get();
+                        if (c->IsFolder() && GroupOf(*c) == wanted && Lower(c->Name) == Lower(want)) next = c.get();
                 if (!next)
                 {
                     auto folder = std::make_unique<Node>();
@@ -1635,7 +2036,8 @@ namespace MacroTree
                                            ? NewId() : t.FromIds[i];
                     if (m_UsedIdsReady) m_UsedIds.insert(folder->Id); // an old id back in use
                     folder->Type     = ENodeType::Folder;
-                    folder->Chain    = wantChain;
+                    folder->Chain    = wanted == EGroup::Chain;
+                    folder->Series   = wanted == EGroup::Series;
                     // A name a chain or folder already has there: " (2)", as for any restore.
                     folder->Name     = FreeName(*dest, ENodeType::Folder, want);
                     folder->Parent   = dest;
@@ -1650,6 +2052,7 @@ namespace MacroTree
         if (item.IsFolder() && FolderLevel(*dest) + FolderHeight(item) > kMaxFolderDepth)
             return Result::Fail(Localization::Fmt(TR("Restored there, folders would be nested more than %d levels deep. "
                                                      "Restore it to the top level instead."), kMaxFolderDepth));
+        if (const std::string full = FullRefusal(*dest); !full.empty()) return Result::Fail(full);
 
         Result r;
         const std::string name = FreeName(*dest, item.Type, item.Name);
@@ -1662,9 +2065,12 @@ namespace MacroTree
             item.Name = name;
         }
         const size_t at = atOriginalPlace ? std::min(t.FromIndex, dest->Children.size()) : dest->Children.size();
+        if (item.IsMacro()) FitSection(item, *dest, t.From, at); // a stage back in the library has no timer
         item.Parent = dest;
         r.Target = &item;
+        KeptMessages kept(dest);
         dest->Children.insert(dest->Children.begin() + static_cast<std::ptrdiff_t>(at), std::move(t.Item));
+        kept.Restore();
         for (Node* f = dest; f; f = f->Parent) f->Expanded = true;
         m_Trash.erase(m_Trash.begin() + static_cast<std::ptrdiff_t>(aIndex));
         return r;
@@ -1702,8 +2108,8 @@ namespace MacroTree
         // The bin, newest first: library items under "trash", the Chains tree's in the "chains"
         // section's own list, so an older build never meets a chain in its bin (it keeps the
         // whole "chains" section as a newer version's field, or drops it: docs/design.md). The
-        // Scheduled tree's are in the "scheduled" section's, by the same rule.
-        json trash = json::array(), chainTrash = json::array(), scheduledTrash = json::array();
+        // Scheduled and Schedule Chains trees' are in their sections', by the same rule.
+        json trash = json::array(), chainTrash = json::array(), scheduledTrash = json::array(), seriesTrash = json::array();
         for (const TrashItem& t : m_Trash)
         {
             json ids = json::array();
@@ -1711,10 +2117,11 @@ namespace MacroTree
             json je{{"item", NodeJson(*t.Item)}, {"from_ids", std::move(ids)}, {"from_names", t.FromNames},
                     {"from_index", t.FromIndex}, {"deleted_at", t.DeletedAt}};
             MergeExtra(je, t.Extra);
-            (t.From == ESection::Chains ? chainTrash : t.From == ESection::Scheduled ? scheduledTrash : trash).push_back(std::move(je));
+            (t.From == ESection::Chains ? chainTrash : t.From == ESection::Scheduled ? scheduledTrash
+             : t.From == ESection::ScheduleChains ? seriesTrash : trash).push_back(std::move(je));
         }
         if (!trash.empty()) out["trash"] = std::move(trash);
-        // "chains" and "scheduled": their trees, only when there's something in them (or in their bin).
+        // "chains", "scheduled" and "schedule_chains": their trees, only when there's something in them (or in their bin).
         const auto section = [](const Node& aTop, json& aTrash, const Extra& aExtra)
         {
             json s = json::object();
@@ -1727,6 +2134,7 @@ namespace MacroTree
         };
         if (HasChains()) out["chains"] = section(*m_Chains, chainTrash, m_ChainsExtra);
         if (HasScheduled()) out["scheduled"] = section(*m_Scheduled, scheduledTrash, m_ScheduledExtra);
+        if (HasScheduleChains()) out["schedule_chains"] = section(*m_ScheduleChains, seriesTrash, m_ScheduleChainsExtra);
         return out;
     }
 
@@ -1790,6 +2198,20 @@ namespace MacroTree
         }
         else if (jsc != aJson.end()) p.Warn(TR("Skipped the scheduled macros: they weren't saved in a form this version can read."));
 
+        // The Schedule Chains tree (docs/design.md, "Schedule chains"), the same way.
+        auto seriesNode = NewTopNode(kScheduleChainsNodeId);
+        Extra seriesExtra;
+        auto jsr = aJson.find("schedule_chains");
+        const bool haveSeries = jsr != aJson.end() && jsr->is_object();
+        if (haveSeries)
+        {
+            p.Section = ESection::ScheduleChains;
+            p.ParseChildren(*jsr, *seriesNode, 0);
+            p.Section = ESection::Library;
+            seriesExtra = p.KeepExtra(*jsr, kScheduleChainsKeys, nullptr);
+        }
+        else if (jsr != aJson.end()) p.Warn(TR("Skipped the schedule chains: they weren't saved in a form this version can read."));
+
         // The trash bin, parsed with the same parser so an id can't be both in the tree and the bin.
         std::vector<TrashItem> trash;
         const auto readTrash = [&](const json& aList, ESection aFrom, std::vector<TrashItem>& aOut)
@@ -1802,7 +2224,9 @@ namespace MacroTree
                 TrashItem t;
                 auto ids   = je.find("from_ids");
                 auto names = je.find("from_names");
-                if (ids != je.end() && ids->is_array() && names != je.end() && names->is_array() && ids->size() == names->size())
+                const bool paired  = ids != je.end() && ids->is_array() && names != je.end() && names->is_array() && ids->size() == names->size();
+                const bool tooLong = paired && ids->size() > static_cast<size_t>(kMaxParseDepth); // more than a file's folders are read to
+                if (paired && !tooLong)
                 {
                     for (size_t i = 0; i < ids->size(); i++)
                     {
@@ -1821,13 +2245,18 @@ namespace MacroTree
                 holder.Type = ENodeType::Folder;
                 // From the Chains tree, a macro came from a chain and anything else from the top
                 // or a folder there: the holder stands in for that place.
-                holder.Chain = aFrom == ESection::Chains && StringField(*item, "type") == "macro";
+                // The same for a stage and its schedule chain.
+                holder.Chain  = aFrom == ESection::Chains && StringField(*item, "type") == "macro";
+                holder.Series = aFrom == ESection::ScheduleChains && StringField(*item, "type") == "macro";
                 p.Section = aFrom;
                 p.ParseNode(*item, holder, static_cast<int>(t.FromIds.size())); // in place: no json copy
                 p.Section = ESection::Library;
                 if (holder.Children.empty()) continue;
                 t.Item = std::move(holder.Children.front());
                 t.Item->Parent = nullptr;
+                if (tooLong)
+                    p.Warn(Localization::Fmt(TR("\"%s\" in the trash bin: the list of folders it came from was too long and was removed."),
+                                             t.Item->Name.c_str()));
                 aOut.push_back(std::move(t));
             }
         };
@@ -1853,6 +2282,7 @@ namespace MacroTree
         };
         if (haveChains) addSectionTrash(*jch, ESection::Chains);
         if (haveScheduled) addSectionTrash(*jsc, ESection::Scheduled);
+        if (haveSeries) addSectionTrash(*jsr, ESection::ScheduleChains);
 
         // "pinned": a list of 16-digit hex ids. Anything else, a repeat or an id with nothing
         // behind it is skipped, and more than kMaxPinned are cut (QuickLists shows only favourites).
@@ -1874,6 +2304,8 @@ namespace MacroTree
         m_ChainsExtra = std::move(chainsExtra);
         m_Scheduled      = std::move(scheduledNode);
         m_ScheduledExtra = std::move(scheduledExtra);
+        m_ScheduleChains      = std::move(seriesNode);
+        m_ScheduleChainsExtra = std::move(seriesExtra);
         m_Pinned  = std::move(pinned);
         m_Trash   = std::move(trash);
         m_RootExtra  = std::move(rootExtra);
@@ -2015,6 +2447,8 @@ void MacroTree::TreeCopier::Start(const Tree& aSource)
     m_Copy->m_ChainsExtra = aSource.m_ChainsExtra;
     m_Copy->m_Scheduled = CopyFields(*aSource.m_Scheduled, nullptr);
     m_Copy->m_ScheduledExtra = aSource.m_ScheduledExtra;
+    m_Copy->m_ScheduleChains = CopyFields(*aSource.m_ScheduleChains, nullptr);
+    m_Copy->m_ScheduleChainsExtra = aSource.m_ScheduleChainsExtra;
     m_Copy->m_FormatRead = aSource.m_FormatRead;
     m_Copy->m_SavedBy   = aSource.m_SavedBy;
     m_Copy->m_Pinned    = aSource.m_Pinned;
@@ -2044,9 +2478,10 @@ bool MacroTree::TreeCopier::Step(size_t aNodes)
             if (!src.Children.empty()) m_Stack.push_back({&src, dst, 0}); // f is not used after this
             continue;
         }
-        if (m_NextTree < 2) // the library is done: then the Chains tree, then the Scheduled tree
+        constexpr ESection kOtherTrees[] = {ESection::Chains, ESection::Scheduled, ESection::ScheduleChains};
+        if (m_NextTree < static_cast<int>(std::size(kOtherTrees))) // the library is done: then the others, one by one
         {
-            const ESection next = m_NextTree++ == 0 ? ESection::Chains : ESection::Scheduled;
+            const ESection next = kOtherTrees[m_NextTree++];
             m_Stack.push_back({&m_Source->Top(next), &m_Copy->Top(next), 0});
             continue;
         }

@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/{MacroTree,LibraryOrder,FolderColours,Search,Examples}.*"
-  - "tests/{MacroTree,Filter,Trash,Format,Schema,LibraryOrder,Search,Examples}Tests.cpp"
+  - "tests/{MacroTree,Filter,Trash,Format,Schema,Series,LibraryOrder,Search,Examples}Tests.cpp"
   - "src/Ui.cpp"
   - "tests/samples/macros_*.json"
   - "docs/macros.schema.json"
@@ -42,6 +42,13 @@ paths:
   imports, `StripForChain` and `StripForScheduled` when reading a file; a schedule outside
   Scheduled): a new route must too. `CopyToScheduled`. Tested by
   `tests/ScheduledTests.cpp` (sample `tests/samples/macros_format3.json`).
+  Schedule chains (`docs/design.md`, "Schedule chains"): the fourth tree `Tree::ScheduleChains()` (top node id `kScheduleChainsNodeId`, saved
+  as `"schedule_chains"`; format 4, `kFormatWithScheduleChains`). A schedule chain is a folder-type node with `Node::Series` (a "series" in
+  the code), its stages are macros with a `Node::Stage`, at most 20. `IsPlainFolder` is neither a chain nor a series; `GroupOf` says which.
+  `AddSeries`, `CopyToSeries`, `StripForSeries`, `PlanOf`. **A stage with `SameMessage` has no lines in memory: whatever
+  needs a macro's message asks `MessageOf(node)`**, never `node.Lines` (sending, previews, search, exports). A change of the stages' order goes through
+  `KeptMessages` (made before, `Restore` after), so no stage's text changes; `SetSameMessage` sets the tick. Tested by
+  `tests/SeriesTests.cpp` (sample `tests/samples/macros_format4.json`).
   A folder from the macro pack library has a mark (`Node::Pack`, saved as `"pack"`: id, version, name, author; plain
   folders only, an invalid one is dropped without a warning). It stays through moves, the bin and exports; share codes,
   **Duplicate** and chains made from the folder leave it out.

@@ -350,6 +350,44 @@ namespace
     }
 }
 
+namespace
+{
+    // Schedule chains (docs/design.md, "Schedule chains", "Packs, later"): checked, and refused until the
+    // released version reads format 4.
+    void TestScheduleChains()
+    {
+        json one = Macro("One", json::array({Say("hi")})), two = one, chain;
+        one["stage"] = two["stage"] = {{"every_min", 3}, {"times", 6}, {"after", "boss"}};
+        two["name"] = "Two";
+        two.erase("lines");
+        two["same_message"] = true;
+        chain = Folder("Rally", json::array({one, two}), "schedule_chain");
+        chain["start"] = {{"kind", "at"}, {"at", "19:45"}, {"days", "daily"}, {"zone", "home"}};
+        chain["sound"] = "chimes";
+        const auto file = [](const json& aChain) {
+            return Text({{"format", 4}, {"kind", "export"}, {"root", {{"children", json::array()}}}, {"schedule_chains", {{"children", One(aChain)}}}});
+        };
+        CHECK(Refused(Run(file(chain), kName, 3), "needs a newer version of the addon"));
+        const Checked ok = Run(file(chain), kName, 4);
+        CHECK(ok.Ok() && Holds(ok.Cleaned, "2 details") == false && Holds(ok.Cleaned, "3 details"));
+        const json out = json::parse(ok.PackJson, nullptr, false);
+        CHECK(out["format"] == 4 && out["schedule_chains"]["children"][0]["name"] == kName);
+        const json& packed = out["schedule_chains"]["children"][0]["children"][0];
+        CHECK(!packed.contains("id") && packed["start"]["at"] == "19:45" && !packed["start"].contains("zone") && packed["children"][1]["same_message"] == true);
+        CHECK(Run(ok.PackJson, kName, 4).PackJson == ok.PackJson);
+        json bad = chain;
+        bad["sound"] = "file:horn.wav";
+        CHECK(Refused(Run(file(bad), kName, 4), "Rally: its sound is a file of yours"));
+        bad = chain;
+        bad["start"] = {{"kind", "utc"}};
+        CHECK(Refused(Run(file(bad), kName, 4), "Rally: its start time is from a newer version"));
+        bad = chain;
+        bad["children"][0]["lines"] = json::array();
+        const Checked empty = Run(file(bad), kName, 4);
+        CHECK(Refused(empty, "Rally > One: it has nothing to send") && !Holds(empty.Errors, "Two")); // said once, where it is
+    }
+}
+
 void RunPackCheckTests()
 {
     TestPackMarkLeftOut();
@@ -361,4 +399,5 @@ void RunPackCheckTests()
     TestCleaning();
     TestPoints();
     TestOwnPacks();
+    TestScheduleChains();
 }

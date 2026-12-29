@@ -1,0 +1,25 @@
+{
+  "must_fail_at": "$.schedule_chains.children[0].start.days",
+  "format": 4,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "schedule_chain",
+        "id": "0000000000000020",
+        "name": "Rally",
+        "start": {
+          "kind": "at",
+          "at": "19:45",
+          "days": [
+            "tuesday"
+          ]
+        },
+        "children": []
+      }
+    ]
+  }
+}

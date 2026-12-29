@@ -14,8 +14,8 @@ namespace LibraryOrder
     {
         bool IsDigit(char c) { return c >= '0' && c <= '9'; }
 
-        // Folders first, then chains (only in the Chains node), then macros.
-        int Rank(const Node& aNode) { return aNode.IsChain() ? 1 : aNode.IsFolder() ? 0 : 2; }
+        // Folders first, then chains (or schedule chains, each in their own tree), then macros.
+        int Rank(const Node& aNode) { return aNode.IsPlainFolder() ? 0 : aNode.IsFolder() ? 1 : 2; }
 
         // By rank, then by key. Equal = not less (a stable sort keeps them in their order).
         bool LessBy(const Node& aA, const std::string& aKeyA, const Node& aB, const std::string& aKeyB)
@@ -96,7 +96,7 @@ namespace LibraryOrder
         return 0;
     }
 
-    bool Sortable(const Node& aFolder) { return aFolder.IsFolder() && !aFolder.IsChain(); }
+    bool Sortable(const Node& aFolder) { return aFolder.IsPlainFolder(); }
 
     bool IsSorted(const Node& aFolder, bool aRecursive, const Node* aSkipInside)
     {
@@ -130,7 +130,7 @@ namespace LibraryOrder
         for (const auto& c : aTree.Root().Children)
             if (c->Id == MacroTree::kReservedExamplesId) examples = c.get();
         return !IsSorted(aTree.Root(), true, examples) || !IsSorted(aTree.Chains(), true) ||
-               !IsSorted(aTree.Scheduled(), true);
+               !IsSorted(aTree.Scheduled(), true) || !IsSorted(aTree.ScheduleChains(), true);
     }
 
     // --- Keeper ------------------------------------------------------------------------------
@@ -176,9 +176,10 @@ namespace LibraryOrder
         const bool a = RunFolder(aTree.Root());
         const bool b = RunFolder(aTree.Chains());
         const bool c = RunFolder(aTree.Scheduled());
+        const bool d = RunFolder(aTree.ScheduleChains());
         // Deleted nodes' ids stay in the cache until it's much bigger than the library: then it
         // starts again (the next run folds every name once).
         if (m_Keys.size() > 2 * m_Visited + 256) m_Keys.clear();
-        return a || b || c;
+        return a || b || c || d;
     }
 }

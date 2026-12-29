@@ -1,0 +1,12 @@
+{
+  "must_fail_at": "$.schedule_chains",
+  "format": 4,
+  "kind": "export",
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [],
+    "trash": []
+  }
+}
