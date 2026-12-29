@@ -183,6 +183,9 @@ Right-click any item in the tree for:
 - **Duplicate** (macros): a copy right below it, without the hotkey, see
   [Editing macros](Editing-Macros#duplicate)
 - **Favourite**: ticks or unticks it (folders and macros, up to 10), see [Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)
+- **Show a button on the screen**: puts its [on-screen button](Sending-Macros#on-screen-buttons) there or takes it
+  away (macros, folders and chains). It has a tick while the button is on. For a scheduled macro it opens or closes
+  its [box](Scheduled-Macros#the-box-on-the-screen).
 - **Rename**
 - **Move up** / **Move down** (only with [**Arrange the library by hand**](#how-the-library-is-ordered)
   ticked, and not while [searching](#search)): one place up or down. On the
@@ -198,7 +201,6 @@ Right-click any item in the tree for:
   chain (see [Chained macros](Chained-Macros#putting-macros-in-a-chain)).
 - **Move to Scheduled...** / **Copy to Scheduled...** (macros): put the macro, or a copy of it, under
   **Scheduled** to give it times (see [Scheduled macros](Scheduled-Macros#making-a-scheduled-macro)).
-  A scheduled macro's menu has **Open box**.
 - **Make a chain from this folder** (folders): a new chain under **Chains** with a copy of every
   macro inside, in order; the folder isn't changed.
 - **Export**: copy a [share code](Share-Codes) for Discord, save as a .json or .txt file, or copy
@@ -343,8 +345,9 @@ The buttons are in groups:
   ticked, after asking: see [How the library is ordered](#how-the-library-is-ordered)): sorts
   every folder, folders first and then macros, each alphabetically. It sorts folders of chains
   too, but never the macros inside a chain.
-- **Import and export**: a menu with **Get packs...** (see [Get packs](Get-Packs)), **Import...**, **Export
-  all**, **Export some...** and **Exports folder** (see [Import and export](Import-and-Export)).
+- **Get packs**: ready-made macros and chains to add to yours (see [Get packs](Get-Packs)).
+- **Import and export**: a menu with **Get packs...** too, **Import...**, **Export all**, **Export some...**
+  and **Exports folder** (see [Import and export](Import-and-Export)).
 - **Send log**: your last sends and what happened to each (see
   [Sending macros](Sending-Macros#send-log)).
 - **?** (Help): a menu with **Report a problem** and **Suggest a feature**, which open a form here

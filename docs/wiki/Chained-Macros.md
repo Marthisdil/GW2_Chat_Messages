@@ -185,8 +185,8 @@ one), or to the new last one if it was the last. A chain in the **trash bin** ke
 
 ## The chain window (on the screen)
 
-Select a chain and tick **Show a button on the screen** in its details (or pick it from
-**New** > **Button**: chains are listed under a **Chains** heading, as "(chain)"; a folder of
+Select a chain and tick **Show a button on the screen** in its details or its right-click
+menu (or pick it from **New** > **Button**: chains are listed under a **Chains** heading, as "(chain)"; a folder of
 chains only groups them and can't be picked). A small window appears near the middle of the
 screen, each new one a little lower and to the right. It's the same kind of window as an
 [on-screen button](Sending-Macros#on-screen-buttons): it counts toward the limit of 50, it's

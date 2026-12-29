@@ -163,6 +163,7 @@ namespace PackLibrary
         std::string Query, Type, Language; // Type, Language: a key, or "" for all
         uint32_t    MapId = 0;             // "Only for the map I'm on"; 0: off
         const std::map<std::string, int>* Mine = nullptr; // "Only my packs": pack id -> the oldest version they have
+        const std::map<std::string, int>* NotMine = nullptr; // "Only packs I don't have": the same packs, left out
         ESort       Sort = ESort::Downloads;
     };
 

@@ -2,6 +2,7 @@
 // Tests for src/PackLibrary.*: reading the pack library's list (tests/samples/packs_list.json: three
 // entries of the real list and a made-up one with scheduled macros), and its search, filters and order.
 
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <fstream>
@@ -391,6 +392,25 @@ static void TestFilters()
         CHECK(l.Of(l.Rows(f)) == (Ids{"end-of-dragons", "world-bosses"}));
     }
     f.Mine = &none;
+    CHECK(l.Rows(f).empty());
+
+    // "Only packs I don't have": what "Only my packs" leaves out, in the chosen order.
+    f = {};
+    const size_t all = l.Rows(f).size();
+    f.NotMine = &mine;
+    const Ids others = l.Of(l.Rows(f));
+    CHECK(others.size() == all - 2);
+    CHECK(std::find(others.begin(), others.end(), "end-of-dragons") == others.end());
+    CHECK(std::find(others.begin(), others.end(), "world-bosses") == others.end());
+    CHECK(std::find(others.begin(), others.end(), "end-of-dragons-de") != others.end());
+    f.NotMine = &none; // no pack yet: all of them
+    CHECK(l.Rows(f).size() == all);
+    f.NotMine  = &mine; // with the other choices
+    f.Language = "de";
+    CHECK(l.Of(l.Rows(f)) == Ids{"end-of-dragons-de"});
+    f = {};
+    f.NotMine = &mine;
+    f.Type    = "other";
     CHECK(l.Rows(f).empty());
 }
 

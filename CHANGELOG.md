@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Get packs** has a button of its own at the top of the library, next to **Import and export**. The two other ways
+  to open it are still there.
+- **Only packs I don't have** in the Get packs window leaves out the packs that are in your library. Ticking it unticks
+  **Only my packs**, and the other way round.
+- **Show a button on the screen** is in the library's right-click menu too, for macros, folders, chains and scheduled
+  macros. It has a tick while the button is on the screen.
+
+### Changed
+- A scheduled macro's right-click menu has **Show a button on the screen** in place of **Open box**. Ticking it opens the
+  box, and unticking it closes the box and turns its schedule off, like **Cancel** in the box. Nothing is sent. The
+  **Open box** button in the macro's details is still there.
+
 ## [2026.12.28.2303] - 2026-12-28 (Rel)
 
 ### Added
