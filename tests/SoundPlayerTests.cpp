@@ -516,6 +516,24 @@ namespace
         return CreateSymbolicLinkW(aLink.c_str(), aTo.c_str(), SYMBOLIC_LINK_FLAG_DIRECTORY | kUnprivileged) != 0;
     }
 
+    // Windows has no single call for one.
+    bool Junction(const fs::path& aLink, const fs::path& aTo)
+    {
+        wchar_t    cmd[MAX_PATH] = {};
+        const UINT n             = GetSystemDirectoryW(cmd, MAX_PATH);
+        if (n == 0 || n >= MAX_PATH) return false;
+        const std::wstring  exe  = std::wstring(cmd) + L"\\cmd.exe";
+        std::wstring        line = L"cmd.exe /d /c mklink /J \"" + aLink.wstring() + L"\" \"" + aTo.wstring() + L"\"";
+        STARTUPINFOW        start{};
+        PROCESS_INFORMATION made{};
+        start.cb = sizeof(start);
+        if (!CreateProcessW(exe.c_str(), line.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &start, &made)) return false;
+        WaitForSingleObject(made.hProcess, 10000);
+        CloseHandle(made.hThread);
+        CloseHandle(made.hProcess);
+        return fs::symlink_status(aLink).type() == fs::file_type::junction;
+    }
+
     void TestOnNetwork()
     {
         Own            pc;
@@ -534,8 +552,7 @@ namespace
 
         // Through a junction, which needs no right.
         fs::create_directories(dir / "sub" / "deeper");
-        const std::string junction = "mklink /J \"" + (dir / "way").string() + "\" \"" + (dir / "sub").string() + "\" >nul";
-        CHECK(std::system(junction.c_str()) == 0);
+        CHECK(Junction(dir / "way", dir / "sub"));
         CHECK(!network(dir / "way") && !network(dir / "way" / "deeper"));
 
         if (!Link(dir / "net", kNoServer)) return;
