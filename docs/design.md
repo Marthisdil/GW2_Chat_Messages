@@ -2162,7 +2162,8 @@ opens it until it's cancelled or closes itself, also while it's hidden.
 14. Exports and share codes carry the schedule. An import never opens or starts anything.
 15. An older build opens the library read-only while there are scheduled macros, as for chains.
 16. **Cancel all** on the Scheduled section, after a question.
-17. Chains can't be scheduled in this version.
+17. Chains can't be scheduled in this version. (Since 2026-12-28 there's a design for events made of stages:
+    "Schedule chains".)
 
 **Not chosen:** sending by itself (the policy); a reminder set on ordinary library macros (its
 own section keeps older builds and the library's rules simple, and the owner wanted it like
@@ -2368,9 +2369,9 @@ only a click sends), Advanced options (scheduled lines are no longer planned beh
 quick menu, import and share code pages; `docs/security-review.md`; in-game checks and screenshots. The
 new section is an untrusted input, so the release that has it needs the full audit.
 
-**Later ideas** (`docs/todo.md`, section 6; scheduled chains are in section 1): a Snooze choice,
-scheduled chains, schedules in UTC, event presets, and macros that repeat by themselves. A sound per
-macro and the player's own sound files are designed in "Sounds for scheduled macros", below.
+**Later ideas** (`docs/todo.md`, section 6): a Snooze choice, schedules in UTC, event presets, and macros
+that repeat by themselves. A sound per macro and the player's own sound files are designed in "Sounds for
+scheduled macros", below, and events made of stages in "Schedule chains".
 
 ### As built: the library side (2026-12-24)
 
@@ -2719,6 +2720,267 @@ so the wiki says "about 100".
 (paid, needs credit), and Zapsplat, Mixkit and Wyzowl (terms not confirmed). **Open:** OpenGameArt and
 ObsydianX's Interface SFX Pack 1. They look right, but OpenGameArt refuses automated reading, and the pack is "name
 your own price" with nothing said about 0. They're added only if the owner opens the page and confirms it.
+
+## Schedule chains (designed 2026-12-28, not built)
+
+*(Brainstormed with the owner 2026-12-28 from the todo list (section 1, item g, "chained, scheduled
+macros").)* A **schedule chain** is one event made of **stages**. Each stage has a message, a timer and
+a count, and takes over when the one before it is done. One box on the screen follows the whole event.
+**Nothing is ever sent without a click**, as for scheduled macros.
+
+**The owner's evening it's made for,** a WvW event that starts at 8:00 pm:
+
+```
+Stage 1  Form Up    every  3 min, 6 times    7:45 (Start) 7:48 7:51 7:54 7:57 8:00
+Stage 2  1st Hour   every 10 min, 6 times    8:10 8:20 8:30 8:40 8:50 9:00
+Stage 3  2nd Hour   every 15 min, 2 times    9:15 9:30, then it's done
+```
+
+With scheduled macros alone this takes three macros, three boxes, three clicks on **Start** and three schedules to
+edit when the time moves. Success is: one of each.
+
+**Advanced options: no** (owner, 2026-12-28): nothing is sent without a click, and anyone who runs events
+may need it. Everything works the same with the box off and on.
+
+**Words used here:** *turn*, *run* and *open* mean what they do in "Scheduled macros". A turn is one
+post; it belongs to a stage and has a number in it ("3/6").
+
+### Decisions (owner, 2026-12-28)
+
+1. Schedule chains live in a **Schedule Chains** folder inside **Scheduled**, which can hold nothing else.
+2. A stage is a message, a timer and a count. It has the lines of any macro, so one click can post to several
+   guilds and channels.
+3. **Same message as the stage before:** a checkbox on every stage but the first. Ticked, the text fields are
+   greyed and show that stage's message.
+4. One box all evening, with a label for the stage. After a stage's last turn the next stage's timer
+   begins by itself; after the last stage no turn comes any more.
+5. An optional **start time** with days. A late click on **Start** keeps the original times. Without a
+   start time everything counts from the click.
+6. **Go to stage** in the box's right-click menu, for an event that starts late or early.
+7. Each stage is a macro inside the schedule chain ("Approaches" below).
+8. A stage's message never changes silently because another stage was moved or deleted.
+9. Snooze, times in UTC and event presets aren't part of this version. Nor are schedule chains in **Get
+   packs**, but the design **leaves room for them** ("Saved files", "Packs, later").
+
+**Not wanted:** anything that sends by itself; a second box or a second Start for a later stage; a click that moves the times.
+
+### Approaches (owner, 2026-12-28: A)
+
+| | Way | For and against |
+|---|---|---|
+| **A** | **Each stage is a macro inside the schedule chain** | Picked. It's edited, searched, copied, dragged and deleted like a chain's macros. One stage is edited at a time, so the chain's own page shows all the times |
+| B | One macro with its stages inside | Everything is on one page, but the page is long, and it needs a new editor and new rules for search, copies and the bin |
+| C | A chain that links to scheduled macros elsewhere | Dropped: editing or deleting one of those would quietly change the event |
+
+Two other shapes from the todo item were dropped once the owner's evening was known: a chain with one
+clock time per step (the owner thinks in timers and counts), and a group of separate schedules started together (the
+stages follow each other).
+
+### When the turns are
+
+- **The first turn of stage 1 is at the start:** the start time, or the click on Start without one.
+- **Every other turn is one interval after the turn before it**, with the interval of the stage it belongs to. So a stage's first
+  turn comes one of its own intervals after the last turn of the stage before (8:00, then 8:10).
+- **The times never depend on when a click came.** Sent, skipped and missed turns all count toward
+  the stage's count.
+- The intervals are elapsed time. When the clocks change during an event, the turns stay the same number of
+  minutes apart; only the start is a local time.
+- **What a run remembers:** the current turn's stage, its number and its moment. Every later turn follows from
+  those and the stages as they are now. Go to stage, a restart of the game and an edit all use this one rule.
+
+**Start with a start time.** It can be clicked from the start time until 30 minutes after the last turn.
+- **It stands in for the turn nearest to the click** (exactly halfway: the later one): it sends that turn's stage's message, and the
+  next turn is the one after it. So the 5 seconds it takes to click never change the message, also when a stage has only one turn.
+- Examples: at 7:46, Form Up, then 7:48. At 7:47, Form Up in place of 7:48, then 7:51. At 7:59, Form Up in place of 8:00, then
+  8:10. At 8:02, Form Up's last post, late, then 8:10. From 8:05 on, 1st Hour in place of 8:10, then 8:20. At 9:29, 2nd Hour, and the event is done.
+
+**Start without a start time** is turn 1 of stage 1.
+
+**An unanswered turn** is missed when the next one comes, also when that belongs to the next stage. The
+very last one waits 30 minutes.
+
+**When a run is over:** with every day or chosen days, **Before its time** for the first start that comes after the run's
+end. With once, the box closes, unless the event's own start is still to come (a try-out with Go to stage in the
+morning): then it waits for that. Without a start time, **Ready** with "Done: 14 of 14".
+
+### The box
+
+```
+┌───────────────────────┐ ┌───────────────────────┐ ┌───────────────────────┐ ┌───────────────────────┐
+│ WvW Rally             │ │ WvW Rally             │ │ WvW Rally        3/6  │ │ WvW Rally        1/6  │
+│ Stage 1 of 3: Form Up │ │ Stage 1 of 3: Form Up │ │ Stage 1 of 3: Form Up │ │ Stage 2 of 3: 1st Hour│
+│ Starts 7:45 pm        │ │ Until 9:30 pm         │ │ next in 2:14          │ │ due 8:10 pm           │
+│ [   Start (greyed)  ] │ │ [       START       ] │ │ [Skip]       [Cancel] │ │ [       SEND        ] │
+│ [Skip]       [Cancel] │ │ [Skip]       [Cancel] │ └───────────────────────┘ │ [Skip]       [Cancel] │
+└───────────────────────┘ └───────────────────────┘                           └───────────────────────┘
+```
+
+It's the box of "Scheduled macros": the same states, look, width rule, grip, lock, hide until due, pulse, sound,
+press rules and limit of 50, with one more line for the stage. What differs:
+
+- **The stage line** names the stage the main button sends, or while waiting, the coming turn's. So
+  right after the 8:00 post it reads "Stage 2 of 3: 1st Hour", "1/6", "next in 9:58".
+- **The number** is the coming or due turn's in its stage. Before Start there's none, since a late Start may join anywhere.
+- **Skip** drops the due or the coming turn. Before Start, with days, it skips that day's event. It never skips a whole stage.
+- **Right-click** has **Go to stage** as its first item: a sub-menu with every stage, numbered, "(now)" after the current one.
+- **The main button's tooltip** adds the list of stages with their times for this run and "(you are here)".
+
+**Go to stage:**
+- It **never sends**. Turn 1 of that stage becomes due at once, so the box offers **Send**, and the later turns follow from that
+  moment.
+- Any stage can be picked, also the current one, which starts it again.
+- It works in every state. Before Start, picking a stage begins the run, so the first click is **Send**, not Start.
+- A turn that was due and unanswered is logged as skipped. Turns jumped over aren't logged.
+- It's greyed while a stage is being sent or waits for chat to close.
+- **It changes this run only** ("When a run is over"). An event begun early at 7:30 replaces that evening's 7:45, and a try-out in
+  the morning doesn't, for a once event too. A start that passes while a run goes on is left out without an entry.
+
+**After the game or the addon restarts:** a run that had begun, of a chain **with a start time**, goes on: turns that
+passed are left out without an entry, also when the player had used Go to stage. If its last turn has passed, the run is over.
+A chain without a start time comes back as **Ready**. An event that wasn't begun does as a scheduled macro with hours.
+
+**Edits while the box is open:**
+- Names, notes and messages count at once.
+- Stages after the current one count at once when they're changed, added, moved or deleted; so do changes to stages that are over.
+- Changing the current stage's timer or count, deleting it or taking it out of the chain, and changing the start time or the days, end the run
+  (one cancelled entry if it had begun), and the box begins again.
+- Deleting the chain, or its last stage, closes the box.
+
+### In the library
+
+```
+Scheduled (2)
+ ├─ Schedule Chains (1)
+ │   └─ WvW Rally  (3 stages)       7:45 pm, Tue, Thu
+ │       ├─ 1  Form Up              every 3 min, 6 times
+ │       ├─ 2  1st Hour             every 10 min, 6 times
+ │       └─ 3  2nd Hour             every 15 min, 2 times  (same message)
+ └─ Guild meeting                   7:15 pm, every day
+```
+
+- **The Schedule Chains node** is always drawn, first inside Scheduled, in Scheduled's colour. Like the Chains node it can't be
+  renamed, moved, deleted or dragged. Its menu: **New schedule chain**, **New folder**, **Sort contents A-Z**,
+  **Expand/Collapse all inside**. Scheduled's **Cancel all** covers these boxes too.
+- **Inside it:** schedule chains, and folders to group them, with the 6 levels counted as in Chains. A schedule chain holds
+  only stages, in order. Sorting never touches their order.
+- **Making one:** **New** > **Schedule chain** asks for a name, and makes it with one stage ("Stage 1").
+- **The chain's page:** **Open box**; the start time box with its time and days; the sound row ("Sounds for
+  scheduled macros"), one for the whole chain; the numbered stages with timer, count, times and "same
+  message", and when it all ends; **Add a stage**; note, colour and filter as for a chain. Without a start time the
+  stages' times read "0:15 to 1:15 after Start".
+- **A stage's page:** the ordinary editor with "stage 2 of 3" and a **Stage** section first: every X minutes or hours, N
+  times, and the sentence that says it in words. Below it **Same message as the stage before**, then the lines. No hotkey,
+  favourite or cooldown rows, no schedule, no sound. **Send now** and **Preview** work, and never touch the run.
+  "Send one line at random" is allowed, as in Scheduled.
+- **Stages are moved** by dragging them, or with **Move up** and **Move down**, within the chain. **Duplicate** puts the copy right below.
+- **Macros can be copied or moved in** from the library, Chains and Scheduled (**Copy to schedule chain...**, **Move to schedule
+  chain...**, or a drag), after the question chains ask when something is lost. A scheduled macro's "every" minutes and count become the
+  stage's; the rest of its schedule and its sound go. Moving a stage out drops its timer, after a question; one that had the
+  same message leaves with the text. Folders and whole chains don't cross.
+- **The bin** treats a schedule chain and its stages as it does a chain and its macros. Restoring never opens a box.
+- **Search** finds chains and stages by name, text and note. Hotkeys, Favourites, pins and on-screen buttons never list them.
+- **The quick menu** lists schedule chains under **Scheduled**, in a **Schedule Chains** folder; stages aren't
+  listed. A row shows the start time, or the state while open. **A click only opens the box.** Its search and **New** >
+  **Button** find them by name, as they do scheduled macros.
+
+**Same message as the stage before:**
+- It takes over the lines and "Send one line at random", nothing else. The name, timer, note and filter stay the stage's own.
+- Several in a row all show the nearest earlier stage that has a message of its own, and follow its edits.
+- **Unticking it** keeps the text that was shown, to be changed from there. Ticking it replaces the stage's own text, after a question when there is
+  any.
+- **When stages are moved, added, copied in or deleted:** a ticked stage whose text would become another one keeps the text it had, and its tick goes. The
+  first stage never has the tick.
+- A stage has no link file of its own while it's ticked. If the message comes from a linked stage, the ticked one is linked too: it's
+  blocked while Advanced options are off, and counted with the ones that use them.
+
+**Limits:** 20 stages in a chain. A stage has 1 minute to 24 hours and 1 to 99 times. With a start time, the last turn
+must come at most 23 hours and 30 minutes after the first, so that with its 30 minutes an event can't run into the next day's. Beyond that the chain's page says
+so in red, and the box can't be opened. It can't be opened either without stages or while one has no valid timer.
+
+**Send log and Recently sent:** as for scheduled macros, under "WvW Rally: Form Up". Missed turns in a row
+count up in one entry per stage. A click in Recently sent sends that stage's message and never touches the run.
+
+### Saved files
+
+- **`macros.json`: breaking, format 4**, written only while there's something in Schedule Chains or its part
+  of the bin (else 3, 2 or 1 as now). Nothing older is changed: format 4 is format 3 plus `"schedule_chains"`, so there's no upgrade
+  step. Sample: `tests/samples/macros_format4.json`. The number goes up for the same reason as with chains and scheduled
+  macros: **an older version opens such a library read-only** (sending works, edits aren't saved) and loses
+  nothing, instead of dropping the section and saving over it.
+- A top-level `"schedule_chains"` object, `{"children": [...], "trash": [...]}`:
+
+  ```json
+  {"type": "schedule_chain", "id": "...", "name": "WvW Rally", "chain_note": "...",
+   "start": {"kind": "at", "at": "19:45", "days": ["tue", "thu"]},
+   "sound": "chimes",
+   "children": [
+     {"type": "macro", "name": "Form Up",  "stage": {"every_min": 3,  "times": 6}, "lines": [...]},
+     {"type": "macro", "name": "1st Hour", "stage": {"every_min": 10, "times": 6}, "lines": [...]},
+     {"type": "macro", "name": "2nd Hour", "stage": {"every_min": 15, "times": 2}, "same_message": true}]}
+  ```
+
+  - `start` is left out when there's no start time. `at` and `days` are written as in `schedule`. A folder's other fields work as for a chain.
+  - A stage with `same_message` is saved without `lines`, `random_line` and `link_file`. They're filled in when the file is read.
+- **Reading it (untrusted input),** as strictly as `schedule`:
+  - A wrong `start` or `stage` is kept as **not set**, with a warning, and the box can't be opened until it's set. It never becomes "no start time".
+  - An **unknown kind of `start`** is a newer version's: kept as written, shown as "from a newer version", and it can't be opened.
+  - `same_message` on the first stage is dropped with a warning. Lines beside it are ignored.
+  - Stages after the 20th, a schedule chain anywhere else, and anything else in its place are skipped with a warning.
+    `stage` and `same_message` outside a schedule chain are dropped, and so are a stage's hotkey, cooldown, favourite and `schedule`.
+- **Exports and share codes** carry schedule chains, whole, as format 4. The import preview lists them under **Schedule Chains**, with
+  the start time and "your local time" and every stage's timer. They go to the top of Schedule Chains, are never merged, and a taken
+  name gets " (2)". **An import never opens or starts anything.** A stage exported on its own goes as an ordinary macro with
+  its text. An older version imports the rest of such an export, with its "saved by a newer version" warning, and leaves the chains out.
+- **`settings.json`, additive:** `"schedule_chain_boxes"`, a list like `"scheduled_boxes"`. For a run that has begun it also
+  holds the current turn: the stage's id, the number and the moment (UTC). A name of its own, because an older version drops
+  entries it can't find from `"scheduled_boxes"`, but keeps settings it doesn't know. Untrusted: a wrong entry is skipped, a wrong turn means the
+  run hasn't begun, and nothing read from it can send.
+- `docs/macros.schema.json`, `SavedFields` and the schema samples get the new section.
+
+### Packs, later
+
+Schedule chains aren't accepted in **Get packs** in this version. What's done now so that they can be later:
+
+- **Only `start` is tied to a clock**, and it has a `kind`. A later kind, such as "every 2 hours, in UTC", is
+  additive: a version that doesn't know it keeps it and can't open that box. Stages are saved the same way whatever the start is. Our
+  48 packs have their event times in UTC in the chain's note, so that kind has to come before they can carry times.
+- **The list of packs already says which addon version a pack needs** (`MinAddon` in `PackLibrary`). So the first pack with a schedule
+  chain names the release that can install and update them, and players on this version are told to update instead of
+  getting half a pack. How an update treats a stage's timer, the start time and the tick is designed then.
+- **In this version the pack code leaves the fourth part alone:** its lists of parts (`PackLibrary`, `PackConnect`, `PackUpdate`) stay library,
+  Chains and Scheduled, and a pack's mark is never put on or kept on a folder in Schedule Chains.
+- **`tools/pack_check/` learns the section, and still refuses it** in practice: it refuses a pack above the
+  `max_format` it's given: 2 in the packs repository's pin today, and 3 once it's moved to a release with scheduled macros. A `file:` sound is refused here as well.
+  Accepting schedule chains is then a decision and a raised pin there, after a release that reads format 4 is out.
+
+### Rules for the build
+
+- **`src/ScheduleChain.*`** (no Nexus, ImGui or windows.h; `tests/ScheduleChainTests.cpp`): the stage and the start with their strict
+  JSON, the limits, the walk from a turn to the next, where a Start at a given moment joins, the times for the chain's page,
+  and the words.
+- **`src/ScheduleBoxes.*`** gets the chain's boxes beside the single ones, with the same states, `PressGuard`, events and
+  `SendStarted`/`SendEnded`. Its present tests must pass unchanged. It still can't send.
+- **The tree:** a fourth one, `Tree::ScheduleChains()`, its top node with a fixed id, drawn inside the Scheduled node. So the rule of what
+  it can hold is the section's, and nothing changes for scheduled macros. Every place that switches on `ESection` or treats Chains or
+  Scheduled specially has to be looked at (`MacroTree`, `Exchange`, `ShareCode`, `ButtonPicker`, `LibraryOrder`, `Search`, `SetupCheck`,
+  `Advanced`, `tools/pack_check/`, `Ui.cpp`). Every way in goes through `FitSection` or a strip function.
+- **Same message:** a ticked stage has no lines in memory either. Whatever needs its message (sending, Preview, tooltips, search, the
+  send log, exports of one stage, `Advanced::Blocks` and its count) asks one function, `MacroTree::MessageOf(node)`, which gives the stage the
+  message comes from, or the macro itself. A copy could go stale, because link files change `Lines` without the tree knowing, and a stale copy
+  would be sent. A place that forgets to ask shows and sends nothing, which is the safe mistake. The operations that move, copy and delete write the
+  text into the stage first where the tick has to go.
+- **Sending:** only through `SendMacro` from `ApplyBoxAct`, with the current stage's macro. Go to stage changes what the box offers, so its
+  Send counts only after the half second `PressGuard` asks for.
+- **Input safety:** unchanged. `Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`, `PasteRules`, `Clipboard` and
+  `TextInput` aren't touched. The boxes never take the keyboard and stop no message.
+- **Frame rate:** as for scheduled boxes: nothing while none is open, each box once a second, texts rebuilt only when they
+  change. The chain page's times are worked out only when the chain changes. No walk of the library per frame.
+- **Test at least:** the owner's evening turn by turn; every late Start above; a first stage, and a whole chain, with a count of 1; a late answer; the last turn's 30
+  minutes; Go to stage from every state, to the same stage, back and forward; an event begun early; a restart in each stage and after
+  Go to stage; both clock changes and the clock set back; every edit in the list above; the tick through every move, copy and delete; the limits on both sides.
+- **Security:** `"schedule_chains"` and `"schedule_chain_boxes"` are new untrusted inputs, so the release with them needs the **full audit**.
+  `ScheduleChain` joins area A in `docs/security-audit.md`.
+- **No example in the starter library,** as it would make every new library format 4. The wiki page has the owner's evening instead.
 
 ## Character counter
 
@@ -3765,6 +4027,19 @@ Added 2026-12-26 (owner), before building the window:
 14. **Folders without a mark can be connected** to a pack: the window asks, the player decides
     ("Connecting a folder without a mark").
 
+Added 2026-12-28 (owner), before building part 3 ("Rating and sharing from the game" has the details):
+
+15. **One addon release** for ratings and sharing. The packs repository's side goes live first, and
+    sharing is built before ratings.
+16. A pack is submitted as a **share code** that the player pastes into GitHub's form. Attaching the file
+    stays, for packs that are too big and for players who like it better.
+17. **Notes** go along only with a tick that's **off at first**. The window shows how many there are, and
+    lets the player read them.
+18. The player types the pack's **name, description, tags and name to credit in the addon**, and the link
+    fills them in.
+19. The **stars can be clicked only for a pack in the player's library.** Every pack shows its average.
+20. **Advanced options: no**, for both.
+
 ### Approaches (owner, 2026-12-25: A)
 
 - **A. Library, then window, then ratings (chosen).** Every part is useful by itself, the first
@@ -3773,6 +4048,22 @@ Added 2026-12-26 (owner), before building the window:
 - **B. Window first with only our packs, submissions later.** The 48 packs reach everyone soonest,
   but no player packs until later, and the list may have to change under a released addon.
 - **C. Everything at once.** One launch; the longest wait and the largest security review.
+
+**How ratings and sharing are released (owner, 2026-12-28: A):**
+
+- **A. One addon release (chosen).** One full audit instead of two. The form that takes a code and the
+  website's rating link are live before it, and **Copy share code** is in the released addon already, so
+  real submissions and the first votes come early. Costs: the share window waits for the stars.
+- **B. Two releases, sharing first.** The share window reaches players sooner. Costs: two full audits.
+
+**How a pack gets from the game to GitHub (owner, 2026-12-28: A):**
+
+- **A. A share code, pasted into the form (chosen).** No file to find and drag. The addon does everything
+  but the last click. Costs: a limit on the size, and a second way in for the check to read.
+- **B. Only the file, dragged in** (the first design). Nothing to change in the packs repository, but the
+  most work for the player.
+- **C. The addon submits by itself.** Ruled out: it needs a server of ours, a token in the DLL that anyone
+  could take out, or a GitHub sign-in in the addon with a token to keep safe for each player.
 
 **How an update is done (owner, 2026-12-26: B):**
 
@@ -3838,7 +4129,7 @@ there is checked before others download it.
 
 1. **Share a pack** is an issue form: name, description, type, language, tags, name to credit, "is
    this a new version of a pack? its id", machine-translated or not, the file
-   (GitHub's `upload` field, `.json` only), and
+   (GitHub's `upload` field, `.json` only) or a share code (part 3: "The form takes a code" below), and
    required ticks: I made this or may share it; CC BY 4.0; it follows ArenaNet's policies and holds
    no other player's name. The form says that the upload is public at once.
 2. **The check** runs when the issue is opened or edited, and answers in one comment that it keeps
@@ -3941,10 +4232,23 @@ as text, never as HTML.
 ### Ratings
 
 - The **Rate a pack** form has text fields `pack` (the id) and `rating` (a whole number from 1 to 5; GitHub
-  can't fill in a dropdown from a link), and an optional comment. Title: `[RATING] <pack name>`.
+  can't fill in a dropdown from a link), and an optional comment. Title: `[RATING] <pack name>`. The link
+  fills in only the id and the number; the script writes the title, so no pack's name goes into a link
+  (Claude's call, 2026-12-28).
 - A script reads all rating issues again each time. It counts one when the id exists and the number
   is 1 to 5, one per GitHub account and pack, the newest. The submitter's vote on their own pack
-  doesn't count. The issue is then labelled and closed; a bad one gets a comment saying why.
+  doesn't count. The issue is then labelled and closed; a bad one gets a comment saying why, and is read
+  again when its writer edits it.
+- **Which issues count:** those with the label `rating`, which the form sets and a stranger can't. Whether
+  one is open or closed doesn't matter. Taking the label off, or deleting the issue, takes the vote out.
+- **The numbers in `ratings.json`:** `votes`, `average`, `score` and `comments` are there only for a pack
+  with at least one counted vote. `score` is (the sum of its votes + 5 x the average of all counted votes)
+  / (its votes + 5).
+- **Finding a pack's comments:** a counted rating with a comment gets the label `rated:<id>`, cut to
+  GitHub's 50 characters. **Read comments** opens the issues with that label. A search for the id would also
+  find `end-of-dragons-de` for `end-of-dragons`. (Claude's call, 2026-12-28.)
+- **On the website** a pack's details get the average and **Rate this pack**, and the sorting gets **Best
+  rated**.
 - **Not by Claude (Claude's call):** a script counts within minutes and uses no Claude usage, and
   strangers' text never reaches an AI as something to act on.
 - **Best rated** uses `score`: the average pulled towards the average of all packs, as if everyone
@@ -4183,7 +4487,8 @@ The details (owner, 2026-12-26):
   `docs/macros.schema.json` gets the field.
 - **Credit, as CC BY asks:** the folder's details show "From the macro pack library: End of Dragons by
   Chat Messages, version 1 (CC BY 4.0)". Exports keep the field, so the credit goes along when a
-  folder is passed on (share codes leave it out, for room); PackCheck takes it out of a
+  folder is passed on (share codes leave it out, for room, but not the one made to share a pack with
+  the library); PackCheck takes it out of a
   submission, the packs repository's scripts show the reviewer whose pack it came from (they look at the
   file's top level and on its top folders) and write the pack's own. It's untrusted text like any other, and a false one
   can only lead to the approved pack of that id. The note line of an import (`SourceNoteLine`) gets a
@@ -4194,14 +4499,106 @@ The details (owner, 2026-12-26):
 
 ### Rating and sharing from the game
 
-- **Your rating:** clicking a star opens the form filled in; the player presses GitHub's submit
-  button. The addon keeps the player's own stars on the PC to show them, and can't know whether the
-  form was submitted, so it says "Your rating", never "counted". No token in the DLL (as in "Reports
-  from the game"), and the same rules for building the address (`src/ReportForm.*`).
-- **Share to the pack library...** (right-click a folder, chain or macro): a window with the pack's
-  name and what will be left out (hotkeys, link files) or should be looked at (notes, whisper names),
-  saves the file to `exports\`, opens that folder and the form. The player drags the file in: a link
-  can't attach one.
+*(Settled with the owner on 2026-12-28, not built. "Claude's call" marks what the owner saw as a proposal,
+or what was filled in while writing this down.)*
+
+**In both cases the addon sends nothing.** It opens GitHub's form in the browser, filled in, and the player
+submits it there. No token in the DLL, no server, no sign-in in the addon. The addresses are built in, and
+follow the rules of "Reports from the game".
+
+#### Ratings in the Get packs window
+
+```
+Sort [Most downloaded v]      <- "Best rated" is a new choice
+
+LIST                              DETAILS
+End of Dragons                    End of Dragons     by Chat Messages
+* 4.6 (12)  Downloads: 142        Official
+Heart of Thorns                   [Show in library] [Report a problem]
+Downloads: 98                     Rated 4.6 by 12 players  [Read comments (5)]
+                                  Your rating: * * * * -
+```
+
+- **The list** shows a star, the average and the number of votes on a row's second line, only for a pack
+  with votes. The details say **Not rated yet** for the others.
+- **Best rated** sorts by `score`; packs without votes come last, A-Z. **Most downloaded** stays the choice
+  at first.
+- **Your rating** is there only for a pack in the player's library. Clicking a star opens the rating form
+  with the pack's id and the number. The addon keeps the player's stars on this PC and shows them again. It
+  can't know whether the form was sent, so it never says "counted". Another click changes them, and opens
+  the form again: the newest vote counts.
+- **Read comments** is there when the list says the pack has some.
+- Nothing is added to the window's filter row or to the library's toolbar.
+- **The stars are drawn as shapes,** not as a character, so they look the same in every font and text size
+  (Claude's call).
+- **The numbers are untrusted:** votes from 1, an average and a score from 1 to 5, whole numbers where they
+  must be. Anything else counts as "no votes", for that pack alone.
+
+#### Sharing a pack
+
+Right-click a folder, chain or macro > **Export** > **Share to the pack library...**:
+
+```
+Share to the pack library
+Name            [Dragon's End: fast run      ]
+What is it for? [Callouts for a fast run ... ]
+Tags            [meta, jade sea, soo-won     ]
+Name to credit  [                            ]
+[ ] Include the 44 notes. Everyone can read them.   [Show them]
+Left out: 3 hotkeys, 1 link file.
+
+[Copy the pack and open GitHub's form]
+```
+
+- **The button** puts the pack on the clipboard as a share code and opens the form. The window stays open
+  and says what's left to do: paste the code, choose type and language, tick the boxes, submit. Type,
+  language and the ticks can't be filled in from a link.
+- **What's typed** follows the library's limits (name 3 to 60 characters, description 300, 15 tags of 30,
+  credit 60). A field that breaks one says so, and the button is grey until it's right. An empty field is
+  fine: GitHub asks for the ones it needs. The name starts as the folder's. The name to credit is
+  remembered.
+- **The code** is an ordinary share code (`CHATMSG1:`) with two differences: the notes when ticked, and the
+  mark of a library pack, so a reviewer sees that it was made from another pack. Hotkeys, link files,
+  favourites and ids are left out. The line an import put at the top of a note is left out too: it's about
+  the player's PC.
+- **Its size:** at most **60,000 characters**. GitHub allows 65,536 for an issue, and the form's other texts
+  need up to 2,500. Measured 2026-12-28 on our 48 packs with the addon's own code: at most 40,481 characters
+  (`core-tyria-fr`) without notes. With notes three are over it, Core Tyria in German, French and Spanish
+  (65,301 to 67,221); it has 58,349 in English, and the next biggest pack 27,389. **Not tested yet:**
+  whether the form's page takes that much. It's tried once with a real submission before the addon's part is
+  built, and only this number changes.
+- **Too big for a code:** the window says so. With the notes ticked, it says whether the pack fits without
+  them. The button is then **Save the file and open GitHub's form**: it saves the same contents as a
+  .json file in `exports\`, opens that folder and the form, and the player drags the file in.
+- **Too long for the link:** the caps are those of "Reports from the game" (5,000 characters, 5,500 for the
+  sign-in page's address). Every field at its limit needs about 2,600 in German or French; Chinese has room
+  for about 350 characters in all. What doesn't fit is left out whole, and the window names it with a **Copy**
+  button. The order: the pack's id, the name, the credit, the description, the tags.
+- **A new version:** when the folder has a library pack's mark, a tick says **This is a new version of
+  "<name>"**, off at first. Ticked, the pack's id goes into the form. Not ticked, a line says that a
+  changed copy of somebody else's pack has to name its author in the description. The library takes a new
+  version only from the account that shared the pack.
+- **A whisper to a written-out name** is refused by the library, so the window says how many there are
+  before the browser opens. It doesn't block the button: the library decides.
+- **One folder, chain or macro** at a time. A pack with parts in the library, in Chains and in Scheduled is
+  still sent as a file from the **Export** window.
+- When Windows can't open the page, the error window gives the form's plain address. The code stays on the
+  clipboard.
+
+#### The form takes a code
+
+In the packs repository:
+- **One form.** A text field **Share code** stands before the file, and neither is marked as required.
+  Exactly one must be filled in; the check says so otherwise. (A second form for codes would let GitHub
+  insist on the field, but two forms would have to be kept in step.)
+- The field is shown as a code block (`render: text`), so GitHub changes nothing in it.
+- **Strict reading, never a guess:** `CHATMSG1:`, then standard base64 with only white space skipped, at most
+  65,536 characters, decoded to at most 1 MB. A cut-off or changed code is refused as damaged, and a
+  higher number after `CHATMSG` as made by a newer addon. There's no compression, so nothing is unpacked.
+- What comes out is a file like any other: `PackCheck`, the reviewer's points, the pull request and the approval
+  are the same. Checked 2026-12-28: `PackCheck` takes the JSON out of a share code as it is.
+- **A code from the released addon works too** (right-click > **Export** > **Copy share code**). It never
+  holds notes or a mark.
 
 ### Our 48 packs
 
@@ -4239,7 +4636,11 @@ message for its session).
    must still leave it out of its output, at the top level and on folders, without a warning, with a
    test: otherwise the packs repository's checks fail when its pin moves. The **full audit is required**
    before that Rel release.
-3. **Ratings and sharing.** (Opus.) The form and script in the packs repository first, then the addon.
+3. **Ratings and sharing.** (Opus.) The packs repository first, then the addon, in one release (owner,
+   2026-12-28). The plans: `docs/superpowers/plans/2026-12-28-pack-library-codes-and-ratings.md` (the packs
+   repository, with the start message for its session) and
+   `docs/superpowers/plans/2026-12-28-rate-and-share-from-the-game.md` (the addon). The **full audit is
+   required** before the release: a new address is built from untrusted text, and the list has new numbers.
 
 ### Setting it up, step by step
 
@@ -4293,6 +4694,11 @@ For the owner. Menu names as of 2026-12-25; GitHub moves them now and then. Step
 - In the packs repository: the scripts on made-up issues (a wrong id, `5; rm`, a second vote, the
   submitter's own vote, an attachment from another address, HTML in a name, a retired id), and that
   publishing refuses a pack approved only by its submitter or by the bot.
+- Part 3, in `tests/`: the ratings' numbers out of range, the sorting, the player's own stars in
+  `settings.json`; the code for the library with and without notes, that no hotkey, link file or import
+  line is in it or in the file; the share address (only known fields, both caps, what's left out).
+- Part 3, in the packs repository: codes that are cut off, changed, too new, too long, or next to a file; the
+  label and the numbers for ratings; that a comment's text never gets into a list, a log or a command.
 - In game (part 2 on): search and filters, get, import and undo, update with changed macros and the
   bin on and off (with its pop-up), a pack downloaded from the website, no internet, closing the game
   during a download, and the frame rate with the window open.
