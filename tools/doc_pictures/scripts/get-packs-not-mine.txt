@@ -1,0 +1,32 @@
+# docs/screenshots.md #149. The list and the pack are files of ours: nothing is downloaded.
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../../../tests/samples/packs_list_full.json"
+serve "ratings.json" "../files/ratings.json"
+serve "end-of-dragons-v2/end-of-dragons.json" "../files/end-of-dragons.json"
+load
+open library
+click "Get packs"
+waitfor "List from" 20
+click "End of Dragons" in "Get packs"
+click "Get this pack"
+waitfor "Check the preview" 20
+click "Import selected"
+wait 500
+open library # closed
+place "Get packs" 60 40 1000 640
+click "Only my packs"
+park
+wait 200
+expect "1 of 48 packs." partly
+click "Only packs I don't have" partly in "Get packs" left # unticks the other one
+wait 700
+click "Heart of Thorns" in "Get packs"
+wait 300
+park
+never "End of Dragons"
+expect "Get this pack"
+texts
+shot get-packs-not-mine.png pad 6 "Get packs"

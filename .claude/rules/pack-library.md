@@ -41,7 +41,7 @@ None of these files depends on Nexus or ImGui, and nothing here sends to chat.
 - `src/Sha256.*`: SHA-256 of a text through Windows' CNG. Tested by `tests/PackMarkTests.cpp`.
 
 - **What the window needs** is in `PackLibrary` too, so it can be tested: what's remembered (`Settings`, `"packs"` in
-  `settings.json`, with the folders the player said No to: `DontConnect`), the packs in the player's library (`OwnedIn`, `VersionsOf`, `NotListed`), the names' rows
+  `settings.json`, with the folders the player said No to: `DontConnect`; the three ticks aren't), the packs in the player's library (`OwnedIn`, `VersionsOf`, `NotListed`), the names' rows
   (`NameRows`, `OpenAtFirst`) and the package handed to the import (`ForImport`: it puts the list's mark on). `Ui.cpp` draws
   the window (`DrawPacksWindow`, `###chatmsg_packs`, state in `s_Packs`, opened with `OpenPacks`; see `ui.md`).
 - **"Update a pack"** (`DrawPackUpdateWindow`, `###chatmsg_packupdate`, state in `s_PackUpdate`): the plan is made again after a library

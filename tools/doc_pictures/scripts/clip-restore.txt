@@ -42,7 +42,7 @@ expect "Trash bin (1/2)"
 wait 1700
 expect "Guild missions" in "##tree"
 caption "Need an older library? Click the gear, then Restore"
-click at 578 72
+click at 666 72
 wait 700
 click "Restore" in "chatmsg_settings"
 move at 640 420

@@ -11,6 +11,7 @@ second export of the same name is saved as `Name (2).json`.
 
 The library's toolbar has an **Import and export** menu with **Get packs...** (ready-made macros and
 chains, see [Get packs](Get-Packs)), **Import...**, **Export all**, **Export some...** and **Exports folder**.
+**Get packs** has a button of its own beside it too.
 
 ![The toolbar's Import and export menu](../images/import-export-menu.png)
 

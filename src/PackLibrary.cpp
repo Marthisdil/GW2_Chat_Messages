@@ -599,6 +599,7 @@ namespace PackLibrary
                 if (!aFilter.Type.empty() && p.Type != aFilter.Type) continue;
                 if (!aFilter.Language.empty() && p.Language != aFilter.Language) continue;
                 if (aFilter.Mine && aFilter.Mine->count(p.Id) == 0) continue;
+                if (aFilter.NotMine && aFilter.NotMine->count(p.Id) != 0) continue;
                 if (aFilter.MapId != 0 && std::none_of(p.Maps.begin(), p.Maps.end(),
                                                        [&](const MapRef& m) { return m.Id == aFilter.MapId; }))
                     continue;
