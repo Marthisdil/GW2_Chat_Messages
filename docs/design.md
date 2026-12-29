@@ -2788,19 +2788,20 @@ stages follow each other).
 - **What a run remembers:** the current turn's stage, its number and its moment. Every later turn follows from
   those and the stages as they are now. Go to stage, a restart of the game and an edit all use this one rule.
 
-**Start with a start time.** It can be clicked from the start time until the last turn's moment.
-- It sends the message of **the stage the clock is in**: the stage of the first turn that isn't before the click.
-- After it, turns less than half their interval away are left out, as for scheduled macros.
-- Examples: at 7:47, Form Up, then 7:51 (7:48 is too close). At 7:59, Form Up, then 8:10. At 8:05,
-  1st Hour, then 8:10. At 9:29, 2nd Hour, and the event is done.
+**Start with a start time.** It can be clicked from the start time until 30 minutes after the last turn.
+- **It stands in for the turn nearest to the click** (exactly halfway: the later one): it sends that turn's stage's message, and the
+  next turn is the one after it. So the 5 seconds it takes to click never change the message, also when a stage has only one turn.
+- Examples: at 7:46, Form Up, then 7:48. At 7:47, Form Up in place of 7:48, then 7:51. At 7:59, Form Up in place of 8:00, then
+  8:10. At 8:02, Form Up's last post, late, then 8:10. From 8:05 on, 1st Hour in place of 8:10, then 8:20. At 9:29, 2nd Hour, and the event is done.
 
 **Start without a start time** is turn 1 of stage 1.
 
 **An unanswered turn** is missed when the next one comes, also when that belongs to the next stage. The
 very last one waits 30 minutes.
 
-**When a run is over:** with every day or chosen days, **Before its time** for the next start; with once, the box
-closes; without a start time, **Ready** with "Done: 14 of 14".
+**When a run is over:** with every day or chosen days, **Before its time** for the first start that comes after the run's
+end. With once, the box closes, unless the event's own start is still to come (a try-out with Go to stage in the
+morning): then it waits for that. Without a start time, **Ready** with "Done: 14 of 14".
 
 ### The box
 
@@ -2830,9 +2831,9 @@ press rules and limit of 50, with one more line for the stage. What differs:
 - Any stage can be picked, also the current one, which starts it again.
 - It works in every state. Before Start, picking a stage begins the run, so the first click is **Send**, not Start.
 - A turn that was due and unanswered is logged as skipped. Turns jumped over aren't logged.
-- It's greyed while the macro is being sent or waits for chat to close.
-- **It changes this run only.** After the run the box waits for the first start that comes after its end. So an event
-  begun early at 7:30 replaces that evening's 7:45, and a try-out in the morning doesn't.
+- It's greyed while a stage is being sent or waits for chat to close.
+- **It changes this run only** ("When a run is over"). An event begun early at 7:30 replaces that evening's 7:45, and a try-out in
+  the morning doesn't, for a once event too. A start that passes while a run goes on is left out without an entry.
 
 **After the game or the addon restarts:** a run that had begun, of a chain **with a start time**, goes on: turns that
 passed are left out without an entry, also when the player had used Go to stage. If its last turn has passed, the run is over.
@@ -2889,11 +2890,11 @@ Scheduled (2)
   any.
 - **When stages are moved, added, copied in or deleted:** a ticked stage whose text would become another one keeps the text it had, and its tick goes. The
   first stage never has the tick.
-- A stage has no link file of its own while it's ticked. If the message comes from a linked macro, everything that holds for
-  that one holds here, being blocked while Advanced options are off included.
+- A stage has no link file of its own while it's ticked. If the message comes from a linked stage, the ticked one is linked too: it's
+  blocked while Advanced options are off, and counted with the ones that use them.
 
 **Limits:** 20 stages in a chain. A stage has 1 minute to 24 hours and 1 to 99 times. With a start time, the last turn
-must come less than 24 hours after the first, so an event can't run into the next one. Beyond that the chain's page says
+must come at most 23 hours and 30 minutes after the first, so that with its 30 minutes an event can't run into the next day's. Beyond that the chain's page says
 so in red, and the box can't be opened. It can't be opened either without stages or while one has no valid timer.
 
 **Send log and Recently sent:** as for scheduled macros, under "WvW Rally: Form Up". Missed turns in a row
@@ -2943,9 +2944,11 @@ Schedule chains aren't accepted in **Get packs** in this version. What's done no
 - **Only `start` is tied to a clock**, and it has a `kind`. A later kind, such as "every 2 hours, in UTC", is
   additive: a version that doesn't know it keeps it and can't open that box. Stages are saved the same way whatever the start is. Our
   48 packs have their event times in UTC in the chain's note, so that kind has to come before they can carry times.
-- **The addon's side handles the fourth part from the first version:** wherever a pack is read, marked, connected,
-  compared or updated part by part (library, Chains, Scheduled), Schedule Chains is one of the parts. Otherwise
-  versions would be in use that read format 4 but install only some of such a pack.
+- **The list of packs already says which addon version a pack needs** (`MinAddon` in `PackLibrary`). So the first pack with a schedule
+  chain names the release that can install and update them, and players on this version are told to update instead of
+  getting half a pack. How an update treats a stage's timer, the start time and the tick is designed then.
+- **In this version the pack code leaves the fourth part alone:** its lists of parts (`PackLibrary`, `PackConnect`, `PackUpdate`) stay library,
+  Chains and Scheduled, and a pack's mark is never put on or kept on a folder in Schedule Chains.
 - **`tools/pack_check/` learns the section, and still refuses it** in practice: it refuses a pack above the
   `max_format` it's given: 2 in the packs repository's pin today, and 3 once it's moved to a release with scheduled macros. A `file:` sound is refused here as well.
   Accepting schedule chains is then a decision and a raised pin there, after a release that reads format 4 is out.
@@ -2960,16 +2963,19 @@ Schedule chains aren't accepted in **Get packs** in this version. What's done no
 - **The tree:** a fourth one, `Tree::ScheduleChains()`, its top node with a fixed id, drawn inside the Scheduled node. So the rule of what
   it can hold is the section's, and nothing changes for scheduled macros. Every place that switches on `ESection` or treats Chains or
   Scheduled specially has to be looked at (`MacroTree`, `Exchange`, `ShareCode`, `ButtonPicker`, `LibraryOrder`, `Search`, `SetupCheck`,
-  `Advanced`, the `Pack*` modules, `tools/pack_check/`, `Ui.cpp`). Every way in goes through `FitSection` or a strip function.
-- **Same message:** a ticked stage's lines in memory are a copy that `Tree` keeps in step, in one place, after every edit. So sending, search, Preview
-  and the log need no special case.
+  `Advanced`, `tools/pack_check/`, `Ui.cpp`). Every way in goes through `FitSection` or a strip function.
+- **Same message:** a ticked stage has no lines in memory either. Whatever needs its message (sending, Preview, tooltips, search, the
+  send log, exports of one stage, `Advanced::Blocks` and its count) asks one function, `MacroTree::MessageOf(node)`, which gives the stage the
+  message comes from, or the macro itself. A copy could go stale, because link files change `Lines` without the tree knowing, and a stale copy
+  would be sent. A place that forgets to ask shows and sends nothing, which is the safe mistake. The operations that move, copy and delete write the
+  text into the stage first where the tick has to go.
 - **Sending:** only through `SendMacro` from `ApplyBoxAct`, with the current stage's macro. Go to stage changes what the box offers, so its
   Send counts only after the half second `PressGuard` asks for.
 - **Input safety:** unchanged. `Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`, `PasteRules`, `Clipboard` and
   `TextInput` aren't touched. The boxes never take the keyboard and stop no message.
 - **Frame rate:** as for scheduled boxes: nothing while none is open, each box once a second, texts rebuilt only when they
   change. The chain page's times are worked out only when the chain changes. No walk of the library per frame.
-- **Test at least:** the owner's evening turn by turn; the four late Starts above; a count of 1; a late answer; the last turn's 30
+- **Test at least:** the owner's evening turn by turn; every late Start above; a first stage, and a whole chain, with a count of 1; a late answer; the last turn's 30
   minutes; Go to stage from every state, to the same stage, back and forward; an event begun early; a restart in each stage and after
   Go to stage; both clock changes and the clock set back; every edit in the list above; the tick through every move, copy and delete; the limits on both sides.
 - **Security:** `"schedule_chains"` and `"schedule_chain_boxes"` are new untrusted inputs, so the release with them needs the **full audit**.
