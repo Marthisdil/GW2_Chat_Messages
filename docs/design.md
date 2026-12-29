@@ -2577,7 +2577,7 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
 - **The import preview** says "no sound" for a macro that's off, and nothing for one that's as in General.
 - **A sound is over** at the latest 2 seconds after its length, whatever the sound device says.
 - **Windows' default sound** is only read from a file on a drive of this PC. For anything else in the registry `MessageBeep`
-  plays it; a network drive too, since one that's gone could keep the unload waiting.
+  plays it; a network drive too, also through a link, since one that's gone could keep the unload waiting.
 - **The WAV reader** stops after 1,000 chunks and calls the file damaged.
 - **The settings' names** are in `Sound` now (`kOnSetting` was `ScheduleBoxes::kSoundSetting`); the keys are the same.
 
@@ -2597,7 +2597,7 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
   The list is as wide as its longest name, up to a limit; pointing at a cut name shows all of it.
 - **The list is read again** when a dropdown or the Import window opens, and after **Play** on a sound that's missing or can't be used.
 
-### A sounds folder on a network drive (todo 1j, SEC-087; designed 2026-12-28)
+### A sounds folder on a network drive (todo 1j, SEC-087; designed and built 2026-12-28)
 
 **Why:** unloading or updating the addon joins the sound thread. A Windows file call on a network drive that stopped answering
 keeps that thread waiting, and the game looks frozen meanwhile. **Goal:** the sound thread never waits for a network drive.
@@ -2643,8 +2643,9 @@ that's slow to answer holds up the unload for the one call it's in.
 wait and adds no setting).
 
 **Tests** (`tests/SoundPlayerTests.cpp`, `tests/SoundTests.cpp`): a folder on a server that can't be reached, given as a path and through a link: the list
-arrives and `Shutdown` returns within a second (21 s before the fix); the forms of a path; a link to a folder of this PC still works; a stop while
-the folder is listed. In the game: AV30 with a mapped drive that works. Not proven: a real NAS that dies while it's in use.
+arrives within two seconds and `Shutdown` returns within one (it failed before the fix); the forms of a path; links to links, junctions and one that goes round in circles; a link to a
+folder of this PC still works; a sound that's stopped while its file is looked for. In the game: L5 (a server that doesn't answer) and AV30 (one that does), both through a link.
+Not tested: a mapped drive letter in the unit tests (the kind Windows gives for one was checked by hand), the stop between two entries of a long folder, and a real NAS that dies while it's in use.
 
 ### The player's own files
 
@@ -2716,7 +2717,8 @@ a schedule's fields it doesn't know and writes them back.
   The device is closed when the sound ends.
 - **The list** is read when a dropdown is opened, and when a chosen file is first shown or played.
   Each file's header is checked then; its samples are read only to play it.
-- **Unload:** `SoundPlayer::Shutdown` stops the sound at once, closes the device and joins the thread.
+- **Unload:** `SoundPlayer::Shutdown` stops the sound at once, closes the device and joins the thread. The thread never opens
+  anything on a network drive, so that wait is short.
   It runs right after `Ui::Shutdown` and before `Storage::Shutdown`. The thread isn't a `WorkQueue`: that
   one finishes every waiting job, and here they must be dropped.
 - **Frame rate:** nothing per frame but reading the flag while a **Play** button is drawn. The list's

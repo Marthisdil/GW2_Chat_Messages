@@ -14,7 +14,7 @@ when it loads.
 | `imports\` | Put files here to see them in the Import window. Created when the addon loads; **Open imports folder** in the Import window opens it. |
 | `backups\` | Copies of your library, named with the date and time in UTC (see [Backups and restore](Backups-and-Restore)). Created when the addon loads. |
 | `links\` | Text files linked to macros (when you give just a file name; see [Advanced options](Advanced-Options#text-file-links)). |
-| `sounds\` | Your own sounds for scheduled macros, as WAV files (see [Scheduled macros](Scheduled-Macros#your-own-sounds)). Made by **Open sounds folder** in the list of sounds. The addon only reads them. |
+| `sounds\` | Your own sounds for scheduled macros, as WAV files (see [Scheduled macros](Scheduled-Macros#your-own-sounds)). Made by **Open sounds folder** in the list of sounds. The addon only reads them, and only from a drive of your PC, not from a network drive. |
 | `localization\` | Extra language files (see [Languages](Languages)). |
 | `macros.json.v<N>.bak` | Your library as it was before an update changed the file's format. Kept once. |
 | `macros.json.unreadable-<date>`, `settings.json.unreadable-<date>` | A damaged file the addon put aside (see below). |
