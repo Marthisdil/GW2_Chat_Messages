@@ -1780,6 +1780,8 @@
     "Only a macro can be copied to Scheduled.": "Solo una macro se puede copiar a Programadas.",
     "That folder no longer exists.": "Esa carpeta ya no existe.",
     "There was already a macro called \"%s\" there, so the copy is called \"%s\".": "Ya había una macro llamada \"%s\" allí, así que la copia se llama \"%s\".",
+    "Only a stage of a schedule chain can have the message of the stage before it.": "Solo una etapa de una cadena programada puede tener el mensaje de la etapa anterior.",
+    "The first stage has no stage before it.": "No hay ninguna etapa antes de la primera.",
     "Only a macro can be copied to a schedule chain.": "Solo una macro se puede copiar a una cadena programada.",
     "That schedule chain no longer exists.": "Esa cadena programada ya no existe.",
     "Only a folder in the library can be made into a chain.": "Solo una carpeta de la biblioteca se puede convertir en cadena.",

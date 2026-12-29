@@ -314,6 +314,27 @@ static void TestFoldCacheGen()
     CHECK(plain.Matches == r.Matches);
 }
 
+// A schedule chain is found by its name and note, and a stage also by the message it takes from the one before.
+static void TestStages()
+{
+    using namespace MacroTree;
+    Tree t;
+    Node* s = t.AddSeries(nullptr, "Rally").Target;
+    s->Note = "Reset nights";
+    Node* a = t.AddMacro(s, "A").Target;
+    Node* b = t.AddMacro(s, "B").Target;
+    a->Lines.push_back({EChannel::Guild, "Form up", "", false, "", nullptr});
+    CHECK(t.SetSameMessage(*b, true).Ok);
+    Search::FoldCache cache;
+    CHECK(Search::NodeMatches(*s, "reset") && cache.Matches(*s, "reset") && !cache.Matches(*s, "form up"));
+    CHECK(Search::NodeMatches(*b, "form up") && cache.Matches(*b, "form up"));
+    a->Lines[0].Message = "Last call";
+    CHECK(Search::NodeMatches(*b, "last call") && cache.Matches(*b, "last call") && !cache.Matches(*b, "form up"));
+    Search::Result shown;
+    Search::Run(t.ScheduleChains(), "last call", shown);
+    CHECK(shown.ShownMacros == 2);
+}
+
 void RunSearchTests()
 {
     TestFold();
@@ -324,4 +345,5 @@ void RunSearchTests()
     TestFoldCache();
     TestFoldCacheWarm();
     TestFoldCacheGen();
+    TestStages();
 }

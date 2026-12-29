@@ -1786,6 +1786,8 @@
     "Only a macro can be copied to Scheduled.": "",
     "That folder no longer exists.": "",
     "There was already a macro called \"%s\" there, so the copy is called \"%s\".": "",
+    "Only a stage of a schedule chain can have the message of the stage before it.": "",
+    "The first stage has no stage before it.": "",
     "Only a macro can be copied to a schedule chain.": "",
     "That schedule chain no longer exists.": "",
     "Only a folder in the library can be made into a chain.": "",

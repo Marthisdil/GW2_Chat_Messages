@@ -28,7 +28,7 @@ namespace Advanced
         }
     }
 
-    bool Blocks(const Node& aNode) { return aNode.IsMacro() && !aNode.LinkFile.empty(); }
+    bool Blocks(const Node& aNode) { return aNode.IsMacro() && !MacroTree::MessageOf(aNode).LinkFile.empty(); }
     bool HasCooldown(const Node& aNode) { return aNode.IsMacro() && aNode.CooldownSec > 0; }
     bool Uses(const Node& aNode) { return Blocks(aNode) || HasCooldown(aNode); }
 
@@ -41,6 +41,7 @@ namespace Advanced
         CountIn(aTree.Root(), n);
         CountIn(aTree.Chains(), n); // a chain's macros can be linked too (docs/design.md, "Chained macros")
         CountIn(aTree.Scheduled(), n); // and scheduled ones
+        CountIn(aTree.ScheduleChains(), n); // and stages, also one that shows a linked stage's message
         return n;
     }
 

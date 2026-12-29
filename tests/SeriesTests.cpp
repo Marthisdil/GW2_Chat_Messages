@@ -397,6 +397,138 @@ namespace
         CHECK(bin.Restore(0, ERestoreTo::RecreateFolders).Ok && Clean(bin) && bin.ScheduleChains().Children[0]->IsSeries());
     }
 
+    Line Say(const char* aText) { return {EChannel::Say, aText, "", false, "", nullptr}; }
+
+    std::string TextOf(const Node& aStage)
+    {
+        const Node& m = MessageOf(aStage);
+        return m.Lines.empty() ? "" : m.Lines[0].Message;
+    }
+
+    // Each stage's name, whether it's ticked (*) and what it says: "A:a, B*:a".
+    std::string Said(const Node& aSeries)
+    {
+        std::string s;
+        for (const auto& c : aSeries.Children) s += (s.empty() ? "" : ", ") + c->Name + (c->SameMessage ? "*:" : ":") + TextOf(*c);
+        return s;
+    }
+
+    // A (own "a"), B and C (ticked), D (own "d", one line at random), E (ticked).
+    struct Msg
+    {
+        Tree  t;
+        Node* s = t.AddSeries(nullptr, "S").Target;
+        Node* a = Own("A", "a");
+        Node* b = Ticked("B");
+        Node* c = Ticked("C");
+        Node* d = Own("D", "d");
+        Node* e = Ticked("E");
+        Msg() { d->RandomLine = true; }
+        Node* Own(const char* aName, const char* aText)
+        {
+            Node* n = t.AddMacro(s, aName).Target;
+            n->Lines.push_back(Say(aText));
+            return n;
+        }
+        Node* Ticked(const char* aName)
+        {
+            Node* n = t.AddMacro(s, aName).Target;
+            CHECK(t.SetSameMessage(*n, true).Ok);
+            return n;
+        }
+    };
+
+    void TestSameMessage()
+    {
+        Msg m;
+        CHECK(Said(*m.s) == "A:a, B*:a, C*:a, D:d, E*:d" && Clean(m.t));
+        CHECK(&MessageOf(*m.c) == m.a && &MessageOf(*m.e) == m.d && &MessageOf(*m.a) == m.a && &MessageOf(*m.s) == m.s);
+        CHECK(SendsRandomLine(*m.e) && !SendsRandomLine(*m.b));
+        // An edit of A made on the node itself, as a link file does it.
+        m.a->Lines = {Say("new")};
+        CHECK(Said(*m.s) == "A:new, B*:new, C*:new, D:d, E*:d");
+        m.a->Lines[0].UnknownChannel = "carrier_pigeon";
+        CHECK(HasUnknownChannel(*m.c) && !HasUnknownChannel(*m.e));
+        m.a->Lines = {Say("a")};
+        // Off: the text stays, and C follows B. On again: its own text goes, and so does what E follows.
+        CHECK(m.t.SetSameMessage(*m.b, false).Ok && !m.b->SameMessage && &MessageOf(*m.c) == m.b && Said(*m.s) == "A:a, B:a, C*:a, D:d, E*:d");
+        CHECK(m.t.SetSameMessage(*m.e, false).Ok && m.e->RandomLine && m.t.SetSameMessage(*m.e, true).Ok && !m.e->RandomLine);
+        m.d->LinkFile = "d.txt";
+        CHECK(m.t.SetSameMessage(*m.d, true).Ok && m.d->Lines.empty() && m.d->LinkFile.empty() && !m.d->RandomLine && TextOf(*m.e) == "a" && Clean(m.t));
+        // Never the first stage, a chain, or a macro anywhere else.
+        CHECK(!m.t.SetSameMessage(*m.a, true).Ok && !m.t.SetSameMessage(*m.s, true).Ok && !m.t.SetSameMessage(*m.t.AddMacro(nullptr, "X").Target, true).Ok);
+        CHECK(m.t.SetSameMessage(*m.a, false).Ok && TextOf(*m.a) == "a");
+    }
+
+    // No stage's text changes when stages are moved, deleted, added or copied in.
+    void TestTextsStay()
+    {
+        const char* when = "2026-12-28T10:00:00Z";
+        {
+            Msg m;
+            CHECK(m.t.Delete(*m.a).Ok && Said(*m.s) == "B:a, C*:a, D:d, E*:d" && Clean(m.t));
+        }
+        {
+            Msg m;
+            CHECK(m.t.Move(*m.d, *m.b, EDrop::Before).Ok && Said(*m.s) == "A:a, D:d, B:a, C*:a, E:d" && m.e->RandomLine && Clean(m.t));
+        }
+        {
+            Msg m;
+            CHECK(m.t.Move(*m.e, *m.a, EDrop::Before).Ok && Said(*m.s) == "E:d, A:a, B*:a, C*:a, D:d" && Clean(m.t));
+        }
+        {
+            Msg m;
+            CHECK(m.t.Shift(*m.a, 1) && Said(*m.s) == "B:a, A:a, C*:a, D:d, E*:d" && m.t.Step(*m.d, 1).Ok && Said(*m.s) == "B:a, A:a, C*:a, E:d, D:d" && Clean(m.t));
+        }
+        {
+            Msg m; // the bin, and back at its old place
+            const uint64_t id = m.a->Id;
+            CHECK(m.t.MoveToTrash(*m.a, when).Ok && Said(*m.s) == "B:a, C*:a, D:d, E*:d");
+            CHECK(m.t.Restore(0, ERestoreTo::Original).Ok && Said(*m.s) == "A:a, B:a, C*:a, D:d, E*:d" && m.t.Find(id));
+            CHECK(m.t.MoveToTrash(*m.e, when).Ok && Said(*m.s) == "A:a, B:a, C*:a, D:d"); // the last: no tick changes
+            CHECK(!m.t.Trash()[0].Item->SameMessage && m.t.Trash()[0].Item->Lines.size() == 1 && m.t.Trash()[0].Item->RandomLine);
+            CHECK(m.t.CopyToTrash(*m.c, when).Ok && !m.t.Trash()[0].Item->SameMessage && m.t.Trash()[0].Item->Lines.size() == 1 && m.c->SameMessage);
+            CHECK(m.t.Restore(0, ERestoreTo::Original).Ok && Clean(m.t));
+        }
+        {
+            Msg m; // a restored stage between a ticked one and its message
+            CHECK(m.t.MoveToTrash(*m.d, when).Ok && Said(*m.s) == "A:a, B*:a, C*:a, E:d");
+            CHECK(m.t.SetSameMessage(*m.e, true).Ok && Said(*m.s) == "A:a, B*:a, C*:a, E*:a");
+            CHECK(m.t.Restore(0, ERestoreTo::Original).Ok && Said(*m.s) == "A:a, B*:a, C*:a, D:d, E:a" && Clean(m.t));
+        }
+        {
+            Msg m; // in, out and duplicated
+            Node* lib = m.t.AddMacro(nullptr, "Lib").Target;
+            lib->Lines.push_back(Say("lib"));
+            CHECK(m.t.Move(*lib, *m.a, EDrop::After).Ok && Said(*m.s) == "A:a, Lib:lib, B:a, C*:a, D:d, E*:d");
+            CHECK(m.t.CopyToSeries(*m.c, *m.s).Ok && Said(*m.s) == "A:a, Lib:lib, B:a, C*:a, D:d, E*:d, C (2):a");
+            CHECK(m.t.Duplicate(*m.c).Ok && m.t.Duplicate(*m.d).Ok && Said(*m.s) == "A:a, Lib:lib, B:a, C*:a, C (3)*:a, D:d, D (2):d, E*:d, C (2):a");
+            CHECK(m.t.Move(*m.c, m.t.Root(), EDrop::Into).Ok && !m.c->SameMessage && TextOf(*m.c) == "a" && Clean(m.t));
+        }
+        {
+            Msg m; // each place a ticked stage can go to
+            Node* chain = m.t.AddChain(nullptr, "Chain").Target;
+            Node* other = m.t.AddSeries(nullptr, "Other").Target;
+            m.d->LinkFile = "d.txt";
+            CHECK(TextOf(*m.t.CopyToChain(*m.b, *chain).Target) == "a" && TextOf(*m.t.CopyToScheduled(*m.b, nullptr).Target) == "a");
+            const Node* copy = m.t.CopyToSeries(*m.e, *other).Target;
+            CHECK(TextOf(*copy) == "d" && copy->RandomLine && copy->LinkFile.empty() && !copy->SameMessage);
+            CHECK(m.t.Move(*m.e, *other, EDrop::Into).Ok == false); // its copy has the name
+            for (Node* n : {chain, other}) CHECK(m.t.Rename(*n->Children[0], "Copy").Ok);
+            CHECK(m.t.Move(*m.b, *chain, EDrop::Into).Ok && TextOf(*m.b) == "a" && m.t.Move(*m.c, m.t.Scheduled(), EDrop::Into).Ok && TextOf(*m.c) == "a");
+            CHECK(m.t.Move(*m.e, *other, EDrop::Into).Ok && TextOf(*m.e) == "d" && !m.e->SameMessage && m.e->LinkFile.empty() && Clean(m.t));
+        }
+        {
+            Msg m; // saved without a text, and the same once read
+            const json j = m.t.ToJson();
+            const json& b = j["schedule_chains"]["children"][0]["children"][1];
+            CHECK(b["same_message"] == true && !b.contains("lines") && !b.contains("random_line") && !b.contains("link_file"));
+            Tree back;
+            std::vector<std::string> w;
+            CHECK(back.FromJson(j, &w) && w.empty() && Said(*back.Find(m.s->Id)) == Said(*m.s) && SendsRandomLine(*back.Find(m.e->Id)));
+        }
+    }
+
     void TestCopier()
     {
         Lib l;
@@ -426,5 +558,7 @@ void RunSeriesTests()
     TestSample();
     TestUnknownFields();
     TestHostile();
+    TestSameMessage();
+    TestTextsStay();
     TestCopier();
 }

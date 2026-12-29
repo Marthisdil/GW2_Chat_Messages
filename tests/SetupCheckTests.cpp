@@ -262,6 +262,10 @@ namespace
         // The trash bin isn't counted.
         CHECK(t.MoveToTrash(*a, "2026-12-02 10:00").Ok);
         CHECK(CountBroadcastMacros(t) == 1);
+        // A schedule chain's stages count, also one with the message of the stage before.
+        Node* s = t.AddSeries(nullptr, "Rally").Target;
+        t.AddMacro(s, "One").Target->Lines = {bl};
+        CHECK(t.SetSameMessage(*t.AddMacro(s, "Two").Target, true).Ok && CountBroadcastMacros(t) == 3);
     }
 }
 

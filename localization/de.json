@@ -1780,6 +1780,8 @@
     "Only a macro can be copied to Scheduled.": "Nur ein Makro kann zu Geplant kopiert werden.",
     "That folder no longer exists.": "Diesen Ordner gibt es nicht mehr.",
     "There was already a macro called \"%s\" there, so the copy is called \"%s\".": "Dort gab es schon ein Makro namens \"%s\", daher heißt die Kopie \"%s\".",
+    "Only a stage of a schedule chain can have the message of the stage before it.": "Nur eine Etappe einer Zeitplan-Kette kann die Nachricht der Etappe davor haben.",
+    "The first stage has no stage before it.": "Vor der ersten Etappe gibt es keine Etappe.",
     "Only a macro can be copied to a schedule chain.": "Nur ein Makro kann in eine Zeitplan-Kette kopiert werden.",
     "That schedule chain no longer exists.": "Diese Zeitplan-Kette gibt es nicht mehr.",
     "Only a folder in the library can be made into a chain.": "Nur aus einem Ordner der Bibliothek kann eine Kette gemacht werden.",

@@ -10,6 +10,7 @@
 #include <memory>
 #include <string>
 #include <set>
+#include <unordered_map>
 #include <vector>
 
 #include <nlohmann/json_fwd.hpp>
@@ -218,6 +219,26 @@ namespace MacroTree
     void StripForSeries(Node& aMacro);
     // The timer of a stage put at aAt in aSeries: as the stage before it, or the default.
     ScheduleChain::Stage NewStage(const Node& aSeries, size_t aAt);
+    // Whose lines, link file and random line a send of aNode uses: for a stage with "Same message as
+    // the stage before", the nearest earlier stage without it; else aNode itself. Ask this wherever a
+    // macro's message is needed (sending, a preview, the search): such a stage has no lines of its own.
+    const Node& MessageOf(const Node& aNode);
+    // Gives such a stage the text it shows, to keep as its own (never the link file: one file, one macro).
+    void OwnMessage(Node& aStage);
+    // Keeps what every stage says while the stages of a schedule chain are moved, added or removed. Make it
+    // before the change and call Restore after it: a stage whose text would have become another one gets
+    // its text as its own, and so does a first one. Does nothing for any other node, or none.
+    class KeptMessages
+    {
+    public:
+        explicit KeptMessages(Node* aSeries);
+        void Restore();
+
+    private:
+        struct Text { std::vector<Line> Lines; bool RandomLine; };
+        Node*                              m_Series;
+        std::unordered_map<uint64_t, Text> m_Texts; // per stage with the tick, by id
+    };
     // What a box runs: its start time and its stages, in order.
     ScheduleChain::Plan PlanOf(const Node& aSeries);
 
@@ -386,6 +407,9 @@ namespace MacroTree
         // A copy of a macro (from any tree) as the last stage of aSeries. As CopyToScheduled; its timer
         // is its own (a stage), its schedule's minutes and count, or NewStage's.
         Result CopyToSeries(const Node& aMacro, Node& aSeries);
+        // A stage's "Same message as the stage before". On: its own lines, random line and link file go.
+        // Off: it keeps the text it showed. Fails for the first stage and for anything but a stage.
+        Result SetSameMessage(Node& aStage, bool aOn);
         // "Make a chain from this folder": a new chain in aParent (the Chains node if nullptr)
         // with a copy of every macro in aFolder, in the library's order (sub-folders' macros where
         // they come, the sub-folders' filters added to the copies' own). The chain takes the

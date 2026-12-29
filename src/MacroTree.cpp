@@ -801,7 +801,7 @@ namespace MacroTree
 
     bool HasUnknownChannel(const Node& aMacro)
     {
-        for (const Line& l : aMacro.Lines)
+        for (const Line& l : MessageOf(aMacro).Lines)
             if (!l.UnknownChannel.empty()) return true;
         return false;
     }
@@ -968,6 +968,64 @@ namespace MacroTree
         return s;
     }
 
+    const Node& MessageOf(const Node& aNode)
+    {
+        if (!aNode.SameMessage || !SeriesOf(aNode)) return aNode;
+        const auto& stages = aNode.Parent->Children;
+        const Node* own = &aNode;
+        for (const auto& c : stages)
+        {
+            if (c.get() == &aNode) break;
+            if (!c->SameMessage) own = c.get();
+        }
+        return *own;
+    }
+
+    void OwnMessage(Node& aStage)
+    {
+        if (!aStage.SameMessage) return;
+        const Node& from = MessageOf(aStage);
+        if (&from != &aStage)
+        {
+            aStage.Lines      = from.Lines;
+            aStage.RandomLine = from.RandomLine;
+        }
+        aStage.SameMessage = false;
+    }
+
+    namespace
+    {
+        bool SameLine(const Line& a, const Line& b)
+        {
+            return a.Channel == b.Channel && a.Message == b.Message && a.WhisperTo == b.WhisperTo && a.SquadBroadcast == b.SquadBroadcast &&
+                   a.UnknownChannel == b.UnknownChannel && (a.Extra == b.Extra || (a.Extra && b.Extra && *a.Extra == *b.Extra));
+        }
+    }
+
+    KeptMessages::KeptMessages(Node* aSeries) : m_Series(aSeries && aSeries->IsSeries() ? aSeries : nullptr)
+    {
+        if (!m_Series) return;
+        for (const auto& c : m_Series->Children)
+            if (c->SameMessage) m_Texts[c->Id] = {MessageOf(*c).Lines, MessageOf(*c).RandomLine};
+    }
+
+    void KeptMessages::Restore()
+    {
+        if (!m_Series) return;
+        for (const auto& c : m_Series->Children) // in order: a stage given its text here is the next one's
+        {
+            const auto text = m_Texts.find(c->Id);
+            if (!c->SameMessage || text == m_Texts.end()) continue;
+            const Node& from = MessageOf(*c);
+            if (&from != c.get() && from.RandomLine == text->second.RandomLine &&
+                std::equal(from.Lines.begin(), from.Lines.end(), text->second.Lines.begin(), text->second.Lines.end(), SameLine))
+                continue;
+            c->Lines       = std::move(text->second.Lines);
+            c->RandomLine  = text->second.RandomLine;
+            c->SameMessage = false;
+        }
+    }
+
     ScheduleChain::Plan PlanOf(const Node& aSeries)
     {
         ScheduleChain::Plan p;
@@ -1048,7 +1106,7 @@ namespace MacroTree
         }
     }
 
-    bool SendsRandomLine(const Node& aMacro) { return aMacro.RandomLine && !InChains(aMacro); }
+    bool SendsRandomLine(const Node& aMacro) { return MessageOf(aMacro).RandomLine && !InChains(aMacro); }
 
     int Tree::FolderLevel(const Node& aNode)
     {
@@ -1399,7 +1457,7 @@ namespace MacroTree
         copy->Parent     = &aChain;
         copy->GameModes  = aMacro.GameModes;
         copy->MapIds     = aMacro.MapIds;
-        copy->Lines      = aMacro.Lines;
+        copy->Lines      = MessageOf(aMacro).Lines; // a stage's, as it shows it
         copy->Note       = aMacro.Note;
         copy->Colour     = aMacro.Colour; // a newer version's, kept
         copy->Extra      = aMacro.Extra;
@@ -1435,7 +1493,7 @@ namespace MacroTree
         copy->Parent     = &folder;
         copy->GameModes  = aMacro.GameModes;
         copy->MapIds     = aMacro.MapIds;
-        copy->Lines      = aMacro.Lines;
+        copy->Lines      = MessageOf(aMacro).Lines; // a stage's, as it shows it
         copy->Note       = aMacro.Note;
         copy->RandomLine = SendsRandomLine(aMacro); // never a chain's macro's
         copy->Schedule   = InScheduled(aMacro) ? aMacro.Schedule : Schedule::Default();
@@ -1453,6 +1511,23 @@ namespace MacroTree
         return r;
     }
 
+    Result Tree::SetSameMessage(Node& aStage, bool aOn)
+    {
+        if (!SeriesOf(aStage)) return Result::Fail(TR("Only a stage of a schedule chain can have the message of the stage before it."));
+        if (aOn && aStage.Parent->Children.front().get() == &aStage) return Result::Fail(TR("The first stage has no stage before it."));
+        if (!aOn) OwnMessage(aStage);
+        else
+        {
+            aStage.SameMessage = true;
+            aStage.Lines.clear();
+            aStage.RandomLine = false;
+            aStage.LinkFile.clear();
+        }
+        Result r;
+        r.Target = &aStage;
+        return r;
+    }
+
     Result Tree::CopyToSeries(const Node& aMacro, Node& aSeries)
     {
         if (!aMacro.IsMacro()) return Result::Fail(TR("Only a macro can be copied to a schedule chain."));
@@ -1465,7 +1540,7 @@ namespace MacroTree
         copy->Parent     = &aSeries;
         copy->GameModes  = aMacro.GameModes;
         copy->MapIds     = aMacro.MapIds;
-        copy->Lines      = aMacro.Lines;
+        copy->Lines      = MessageOf(aMacro).Lines; // a stage's, as it shows it
         copy->Note       = aMacro.Note;
         copy->RandomLine = SendsRandomLine(aMacro); // never a chain's macro's
         copy->Stage      = StageFor(aMacro, aSeries, aSeries.Children.size());
@@ -1628,8 +1703,10 @@ namespace MacroTree
     {
         if (!aNode.Parent) return Result::Fail(TR("The top level can't be deleted."));
         if (!m_Pinned.empty()) UnpinSubtree(*this, aNode);
+        KeptMessages kept(aNode.Parent);
         auto& siblings = aNode.Parent->Children;
         siblings.erase(siblings.begin() + static_cast<std::ptrdiff_t>(IndexInParent(aNode)));
+        kept.Restore();
         return {};
     }
 
@@ -1670,6 +1747,9 @@ namespace MacroTree
 
         Node* dest = aDrop == EDrop::Into ? &aTarget : aTarget.Parent;
 
+        // The stages of the schedule chains it leaves and goes into keep their texts, and so does it.
+        KeptMessages keptFrom(aNode.Parent), keptTo(dest);
+        if (dest != aNode.Parent) OwnMessage(aNode);
         const ESection fromSection = SectionOf(aNode); // before it's taken out
         auto& from = aNode.Parent->Children;
         const size_t fromIndex = IndexInParent(aNode);
@@ -1696,6 +1776,8 @@ namespace MacroTree
         Result r;
         r.Target = moving.get();
         to.insert(to.begin() + static_cast<std::ptrdiff_t>(at), std::move(moving));
+        keptFrom.Restore();
+        keptTo.Restore();
         if (aDrop == EDrop::Into) dest->Expanded = true;
         return r;
     }
@@ -1707,7 +1789,9 @@ namespace MacroTree
         const size_t i = IndexInParent(aNode);
         const long long j = static_cast<long long>(i) + aDelta;
         if (j < 0 || j >= static_cast<long long>(siblings.size())) return false;
+        KeptMessages kept(aNode.Parent);
         std::swap(siblings[i], siblings[static_cast<size_t>(j)]);
+        kept.Restore();
         return true;
     }
 
@@ -1798,10 +1882,14 @@ namespace MacroTree
         }
         t.FromIndex = IndexInParent(aNode);
         t.DeletedAt = aWhen;
-        auto& siblings = aNode.Parent->Children;
+        Node& parent = *aNode.Parent;
+        KeptMessages kept(&parent);
+        OwnMessage(aNode); // in the bin there's no stage before it
+        auto& siblings = parent.Children;
         t.Item = std::move(siblings[t.FromIndex]);
         siblings.erase(siblings.begin() + static_cast<std::ptrdiff_t>(t.FromIndex));
         t.Item->Parent = nullptr;
+        kept.Restore();
         m_Trash.insert(m_Trash.begin(), std::move(t));
         return {};
     }
@@ -1815,6 +1903,12 @@ namespace MacroTree
         copy->Hotkey    = {};
         copy->LinkFile.clear();
         copy->Pack.reset();
+        if (copy->SameMessage) // in the bin there's no stage before it
+        {
+            copy->Lines       = MessageOf(aNode).Lines;
+            copy->RandomLine  = MessageOf(aNode).RandomLine;
+            copy->SameMessage = false;
+        }
         TrashItem t;
         t.From = SectionOf(aNode);
         for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent)
@@ -1946,7 +2040,9 @@ namespace MacroTree
         if (item.IsMacro()) FitSection(item, *dest, t.From, at); // a stage back in the library has no timer
         item.Parent = dest;
         r.Target = &item;
+        KeptMessages kept(dest);
         dest->Children.insert(dest->Children.begin() + static_cast<std::ptrdiff_t>(at), std::move(t.Item));
+        kept.Restore();
         for (Node* f = dest; f; f = f->Parent) f->Expanded = true;
         m_Trash.erase(m_Trash.begin() + static_cast<std::ptrdiff_t>(aIndex));
         return r;
