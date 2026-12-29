@@ -106,7 +106,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-087](#sec-087) | 2026-12-28 20:58 | Info | `src/SoundPlayer.cpp` (`Shutdown`) | Unloading the addon waits for a sound file or folder that's slow to answer: with `sounds` on a network drive that stopped answering, the game can look frozen until Windows gives up | Fixed | PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303 (accepted for it) |
 | [SEC-088](#sec-088) | 2026-12-28 21:39 | Low | `tools/doc_pictures/main.cpp` (`MakeGameFolder`, `DeleteGameFolder`) | The picture tool makes, fills and deletes a folder under `C:\Users\Public` that other accounts on the PC can swap for a link | Accepted | Owner, 2026-12-28: a local tool, never in the DLL |
 | [SEC-089](#sec-089) | 2026-12-29 03:30 (approx.) | Low | `src/PackLibrary.cpp` (`HasPackShape`), `src/Ui.cpp` (`LoadImport`) | A pack or an import could bring in schedule chains that no window shows yet | Fixed | PR #427, commit `c10ee3c`, before its merge: never in `main` or a release |
-| [SEC-090](#sec-090) | 2026-12-29 04:35 (approx.) | Low | `src/MacroTree.cpp` (`readTrash`, `Tree::Restore`) | A made-up library file can give a deleted macro thousands of folders to be put back into, and restoring it makes them all | Fixed | Schedule chains' first pull request (#427), commit `492e315`, first `main` build: noted after the merge |
+| [SEC-090](#sec-090) | 2026-12-29 04:35 (approx.) | Low | `src/MacroTree.cpp` (`readTrash`, `Tree::Restore`) | A made-up library file can give a deleted macro thousands of folders to be put back into, and restoring it makes them all | Fixed | Schedule chains' first pull request (#427), commit `492e315`, first `main` build `fa654f5` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1637,7 +1637,7 @@ triage stands as first written.
 - **Decision:** fix it now (owner, 2026-12-28), in PR #427. A list of more than 64 folders (as deep as a file's folders are read) is left out with a
   warning, and the item stays in the bin. Putting folders back so that more than 6 would be nested is refused for macros too; the top level still
   takes them. Tested by `tests/TrashTests.cpp` (`TestLongPath`).
-- **Status:** Fixed in PR #427, commit `492e315`, first `main` build: noted after the merge. Releases up to 2026.12.28.2303 have it.
+- **Status:** Fixed in PR #427, commit `492e315`, first `main` build `fa654f5`. Releases up to 2026.12.28.2303 have it.
 
 ## Scan log
 
