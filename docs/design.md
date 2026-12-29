@@ -39,6 +39,8 @@ channel ∈ Current, Emote, Say, Map, Party, Squad, Team, Reply, Whisper,
   only under the top-level `"chains"`, holding only macros (see "Chained macros").
 - **Scheduled** (2026-12-24) is a third tree, saved as the top-level `"scheduled"`: folders and
   macros, each macro with a `schedule` (see "Scheduled macros").
+- **Schedule Chains** (built 2026-12-28, not in a release yet) is a fourth tree, saved as the top-level
+  `"schedule_chains"`: folders and schedule chains, each holding its stages in order (see "Schedule chains").
 
 ## Saved files (2026-11-26)
 
@@ -105,10 +107,12 @@ reading a newer one (someone going back a version, or importing a friend's expor
 - **Format 3** (2026-12-24, `kFormatVersion` 3) is format 2 plus `scheduled`, written only while
   there's something in it or its part of the trash bin, for the same reason (see "Scheduled macros",
   "Saved files"). No upgrade step; sample `tests/samples/macros_format3.json`.
-- **JSON Schema** (2026-12-22): `docs/macros.schema.json` (draft-07) describes formats 1 to 3,
+- **Format 4** (2026-12-28, `kFormatVersion` 4) is format 3 plus `schedule_chains`, by the same rule (see
+  "Schedule chains", "Saved files"). No upgrade step; sample `tests/samples/macros_format4.json`.
+- **JSON Schema** (2026-12-22): `docs/macros.schema.json` (draft-07) describes formats 1 to 4,
   libraries and exports, for other tools and for checking files made by hand. It describes what the
   addon writes, so it's stricter than the reader, which repairs what it can; unknown fields are
-  allowed everywhere, and an unknown channel too. A file above format 3 fails: a breaking format
+  allowed everywhere, and an unknown channel too. A file above format 4 fails: a breaking format
   needs a new schema. **A new field, channel, colour or limit goes into the schema in the same
   PR**: `tests/SchemaTests.cpp` compares it with the code (`MacroTree::SavedFields`) and writes a
   library with every field set to `build/tests/schema/`. Then `tools/check_schema.ps1` (run last
@@ -2721,7 +2725,10 @@ so the wiki says "about 100".
 ObsydianX's Interface SFX Pack 1. They look right, but OpenGameArt refuses automated reading, and the pack is "name
 your own price" with nothing said about 0. They're added only if the owner opens the page and confirms it.
 
-## Schedule chains (designed 2026-12-28, not built)
+## Schedule chains (designed 2026-12-28; the rules and the saved form are built, the screens aren't)
+
+*(Being built in three pull requests, `docs/superpowers/plans/2026-12-28-schedule-chains.md`: 1. the rules, the tree, the
+saved format, exports; 2. the library; 3. the box. No release between 2 and 3.)*
 
 *(Brainstormed with the owner 2026-12-28 from the todo list (section 1, item g, "chained, scheduled
 macros").)* A **schedule chain** is one event made of **stages**. Each stage has a message, a timer and
@@ -2936,6 +2943,21 @@ count up in one entry per stage. A click in Recently sent sends that stage's mes
   entries it can't find from `"scheduled_boxes"`, but keeps settings it doesn't know. Untrusted: a wrong entry is skipped, a wrong turn means the
   run hasn't begun, and nothing read from it can send.
 - `docs/macros.schema.json`, `SavedFields` and the schema samples get the new section.
+
+### Small decisions of the build (Claude's calls, 2026-12-28)
+
+- **A start time that can't be read** is written back as `"start": {"kind": "unset"}`, because leaving it out would mean "no
+  start time" the next time. A stage's timer that can't be read is left out, which means "not set".
+- **A new stage** starts with the timer and count of the stage before it, and a first one with every 15 minutes, 4 times. Its tick is off.
+- **A scheduled macro with a limit** ("every 10 minutes, at most 6 times") brings both numbers when it's moved or copied in. One without
+  a limit brings the minutes, with 4 times. One at a set time, or not set, gets the timer of the stage before.
+- **The tick follows the text:** after a move, a delete, a restore or an import, a ticked stage keeps its tick as long as the stage it now follows
+  shows the same text (lines and random line). So when the first stage is deleted, the next one gets the text and those after it follow that one.
+- **Ticking a stage** changes what the ticked stages below it show too, as an edit of its text would.
+- **An export of some stages** gives a ticked stage the text as its own when the stage it came from isn't in the export, and so does an
+  import that leaves that stage out.
+- **In the code** a schedule chain is a *series* (`Node::Series`, `ESection::ScheduleChains`), so it can't be mixed up with `Node::Chain`.
+  Players never see that word.
 
 ### Packs, later
 

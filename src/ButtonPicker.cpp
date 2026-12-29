@@ -62,7 +62,7 @@ void ButtonPicker::AddChains(const MacroTree::Node& aChains, const Search::Resul
 
 namespace
 {
-    // True when a macro was added (a folder without a shown one is left out).
+    // True when a macro or schedule chain was added (a folder without a shown one is left out).
     bool AddScheduledRows(const MacroTree::Node& aFolder, int aDepth, const Search::Result& aResult,
                           std::vector<ButtonPicker::Row>& aOut)
     {
@@ -73,22 +73,24 @@ namespace
             ButtonPicker::Row row;
             row.Id        = c->Id;
             row.Name      = c->Name;
-            row.Folder    = c->IsFolder();
+            row.Series    = c->IsSeries();
+            row.Folder    = c->IsPlainFolder();
             row.Scheduled = true;
             row.Pickable  = !row.Folder;
             row.Depth     = aDepth;
             row.Match     = aResult.Active && aResult.Matches.count(c->Id) != 0;
-            if (row.Folder) row.Colour = c->Colour;
+            if (c->IsFolder()) row.Colour = c->Colour;
             const size_t at = aOut.size();
             aOut.push_back(std::move(row));
-            if (!c->IsFolder() || AddScheduledRows(*c, aDepth + 1, aResult, aOut)) any = true;
+            if (aOut[at].Pickable || AddScheduledRows(*c, aDepth + 1, aResult, aOut)) any = true;
             else aOut.resize(at);
         }
         return any;
     }
 }
 
-void ButtonPicker::AddScheduled(const MacroTree::Node& aScheduled, const Search::Result& aResult, std::vector<Row>& aOut)
+void ButtonPicker::AddScheduled(const MacroTree::Node& aScheduled, const MacroTree::Node& aScheduleChains,
+                                const Search::Result& aResult, std::vector<Row>& aOut)
 {
     const size_t at = aOut.size();
     Row heading;
@@ -96,7 +98,14 @@ void ButtonPicker::AddScheduled(const MacroTree::Node& aScheduled, const Search:
     heading.Scheduled = true;
     heading.Pickable  = false;
     aOut.push_back(heading);
-    if (!AddScheduledRows(aScheduled, 1, aResult, aOut)) aOut.resize(at);
+    const bool macros = AddScheduledRows(aScheduled, 1, aResult, aOut);
+    const bool chains = AddScheduledRows(aScheduleChains, 1, aResult, aOut);
+    if (!macros && !chains) aOut.resize(at);
+}
+
+void ButtonPicker::AddScheduled(const MacroTree::Node& aScheduled, const Search::Result& aResult, std::vector<Row>& aOut)
+{
+    AddScheduled(aScheduled, MacroTree::Node(), aResult, aOut);
 }
 
 void ButtonPicker::Build(const MacroTree::Node& aRoot, const Search::Result& aResult, std::vector<Row>& aOut)

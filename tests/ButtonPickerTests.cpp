@@ -163,6 +163,26 @@ static void TestScheduled()
     rows.clear();
     ButtonPicker::AddScheduled(none.Scheduled(), r, rows);
     CHECK(rows.empty());
+    // Schedule chains after the scheduled macros, under the same heading, without their stages.
+    Node* events = t.AddFolder(&t.ScheduleChains(), "Events").Target;
+    Node* rally2 = t.AddSeries(events, "WvW Rally").Target;
+    rally2->Colour = "blue";
+    t.AddMacro(rally2, "Form up");
+    t.AddFolder(&t.ScheduleChains(), "Empty");
+    rows.clear();
+    ButtonPicker::AddScheduled(t.Scheduled(), t.ScheduleChains(), r, rows);
+    CHECK(rows.size() == 6); // the heading, Guild, Rally, Advert, Events, WvW Rally
+    if (rows.size() == 6)
+    {
+        CHECK(rows[4].Id == events->Id && rows[4].Folder && !rows[4].Pickable && !rows[4].Series);
+        CHECK(rows[5].Id == rally2->Id && rows[5].Series && rows[5].Scheduled && rows[5].Pickable && !rows[5].Folder && rows[5].Depth == 2 && rows[5].Colour == "blue");
+    }
+    rows.clear();
+    ButtonPicker::AddScheduled(none.Scheduled(), t.ScheduleChains(), r, rows);
+    CHECK(rows.size() == 3); // no scheduled macro: the heading comes for the schedule chain
+    rows.clear();
+    ButtonPicker::AddScheduled(none.Scheduled(), none.ScheduleChains(), r, rows);
+    CHECK(rows.empty());
 }
 
 static void TestDecide()

@@ -29,8 +29,9 @@ namespace ButtonPicker
         std::string Colour;         // a folder's colour key (Node::Colour), drawn in that colour
         bool        Chain   = false; // a chain (its window goes on the screen)
         bool        Scheduled = false; // in Scheduled: a macro (picking it opens its box), a folder or the heading
+        bool        Series  = false;   // a schedule chain (picking it opens its box)
         bool        Heading = false; // the "Chains" or "Scheduled" heading: not a pick (Id 0)
-        bool        Pickable = true; // false: a heading, and a folder of chains or of scheduled macros
+        bool        Pickable = true; // false: a heading, and a folder outside the library
     };
 
     // The tree under aRoot in the library's order, every folder open (the root itself isn't a
@@ -49,6 +50,12 @@ namespace ButtonPicker
     // heading, the folders and the macros in aScheduled that aResult shows. Picking a macro opens its
     // box, which never sends; a folder can't be picked.
     void AddScheduled(const MacroTree::Node& aScheduled, const Search::Result& aResult, std::vector<Row>& aOut);
+
+    // The same with the schedule chains (docs/design.md, "Schedule chains") after the scheduled macros, under
+    // the same heading: the folders and schedule chains in aScheduleChains that aResult shows. A schedule
+    // chain can be picked (it opens its box, which never sends); its stages aren't listed.
+    void AddScheduled(const MacroTree::Node& aScheduled, const MacroTree::Node& aScheduleChains, const Search::Result& aResult,
+                      std::vector<Row>& aOut);
 
     // What picking an item does.
     enum class EPick

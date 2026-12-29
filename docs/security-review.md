@@ -47,6 +47,14 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      never survive any route in (`FitSection`, `StripForScheduled`); and that a library with anything in Scheduled is
      saved as format 3, so an older build can't save over it. **A schedule never sends anything**: it
      may only lead to a box the player has to click.
+   - **Schedule chains** (since 2026-12-28, `src/ScheduleChain.*`, `MacroTree`'s `"schedule_chains"` section; in
+     `macros.json`, exports, share codes and whole libraries): check that `StageFromJson` and `StartFromJson` are as strict as
+     `Schedule::FromJson`; that a start time that can't be read never turns into "no start time" (it's written as `{"kind": "unset"}`); that at most
+     20 stages are read per schedule chain; that nothing but folders, schedule chains and their stages survives any route in
+     (`FitSection`, `StripForSeries`, `Tree::Restore`, `Exchange`'s `ApplyItems`), and no stage keeps a hotkey, cooldown, favourite,
+     pin or schedule; that a stage with `same_message` has no lines of its own and never comes first, and that whatever needs its message asks
+     `MacroTree::MessageOf`, which can't loop or reach outside the chain; and that a library with anything there is saved as
+     format 4. The turns (`First`, `Next`, `Join`) are bounded by the limits: check extreme times can't overflow. **Nothing here sends.**
    - **The open boxes** (since 2026-12-24, `"scheduled_boxes"` in `settings.json`,
      `ScheduleBoxes::List::FromJson`): check that at most 50 are read, an id only as 16 hex digits of
      a macro in Scheduled with a valid schedule, each once; that a wrong place, day or turn count is ignored;
