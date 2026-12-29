@@ -147,10 +147,12 @@ namespace ScheduleChain
     {
         Joined j;
         j.Answers = First(aPlan, aStart);
-        while ((j.More = Next(aPlan, j.Answers, j.Coming)) &&
-               std::abs(j.Coming.At - aClick) <= std::abs(j.Answers.At - aClick))
+        for (;;)
+        {
+            j.More = Next(aPlan, j.Answers, j.Coming);
+            if (!j.More || std::abs(j.Coming.At - aClick) > std::abs(j.Answers.At - aClick)) return j;
             j.Answers = j.Coming;
-        return j;
+        }
     }
 
     std::vector<Between> Times(const Plan& aPlan)

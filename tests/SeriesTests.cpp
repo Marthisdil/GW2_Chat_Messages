@@ -568,13 +568,14 @@ namespace
         Node* s = Child(mine.ScheduleChains(), "S");
         CHECK(s && s->Id != m.s->Id && Said(*s) == said && s->Note == "Every week" && ScheduleChain::SameStart(s->Start, m.s->Start) && s->SeriesSound.Name == "chimes");
         CHECK(s && Timer(*s->Children[0]) == "3x6" && s->Children[0]->LinkFile.empty() && s->Children[3]->RandomLine);
+        if (!s) return;
         CHECK(Exchange::Apply(mine, *target, Exchange::BuildPlan(mine, *target, p.Items, o), o) == 8);
         CHECK(Order(mine.ScheduleChains()) == "S, Group, S (2), Group (2)" && s->Children.size() == 5 && Clean(mine));
         // Replace: the import's stages, start time and sound.
         o.FolderConflict = Exchange::EChoice::Replace;
-        if (s) s->Start = {};
+        s->Start = {};
         Exchange::Apply(mine, *target, Exchange::BuildPlan(mine, *target, p.Items, o), o);
-        CHECK(s && s->Start.Kind == EStart::At && Said(*s) == said && Clean(mine));
+        CHECK(s->Start.Kind == EStart::At && Said(*s) == said && Clean(mine));
         // Stage A left out: B gets the text, and C follows it.
         Tree some;
         Exchange::Options pickSome;

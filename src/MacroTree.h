@@ -223,6 +223,7 @@ namespace MacroTree
     // the stage before", the nearest earlier stage without it; else aNode itself. Ask this wherever a
     // macro's message is needed (sending, a preview, the search): such a stage has no lines of its own.
     const Node& MessageOf(const Node& aNode);
+    const Node& MessageOf(const Node&& aNode) = delete; // it may give aNode back, so never one that's about to go
     // Gives such a stage the text it shows, to keep as its own (never the link file: one file, one macro).
     void OwnMessage(Node& aStage);
     // Ticks a stage whose own text is the one the stage before it shows. Never the first one.
@@ -237,7 +238,7 @@ namespace MacroTree
         void Restore();
 
     private:
-        struct Text { std::vector<Line> Lines; bool RandomLine; };
+        struct Text { std::vector<Line> Lines; bool RandomLine = false; };
         Node*                              m_Series;
         std::unordered_map<uint64_t, Text> m_Texts; // per stage with the tick, by id
     };
