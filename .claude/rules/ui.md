@@ -29,7 +29,9 @@ paths:
   window closes (`Decide`) and the cut label (`FitLabel`). No Nexus or ImGui dependency. Tested
   by `tests/OnScreenButtonsTests.cpp`. `Ui.cpp` draws them (`DrawScreenButtons`,
   `DrawScreenButtonWindow`: the window chained macros will reuse, `DrawFolderWindow`); the
-  "Show/hide on-screen buttons" InputBind is in `entry.cpp`.
+  "Show/hide on-screen buttons" InputBind is in `entry.cpp`. The box (`DrawScreenButtonBox`), the right-click
+  menu's item (`DrawScreenButtonItem`) and **New** > **Button** all go through `SetScreenButton`; a scheduled
+  macro's item opens or cancels its box instead.
 - `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
   New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
   trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or

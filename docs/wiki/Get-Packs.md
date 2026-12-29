@@ -8,7 +8,7 @@ yours, without leaving the game. My own packs, like the [meta chain packs](Chain
 
 Open it in one of these ways:
 
-- **Import and export** > **Get packs...** in the library's toolbar;
+- **Get packs** in the library's toolbar, or **Import and export** > **Get packs...** beside it;
 - right-click **Chains** > **Get packs...**.
 
 ![Clip: a pack is found with the search, its lines are read in the preview, and it's added and shown in the library](../images/clip-get-packs.gif)
@@ -25,10 +25,14 @@ Open it in one of these ways:
   **Show all languages** button.
 - **Only for the map I'm on** shows packs with something for your map.
 - **Only my packs** shows the packs that are in your library.
+- **Only packs I don't have** leaves those out, so you see what's new to you. Ticking one of these two
+  unticks the other.
 - **Sort**: most downloaded, newest, or A-Z.
 
-The type, language and sorting are remembered. The two ticks aren't, so the window never opens
-nearly empty.
+The type, language and sorting are remembered. The ticks aren't, so the window never opens nearly
+empty after a restart.
+
+![Get packs with "Only packs I don't have" ticked](../images/get-packs-not-mine.png)
 
 Click a pack to see what's in it: its description, maps, tags, version, and the names of its folders,
 chains and macros.

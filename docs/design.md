@@ -558,8 +558,8 @@ works with the box off and on.
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
   than the item spacing, none at the start of a wrapped row): **New** (2026-12-16: replaced
   **New folder** and **New macro**; see "The New button") |
-  **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** (2026-12-02)
-  and the gear. **Import and
+  **Expand all**, **Collapse all**, **Sort A-Z** | **Get packs** (2026-12-28; see "The Get packs
+  window") and **Import and export** | **Send log** (2026-12-02) and the gear. **Import and
   export** opens a small menu (`##import_export`, at the library window's level): **Import...**,
   **Export all**, **Export some...**, **Exports folder**, each with its old tooltip. The **Text
   size** dropdown left the toolbar (it's in Settings > Look and language). The tour's toolbar step says
@@ -855,7 +855,7 @@ Advanced options: it's for everyone, and the tour never points at anything behin
 - **The welcome** (a window of its own, `###chatmsg_welcome`, centred, with no close button: it
   stays until it's answered), one page: what the addon keeps, the Examples folder ("Try them,
   change them or delete them. The addon's options page can add them again."), where ready-made macros are
-  ("Get packs...", 2026-12-26), and "Take a short
+  (**Get packs**, 2026-12-26; the toolbar's button since 2026-12-28), and "Take a short
   tour of the library window?" **Take the tour** or **Not now**. Either answer saves
   `"welcome_shown": true` and `"welcome_pending": false`. Closing the game before answering
   shows it again next time (`"welcome_pending"`), without adding the examples again. It was a
@@ -866,7 +866,7 @@ Advanced options: it's for everyone, and the tour never points at anything behin
   2026-11-30), and closing the library
   leaves it open.
 - **The tour** (`Welcome::Steps`, 8 steps; texts are `TX`): the tree, the toolbar ("The New button":
-  New makes a macro or a folder, New > Button puts a button on the screen), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
+  New makes a macro or a folder, New > Button puts a button on the screen, Get packs has ready-made macros), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
   the folding sections, then two steps in words: the quick bubble icon and the quick menu, and the
   options page (naming the Advanced options box once). Each step:
   - outlines its part of the library window (a yellow frame on the foreground draw list; the
@@ -1651,6 +1651,14 @@ blocked while the box is off.
   at random:" (owner, 2026-12-16). A folder's says "Click to see what's in it.". The last line
   says how to move it and that right-click has more. One function (`ScreenButtonTooltip`), which
   a chain's review tooltip will reuse.
+- **In the library's right-click menu** (owner, 2026-12-28; `DrawScreenButtonItem`): **Show a button on the
+  screen**, ticked while it's on, for what has the box: the library's macros and folders, and chains. It goes
+  through `SetScreenButton` too, so the limit and its error window are the same. Macros in a chain and the folders under
+  Chains and Scheduled have no button and no item. **A scheduled macro's button is its box**, so there the item took
+  the place of **Open box**: ticking opens the box, unticking closes it as the box's own **Cancel** does (the schedule goes
+  off). A box that's open but hidden (**Hide until due**, or hidden with all the buttons) has no tick, and a click shows it
+  again, as **Open box** does: its time goes on, so a click there must never cancel it. It's greyed while the macro has no schedule and, as **Cancel** is, while it's being sent or waits to be. It never sends.
+  Advanced options: **no**, an everyday feature in one more place.
 - **Moving and locking** (owner, 2026-12-16): while unlocked, a small dotted grip at the
   button's left (the library's `GripHandle`) drags it; a click on the button itself always sends
   (or opens), never drags. The drag follows the pointer from where it was grabbed, clamped to the
@@ -2273,7 +2281,8 @@ moving it out of Scheduled, closes the box; restoring it from the bin doesn't op
 - **Its editor:** the ordinary one with a **Schedule** section first and no hotkey, favourite or
   cooldown rows. The section has the kind, times, days and count, one line saying the whole schedule in words, and
   "Start sends the first message, then each turn waits for your click. Nothing is sent by itself."
-  The header has **Open box** beside **Send now** and **Preview**; the tree's right-click menu too.
+  The header has **Open box** beside **Send now** and **Preview**. The tree's right-click menu had it too, until
+  **Show a button on the screen** took its place (2026-12-28; "On-screen buttons").
 - **Send now**, Preview and Recently sent work as for any macro and never touch the schedule: that's
   how to send one early.
 - **Search** finds scheduled macros like others. **Duplicate** copies the schedule; its box is closed.
@@ -2577,7 +2586,7 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
 - **The import preview** says "no sound" for a macro that's off, and nothing for one that's as in General.
 - **A sound is over** at the latest 2 seconds after its length, whatever the sound device says.
 - **Windows' default sound** is only read from a file on a drive of this PC. For anything else in the registry `MessageBeep`
-  plays it; a network drive too, since one that's gone could keep the unload waiting.
+  plays it; a network drive too, also through a link, since one that's gone could keep the unload waiting.
 - **The WAV reader** stops after 1,000 chunks and calls the file damaged.
 - **The settings' names** are in `Sound` now (`kOnSetting` was `ScheduleBoxes::kSoundSetting`); the keys are the same.
 
@@ -2596,6 +2605,58 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
 - **The rows' texts** are made when another list arrives, or the language or text size changes, and only the rows in view are drawn.
   The list is as wide as its longest name, up to a limit; pointing at a cut name shows all of it.
 - **The list is read again** when a dropdown or the Import window opens, and after **Play** on a sound that's missing or can't be used.
+
+### A sounds folder on a network drive (todo 1j, SEC-087; designed and built 2026-12-28)
+
+**Why:** unloading or updating the addon joins the sound thread. A Windows file call on a network drive that stopped answering
+keeps that thread waiting, and the game looks frozen meanwhile. **Goal:** the sound thread never waits for a network drive.
+**Not a goal:** the rest of the addon's files. With the whole game on a drive that died, saving the macros can wait too. Making the folder
+with **Open sounds folder** also stays as it is (the writer thread, and only on a click).
+
+**Measured** (outside the game, Windows 11, 2026-12-28):
+
+| | Left alone | With `CancelSynchronousIo` |
+|---|---|---|
+| A server that can't be reached when the call starts | 21 s (`FindFirstFileExW`, `CreateFileW`) | ended within a few ms |
+| A connection that worked and then died | about 61 s, or not over after 65 s (`CreateFileW`, `CloseHandle`, `FindClose`) | no better, also with 60 cancelling threads |
+
+`CancelSynchronousIo` can also hang itself: in 93 of 3,305 rounds where it came while the thread went from one file call to
+the next, and for 61 s on the connection that died.
+
+**Approaches:**
+
+| | For | Against |
+|---|---|---|
+| **A. Don't use a `sounds` folder on a network drive (picked by the owner, 2026-12-28)** | The thread never touches the network, so there's nothing to wait for or to cancel. | A player with the game or that folder on a network drive loses their own sounds. |
+| B. Cancel the waiting call | Nobody loses anything. | Helps only when the server is gone from the start, and the cancel can hang. |
+| Let the thread outlive the unload | | The DLL goes away under it. Ruled out. |
+
+**How it works:**
+
+- **Is it on the network?** `SoundPlayer::OnNetwork(path)`, asked on the sound thread each time before the folder is listed. It only looks at
+  what's on this PC: a path that starts with `\\` counts as network by its text (asking Windows about one takes 21 s too); a letter that stands for a folder
+  (`subst`) is followed like a link (`QueryDosDeviceW`; `GetDriveTypeW` would wait for the server behind it); any other letter is asked
+  with `GetDriveTypeW`; then each folder of the path is looked at in turn, and a link is followed by reading where it leads, which starts
+  the check again from there. More than 32 links, or a link that can't be read, counts as network. A folder that
+  can't be read doesn't: Windows lets a program pass through it. `\\?\C:\` is `C:\`.
+- **Windows' default sound** goes through the same check, so a link to the network is caught there too.
+- **What the player sees:** a new reason, `EProblem::Network`: "The sounds folder is on a network drive. The addon only plays your own sounds from a
+  drive of this PC." A macro or General with such a sound shows "horn.wav (can't be used)" with that reason, and Windows' default sound plays
+  instead. The import preview says "not on this PC", as for a missing file. The Nexus log says it once.
+- **Stopping sooner:** `s_Stop` (and a sound that's been replaced) is looked at for each entry while the folder is listed, before a file
+  is opened, and before Windows' default sound is tried instead. A stopped sound isn't logged as one that can't be played.
+- **`Shutdown` stays as it is:** it sets `s_Stop` and joins. The thread is never detached or ended by force.
+
+**Limits:** `Ui.cpp` doesn't change, so a list on a network drive still says "No WAV files in the sounds folder yet". A USB drive
+that's slow to answer holds up the unload for the one call it's in.
+
+**Saved files:** no change. A saved `file:` name is kept and plays again once the folder is on this PC. **Advanced option:** no (it fixes a
+wait and adds no setting).
+
+**Tests** (`tests/SoundPlayerTests.cpp`, `tests/SoundTests.cpp`): a folder on a server that can't be reached, given as a path and through a link: the list
+arrives within two seconds and `Shutdown` returns within one (it failed before the fix); the forms of a path; links to links, junctions and one that goes round in circles; a letter from `subst`; a folder that can't be read; a link to a
+folder of this PC still works; a sound that's stopped while its file is looked for. In the game: L5 (a server that doesn't answer) and AV30 (one that does), both through a link.
+Not tested: a mapped drive letter in the unit tests (the kind Windows gives for one was checked by hand), the stop between two entries of a long folder, and a real NAS that dies while it's in use.
 
 ### The player's own files
 
@@ -2667,7 +2728,8 @@ a schedule's fields it doesn't know and writes them back.
   The device is closed when the sound ends.
 - **The list** is read when a dropdown is opened, and when a chosen file is first shown or played.
   Each file's header is checked then; its samples are read only to play it.
-- **Unload:** `SoundPlayer::Shutdown` stops the sound at once, closes the device and joins the thread.
+- **Unload:** `SoundPlayer::Shutdown` stops the sound at once, closes the device and joins the thread. The thread never opens
+  anything on a network drive, so that wait is short.
   It runs right after `Ui::Shutdown` and before `Storage::Shutdown`. The thread isn't a `WorkQueue`: that
   one finishes every waiting job, and here they must be dropped.
 - **Frame rate:** nothing per frame but reading the flag while a **Play** button is drawn. The list's
@@ -4264,6 +4326,8 @@ as text, never as HTML.
 mark" below. What came out differently is under "As built" in each part.
 
 Where players find it (owner, 2026-12-26):
+- the **Get packs** button in the library's toolbar, just before **Import and export** (owner, 2026-12-28; the
+  ways below stay: players, the overview video and the wiki know them);
 - **Import and export > Get packs...**, the first item in that menu;
 - right-click **Chains > Get packs...**;
 - a line in the first-run welcome. ("Also in an empty library", the first idea, would almost never
@@ -4271,7 +4335,7 @@ Where players find it (owner, 2026-12-26):
 
 ```
 Search: [soo-won            x]  Type [All v]  Language [English v]
-[ ] Only for the map I'm on   [ ] Only my packs   Sort [Most downloaded v]
+[ ] Only for the map I'm on   [ ] Only my packs   [ ] Only packs I don't have   Sort [Most downloaded v]
 [Check for updates]  2 of your 5 packs have a newer version.
 +-------------------------------+------------------------------------+
 | End of Dragons       OFFICIAL | End of Dragons    by Chat Messages |
@@ -4292,6 +4356,8 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   matched when it isn't the name.
 - **Only for the map I'm on:** packs with an item for this map. **Only my packs:** those in the
   library, the ones with a newer version first.
+- **Only packs I don't have** (owner, 2026-12-28): leaves out the packs **Only my packs** shows. Ticking one of the
+  two unticks the other, since both together would leave nothing. Advanced options: **no**, an everyday choice.
 - **Language** starts on the addon's language. When it hides everything, the window says so with a
   **Show all languages** button.
 - **Sort:** Most downloaded (at first: votes will be few), Newest, A-Z. The choice is remembered. **New**
@@ -4320,8 +4386,13 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   would push them out of view.
 - **A row's marks are on its second line** with the downloads ("Downloads: 142"), and pointing at the row
   explains them all. In the details each mark has its own tooltip.
-- **The type, language and sorting are remembered, the two ticks aren't:** otherwise the window could open nearly
-  empty weeks later.
+- **The type, language and sorting are remembered, the ticks aren't:** otherwise the window could open nearly
+  empty weeks later. (The third tick too: owner, 2026-12-28.)
+- **"Having" a pack** (2026-12-28) is the same for both ticks: its marked folder is in the library, wherever it was
+  moved. One in the trash bin, or a folder without a mark, isn't had. A pack imported while **Only packs I don't
+  have** is ticked leaves the list, and its details stay with **Show in library**. When the list is empty only
+  because the player has them all, it says "You already have every pack that fits." **Show in Get packs** and a
+  folder's **Check for updates** clear all three ticks.
 - **A pack of the player's that left the list** shows as "No longer in the library" with **Only my packs** ticked and no
   type or map chosen: only its mark is known.
 - **Closing the window cancels** a pack that's being fetched, so no preview pops up later. The list still finishes.

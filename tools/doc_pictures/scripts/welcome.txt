@@ -10,7 +10,7 @@ click "Examples" in "##tree"
 park
 expect "Welcome to Chat Messages"
 expect "Your library starts with an Examples folder"
-expect "Get packs..."
+expect "Get packs, at the top of the library" partly
 expect "Take the tour"
 expect "Not now"
 expect "New items go into: Examples"

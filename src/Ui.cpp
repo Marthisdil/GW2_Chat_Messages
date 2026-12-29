@@ -1460,6 +1460,7 @@ namespace
     // Opens aMacro's box, or points it out when it's open already; never sends. aWhat: what the
     // user did, for the error window. Below, with the boxes.
     void OpenBox(const Node& aMacro, const char* aWhat);
+    bool IsBoxHidden(const ScheduleBoxes::Box& aBox);
 
     // --- Waiting for chat (ChatWait.h; docs/design.md, "Waiting for chat") ---------------------
     // With the setting on, a macro started from Send now or the quick menu while the game's chat
@@ -2085,7 +2086,9 @@ namespace
         return place.Get([] { return QuickLists::CanAddFavourite(s_Tree); });
     }
 
-    void DrawScreenButtonBox(const Node& aNode); // below, with the on-screen buttons
+    // Below, with the on-screen buttons:
+    void DrawScreenButtonBox(const Node& aNode);
+    void DrawScreenButtonItem(const Node& aNode);
 
     // Favourite: listed at the top of the quick menu, wherever you are. Pin to Favourites: at the
     // top of that list, in the order you choose (greyed out while all the places are taken).
@@ -3065,12 +3068,6 @@ namespace
         else
         {
             if (ImGui::MenuItem(T("Send now"), nullptr, false, !Sender::IsBusy())) SendMacro(aNode); // doesn't change the tree
-            if (scheduled)
-            {
-                const bool set = aNode.Schedule.IsSet();
-                if (ImGui::MenuItem(T("Open box"), nullptr, false, set)) OpenBox(aNode, T("Clicked Open box (right-click menu)"));
-                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", OpenBoxHint(aNode));
-            }
             if (const Node* chain = inChains ? ChainOf(aNode) : nullptr)
             {
                 // Moves the chain's step here; nothing is sent (docs/design.md, "Chained macros").
@@ -3095,6 +3092,7 @@ namespace
             if (ImGui::MenuItem(T("Favourite"), nullptr, aNode.Favourite)) s_Pending = {EAction::Favourite, aNode.Id};
             if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Favourites are listed at the top of the quick menu, on every map."));
         }
+        DrawScreenButtonItem(aNode);
         ImGui::Separator();
         if (ImGui::MenuItem(T("Rename")))
             s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::Rename};
@@ -8643,22 +8641,60 @@ namespace
         return true;
     }
 
+    // What the box and the right-click menu's item do for this macro, folder or chain.
+    const char* ScreenButtonHint(const Node& aNode)
+    {
+        if (aNode.IsChain())
+            return T("Puts this chain's window on the screen: its main button sends the current step,\n"
+                     "Prev and Next move along the chain. Drag it by the grip on its left;\n"
+                     "right-click it to lock it, start over, hide it or find it here.");
+        if (aNode.IsFolder())
+            return T("Puts a button for this folder on the screen: a click opens a list of what's in it.\n"
+                     "Drag it by the grip on its left; right-click it to lock it, hide it or find it here.");
+        return T("Puts a button for this macro on the screen: a click sends it.\n"
+                 "Drag it by the grip on its left; right-click it to lock it, hide it or find it here.");
+    }
+
     // The editor's "Show a button on the screen" box (a macro's first section, a folder's details).
     void DrawScreenButtonBox(const Node& aNode)
     {
         bool on = s_Buttons.IsShown(aNode.Id);
         if (ImGui::Checkbox(T("Show a button on the screen"), &on))
             SetScreenButton(aNode, on, T("Ticked Show a button on the screen"));
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", aNode.IsChain()
-                                        ? T("Puts this chain's window on the screen: its main button sends the current step,\n"
-                                            "Prev and Next move along the chain. Drag it by the grip on its left;\n"
-                                            "right-click it to lock it, start over, hide it or find it here.")
-                                    : aNode.IsFolder()
-                                        ? T("Puts a button for this folder on the screen: a click opens a list of what's in it.\n"
-                                            "Drag it by the grip on its left; right-click it to lock it, hide it or find it here.")
-                                        : T("Puts a button for this macro on the screen: a click sends it.\n"
-                                            "Drag it by the grip on its left; right-click it to lock it, hide it or find it here."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", ScreenButtonHint(aNode));
+    }
+
+    // "Show a button on the screen" in the right-click menu, ticked while it's on: the box in the
+    // details, for what has one (docs/design.md, "On-screen buttons"). A scheduled macro's button is its
+    // box: ticking opens it, or shows it again while it's hidden (its time goes on, so that's never a
+    // Cancel); unticking closes it as the box's own Cancel does. Nothing is ever sent.
+    void DrawScreenButtonItem(const Node& aNode)
+    {
+        const char* const label = T("Show a button on the screen");
+        const char* const what  = T("Clicked Show a button on the screen (right-click menu)");
+        const ESection section = SectionOf(aNode);
+        if (section == ESection::Scheduled)
+        {
+            if (!aNode.IsMacro()) return;
+            const ScheduleBoxes::Box* box = s_Boxes.Find(aNode.Id);
+            const bool seen    = box && !IsBoxHidden(*box);
+            const bool sending = seen && box->Busy; // the box's Cancel is greyed then too
+            if (ImGui::MenuItem(label, nullptr, seen, seen ? !sending : aNode.Schedule.IsSet()))
+            {
+                if (seen) s_Boxes.Cancel(aNode.Id, ScheduleBoxes::EWhy::ByUser, BoxNow());
+                else OpenBox(aNode, what);
+            }
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", sending ? T("This macro is being sent, or waits to be sent. Its box can be closed after that.")
+                                        : seen  ? T("Its box is on the screen. Click to close it, as its Cancel does: that turns its\n"
+                                                    "schedule off. Nothing is sent.")
+                                                : OpenBoxHint(aNode));
+            return;
+        }
+        if (section == ESection::Chains && !aNode.IsChain()) return; // a chain's macros and the folders of chains have none
+        const bool on = s_Buttons.IsShown(aNode.Id);
+        if (ImGui::MenuItem(label, nullptr, on)) SetScreenButton(aNode, !on, what); // doesn't change the tree
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", ScreenButtonHint(aNode));
     }
 
     // One button window's state (keyed by the entry's id), as drawn last.
@@ -9615,6 +9651,14 @@ namespace
             s_BoxItemsGen = ~0ull;
         }
         FlushBoxes();
+    }
+
+    // Open, but not to be seen: hidden until due, or with all the on-screen buttons. OpenBox shows it again.
+    bool IsBoxHidden(const ScheduleBoxes::Box& aBox)
+    {
+        const auto w = s_BoxWins.find(aBox.Id);
+        const bool revealed = w != s_BoxWins.end() && w->second.Revealed;
+        return !s_ButtonsAllShown || (!revealed && !ScheduleBoxes::ShowsNow(aBox));
     }
 
     void OpenBox(const Node& aMacro, const char* aWhat)
@@ -11182,7 +11226,7 @@ namespace
 
         // What the player asks for. Only Settings is remembered.
         std::string           Query;
-        bool                  OnMap = false, Mine = false;
+        bool                  OnMap = false, Mine = false, NotMine = false; // Mine and NotMine: never both
         PackLibrary::Settings Settings;
         uint32_t              MapId = 0; // the last known map: a loading screen has none
 
@@ -11204,6 +11248,7 @@ namespace
         std::vector<PackLibrary::Row> Rows;
         std::vector<std::string>      Gone; // the player's packs that aren't in the list, by id
         size_t                        OtherLanguages = 0; // found when nothing is in the chosen language
+        bool                          HaveAll = false; // nothing is left only because NotMine leaves out the player's packs
         bool                          HasReasons = false; // a row says why it's there: every row gets that line
         bool                          ScrollToSelected = false;
 
@@ -11251,14 +11296,14 @@ namespace
     }
 
     // Opens the window, or brings it to the front. With a pack, that one is selected, and the search
-    // and the two ticks, which could hide it, are cleared.
+    // and the ticks, which could hide it, are cleared.
     void OpenPacks(const std::string& aPackId, bool aCheck)
     {
         s_Packs.Open = s_Packs.Focus = true;
         if (aCheck) CheckForPackUpdates();
         if (aPackId.empty()) return;
         s_Packs.Query.clear();
-        s_Packs.OnMap = s_Packs.Mine = false;
+        s_Packs.OnMap = s_Packs.Mine = s_Packs.NotMine = false;
         s_Packs.FindAgain = s_Packs.ScrollToSelected = true;
         SelectPack(aPackId);
     }
@@ -11304,6 +11349,7 @@ namespace
         w.Gone.clear();
         w.NewerShown     = 0;
         w.OtherLanguages = 0;
+        w.HaveAll        = false;
         w.HasReasons     = false;
         if (w.OnMap && w.MapId == 0) return; // the window says so
         PackLibrary::Filter f;
@@ -11312,6 +11358,7 @@ namespace
         f.Language = PackLanguage();
         f.MapId    = w.OnMap ? w.MapId : 0;
         f.Mine     = w.Mine ? &w.Versions : nullptr;
+        f.NotMine  = w.NotMine ? &w.Versions : nullptr;
         f.Sort     = w.Settings.Sort;
         w.Rows = PackLibrary::Find(*w.List, *w.Index, f);
         for (const PackLibrary::Row& r : w.Rows)
@@ -11321,6 +11368,12 @@ namespace
         }
         // Nothing but its mark is known of a pack that left the list, so only the search can hide it.
         if (w.Mine && f.Type.empty() && !w.OnMap) w.Gone = PackLibrary::NotListed(*w.List, w.Owned, w.Query);
+        if (w.Rows.empty() && w.NotMine)
+        {
+            f.NotMine = nullptr;
+            w.HaveAll = !PackLibrary::Find(*w.List, *w.Index, f).empty();
+            f.NotMine = &w.Versions;
+        }
         if (w.Rows.empty() && !f.Language.empty())
         {
             f.Language.clear();
@@ -11421,7 +11474,7 @@ namespace
             w.OwnedAt   = now;
             w.Owned     = PackLibrary::OwnedIn(s_Tree);
             w.Versions  = PackLibrary::VersionsOf(w.Owned);
-            w.FindAgain = w.FindAgain || w.Mine;
+            w.FindAgain = w.FindAgain || w.Mine || w.NotMine;
             findNewer   = true;
         }
         if (findNewer)
@@ -11563,6 +11616,7 @@ namespace
         ImGui::PushTextWrapPos(0.0f);
         if (w.OnMap && w.MapId == 0) ImGui::TextDisabled("%s", T("The game hasn't said yet which map you're on."));
         else if (w.Mine && w.Owned.empty()) ImGui::TextDisabled("%s", T("You have no pack from the library yet."));
+        else if (w.HaveAll) ImGui::TextDisabled("%s", T("You already have every pack that fits."));
         else if (w.Gone.empty()) ImGui::TextDisabled("%s", T("No pack has all of that."));
         if (w.OtherLanguages > 0)
         {
@@ -12022,8 +12076,19 @@ namespace
             ImGui::SetTooltip("%s", w.MapId != 0 ? Fmt(T("Shows packs made for %s."), MapNames::Label(w.MapId).c_str()).c_str()
                                                  : T("Shows packs made for the map you're on."));
         second.Next(UiFont::CheckboxWidth(T("Only my packs")));
-        if (ImGui::Checkbox(T("Only my packs"), &w.Mine)) w.FindAgain = true;
+        if (ImGui::Checkbox(T("Only my packs"), &w.Mine))
+        {
+            w.NotMine   = false; // its opposite: with both, nothing would be left
+            w.FindAgain = true;
+        }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Shows the packs that are in your library."));
+        second.Next(UiFont::CheckboxWidth(T("Only packs I don't have")));
+        if (ImGui::Checkbox(T("Only packs I don't have"), &w.NotMine))
+        {
+            w.Mine      = false;
+            w.FindAgain = true;
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Leaves out the packs that are in your library."));
         constexpr std::pair<PackLibrary::ESort, const char*> kSorts[] = {{PackLibrary::ESort::Downloads, TX("Most downloaded")},
                                                                          {PackLibrary::ESort::Newest, TX("Newest")},
                                                                          {PackLibrary::ESort::Name, TX("A-Z")}};
@@ -12068,8 +12133,9 @@ namespace
                 if (ImGui::Button(T("Show them")))
                 {
                     w.Query.clear();
-                    w.OnMap = false;
-                    w.Mine  = true;
+                    w.OnMap   = false;
+                    w.Mine    = true;
+                    w.NotMine = false;
                     w.Settings.Type.clear();
                     w.Settings.Language = std::string();
                     SavePackSettings();
@@ -12842,8 +12908,14 @@ namespace
             if (ImGui::Button(T("Sort A-Z"))) s_SortAsk = ESortAsk::SortAll; // asks first (DrawSortAskWindow)
             if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
         }
+        // Get packs: the same as the first item of the menu beside it.
+        nextGroup(UiFont::ButtonWidth(T("Get packs")));
+        if (ImGui::Button(T("Get packs"))) OpenPacks();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Find ready-made macros and chains in the macro pack library.\n"
+                                      "Opening it downloads the library's list."));
         // Import and export share one menu (the text size is in Settings > Text and language).
-        nextGroup(UiFont::ButtonWidth(T("Import and export")));
+        row.Next(UiFont::ButtonWidth(T("Import and export")));
         if (ImGui::Button(T("Import and export"))) ImGui::OpenPopup("##import_export");
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Share macros with other players, or bring theirs in."));
         if (ImGui::BeginPopup("##import_export"))
@@ -13236,7 +13308,7 @@ namespace
                                  "addon's options page can add them again."));
             ImGui::Spacing();
         }
-        ImGui::TextWrapped("%s", T("Want ready-made macros? Import and export > Get packs... has chains for meta events and world "
+        ImGui::TextWrapped("%s", T("Want ready-made macros? Get packs, at the top of the library, has chains for meta events and world "
                                    "bosses, and packs from other players."));
         ImGui::Spacing();
         ImGui::TextWrapped(T("Take a short tour of the library window? It points at each part, one step at a time "

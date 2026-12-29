@@ -288,7 +288,8 @@ or open a folder's list, without opening the library or a menu.
 
 - **Turning one on:** tick **Show a button on the screen** in the macro editor's **Hotkey and
   favourite** section, next to **Favourite** and **Pin to Favourites** (a folder's details have it
-  too). A small button appears near the middle of the screen, and each new one a little lower and
+  too), or right-click the macro or folder in the library and
+  pick it there. A small button appears near the middle of the screen, and each new one a little lower and
   to the right. You can have up to 50. Untick the box and the button goes; its place is
   remembered for when you tick it again. Ticking one while all the buttons are hidden shows them
   all again. You can also use **New** > **Button** in the library's toolbar: it opens a list of
