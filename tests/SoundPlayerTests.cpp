@@ -542,14 +542,14 @@ namespace
     // A drive letter that stands for a folder, as subst makes one.
     struct Letter
     {
-        std::wstring Drive, To;
-        explicit Letter(const fs::path& aTo) : To(aTo.wstring())
+        std::wstring Drive, Device;
+        explicit Letter(const fs::path& aTo) : Device(L"\\??\\" + aTo.wstring())
         {
             for (wchar_t c = L'Z'; c > L'D' && Drive.empty(); c--)
                 if (!(GetLogicalDrives() & (1u << (c - L'A')))) Drive = {c, L':'};
-            CHECK(!Drive.empty() && DefineDosDeviceW(0, Drive.c_str(), To.c_str()));
+            CHECK(!Drive.empty() && DefineDosDeviceW(DDD_RAW_TARGET_PATH, Drive.c_str(), Device.c_str()));
         }
-        ~Letter() { DefineDosDeviceW(DDD_REMOVE_DEFINITION | DDD_EXACT_MATCH_ON_REMOVE, Drive.c_str(), (L"\\??\\" + To).c_str()); }
+        ~Letter() { DefineDosDeviceW(DDD_RAW_TARGET_PATH | DDD_REMOVE_DEFINITION | DDD_EXACT_MATCH_ON_REMOVE, Drive.c_str(), Device.c_str()); }
         Letter(const Letter&)            = delete;
         Letter& operator=(const Letter&) = delete;
     };

@@ -66,7 +66,7 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      count, no folders or links, and that a link put there after the listing is refused when it's opened (`FILE_FLAG_OPEN_REPARSE_POINT`); that at most
      20,000 entries are looked at and 200 listed; that a file's name is drawn only as a `%s` argument or through `LabelText::Label`; and that
      the render thread never touches the folder (`Storage::MakeSoundsFolderLater` makes it on the writer thread). Also that a
-     folder on a network drive is never opened, given as `\\server\share`, a mapped letter or through links (`SoundPlayer::OnNetwork`, SEC-087): `Shutdown`
+     folder on a network drive is never opened, given as `\\server\share`, a mapped letter, a `subst` letter or through links (`SoundPlayer::OnNetwork`, SEC-087): `Shutdown`
      waits for the thread, and a call to a drive that's gone can't be ended.
    - **WAV files** (since 2026-12-27, `Sound::ReadFormat` and `ReadWave`): check that every size in the file is compared
      with the bytes there are before it's used, in 64 bits; that the limits (6 MB, 10 seconds, 1,000
