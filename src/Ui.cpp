@@ -1456,6 +1456,7 @@ namespace
     // Opens aMacro's box, or points it out when it's open already; never sends. aWhat: what the
     // user did, for the error window. Below, with the boxes.
     void OpenBox(const Node& aMacro, const char* aWhat);
+    bool IsBoxHidden(const ScheduleBoxes::Box& aBox);
 
     // --- Waiting for chat (ChatWait.h; docs/design.md, "Waiting for chat") ---------------------
     // With the setting on, a macro started from Send now or the quick menu while the game's chat
@@ -8661,7 +8662,8 @@ namespace
 
     // "Show a button on the screen" in the right-click menu, ticked while it's on: the box in the
     // details, for what has one (docs/design.md, "On-screen buttons"). A scheduled macro's button is its
-    // box: ticking opens it, unticking closes it as the box's own Cancel does. Nothing is ever sent.
+    // box: ticking opens it, or shows it again while it's hidden (its time goes on, so that's never a
+    // Cancel); unticking closes it as the box's own Cancel does. Nothing is ever sent.
     void DrawScreenButtonItem(const Node& aNode)
     {
         const char* const label = T("Show a button on the screen");
@@ -8671,16 +8673,16 @@ namespace
         {
             if (!aNode.IsMacro()) return;
             const ScheduleBoxes::Box* box = s_Boxes.Find(aNode.Id);
-            const bool open    = box != nullptr;
-            const bool sending = open && box->Busy; // the box's Cancel is greyed then too
-            if (ImGui::MenuItem(label, nullptr, open, open ? !sending : aNode.Schedule.IsSet()))
+            const bool seen    = box && !IsBoxHidden(*box);
+            const bool sending = seen && box->Busy; // the box's Cancel is greyed then too
+            if (ImGui::MenuItem(label, nullptr, seen, seen ? !sending : aNode.Schedule.IsSet()))
             {
-                if (open) s_Boxes.Cancel(aNode.Id, ScheduleBoxes::EWhy::ByUser, BoxNow());
+                if (seen) s_Boxes.Cancel(aNode.Id, ScheduleBoxes::EWhy::ByUser, BoxNow());
                 else OpenBox(aNode, what);
             }
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("%s", sending ? T("This macro is being sent, or waits to be sent. Its box can be closed after that.")
-                                        : open  ? T("Its box is on the screen. Click to close it, as its Cancel does: that turns its\n"
+                                        : seen  ? T("Its box is on the screen. Click to close it, as its Cancel does: that turns its\n"
                                                     "schedule off. Nothing is sent.")
                                                 : OpenBoxHint(aNode));
             return;
@@ -9645,6 +9647,14 @@ namespace
             s_BoxItemsGen = ~0ull;
         }
         FlushBoxes();
+    }
+
+    // Open, but not to be seen: hidden until due, or with all the on-screen buttons. OpenBox shows it again.
+    bool IsBoxHidden(const ScheduleBoxes::Box& aBox)
+    {
+        const auto w = s_BoxWins.find(aBox.Id);
+        const bool revealed = w != s_BoxWins.end() && w->second.Revealed;
+        return !s_ButtonsAllShown || (!revealed && !ScheduleBoxes::ShowsNow(aBox));
     }
 
     void OpenBox(const Node& aMacro, const char* aWhat)

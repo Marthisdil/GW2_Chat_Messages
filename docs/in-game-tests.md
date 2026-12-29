@@ -424,7 +424,9 @@ key for **Show/hide on-screen buttons** in Nexus > Options > Keybinds (no key by
 **Show a button on the screen** is there without a tick, and there's no **Open box**. Click it: its box opens and
 **nothing is sent**. Right-click again: the item is ticked. Click it: the box closes, and nothing is sent. Open it again,
 click **Start** in the box, then untick the item while the box counts down: the box goes, and nothing more is sent when
-the time comes. A scheduled macro whose schedule is "not set" has the item greyed, with the reason in its tooltip.
+the time comes. Open it once more, click **Start**, right-click the box > **Hide until due**: the box hides, and the item has
+no tick. Click the item: the box is back with its count and time as they were, not cancelled. The same after hiding all
+the buttons with your key. A scheduled macro whose schedule is "not set" has the item greyed, with the reason in its tooltip.
 A folder under **Scheduled** doesn't have the item.
 
 **AN13. [P3] A macro, a folder and a chain.** *(new, 2026-12-28)* Right-click `Say` > **Show a button on the screen**: its

@@ -1656,7 +1656,8 @@ blocked while the box is off.
   through `SetScreenButton` too, so the limit and its error window are the same. Macros in a chain and the folders under
   Chains and Scheduled have no button and no item. **A scheduled macro's button is its box**, so there the item took
   the place of **Open box**: ticking opens the box, unticking closes it as the box's own **Cancel** does (the schedule goes
-  off). It's greyed while the macro has no schedule and, as **Cancel** is, while it's being sent or waits to be. It never sends.
+  off). A box that's open but hidden (**Hide until due**, or hidden with all the buttons) has no tick, and a click shows it
+  again, as **Open box** does: its time goes on, so a click there must never cancel it. It's greyed while the macro has no schedule and, as **Cancel** is, while it's being sent or waits to be. It never sends.
   Advanced options: **no**, an everyday feature in one more place.
 - **Moving and locking** (owner, 2026-12-16): while unlocked, a small dotted grip at the
   button's left (the library's `GripHandle`) drags it; a click on the button itself always sends

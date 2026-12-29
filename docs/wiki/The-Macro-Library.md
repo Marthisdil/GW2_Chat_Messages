@@ -185,7 +185,7 @@ Right-click any item in the tree for:
 - **Favourite**: ticks or unticks it (folders and macros, up to 10), see [Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)
 - **Show a button on the screen**: puts its [on-screen button](Sending-Macros#on-screen-buttons) there or takes it
   away (macros, folders and chains). It has a tick while the button is on. For a scheduled macro it opens or closes
-  its [box](Scheduled-Macros#the-box-on-the-screen).
+  its [box](Scheduled-Macros#the-box-on-the-screen), or shows it again while it's hidden.
 - **Rename**
 - **Move up** / **Move down** (only with [**Arrange the library by hand**](#how-the-library-is-ordered)
   ticked, and not while [searching](#search)): one place up or down. On the
