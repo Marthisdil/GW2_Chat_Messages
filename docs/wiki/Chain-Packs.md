@@ -56,8 +56,8 @@ shows from version 2026.12.24.1435 on.
 
 ## Get a pack in the game
 
-1. In the library's toolbar, click **Import and export** > **Get packs...**. For another language, pick
-   it under **Language**.
+1. In the library's toolbar, click **Get packs**. For another language, pick it under
+   **Language**.
 2. Click the pack, then **Get this pack**.
 3. The preview shows one folder of chains under a **Chains** heading. Click **Import selected**.
 
@@ -98,7 +98,7 @@ now.
 
 ## Getting a newer copy of a pack
 
-Open **Import and export** > **Get packs...** and click **Check for updates**. Select a pack marked
+Open **Get packs** in the library's toolbar and click **Check for updates**. Select a pack marked
 **Newer version** and click **Update...**: you see what would change first, and your own changes are
 kept. See [Update a pack](Get-Packs#update-a-pack).
 

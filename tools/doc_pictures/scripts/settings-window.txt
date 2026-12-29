@@ -14,7 +14,7 @@ open settings
 place "chatmsg_settings" 730 40 640 500
 place "chatmsg_settings" 730 112
 pointer on
-move at 602 77
+move at 690 77
 wait 700
 texts
 shot settings-window.png pad 12 "Chat Messages" "chatmsg_settings"

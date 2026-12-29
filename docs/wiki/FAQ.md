@@ -30,8 +30,8 @@ Neither sends anything about you: see [Internet use](Files-and-Data#internet-use
 
 ## Are there ready-made macros?
 
-Yes. In the library's toolbar, click **Import and export** > **Get packs...** for chains for meta events
-and world bosses, and packs from other players. See [Get packs](Get-Packs).
+Yes. In the library's toolbar, click **Get packs** for chains for meta events and world bosses,
+and packs from other players. See [Get packs](Get-Packs).
 
 ## Do I lose my changes when a pack is updated?
 

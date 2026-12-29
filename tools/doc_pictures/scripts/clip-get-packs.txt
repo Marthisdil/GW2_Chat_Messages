@@ -10,8 +10,7 @@ load
 open library
 place "Chat Messages" 16 12 928 500
 click "Collapse all"
-click "Import and export" # once before the clip, to put the window in its place
-click "Get packs..."
+click "Get packs" # once before the clip, to put the window in its place
 waitfor "List from" 20
 place "Get packs" 16 12 928 500
 click at 929 23 # its X
@@ -19,12 +18,10 @@ never "Check for updates"
 move at 420 420
 
 record clip-get-packs.gif
-caption "Click Import and export, then Get packs"
-wait 1200
-click "Import and export"
-wait 500
-click "Get packs..."
-wait 900
+caption "Click Get packs, at the top of the library"
+wait 1600
+click "Get packs"
+wait 1100
 caption "Search for an event, a map or an expansion"
 view 16 12 640 500
 click "Search" in "Get packs"

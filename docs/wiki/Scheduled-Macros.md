@@ -112,7 +112,7 @@ it. When the clocks change, the times stay the same on the clock.
 
 ## The box on the screen
 
-Open it with **Open box**: the button in the macro's editor, or the entry in its right-click menu. The
+Open it with **Open box** in the macro's editor, or right-click the macro > **Show a button on the screen**. The
 [quick menu](#quick-menu-search-and-new--button) and **New** > **Button** open it too. **Opening a box
 never sends.** Each macro has its own box, and you can have several open.
 
@@ -157,7 +157,8 @@ has just appeared. The box never takes your keys.
 It isn't there when there's nothing to skip to: before Start for **Once**, or without hours.
 
 **Cancel** closes the box and turns the schedule off, for every day. The macro stays in the library:
-open its box again whenever you like. To close them all, right-click **Scheduled** in the library >
+open its box again whenever you like. Unticking **Show a button on the screen** in the macro's right-click menu does
+the same. To close them all, right-click **Scheduled** in the library >
 **Cancel all...**; it asks first.
 
 ![The question before all boxes are cancelled](../images/scheduled-cancel-all.png)

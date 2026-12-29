@@ -20,6 +20,7 @@ void RunChecklistTests();
 void RunSendLogTests();
 void RunPieThemeTests();
 void RunLabelTextTests();
+void RunAlertTextTests();
 void RunTrashTests();
 void RunSearchTests();
 void RunChainTests();
@@ -95,6 +96,7 @@ int main()
     RunSendLogTests();
     RunPieThemeTests();
     RunLabelTextTests();
+    RunAlertTextTests();
     RunTrashTests();
     RunSearchTests();
     RunChainTests();

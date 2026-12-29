@@ -44,6 +44,8 @@ window has an **Open the Advanced tab** button instead, which opens the settings
 The window stays in front of the library until you click **OK**, even if you click in the
 library meanwhile. Errors from a hotkey, the quick menu or an on-screen button
 also show a Nexus alert, and their window opens without taking focus, so you can keep playing and read it later.
+The alert's lines are broken to fit your game window. A long one stops after three lines and ends with **The rest
+is in the error window.**
 
 ![The error window](../images/error-window.png)
 

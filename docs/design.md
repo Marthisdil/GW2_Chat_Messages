@@ -562,8 +562,8 @@ works with the box off and on.
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
   than the item spacing, none at the start of a wrapped row): **New** (2026-12-16: replaced
   **New folder** and **New macro**; see "The New button") |
-  **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** (2026-12-02)
-  and the gear. **Import and
+  **Expand all**, **Collapse all**, **Sort A-Z** | **Get packs** (2026-12-28; see "The Get packs
+  window") and **Import and export** | **Send log** (2026-12-02) and the gear. **Import and
   export** opens a small menu (`##import_export`, at the library window's level): **Import...**,
   **Export all**, **Export some...**, **Exports folder**, each with its old tooltip. The **Text
   size** dropdown left the toolbar (it's in Settings > Look and language). The tour's toolbar step says
@@ -859,7 +859,7 @@ Advanced options: it's for everyone, and the tour never points at anything behin
 - **The welcome** (a window of its own, `###chatmsg_welcome`, centred, with no close button: it
   stays until it's answered), one page: what the addon keeps, the Examples folder ("Try them,
   change them or delete them. The addon's options page can add them again."), where ready-made macros are
-  ("Get packs...", 2026-12-26), and "Take a short
+  (**Get packs**, 2026-12-26; the toolbar's button since 2026-12-28), and "Take a short
   tour of the library window?" **Take the tour** or **Not now**. Either answer saves
   `"welcome_shown": true` and `"welcome_pending": false`. Closing the game before answering
   shows it again next time (`"welcome_pending"`), without adding the examples again. It was a
@@ -870,7 +870,7 @@ Advanced options: it's for everyone, and the tour never points at anything behin
   2026-11-30), and closing the library
   leaves it open.
 - **The tour** (`Welcome::Steps`, 8 steps; texts are `TX`): the tree, the toolbar ("The New button":
-  New makes a macro or a folder, New > Button puts a button on the screen), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
+  New makes a macro or a folder, New > Button puts a button on the screen, Get packs has ready-made macros), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
   the folding sections, then two steps in words: the quick bubble icon and the quick menu, and the
   options page (naming the Advanced options box once). Each step:
   - outlines its part of the library window (a yellow frame on the foreground draw list; the
@@ -1655,6 +1655,14 @@ blocked while the box is off.
   at random:" (owner, 2026-12-16). A folder's says "Click to see what's in it.". The last line
   says how to move it and that right-click has more. One function (`ScreenButtonTooltip`), which
   a chain's review tooltip will reuse.
+- **In the library's right-click menu** (owner, 2026-12-28; `DrawScreenButtonItem`): **Show a button on the
+  screen**, ticked while it's on, for what has the box: the library's macros and folders, and chains. It goes
+  through `SetScreenButton` too, so the limit and its error window are the same. Macros in a chain and the folders under
+  Chains and Scheduled have no button and no item. **A scheduled macro's button is its box**, so there the item took
+  the place of **Open box**: ticking opens the box, unticking closes it as the box's own **Cancel** does (the schedule goes
+  off). A box that's open but hidden (**Hide until due**, or hidden with all the buttons) has no tick, and a click shows it
+  again, as **Open box** does: its time goes on, so a click there must never cancel it. It's greyed while the macro has no schedule and, as **Cancel** is, while it's being sent or waits to be. It never sends.
+  Advanced options: **no**, an everyday feature in one more place.
 - **Moving and locking** (owner, 2026-12-16): while unlocked, a small dotted grip at the
   button's left (the library's `GripHandle`) drags it; a click on the button itself always sends
   (or opens), never drags. The drag follows the pointer from where it was grabbed, clamped to the
@@ -2277,7 +2285,8 @@ moving it out of Scheduled, closes the box; restoring it from the bin doesn't op
 - **Its editor:** the ordinary one with a **Schedule** section first and no hotkey, favourite or
   cooldown rows. The section has the kind, times, days and count, one line saying the whole schedule in words, and
   "Start sends the first message, then each turn waits for your click. Nothing is sent by itself."
-  The header has **Open box** beside **Send now** and **Preview**; the tree's right-click menu too.
+  The header has **Open box** beside **Send now** and **Preview**. The tree's right-click menu had it too, until
+  **Show a button on the screen** took its place (2026-12-28; "On-screen buttons").
 - **Send now**, Preview and Recently sent work as for any macro and never touch the schedule: that's
   how to send one early.
 - **Search** finds scheduled macros like others. **Duplicate** copies the schedule; its box is closed.
@@ -3187,6 +3196,40 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
 - Not errors, so they stay where they are: good news (exported, sent), warnings next to what they
   are about (line length, whisper recipient, hotkey conflicts, link state, import notes), and the
   "couldn't be saved, retrying" line, which stays until a save works.
+
+## Alerts on the screen
+
+*(Built 2026-12-28 from the todo list (1i). Owner: wrapped, and at most three lines. In-game checks N6 and N7.)*
+
+The yellow messages in the game are Nexus alerts (`Alert()` in `Ui.cpp`, `GUI_SendAlert`). Nexus takes
+only the text and draws it on one line, centred, without wrapping (read in the source of Nexus
+2026.12.8, `Alerts.cpp`; its unreleased `main` lays it out the same way). A text wider than the game is
+cut on both sides, and about twice as much on the right, because ImGui also limits the alert's box to
+the screen's width. The clipboard message (AJ4) is 415 characters, 3825 px at Interface Size Normal.
+
+- **Our own line breaks.** The text is broken at spaces before it goes to Nexus, measured with the font
+  Nexus draws alerts in (`NexusLink->FontBig`, read fresh each time). Its size follows the game's
+  Interface Size and Windows' display scaling, not Nexus' text size or ours. A word wider than a line is
+  broken inside, never in the middle of a character.
+- **The width** is 80% of the game window, at most 40 times the font's height, so lines stay readable
+  on a wide screen.
+- **At most three lines** when the error window opens with the alert, since that has the whole text and
+  stays until it's closed: a longer text shows its first two lines, ending in "...", then "The rest is
+  in the error window."
+- **In full, however many lines,** when no error window opens (a cooldown, a dropped waiting macro, a
+  blocked macro's hotkey): these are short, and there's nowhere else to read them.
+- **When it's worked out:** once, when an alert is sent. Nothing runs per frame.
+- **Where:** `src/AlertText.*` has the rules and gets the measuring as a function (no Nexus or ImGui
+  dependency, `tests/AlertTextTests.cpp`); `Ui.cpp` measures and sends.
+- **Advanced options:** no, everyone sees these alerts.
+- **Known limits:** Nexus aligns the lines left inside a centred block, and shows an alert for about
+  7.5 seconds. A window resized while an alert is up doesn't break it again. With a very long macro name
+  and the largest text in a small window, the name can fill most of the two lines.
+
+**Approaches:** wrap and stop after three lines (picked: an alert is gone before 415 characters can be
+read); wrap and always show it all (5 or 6 lines at common sizes, and past the bottom of a 1280x720
+window at the largest text); our own message window (more code, and it could overlap other addons'
+alerts). Shorter texts alone don't fix it: names and translations can still be long.
 
 ## Check my setup
 
@@ -4305,6 +4348,8 @@ as text, never as HTML.
 mark" below. What came out differently is under "As built" in each part.
 
 Where players find it (owner, 2026-12-26):
+- the **Get packs** button in the library's toolbar, just before **Import and export** (owner, 2026-12-28; the
+  ways below stay: players, the overview video and the wiki know them);
 - **Import and export > Get packs...**, the first item in that menu;
 - right-click **Chains > Get packs...**;
 - a line in the first-run welcome. ("Also in an empty library", the first idea, would almost never
@@ -4312,7 +4357,7 @@ Where players find it (owner, 2026-12-26):
 
 ```
 Search: [soo-won            x]  Type [All v]  Language [English v]
-[ ] Only for the map I'm on   [ ] Only my packs   Sort [Most downloaded v]
+[ ] Only for the map I'm on   [ ] Only my packs   [ ] Only packs I don't have   Sort [Most downloaded v]
 [Check for updates]  2 of your 5 packs have a newer version.
 +-------------------------------+------------------------------------+
 | End of Dragons       OFFICIAL | End of Dragons    by Chat Messages |
@@ -4333,6 +4378,8 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   matched when it isn't the name.
 - **Only for the map I'm on:** packs with an item for this map. **Only my packs:** those in the
   library, the ones with a newer version first.
+- **Only packs I don't have** (owner, 2026-12-28): leaves out the packs **Only my packs** shows. Ticking one of the
+  two unticks the other, since both together would leave nothing. Advanced options: **no**, an everyday choice.
 - **Language** starts on the addon's language. When it hides everything, the window says so with a
   **Show all languages** button.
 - **Sort:** Most downloaded (at first: votes will be few), Newest, A-Z. The choice is remembered. **New**
@@ -4361,8 +4408,13 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   would push them out of view.
 - **A row's marks are on its second line** with the downloads ("Downloads: 142"), and pointing at the row
   explains them all. In the details each mark has its own tooltip.
-- **The type, language and sorting are remembered, the two ticks aren't:** otherwise the window could open nearly
-  empty weeks later.
+- **The type, language and sorting are remembered, the ticks aren't:** otherwise the window could open nearly
+  empty weeks later. (The third tick too: owner, 2026-12-28.)
+- **"Having" a pack** (2026-12-28) is the same for both ticks: its marked folder is in the library, wherever it was
+  moved. One in the trash bin, or a folder without a mark, isn't had. A pack imported while **Only packs I don't
+  have** is ticked leaves the list, and its details stay with **Show in library**. When the list is empty only
+  because the player has them all, it says "You already have every pack that fits." **Show in Get packs** and a
+  folder's **Check for updates** clear all three ticks.
 - **A pack of the player's that left the list** shows as "No longer in the library" with **Only my packs** ticked and no
   type or map chosen: only its mark is known.
 - **Closing the window cancels** a pack that's being fetched, so no preview pops up later. The list still finishes.

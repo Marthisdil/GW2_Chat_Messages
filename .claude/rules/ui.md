@@ -1,9 +1,9 @@
 ---
 paths:
   - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker,CharTable}.*"
-  - "src/{SymbolFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,CursorSize,GameCursor,PieTheme,PieUi}.*"
+  - "src/{SymbolFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,AlertText,CursorSize,GameCursor,PieTheme,PieUi}.*"
   - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker}Tests.cpp"
-  - "tests/{EditorLayout,Welcome,TextSize,CursorSize,PieTheme}Tests.cpp"
+  - "tests/{EditorLayout,Welcome,TextSize,AlertText,CursorSize,PieTheme}Tests.cpp"
   - "tools/build_symbol_font.py"
 ---
 
@@ -29,7 +29,9 @@ paths:
   window closes (`Decide`) and the cut label (`FitLabel`). No Nexus or ImGui dependency. Tested
   by `tests/OnScreenButtonsTests.cpp`. `Ui.cpp` draws them (`DrawScreenButtons`,
   `DrawScreenButtonWindow`: the window chained macros will reuse, `DrawFolderWindow`); the
-  "Show/hide on-screen buttons" InputBind is in `entry.cpp`.
+  "Show/hide on-screen buttons" InputBind is in `entry.cpp`. The box (`DrawScreenButtonBox`), the right-click
+  menu's item (`DrawScreenButtonItem`) and **New** > **Button** all go through `SetScreenButton`; a scheduled
+  macro's item opens or cancels its box instead.
 - `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
   New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
   trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or
@@ -67,6 +69,12 @@ paths:
   `src/UiFont.*`: the ImGui side: `Push`/`Pop` the chosen font around our windows, `Px()` for
   fixed sizes, `WindowFit` for window sizes, `Row` for button rows that wrap. Never hard-code a
   pixel size in `Ui.cpp`: use `Px()` or measure the text. Our windows push `TextWrapPos(0)`.
+- `src/AlertText.*`: the lines of an on-screen alert (`docs/design.md`, "Alerts on the screen"): Nexus draws
+  an alert on one line and never wraps it, so `Fit` puts the line breaks in (`Break`), and stops after
+  `kMaxLines` when the error window has the whole text. The measuring comes in as a function:
+  `UiFont::AlertWidth` and `AlertMaxWidth`, in the font Nexus draws alerts in. Every alert goes through
+  `Alert` in `Ui.cpp`, never straight to `GUI_SendAlert`. No Nexus or ImGui dependency. Tested by
+  `tests/AlertTextTests.cpp`.
 - `src/CursorSize.*`: how far the game's cursor reaches from its hotspot (`Measure`, the
   visible pixels from its bitmaps) and the `style.MouseCursorScale` that keeps ImGui's tooltips
   clear of it (`ScaleFor`). No Nexus, ImGui or windows.h dependency. Tested by

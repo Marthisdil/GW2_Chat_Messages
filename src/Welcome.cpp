@@ -38,7 +38,8 @@ const std::vector<Welcome::Step>& Welcome::Steps()
             "and right-click one for more: rename, duplicate, delete, favourite.")},
         {ETarget::Toolbar, TX("The New button"),
          TX("New makes a macro or a folder. It goes into the folder that's selected. New > Button puts a button "
-            "on the screen for a macro or folder you have. Import and export shares macros with other players.")},
+            "on the screen for a macro or folder you have. Get packs has ready-made macros. Import and export "
+            "shares macros with other players.")},
         {ETarget::Search, TX("Search"),
          TX("Finds macros by name, text, whisper recipient, hotkey or note. Tick \"Only active...\" next to it to see "
             "just the macros that can be sent on this map.")},
