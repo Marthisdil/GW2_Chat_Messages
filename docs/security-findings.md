@@ -105,6 +105,8 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-086](#sec-086) | 2026-12-25 00:12 | Info | `src/Ui.cpp` (`SectionNode`) | A new struct's fields had no default values (clang-tidy `cppcoreguidelines-pro-type-member-init`) | Fixed | PR #334, commit `381cdc7`, first `main` build `baa8378`; released in 2026.12.26.0130 |
 | [SEC-087](#sec-087) | 2026-12-28 20:58 | Info | `src/SoundPlayer.cpp` (`Shutdown`) | Unloading the addon waits for a sound file or folder that's slow to answer: with `sounds` on a network drive that stopped answering, the game can look frozen until Windows gives up | Fixed | PR #423, commit `c3aaf10`, first `main` build: noted after the merge. In the DLL of release 2026.12.28.2303 (accepted for it) |
 | [SEC-088](#sec-088) | 2026-12-28 21:39 | Low | `tools/doc_pictures/main.cpp` (`MakeGameFolder`, `DeleteGameFolder`) | The picture tool makes, fills and deletes a folder under `C:\Users\Public` that other accounts on the PC can swap for a link | Accepted | Owner, 2026-12-28: a local tool, never in the DLL |
+| [SEC-089](#sec-089) | 2026-12-29 03:30 (approx.) | Low | `src/PackLibrary.cpp` (`HasPackShape`), `src/Ui.cpp` (`LoadImport`) | A pack or an import could bring in schedule chains that no window shows yet | Fixed | Schedule chains' first pull request, commit `c10ee3c`, before its merge: never in `main` or a release |
+| [SEC-090](#sec-090) | 2026-12-29 04:35 (approx.) | Low | `src/MacroTree.cpp` (`readTrash`, `Tree::Restore`) | A made-up library file can give a deleted macro thousands of folders to be put back into, and restoring it makes them all | Open | Older than schedule chains |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1609,6 +1611,29 @@ triage stands as first written.
 - **Decision:** accept it (owner, 2026-12-28 22:59 UTC). It needs a second person signed in to the PC while the tool is run by
   hand. If it's ever fixed: make both folders with access for the own account only, and stop if `Games` is already there.
 - **Status:** Accepted.
+
+### SEC-089
+
+- **Found:** 2026-12-29 03:30 UTC (approx.), by the code review and the quick audit (`/security-review` with
+  [security-review.md](security-review.md)) of `feature/schedule-chains-core`, `c89febd`..`9feb037`, before its pull request.
+- **Severity:** Low. **Where:** `src/PackLibrary.cpp`, `HasPackShape`; `src/Exchange.cpp`, `BuildPlan` and `Apply`, as used by `Ui.cpp`'s Import window.
+- **Finding:** with format 4 known, a pack with a `"schedule_chains"` part passed the check of its shape, which looked at three parts
+  only, and any import added its schedule chains. The preview didn't list them, only the totals counted them, and no window shows them before
+  the feature's second pull request. Their text could then go along in the player's own exports. Nothing would have been sent.
+- **Decision:** fix before the merge. A pack with anything in Schedule Chains is refused. Every import leaves schedule chains out and says so
+  (`Exchange::LeaveOutScheduleChains`) until the pull request that shows them in the preview takes that out again.
+- **Status:** Fixed in commit `c10ee3c`, before the merge. Never in `main` or a release.
+
+### SEC-090
+
+- **Found:** 2026-12-29 04:35 UTC (approx.), by the independent review of the same branch. Read in the code, not reproduced.
+- **Severity:** Low (a freeze or crash; needs a made-up `macros.json` or backup, and the player's own click). **Where:** `src/MacroTree.cpp`,
+  `readTrash` in `Tree::FromJson`, and `Tree::Restore` with `RecreateFolders`.
+- **Finding:** the list of folders a deleted item came from (`"from_ids"`) has no limit, and the check of the depth on a restore is only made for
+  folders. Restoring a macro with thousands of them makes that many folders inside each other. Past level 64 the next load leaves them out,
+  the macro with them, and far more could crash the game. An import can't bring it: it leaves the trash bin out.
+- **Decision:** none yet (the owner decides). Proposed: refuse such a restore for macros too, and read at most as many folders as can be nested.
+- **Status:** Open.
 
 ## Scan log
 
