@@ -3115,7 +3115,7 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
 
 ## Alerts on the screen
 
-*(Designed 2026-12-28 from the todo list (1i). Owner: wrapped, and at most three lines.)*
+*(Built 2026-12-28 from the todo list (1i). Owner: wrapped, and at most three lines. In-game checks N6 and N7.)*
 
 The yellow messages in the game are Nexus alerts (`Alert()` in `Ui.cpp`, `GUI_SendAlert`). Nexus takes
 only the text and draws it on one line, centred, without wrapping (read in the source of Nexus
