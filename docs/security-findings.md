@@ -103,7 +103,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-084](#sec-084) | 2026-12-24 17:38 | Info | `tests/ScheduledTests.cpp` (`TestCopies`) | A test uses a pointer after a null check that may have failed (clang-analyzer `core.NullDereference`) | Fixed | PR #331, commit `51227f2`, first `main` build `063a4a8`; released in 2026.12.26.0130 |
 | [SEC-085](#sec-085) | 2026-12-24 19:10 | Info | `tests/ScheduleBoxesTests.cpp` | Two casts to `int64_t` after an `int` calculation (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #333, commit `535fb93`, first `main` build `929090f`; released in 2026.12.26.0130 |
 | [SEC-086](#sec-086) | 2026-12-25 00:12 | Info | `src/Ui.cpp` (`SectionNode`) | A new struct's fields had no default values (clang-tidy `cppcoreguidelines-pro-type-member-init`) | Fixed | PR #334, commit `381cdc7`, first `main` build `baa8378`; released in 2026.12.26.0130 |
-| [SEC-087](#sec-087) | 2026-12-28 20:58 | Info | `src/SoundPlayer.cpp` (`Shutdown`) | Unloading the addon waits for a sound file or folder that's slow to answer: with `sounds` on a network drive that stopped answering, the game can look frozen until Windows gives up | Fixed | PR #423, commit `c3aaf10`, first `main` build: noted after the merge. In the DLL of release 2026.12.28.2303 (accepted for it) |
+| [SEC-087](#sec-087) | 2026-12-28 20:58 | Info | `src/SoundPlayer.cpp` (`Shutdown`) | Unloading the addon waits for a sound file or folder that's slow to answer: with `sounds` on a network drive that stopped answering, the game can look frozen until Windows gives up | Fixed | PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303 (accepted for it) |
 | [SEC-088](#sec-088) | 2026-12-28 21:39 | Low | `tools/doc_pictures/main.cpp` (`MakeGameFolder`, `DeleteGameFolder`) | The picture tool makes, fills and deletes a folder under `C:\Users\Public` that other accounts on the PC can swap for a link | Accepted | Owner, 2026-12-28: a local tool, never in the DLL |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
@@ -1594,7 +1594,7 @@ triage stands as first written.
   network, also through links; Windows' default sound goes through it too. The stop flag is looked at between the folder's entries and files.
 - **Not proven:** a real NAS that dies while it's in use; and a USB drive that's slow to answer can still hold up the unload for the call it's in. If the
   whole game is on a drive that died, saving the macros can wait the same way: not part of this finding.
-- **Status:** Fixed in PR #423, commit `c3aaf10`, first `main` build: noted after the merge. In the DLL of release 2026.12.28.2303, accepted for it. The change is in area A
+- **Status:** Fixed in PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303, accepted for it. The change is in area A
   (`Sound`, `SoundPlayer`), so that area needs a changes-only scan from `9ea52a3` before the next release.
 
 ### SEC-088
