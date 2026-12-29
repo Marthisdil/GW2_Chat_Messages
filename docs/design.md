@@ -2581,7 +2581,7 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
 - **The import preview** says "no sound" for a macro that's off, and nothing for one that's as in General.
 - **A sound is over** at the latest 2 seconds after its length, whatever the sound device says.
 - **Windows' default sound** is only read from a file on a drive of this PC. For anything else in the registry `MessageBeep`
-  plays it; a network drive too, since one that's gone could keep the unload waiting.
+  plays it; a network drive too, also through a link, since one that's gone could keep the unload waiting.
 - **The WAV reader** stops after 1,000 chunks and calls the file damaged.
 - **The settings' names** are in `Sound` now (`kOnSetting` was `ScheduleBoxes::kSoundSetting`); the keys are the same.
 
@@ -2600,6 +2600,58 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
 - **The rows' texts** are made when another list arrives, or the language or text size changes, and only the rows in view are drawn.
   The list is as wide as its longest name, up to a limit; pointing at a cut name shows all of it.
 - **The list is read again** when a dropdown or the Import window opens, and after **Play** on a sound that's missing or can't be used.
+
+### A sounds folder on a network drive (todo 1j, SEC-087; designed and built 2026-12-28)
+
+**Why:** unloading or updating the addon joins the sound thread. A Windows file call on a network drive that stopped answering
+keeps that thread waiting, and the game looks frozen meanwhile. **Goal:** the sound thread never waits for a network drive.
+**Not a goal:** the rest of the addon's files. With the whole game on a drive that died, saving the macros can wait too. Making the folder
+with **Open sounds folder** also stays as it is (the writer thread, and only on a click).
+
+**Measured** (outside the game, Windows 11, 2026-12-28):
+
+| | Left alone | With `CancelSynchronousIo` |
+|---|---|---|
+| A server that can't be reached when the call starts | 21 s (`FindFirstFileExW`, `CreateFileW`) | ended within a few ms |
+| A connection that worked and then died | about 61 s, or not over after 65 s (`CreateFileW`, `CloseHandle`, `FindClose`) | no better, also with 60 cancelling threads |
+
+`CancelSynchronousIo` can also hang itself: in 93 of 3,305 rounds where it came while the thread went from one file call to
+the next, and for 61 s on the connection that died.
+
+**Approaches:**
+
+| | For | Against |
+|---|---|---|
+| **A. Don't use a `sounds` folder on a network drive (picked by the owner, 2026-12-28)** | The thread never touches the network, so there's nothing to wait for or to cancel. | A player with the game or that folder on a network drive loses their own sounds. |
+| B. Cancel the waiting call | Nobody loses anything. | Helps only when the server is gone from the start, and the cancel can hang. |
+| Let the thread outlive the unload | | The DLL goes away under it. Ruled out. |
+
+**How it works:**
+
+- **Is it on the network?** `SoundPlayer::OnNetwork(path)`, asked on the sound thread each time before the folder is listed. It only looks at
+  what's on this PC: a path that starts with `\\` counts as network by its text (asking Windows about one takes 21 s too); a letter that stands for a folder
+  (`subst`) is followed like a link (`QueryDosDeviceW`; `GetDriveTypeW` would wait for the server behind it); any other letter is asked
+  with `GetDriveTypeW`; then each folder of the path is looked at in turn, and a link is followed by reading where it leads, which starts
+  the check again from there. More than 32 links, or a link that can't be read, counts as network. A folder that
+  can't be read doesn't: Windows lets a program pass through it. `\\?\C:\` is `C:\`.
+- **Windows' default sound** goes through the same check, so a link to the network is caught there too.
+- **What the player sees:** a new reason, `EProblem::Network`: "The sounds folder is on a network drive. The addon only plays your own sounds from a
+  drive of this PC." A macro or General with such a sound shows "horn.wav (can't be used)" with that reason, and Windows' default sound plays
+  instead. The import preview says "not on this PC", as for a missing file. The Nexus log says it once.
+- **Stopping sooner:** `s_Stop` (and a sound that's been replaced) is looked at for each entry while the folder is listed, before a file
+  is opened, and before Windows' default sound is tried instead. A stopped sound isn't logged as one that can't be played.
+- **`Shutdown` stays as it is:** it sets `s_Stop` and joins. The thread is never detached or ended by force.
+
+**Limits:** `Ui.cpp` doesn't change, so a list on a network drive still says "No WAV files in the sounds folder yet". A USB drive
+that's slow to answer holds up the unload for the one call it's in.
+
+**Saved files:** no change. A saved `file:` name is kept and plays again once the folder is on this PC. **Advanced option:** no (it fixes a
+wait and adds no setting).
+
+**Tests** (`tests/SoundPlayerTests.cpp`, `tests/SoundTests.cpp`): a folder on a server that can't be reached, given as a path and through a link: the list
+arrives within two seconds and `Shutdown` returns within one (it failed before the fix); the forms of a path; links to links, junctions and one that goes round in circles; a letter from `subst`; a folder that can't be read; a link to a
+folder of this PC still works; a sound that's stopped while its file is looked for. In the game: L5 (a server that doesn't answer) and AV30 (one that does), both through a link.
+Not tested: a mapped drive letter in the unit tests (the kind Windows gives for one was checked by hand), the stop between two entries of a long folder, and a real NAS that dies while it's in use.
 
 ### The player's own files
 
@@ -2671,7 +2723,8 @@ a schedule's fields it doesn't know and writes them back.
   The device is closed when the sound ends.
 - **The list** is read when a dropdown is opened, and when a chosen file is first shown or played.
   Each file's header is checked then; its samples are read only to play it.
-- **Unload:** `SoundPlayer::Shutdown` stops the sound at once, closes the device and joins the thread.
+- **Unload:** `SoundPlayer::Shutdown` stops the sound at once, closes the device and joins the thread. The thread never opens
+  anything on a network drive, so that wait is short.
   It runs right after `Ui::Shutdown` and before `Storage::Shutdown`. The thread isn't a `WorkQueue`: that
   one finishes every waiting job, and here they must be dropped.
 - **Frame rate:** nothing per frame but reading the flag while a **Play** button is drawn. The list's

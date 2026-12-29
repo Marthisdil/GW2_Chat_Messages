@@ -49,6 +49,9 @@ paths:
   one replaces the one before. `Shutdown` runs right after `Ui::Shutdown`. No Nexus or ImGui dependency (the log
   comes in with `SetLog`). Tested by `tests/SoundPlayerTests.cpp` with made-up files and a made-up device, and with
   real files in `build\tests\sounds`. The player's own files (`SetFolder`: `<addon>\sounds`) are listed first (`ReadFolder`: no folders, no links,
-  200 at most), and a `file:` name is only looked up in that list: **the path that's opened is made from the listed file's name**. `Ui.cpp`: `DrawSoundPicker` with `DrawSoundList` (both lists and
+  200 at most), and a `file:` name is only looked up in that list: **the path that's opened is made from the listed file's name**.
+  **The thread never touches a network drive** (`OnNetwork`, asked before the folder is listed and before Windows' default sound is
+  opened; SEC-087): a call to one that stopped answering can't be ended, not with `CancelSynchronousIo` either, and `Shutdown` waits for the
+  thread. Every new file it opens needs that check, and long work asks `GiveUp` in between. `Ui.cpp`: `DrawSoundPicker` with `DrawSoundList` (both lists and
   **Play**), `DrawScheduleSound` (a macro's row) and `DrawScheduledSoundOption` (General's). **A changed sound never ends
   a run** (`Schedule::SameTimes` leaves it out, and a pack's update doesn't restart a box for it), and nothing here sends or skips a turn.

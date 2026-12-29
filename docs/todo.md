@@ -520,6 +520,61 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
   Agreement.
 
+### c) Brainstorm: one button or container for many things (added 2026-12-28, owner)
+
+**The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
+things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
+they were using 6-7 different buttons on their screen for things. so i told them i'd brainstorm about
+it."
+
+**What it would be:** one on-screen window that holds several of the things an on-screen button holds
+today (a folder, a macro, a chain, and later others), so one spot on the screen does the work of six
+or seven buttons. Each item acts as its own button does today: a macro sends on one click, a folder
+opens its window, a chain moves or sends as its window does. The container sends nothing by itself.
+Today every on-screen button is one window with one entry in `settings.json` `"screen_buttons"`
+(`docs/design.md`, "On-screen buttons" and "Chained macros").
+
+The limit is 50 buttons (`OnScreenButtons::kMaxButtons`), not 6, so the six or seven buttons of that
+user are well within it. The case for a container is screen clutter and placement, not the limit.
+(The 6-folder limit is a different thing and doesn't change.)
+
+Related ideas, so they can share one design: section 1, item h (show a button from the right-click
+menu), section 3, item e (a compact chain window), item f (show all steps in a chain window), item g
+(an on-screen icon bar for macros), and section 4, item g (themes): a container would share their look
+and where it sits on the screen.
+
+Nothing here is decided. It's a brainstorm.
+
+**To decide:**
+- **What goes inside:** folders, macros and chains first; later, other things. Can a container hold
+  another container? Suggested no, to keep it flat.
+- **How it looks:** a panel with one row per item; a grid of icons (see section 3, item g); tabs; or a
+  folder-style pop-up that opens from the container's own button. It has to work with the Advanced
+  options box off and on.
+- **How a click works:** suggested, each item sends or opens exactly as its own button does now, with
+  the same one-second guard, the same dimming and greying, and the same tooltip. Open: does a folder
+  inside open its own window beside the container, as its button does?
+- **The container's own button:** what it shows (its name, a picture, a count of items), and whether it
+  has its own lock, grip and hide, as a button has today.
+- **How its contents are saved:** a new key in `settings.json` (for example `"screen_containers"`,
+  additive), so the existing per-button entries in `"screen_buttons"` keep their meaning. Each container
+  has an id, its place, and its items in order. An item is named by its macro, folder or chain id, so a
+  moved or restored item still works. A deleted item shows greyed inside the container, as a button does
+  now. Open: is a container a new kind of entry beside buttons, or a new value of the same list?
+- **The limit:** does a container count as one button towards the 50, or does each item count? Suggested:
+  one container counts once, with a cap on its items (for example 12), so a container can't hide the
+  limit.
+
+**Difficulty:** large: a new window kind, a new saved key, and a new list of items in `Ui.cpp` and its
+rules module, with both looks checked in game.
+
+**Model:** Opus (a new `Ui.cpp` feature and a saved-file format).
+
+**Advanced option?** **No** (recommended): it only groups buttons the player chose to show, and each
+click still sends one macro the player picked, as a button does today. It arranges sends; it adds no
+new way to send. Reconsider only if one click could send several macros, which would surprise players
+and would need the box.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in

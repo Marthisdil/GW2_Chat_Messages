@@ -2065,6 +2065,7 @@
     "It's %d seconds long. The limit is 10.": "",
     "It's empty or damaged.": "",
     "The file's name is too long.": "",
+    "The sounds folder is on a network drive. The addon only plays your own sounds from a drive of this PC.": "",
     "It's from a newer version of the addon.": "",
     "Windows' default sound": "",
     "%s (not found)": "",
