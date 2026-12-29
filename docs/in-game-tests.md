@@ -69,14 +69,15 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 156 checks that are left, across the sessions: the 4 the next release waits for, then rounds, the
+order to run the 158 checks that are left, across the sessions: the 6 the next release waits for, then rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 4 checks
+### Before the next release: 6 checks
 
 | Checks | Why the release waits for them | Setup |
 |---|---|---|
 | AN14, AN13, AW22, AW21 | New on 2026-12-28: **Show a button on the screen** in the right-click menu opens and cancels a scheduled macro's box (nothing may be sent), the toolbar every player sees has a new button, and Get packs has a third tick. | AU3's `Advert` (or any scheduled macro with a schedule), a chain, and one pack in your library. About 15 minutes. |
+| L5, AV30 | The sounds can no longer hold up unloading the addon (SEC-087), and your own sounds must still play. | About 10 minutes, one after the other: both use a link in place of the `sounds` folder. |
 
 All 14 checks release 2026.12.28.2303 waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
 `233e5e4`, and L2, AW8, AW9, AW13 to AW16 and AW19 with `cd8f408`. The release has **Get packs**, the scheduled macros'
@@ -186,10 +187,10 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet | Can wait |
+| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. AV30: a Command Prompt as administrator, right after L5. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet; AV30 new (2026-12-28) | Before: AV30. The rest can wait |
 | 2 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. AN13: a chain. AN14: AU3's `Advert`. All new (2026-12-16); AN13 and AN14 new (2026-12-28). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28, in Done). AN13 and AN14 not run yet. AN11 skipped (no macro linked to a text file). | Before (AN13, AN14) |
 | 3 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
-| 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28). | Done |
+| 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. L5: a Command Prompt as administrator, a WAV file and AU's `Advert`. | L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), in Done. L5 new (2026-12-28), not run yet | Before: L5 |
 | 5 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 6 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 7 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
@@ -276,7 +277,7 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 what you didn't ask for. The sessions with something left to run come first, then the ones that are
 done.
 
-### AV. Scheduled macros: the boxes
+### AV. Scheduled macros: the boxes (before release: AV30)
 
 All new (2026-12-24). The boxes on the screen (`docs/design.md`, "Scheduled macros"; the wiki's
 Scheduled macros page). The rule to watch in every check: **nothing is ever sent without your click on
@@ -382,6 +383,14 @@ up. Tick it again and unlink it.
 **AV21. [P3] Frame rate.** Three open boxes over the game, one due: no stutter each second, and the frame
 rate is the same as with the boxes closed.
 
+**AV30. [P3] Your own sounds on a network drive that works.** *(new, 2026-12-28)* Right after L5, with the game closed. In the same Command Prompt:
+`rmdir sounds` (that takes out only the link), then `mklink /D sounds \\localhost\C$\Windows\Media`: your own PC, reached as if it were a network
+drive, with plenty of WAV files. Start the game:
+- The list of sounds opens at once. It has Windows' sounds, and none under **Your sounds**. `Advert` shows "horn.wav (can't be used)" with the reason.
+- Export `Advert` and import the file: the preview says "horn.wav, not on this PC" in yellow. Cancel.
+- Close the game, run `rmdir sounds` again, and rename `sounds.keep` back to `sounds`. Start the game: `horn.wav` is still
+  picked, isn't yellow any more, and **Play** plays it.
+
 **AV22. [P3] A macro's own sound.** `Advert`'s **Schedule** section has **Play a sound when it's due**, "as in General", with
 **Default (Chimes)**. General unticked: tick it on `Advert` and pick **Tada**: it's **Tada** when it's due, and `Rally` is silent.
 Untick `Advert` while its **Play** plays **Alarm**: it's silent at once.
@@ -486,12 +495,25 @@ for another map: `Meta` is gone from the menu, and with nothing else in Chains s
 row. A chain isn't offered under Favourites or pinned (right-click its row: no pin menu). There
 is no **Prev** or **Next** in the menu.
 
-### L. Final checks
+### L. Final checks (before release: L5)
 
-Every L check passed (L1 and L3 with `2ca43dd`, L2 again with `cd8f408`): their text is in
+L1 to L3 passed (L1 and L3 with `2ca43dd`, L2 again with `cd8f408`): their text is in
 [Done](#done-passed-checks). L1 is still
 worth a quick look at the end of any play session with a new build: game input works as
 normal and no key feels stuck.
+
+**L5. [P2] Unloading with a sounds folder that doesn't answer.** *(new, 2026-12-28)* This stands in for a network drive that's
+gone, without touching one of yours: nobody has the address `192.0.2.1`.
+- First with your real `sounds` folder: put a `horn.wav` in it and pick it for `Advert`; **Play** plays it. Pick **Alarm**, click **Play** and
+  unload the addon in Nexus > Addons while it plays: silent at once, no freeze. Load it, open the list of sounds and unload again right away: no
+  freeze. Load it, pick `horn.wav` again, and close the game.
+- In the addon's folder (`<GW2>\addons\GW2_Chat_Messages`), rename `sounds` to `sounds.keep`. Open a Command Prompt as administrator, go to that folder
+  (`cd /d "<the folder>"`) and run `mklink /D sounds \\192.0.2.1\x\sounds`.
+- Start the game and select `Advert`: "horn.wav (can't be used)" in yellow, and pointing at it says that the sounds folder is on a network drive. Open the
+  list and click **Play**: Windows' default sound at once, no wait and no stutter. (Don't click **Open sounds folder**: Windows itself
+  looks for the address then.)
+- Click **Play** once more and unload the addon right away: it's done **at once**. Before the fix that took about 21 seconds.
+- Leave the link for AV30. Not running AV30 now: take it out as its last step says.
 
 ### AE. Characters the game shows
 
@@ -1875,9 +1897,10 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
+AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV30 (did your own sound come back?):  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
 AN14 (was anything sent?):  AN13  AN11
 AQ20 (did a step key send anything?):  AQ12
+L5 (did the game hang when you unloaded?):
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP15 (was the note ever sent?):  AP5  AP7  AP8  AP9  AP10  AP11  AP4  AP6  AP12  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):  AP13  AP14
 R5  R7

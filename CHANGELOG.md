@@ -17,6 +17,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A scheduled macro's right-click menu has **Show a button on the screen** in place of **Open box**. Ticking it opens the
   box, and unticking it closes the box and turns its schedule off, like **Cancel** in the box. Nothing is sent. The
   **Open box** button in the macro's details is still there.
+- **Your own sounds have to be on a drive of your PC.** If the `sounds` folder is on a network drive, also through a link,
+  its files aren't used any more. A scheduled macro with one of them plays Windows' default sound, and the
+  macro says why. Your choice is kept, and plays again once the folder is on your PC.
+
+### Fixed
+- Unloading or updating the addon could look frozen, from 21 seconds to more than a minute, when the `sounds` folder was on a network drive
+  that had stopped answering.
 
 ## [2026.12.28.2303] - 2026-12-28 (Rel)
 

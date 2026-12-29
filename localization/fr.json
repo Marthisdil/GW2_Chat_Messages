@@ -2025,6 +2025,7 @@
     "It's %d seconds long. The limit is 10.": "Le fichier dure %d secondes. La limite est de 10.",
     "It's empty or damaged.": "Le fichier est vide ou endommagé.",
     "The file's name is too long.": "Le nom du fichier est trop long.",
+    "The sounds folder is on a network drive. The addon only plays your own sounds from a drive of this PC.": "Le dossier sounds est sur un lecteur réseau. L'addon ne joue vos propres sons que depuis un disque de ce PC.",
     "It's from a newer version of the addon.": "Ce son vient d'une version plus récente de l'addon.",
     "Windows' default sound": "Son par défaut de Windows",
     "%s (not found)": "%s (introuvable)",

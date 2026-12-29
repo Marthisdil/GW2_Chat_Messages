@@ -15,6 +15,7 @@
 #include <mutex>
 #include <optional>
 #include <set>
+#include <string_view>
 #include <system_error>
 #include <thread>
 #include <utility>
@@ -34,6 +35,10 @@ namespace SoundPlayer
         constexpr ULONGLONG kGraceMs   = 2000; // a sound is over this long after its length, whatever the device says
         constexpr size_t    kMaxLogged = 100;
         constexpr int       kMaxLooked = 20000; // entries of the player's folder, whatever they are
+        constexpr int       kMaxLinks  = 32; // on the way to a folder
+
+        // Says that what's being done isn't wanted any more: a stop, a new sound, or the unload.
+        using GiveUp = std::function<bool()>;
 
         struct Wanted
         {
@@ -148,8 +153,8 @@ namespace SoundPlayer
             std::vector<std::wstring> Files; // the name on the disk of each
         };
 
-        // The .wav files right in the player's folder, A to Z: no folders, no links.
-        Folder ReadFolder()
+        // The .wav files right in the player's folder, A to Z: no folders, no links. Not complete when aGiveUp said so in between.
+        Folder ReadFolder(const GiveUp& aGiveUp)
         {
             struct Found
             {
@@ -160,6 +165,11 @@ namespace SoundPlayer
             Folder             out;
             out.List.Fold = Fold;
             if (s_Folder.empty()) return out;
+            if (OnNetwork(s_Folder)) // a call to a drive that stopped answering can't be ended, and Shutdown waits for this thread (SEC-087)
+            {
+                out.List.Network = true;
+                return out;
+            }
             WIN32_FIND_DATAW data{};
             const HANDLE     find = FindFirstFileExW((s_Folder / L"*").c_str(), FindExInfoBasic, &data, FindExSearchNameMatch, nullptr, FIND_FIRST_EX_LARGE_FETCH);
             if (find == INVALID_HANDLE_VALUE) return out; // no folder yet
@@ -176,7 +186,7 @@ namespace SoundPlayer
                 if (!Sound::IsWav(name) || (name.size() <= Sound::kMaxFileName && !Sound::ValidName(Sound::kFilePrefix + name))) continue;
                 std::string order = LibraryOrder::Key(name);
                 found.push_back({data.cFileName, std::move(name), std::move(order)});
-            } while (++looked < kMaxLooked && FindNextFileW(find, &data));
+            } while (++looked < kMaxLooked && !aGiveUp() && FindNextFileW(find, &data));
 
             std::sort(found.begin(), found.end(), [](const Found& a, const Found& b) {
                 const int c = LibraryOrder::CompareKeys(a.Order, b.Order);
@@ -197,12 +207,13 @@ namespace SoundPlayer
         }
 
         // aName is only looked up in the folder's list: the path that's opened is made from the listed file's name, never from aName.
-        Sound::Check LoadOwn(const std::string& aName, Sound::Wave& aOut)
+        Sound::Check LoadOwn(const std::string& aName, Sound::Wave& aOut, const GiveUp& aGiveUp)
         {
-            const Folder        folder = ReadFolder();
-            const Sound::Entry* entry  = folder.List.Find(aName);
+            const Folder       folder = ReadFolder(aGiveUp);
+            const Sound::Check state  = Sound::StateOf(aName, &folder.List);
+            if (!state.Ok() || aGiveUp()) return state;
+            const Sound::Entry* entry = folder.List.Find(aName);
             if (!entry) return {Sound::EProblem::NotFound};
-            if (!entry->State.Ok()) return entry->State;
             return LoadFile((s_Folder / folder.Files[static_cast<size_t>(entry - folder.List.Items.data())]).wstring(), aOut, true);
         }
 
@@ -221,17 +232,16 @@ namespace SoundPlayer
             if (n == 0 || n > MAX_PATH * 2) return {Sound::EProblem::CantOpen};
             const bool letter = (path[0] >= L'A' && path[0] <= L'Z') || (path[0] >= L'a' && path[0] <= L'z');
             if (!letter || path[1] != L':' || path[2] != L'\\') return {Sound::EProblem::CantOpen};
-            const wchar_t drive[] = {path[0], L':', L'\\', L'\0'};
-            if (GetDriveTypeW(drive) == DRIVE_REMOTE) return {Sound::EProblem::CantOpen};
+            if (OnNetwork(path)) return {Sound::EProblem::CantOpen};
             return LoadFile(path, aOut);
         }
 
-        Sound::Check Load(const std::string& aName, Sound::Wave& aOut)
+        Sound::Check Load(const std::string& aName, Sound::Wave& aOut, const GiveUp& aGiveUp)
         {
             if (s_Parts.Load) return s_Parts.Load(aName, aOut);
             if (aName == Sound::kWindows) return LoadDefault(aOut);
             if (Sound::IsNewer(aName)) return {Sound::EProblem::Newer};
-            if (Sound::IsFile(aName)) return LoadOwn(aName, aOut);
+            if (Sound::IsFile(aName)) return LoadOwn(aName, aOut, aGiveUp);
             return LoadFile(WindowsPath(aName), aOut);
         }
 
@@ -244,18 +254,21 @@ namespace SoundPlayer
         }
 
         // Windows' own that are there, then the player's. Null when aGiveUp said so in between: up to 200 files on a slow drive take a while.
-        std::shared_ptr<const Sound::List> ReadList(const std::function<bool()>& aGiveUp)
+        std::shared_ptr<const Sound::List> ReadList(const GiveUp& aGiveUp)
         {
             auto list = std::make_shared<Sound::List>();
             list->Items.push_back({Sound::kWindows, {}, {}});
             for (const Sound::WindowsSound& s : Sound::WindowsSounds())
             {
+                if (aGiveUp()) return nullptr;
                 const Sound::Check state = Look(File(WindowsPath(s.Id)));
                 if (state.Problem != Sound::EProblem::NotFound) list->Items.push_back({s.Id, state, {}});
             }
-            Folder folder = ReadFolder();
+            Folder folder = ReadFolder(aGiveUp);
+            if (aGiveUp()) return nullptr;
             list->Fold    = folder.List.Fold;
             list->More    = folder.List.More;
+            list->Network = folder.List.Network;
             for (size_t i = 0; i < folder.Files.size(); i++)
             {
                 if (aGiveUp()) return nullptr;
@@ -342,15 +355,17 @@ namespace SoundPlayer
 
         void PlayOne(const Wanted& aWanted)
         {
+            const GiveUp gone = [&aWanted] { return !Current(aWanted.Id); };
             Sound::Wave  wave;
-            Sound::Check check = Load(aWanted.Name, wave);
+            Sound::Check check = Load(aWanted.Name, wave, gone);
+            if (gone()) return;
             if (!check.Ok())
             {
                 Log(aWanted.Name, "The sound \"" + aWanted.Name + "\" can't be played, so Windows' default sound plays instead: " + Sound::Why(check));
                 wave = {};
-                if (aWanted.Name != Sound::kWindows) check = Load(Sound::kWindows, wave);
+                if (aWanted.Name != Sound::kWindows) check = Load(Sound::kWindows, wave, gone);
             }
-            if (!Current(aWanted.Id)) return;
+            if (gone()) return;
             if (!check.Ok()) return Beep();
             if (wave.Samples.empty()) return; // turned off in Windows
 
@@ -417,6 +432,59 @@ namespace SoundPlayer
             SetEvent(s_Wake);
             return true;
         }
+    }
+
+    bool OnNetwork(const std::filesystem::path& aPath)
+    {
+        namespace fs = std::filesystem;
+        if (aPath.empty()) return false;
+        std::error_code ec;
+        fs::path path = fs::absolute(aPath, ec); // by its text only
+        if (ec) return true;
+        for (int links = 0; links <= kMaxLinks; links++)
+        {
+            std::wstring text = path.lexically_normal().wstring();
+            const auto   disk = [&text](size_t aAt) {
+                return text.size() > aAt + 1 && ((text[aAt] >= L'A' && text[aAt] <= L'Z') || (text[aAt] >= L'a' && text[aAt] <= L'z')) && text[aAt + 1] == L':';
+            };
+            if ((text.compare(0, 4, L"\\\\?\\") == 0 || text.compare(0, 4, L"\\??\\") == 0) && disk(4)) text.erase(0, 4);
+            if (!disk(0)) return true; // \\server\share, never asked about: that waits for the server too
+            path = text;
+
+            // A letter that stands for a folder (subst) is followed like a link, before Windows is asked about it: behind a link to a
+            // server that's gone, GetDriveTypeW waits too.
+            const wchar_t letter[]             = {text[0], L':', L'\0'};
+            wchar_t       device[MAX_PATH * 2] = {};
+            if (QueryDosDeviceW(letter, device, MAX_PATH * 2) != 0 && std::wstring_view(device).substr(0, 4) == L"\\??\\")
+            {
+                path = fs::path(device) / path.relative_path();
+                continue;
+            }
+            const wchar_t drive[] = {text[0], L':', L'\\', L'\0'};
+            if (GetDriveTypeW(drive) == DRIVE_REMOTE) return true;
+
+            // Each folder on the way, up to the first link: that one is only read, not followed.
+            fs::path so_far = path.root_path(), target;
+            const fs::path below = path.relative_path();
+            auto part = below.begin();
+            for (; part != below.end(); ++part)
+            {
+                so_far /= *part;
+                const fs::file_type type = fs::symlink_status(so_far, ec).type();
+                if (type == fs::file_type::not_found) return false; // nothing there to wait for
+                // One that can't be read is a folder like any other: Windows still lets a program pass through it.
+                if (type != fs::file_type::symlink && type != fs::file_type::junction) continue;
+                target = fs::read_symlink(so_far, ec);
+                if (ec || target.empty()) return true;
+                const std::wstring to = target.wstring();
+                if (to.find(L"\\Volume{") == 3) target.clear(); // a drive of this PC that's shown as a folder
+                else break;
+            }
+            if (part == below.end()) return false;
+            path = so_far.parent_path() / target; // target alone when it's a whole path
+            for (++part; part != below.end(); ++part) path /= *part;
+        }
+        return true; // round in circles
     }
 
     uint64_t Play(const std::string& aName, int aVolume)
