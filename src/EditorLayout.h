@@ -4,7 +4,9 @@
 // The macro editor's layout rules (docs/design.md, "Macro editor layout"): which folding sections
 // are open (remembered for the whole library, saved in settings.json as "editor_sections"), and
 // the short note shown in the closed Note section's header. No Nexus or ImGui dependency, so it
-// can be unit-tested (tests/EditorLayoutTests.cpp).
+// can be unit-tested (tests/EditorLayoutTests.cpp). Also which of the library tree's own headings
+// (Chains, Scheduled, Trash bin) are open, saved as "library_headings" (docs/design.md,
+// "The headings' open state").
 
 #include <cstddef>
 #include <string>
@@ -37,6 +39,26 @@ namespace EditorLayout
     // are ignored (a newer version may add sections).
     Sections FromJson(const nlohmann::json& aValue);
     nlohmann::json ToJson(const Sections& aSections);
+
+    constexpr const char* kHeadingsSetting = "library_headings";
+
+    // The tree's headings that aren't folders of the library (a folder's state is in macros.json).
+    struct Headings
+    {
+        bool Chains    = true;
+        bool Scheduled = true;
+        bool Trash     = false;
+
+        bool operator==(const Headings& o) const
+        {
+            return Chains == o.Chains && Scheduled == o.Scheduled && Trash == o.Trash;
+        }
+        bool operator!=(const Headings& o) const { return !(*this == o); }
+    };
+
+    // As the sections: anything missing or wrong keeps its default.
+    Headings HeadingsFromJson(const nlohmann::json& aValue);
+    nlohmann::json ToJson(const Headings& aHeadings);
 
     // The note's first line, cut to about aMaxBytes (never inside a character), with "..." when
     // anything was left out (a cut, or more lines). "" for no note.

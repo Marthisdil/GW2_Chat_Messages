@@ -340,6 +340,29 @@ namespace
     // Trash bin (docs/design.md, "Trash bin"). Items are selected by the id of their top node.
     bool     s_TrashOn    = true;  // settings.json "trash_bin"; off = Delete removes for good
     bool     s_TrashOpen  = false; // the bin's tree node
+    EditorLayout::Headings s_Headings; // settings.json "library_headings": Chains, Scheduled and the bin as last saved
+
+    // Puts the saved state on a library that was just loaded or put in place of the old one: its
+    // own Chains and Scheduled nodes start open.
+    void ApplyHeadings()
+    {
+        s_Tree.Chains().Expanded    = s_Headings.Chains;
+        s_Tree.Scheduled().Expanded = s_Headings.Scheduled;
+        s_TrashOpen                 = s_Headings.Trash;
+    }
+
+    // Once a frame: saves them when one was opened or closed, by a click or by the addon.
+    void KeepHeadings()
+    {
+        EditorLayout::Headings now;
+        now.Chains    = s_Tree.Chains().Expanded;
+        now.Scheduled = s_Tree.Scheduled().Expanded;
+        now.Trash     = s_TrashOpen;
+        if (now == s_Headings) return;
+        s_Headings = now;
+        if (!Storage::SaveSetting(EditorLayout::kHeadingsSetting, EditorLayout::ToJson(s_Headings)))
+            LogF(LOGL_WARNING, "The library's open headings couldn't be saved.");
+    }
     uint64_t s_TrashSelId = 0;     // selected bin item (shown when nothing in the tree is selected)
     uint64_t s_RestoreId  = 0;     // restore pop-up: its folder is gone
     uint64_t s_PurgeId    = 0;     // delete-permanently pop-up (0 with s_PurgeAll = empty the bin)
@@ -3772,7 +3795,7 @@ namespace
         ImGui::PushStyleColor(ImGuiCol_Text, aLook.Colour);
         const bool open = ImGui::TreeNodeEx(aLook.NodeId, flags, aLook.Label, aLook.Count);
         ImGui::PopStyleColor();
-        if (!forced && !aTop.Children.empty()) aTop.Expanded = open; // not saved
+        if (!forced && !aTop.Children.empty()) aTop.Expanded = open; // saved by KeepHeadings
         if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) { s_SelectedId = aTop.Id; s_TrashSelId = 0; }
         if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload()) ImGui::SetTooltip("%s", aLook.Hint);
         if (!s_Search.Active) HandleDropTarget(aTop, true);
@@ -9560,6 +9583,7 @@ namespace
     void LoadBoxes(const nlohmann::json& aSettings)
     {
         ResetBoxes();
+        if (const auto p = aSettings.find(ScheduleBoxes::kPlacesSetting); p != aSettings.end()) s_Boxes.PlacesFromJson(*p);
         const auto it = aSettings.find(ScheduleBoxes::kSetting);
         if (it == aSettings.end()) return;
         std::unordered_map<uint64_t, const Node*> items;
@@ -9592,6 +9616,8 @@ namespace
         }
         if (s_Boxes.TakeUnsaved() && !Storage::SaveSetting(ScheduleBoxes::kSetting, s_Boxes.ToJson()))
             LogF(LOGL_WARNING, "The open boxes of scheduled macros couldn't be saved.");
+        if (s_Boxes.TakePlacesUnsaved() && !Storage::SaveSetting(ScheduleBoxes::kPlacesSetting, s_Boxes.PlacesToJson()))
+            LogF(LOGL_WARNING, "The places of scheduled macros' boxes couldn't be saved.");
     }
 
     // Once a frame, after the sender's result and the held macro were looked at: a few compares while no
@@ -11146,6 +11172,7 @@ namespace
                 // All or nothing: the library goes back to how it was, as Undo import does.
                 std::vector<std::string> ignored;
                 s_Tree.FromJson(*s_UndoImport, &ignored);
+                ApplyHeadings();
                 s_UndoImport.reset();
                 s_SelectedId = 0;
                 s_TrashSelId = 0;
@@ -11184,6 +11211,7 @@ namespace
         {
             std::vector<std::string> ignored;
             s_Tree.FromJson(*s_UndoImport, &ignored);
+            ApplyHeadings();
             s_UndoImport.reset();
             s_SelectedId = 0;
             s_TrashSelId = 0; // the bin goes back to how it was before the import too
@@ -12324,6 +12352,7 @@ namespace
         {
             std::vector<std::string> ignored;
             s_Tree.FromJson(*s_UndoImport, &ignored);
+            ApplyHeadings();
             s_UndoImport.reset();
             s_SelectedId = 0;
             s_TrashSelId = 0;
@@ -15552,6 +15581,7 @@ namespace
         s_UndoIsRestore = true;
         s_UndoText      = Fmt(T("Restored the backup from %s at %s UTC."), Backups::DateText(when).c_str(), Backups::TimeText(when).c_str());
         s_Tree       = std::move(tree);
+        ApplyHeadings();
         // Linked macros sync again as at a start: a link file that exists wins, so a restore never
         // writes old lines into the user's .txt files.
         s_LinkStates.clear();
@@ -16359,6 +16389,8 @@ namespace
         s_KeysAsked = asked != aSettings.end() && asked->is_boolean() && asked->get<bool>();
         const auto sections = aSettings.find(EditorLayout::kSetting);
         s_Sections = sections != aSettings.end() ? EditorLayout::FromJson(*sections) : EditorLayout::Sections{};
+        const auto headings = aSettings.find(EditorLayout::kHeadingsSetting);
+        s_Headings = headings != aSettings.end() ? EditorLayout::HeadingsFromJson(*headings) : EditorLayout::Headings{};
         return out;
     }
 
@@ -16514,6 +16546,7 @@ namespace
         const nlohmann::json settings = ScreenshotMode::SettingsOver(Storage::LoadSettings(), demo.Settings);
         Storage::SaveSettings(settings);
         const LoadedSettings loaded = ReadUiSettings(settings);
+        ApplyHeadings();
         LoadBoxes(settings);
         UiFont::Init();
         s_ManualSort = loaded.Sort.Manual;
@@ -16665,6 +16698,7 @@ void Ui::Init()
     s_SortedGen = ~0ull;
     s_SortAsk   = ESortAsk::None;
     s_SortNote  = false;
+    ApplyHeadings();
     LoadBoxes(settings); // the scheduled macros' boxes open last time, now that the library is there
     s_ManualSort = sortSetting.Manual;
     s_SortBackup = static_cast<int>(ESortBackup::None);
@@ -16841,6 +16875,7 @@ void Ui::Shutdown()
     s_BackupRunning = false;
     s_BackupListing = false;
     s_BackupInfoAsked.clear();
+    KeepHeadings(); // one clicked in the last frame; Storage writes the settings after this
     s_Tree  = Tree();
     s_SelectedId = 0;
     CloseImport();
@@ -16999,6 +17034,7 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Library);
         DrawMainWindow();
     }
+    KeepHeadings();
     if (s_CharPickOpen)
     {
         const PerfRec::Scope perf(Perf::Section::Windows);

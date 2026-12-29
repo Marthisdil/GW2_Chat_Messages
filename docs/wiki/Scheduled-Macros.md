@@ -260,7 +260,8 @@ The addon has nothing to do with these sites, and sites change: check that the s
 
 ## Moving, locking and hiding the box
 
-- Drag the dotted grip or the title to move it. It keeps its place, and can't leave the screen.
+- Drag the dotted grip or the title to move it. It keeps its place, also for the next time you open it, and
+  can't leave the screen.
 - **Right-click** it for:
   - **Hide until due**: the box is hidden while it waits, and shows again when it's ready or due. To
     see it sooner, open it again from the library or the quick menu.

@@ -744,6 +744,77 @@ namespace
         CHECK(n.State() == EState::Ready && !n.B().Begun && n.B().Turns == 0 && n.B().Done == 0);
     }
 
+    // A box opens where it was left, also after it closed and after a restart.
+    void TestPlaces()
+    {
+        const auto spot = [](float x) { return QuickWindow::SpotFor({x, 20.0f}, {800.0f, 600.0f}); };
+        Pc pc(5, 1, 12, 0);
+        pc.Open(1, Every(5));
+        CHECK(!pc.B().Place.Valid && !pc.Boxes.TakePlacesUnsaved()); // never moved: nothing to remember
+        pc.Boxes.Cancel(1, EWhy::ByUser, pc.T);
+        pc.Open(1, Every(5));
+        CHECK(!pc.B().Place.Valid);
+        pc.Boxes.SetPlace(1, spot(10.0f));
+        CHECK(pc.Boxes.TakePlacesUnsaved() && !pc.Boxes.TakePlacesUnsaved());
+        pc.Boxes.SetPlace(1, spot(30.0f)); // the last one counts
+        pc.Boxes.SetPlace(9, spot(50.0f)); // no such box
+        pc.Boxes.Cancel(1, EWhy::ByUser, pc.T);
+        pc.Open(1, Every(5));
+        pc.Open(9, Every(5));
+        CHECK(pc.B(1).Place.Valid && pc.B(1).Place.X == 30.0f && !pc.B(9).Place.Valid);
+        CHECK(!pc.B(1).Locked && pc.State() == EState::Ready && !pc.B(1).Begun); // only its place
+
+        // Closed, saved and read by another start.
+        pc.Boxes.CancelAll(pc.T);
+        const json saved = json::parse(pc.Boxes.PlacesToJson().dump());
+        Pc next(5, 2, 12, 0);
+        next.Boxes.PlacesFromJson(saved);
+        CHECK(!next.Boxes.TakePlacesUnsaved() && next.Boxes.Empty()); // a place opens nothing
+        next.Open(1, Every(5));
+        CHECK(next.B().Place.Valid && next.B().Place.X == 30.0f && next.B().Place.ScreenW == 800.0f);
+
+        // Boxes saved by a build without places: theirs are taken over, also of a box that closes at once.
+        Pc old(5, 1, 19, 0);
+        old.Library[1] = Every(5);
+        old.Library[2] = AtTime(18 * 60, EDays::Once);
+        const std::string at = R"(,"x":7,"y":8,"screen_w":800,"screen_h":600)";
+        old.Boxes.FromJson(json::parse(R"([{"id":"0000000000000001")" + at + R"(},{"id":"0000000000000002","day":"2026-04-30")" + at + "}]"),
+                           old.Lookup(), old.T);
+        CHECK(old.Boxes.TakePlacesUnsaved() && old.Boxes.Boxes().size() == 1);
+        old.Boxes.Cancel(1, EWhy::ByUser, old.T);
+        old.Open(1, Every(5));
+        old.Open(2, Every(5));
+        CHECK(old.B(1).Place.X == 7.0f && old.B(2).Place.X == 7.0f);
+
+        // Untrusted: wrong entries are left out, one by one.
+        for (const char* none : {"null", "[]", "42", "{}", R"({"1":{"x":1,"y":1,"screen_w":8,"screen_h":6}})",
+                                 R"({"0000000000000000":{"x":1,"y":1,"screen_w":8,"screen_h":6}})", R"({"0000000000000001":[]})",
+                                 R"({"0000000000000001":{"x":1,"y":1,"screen_w":0,"screen_h":6}})",
+                                 R"({"0000000000000001":{"x":1e30,"y":1,"screen_w":8,"screen_h":6}})",
+                                 R"({"0000000000000001":{"x":"1","y":1,"screen_w":8,"screen_h":6}})"})
+        {
+            Pc bad(5, 1, 12, 0);
+            bad.Boxes.PlacesFromJson(json::parse(none));
+            CHECK(bad.Boxes.PlacesToJson().empty());
+        }
+
+        // At most kMaxPlaces, read or added.
+        const auto name = [](unsigned i) {
+            char buf[17];
+            std::snprintf(buf, sizeof(buf), "%016x", i);
+            return std::string(buf);
+        };
+        json many = json::object();
+        for (unsigned i = 1; i <= kMaxPlaces + 100; i++) many[name(i)] = {{"x", 1}, {"y", 1}, {"screen_w", 8}, {"screen_h", 6}};
+        Pc full(5, 1, 12, 0);
+        full.Boxes.PlacesFromJson(many);
+        CHECK(full.Boxes.PlacesToJson().size() == kMaxPlaces);
+        full.Open(99999, Every(5));
+        full.Boxes.SetPlace(99999, spot(1.0f));
+        const json after = full.Boxes.PlacesToJson();
+        CHECK(after.size() == kMaxPlaces && after.contains(name(99999)));
+    }
+
     // The saved boxes are an untrusted input: nothing crashes, opens twice or starts a run.
     void TestSavedUntrusted()
     {
@@ -898,6 +969,7 @@ void RunScheduleBoxesTests()
     TestStartAgain();
     TestOpenAndCancel();
     TestRestart();
+    TestPlaces();
     TestSavedUntrusted();
     TestNothingWithoutClick();
     TestTexts();

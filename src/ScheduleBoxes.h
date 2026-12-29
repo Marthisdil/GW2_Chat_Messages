@@ -3,7 +3,8 @@
 
 // The boxes of scheduled macros (docs/design.md, "Scheduled macros"): which are open, when each
 // one's turns are, the state it's in, what its buttons do, what goes into the send log, and how
-// the open ones are saved ("scheduled_boxes" in settings.json, an untrusted input).
+// the open ones are saved ("scheduled_boxes" in settings.json, an untrusted input). Also where each
+// box was last left, for the next time it opens ("scheduled_box_places", untrusted too).
 //
 // NOTHING HERE SENDS. The list only says what a box offers; Ui.cpp sends when the player clicks,
 // then reports it with SendStarted and SendEnded. A turn is used up only by SendEnded(sent), Skip,
@@ -19,6 +20,7 @@
 #include <cstdint>
 #include <functional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <nlohmann/json_fwd.hpp>
@@ -31,9 +33,11 @@ namespace ScheduleBoxes
     using QuickWindow::Spot;
     using QuickWindow::Vec;
 
-    constexpr const char* kSetting = "scheduled_boxes"; // the open boxes
+    constexpr const char* kSetting       = "scheduled_boxes";      // the open boxes
+    constexpr const char* kPlacesSetting = "scheduled_box_places"; // where boxes were left, open or not
 
     constexpr size_t kMaxBoxes     = 50;      // together with the on-screen buttons (OnScreenButtons::kMaxButtons)
+    constexpr size_t kMaxPlaces    = 500;     // remembered places; past that the first one goes (moved this session: last)
     constexpr int    kLastTurnSec  = 30 * 60; // a due turn with no next one waits this long
     constexpr int    kJitterSec    = 5;       // the clock set back by less than this undoes nothing
     constexpr int    kMaxDaysAhead = 366;     // Skip before Start goes no further than this
@@ -164,6 +168,11 @@ namespace ScheduleBoxes
         void FromJson(const nlohmann::json& aJson, const LookupFn& aLookup, const Now& aNow);
         nlohmann::json ToJson() const;
 
+        // The remembered places: an object, a macro's id (16 hex digits) -> its place. Read before
+        // FromJson, which adds the open boxes' own. A wrong entry is skipped; a place opens nothing.
+        void PlacesFromJson(const nlohmann::json& aJson);
+        nlohmann::json PlacesToJson() const;
+
         const std::vector<Box>& Boxes() const { return m_Boxes; }
         const Box* Find(uint64_t aId) const;
         bool Empty() const { return m_Boxes.empty(); }
@@ -188,13 +197,14 @@ namespace ScheduleBoxes
         // doesn't count for the new run. Says nothing in the events. Nothing without a box or a schedule.
         void Restart(uint64_t aId, const Schedule::Setting& aSetting, const Now& aNow);
 
-        void SetPlace(uint64_t aId, const Spot& aPlace);
+        void SetPlace(uint64_t aId, const Spot& aPlace); // remembered for the next time it opens too
         void SetLocked(uint64_t aId, bool aOn);
         void SetHideUntilDue(uint64_t aId, bool aOn);
         void ClearAlert(uint64_t aId); // it was seen
 
         std::vector<Event> TakeEvents(); // oldest first
         bool     TakeUnsaved();          // something saved changed since the last call
+        bool     TakePlacesUnsaved();    // the same for the remembered places
         uint64_t Gen() const { return m_Gen; } // changes with every change but a passing second
 
         // The local day at a moment.
@@ -221,12 +231,15 @@ namespace ScheduleBoxes
         void AddRunEvent(const Box& aBox, EEvent aKind, const Now& aNow);
         void Add(Event aEvent);
         void Erase(uint64_t aId);
+        void RememberPlace(uint64_t aId, const Spot& aPlace);
 
         OffsetFn           m_Offset;
         std::vector<Box>   m_Boxes;
         std::vector<Event> m_Events;
         uint64_t           m_Gen     = 1;
         bool               m_Unsaved = false;
+        std::vector<std::pair<uint64_t, Spot>> m_Places; // as read (by id), then those moved since
+        bool               m_PlacesUnsaved = false;
         int64_t            m_LastUtc = 0;
         bool               m_Ticked  = false;
     };
