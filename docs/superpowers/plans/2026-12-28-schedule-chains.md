@@ -1,4 +1,4 @@
-# Schedule Chains Implementation Plan (todo section 1, item g)
+# Schedule Chains Implementation Plan (todo section 1, item e; was 1g)
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -403,7 +403,7 @@ uint64_t StageNow(const Box& aBox, const Now& aNow); // the stage the main butto
 
 1. The checks named in task 11, step 4, passed with a build of `main` that has all three PRs.
 2. **The full security audit** (changes-only scans, areas A to D, one per session), because `"schedule_chains"` and `"schedule_chain_boxes"` are new untrusted inputs. It runs once, after PR 3 and the fixes from the checks. Findings fixed or accepted by the owner.
-3. Its own release, after the smaller one with todo items 1e, 1f, 1h, 1i and 1j. PR 2 is merged only once that one is out.
+3. Its own release, after the smaller one with todo section 7, items bb to ff. PR 2 is merged only once that one is out.
 4. The media check and the Raidcore reminder (`CLAUDE.md`).
 5. The packs repository's pin may go to that release's commit, with `max_format` 3. **4 only when schedule chains are wanted in packs** ("Packs, later" in the design).
 
