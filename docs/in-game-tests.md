@@ -69,14 +69,17 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 170 checks that are left, across the sessions: the 7 the next release waits for, then rounds, the
-most important first. The 7 for schedule chains come before the release that ships those. No release waits for the rounds. Stop after any round: what's left matters less.
+order to run the 179 checks that are left, across the sessions: the 24 the next release waits for, then rounds, the
+most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 7 checks
+### Before the next release: 24 checks
 
 | Checks | Why the release waits for them | Setup |
 |---|---|---|
 | AX1, AX2, AX5, AX3, AX4, AX6, AX7 | New on 2026-12-29: **Share to the pack library...** hands what you typed to your web browser, and a pack's notes can be private. The stars in **Get packs** open a form too. Only the real browser shows whether GitHub's forms come up filled in. | A GitHub account, a folder with notes and a hotkey, and one pack from **Get packs**. About 30 minutes. Nothing is submitted. |
+| AY8, AY9, AY10, AY11, AY12, AY3, AY1, AY6 | New on 2026-12-29: **schedule chains** and their box, which the next release ships (owner, 2026-12-29). The box decides which message a click sends, moving a macro into a chain takes its hotkey away, and the library is saved in a new format (4). | A party or squad (or your own guild chat), and a backup of the addon's folder first: AY1's first step, before anything else in the session. About 75 minutes, most of it with short events of 1 minute turns. AY6 needs release 2026.12.28.2303's DLL. |
+| AV1 to AV4, AV16 | To run with this build: the code of the scheduled macros' boxes, the quick menu's list and **New** > **Button** now does both kinds of box. | Right after the ones above: AU3's `Advert` and `Rally`. About 20 minutes. |
+| AY2, AY4, AY5, AY7 | The library side of schedule chains: their pages, **Same message as the stage before**, the bin, exports and share codes. | The chain AY2 makes is the one AY4 to AY7 use. About 35 minutes. |
 
 The other 7 checks it waited for passed with `71e8bd9` on 2026-12-29: AN14, AN13, AW22, AW21, L5, AV30
 and N6. A change merged after that build may add a check here, or make one due again.
@@ -86,28 +89,22 @@ All 14 checks release 2026.12.28.2303 waited for passed on 2026-12-28: A8, AW1, 
 sounds, the name box fix and the **Discord Post** link. It was published on 2026-12-28 as 2026.12.28.2303, after the full
 security audit.
 
-### Before the release with schedule chains: 7 checks
-
-| Checks | Why the release waits for them | Setup |
-|---|---|---|
-| AY1, AY3, AY2, AY4 to AY7 | New on 2026-12-29: schedule chains in the library. They change how the library is saved (format 4), and moving a macro into one takes its hotkey away. | About 45 minutes, in one sitting. **They come after the release above, never with it:** the box of a schedule chain isn't built yet, so nothing is released with this part alone. The checks of the box are added with it. |
-
-### After the release: 156 checks
+### After the release: 155 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
 
 | Round | Checks | Why here | Setup |
 |---|---|---|---|
-| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV1 to AV4, AV6 to AV8, AV10, AV16 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
+| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV6 to AV8, AV10 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
 | **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
-| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
+| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY13 to AY15 | The same for scheduled macros, and a schedule chain on a real evening. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY13: a WvW evening with your guild. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
-| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AR10, AI7, AX8, AC4, AC5, N7, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
+| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AY16, AR10, AI7, AX8, AC4, AC5, N7, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
 Outside the rounds:
 
@@ -172,8 +169,9 @@ addon or the game does.
 **N6** (an alert's line breaks, new 2026-12-28) is **Before** for the release that ships them: every player sees these
 alerts, and whether Nexus draws the lines can only be seen in the game. It passed with `71e8bd9` (2026-12-29).
 
-**AY** (schedule chains, new 2026-12-29) is **Before** for the release that ships them: they change how the library is
-saved, and later a box must never send without a click.
+**AY** (schedule chains, new 2026-12-29) is **Before** for the release that ships them, which is the next one (owner, 2026-12-29):
+they change how the library is saved, and their box must never send without a click. Only AY13 to AY16 can wait: a real evening, edits, two boxes at once and
+looks. The scheduled macros' boxes share that code, so AV1 to AV4 and AV16 are **Before** too.
 
 **The owner's decision (2026-12-28):** a shorter round is enough before that release: A8, L2, AV12, AV26, AV27, AW1,
 AW5, AW8, AW9, AW13 to AW16 and AW19. The other 17 (AV22 to AV25, AV28, AV29, AW2 to AW4, AW6, AW7, AW10 to AW12,
@@ -201,8 +199,8 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28), AV30 (`71e8bd9`, 2026-12-29), all in Done. The rest not run yet | Can wait |
-| 2 | AY. Schedule chains | 1 | A backup of the addon's folder first (AY1). A3's `Test` folder with `Two`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, AP2's chain `Meta`, AU3's `Advert`, the trash bin on, **Advanced options** off. AY1: a text editor for `macros.json` with the game closed. AY5: J's import window. AY6: release 2026.12.28.2303's DLL. AY7: session H's filters, Advanced options on and session K's text file link (or skip that part). All new (2026-12-29); the checks of the box come with it. | Not run yet | Before |
+| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28), AV30 (`71e8bd9`, 2026-12-29), all in Done. The rest not run yet | Before (AV1 to AV4, AV16) |
+| 2 | AY. Schedule chains | 1 | A backup of the addon's folder first (AY1). A3's `Test` folder with `Two`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, AP2's chain `Meta`, AU3's `Advert`, the trash bin on, **Advanced options** off. AY1: a text editor for `macros.json` with the game closed. AY5: J's import window. AY6: release 2026.12.28.2303's DLL. AY7: session H's filters, Advanced options on and session K's text file link (or skip that part). AY8 to AY12: a party or squad (or your own guild chat), and AB's setting for AY10. AY12: the game restarted twice. AY13: a WvW map, a guild. AY15: `Advert` and Windows' sounds. AY16: session M's text sizes, Pie UI if you have it. All new (2026-12-29). | Not run yet | Before (AY1 to AY12) |
 | 3 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
 | 4 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
 | 5 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
@@ -293,7 +291,7 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 what you didn't ask for. The sessions with something left to run come first, then the ones that are
 done.
 
-### AV. Scheduled macros: the boxes
+### AV. Scheduled macros: the boxes (before release: AV1 to AV4, AV16)
 
 All new (2026-12-24). The boxes on the screen (`docs/design.md`, "Scheduled macros"; the wiki's
 Scheduled macros page). The rule to watch in every check: **nothing is ever sent without your click on
@@ -307,18 +305,18 @@ over midnight or a clock change isn't needed in game: the unit tests cover them.
 **Setup:** in **Scheduled**, `Advert`: one line to `/party` (or `/squad`), **Repeating**, **Every** 1
 minute, nothing else ticked. `Rally`: a line to `/party` and a note, **At a set time**.
 
-**AV1. [P1] Opening a box.** Select `Advert`: its editor's header has **Open box** (its
+**AV1. [P1] Opening a box.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* Select `Advert`: its editor's header has **Open box** (its
 right-click menu has **Show a button on the screen** instead: AN14). Click it: a small box appears near the middle of the screen, a plain border, `Advert`,
 "Every 1 min", **Start** and **Cancel**. **Nothing was sent.** Click **Open box** again: no second box, its border
 pulses. A macro whose schedule is "not set" (copy one in from the library) has **Open box** greyed, with the reason in its
 tooltip. Drag the box by its grip and by its title: it moves, and can't leave the screen.
 
-**AV2. [P1] Start, the countdown and Send.** Click **Start**: the line is in chat once, and the box is
+**AV2. [P1] Start, the countdown and Send.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* Click **Start**: the line is in chat once, and the box is
 small and says "next in 0:5x", counting down each second. At 0:00: its border pulses gold for about 5 seconds
 and stays gold, and there's a big gold **Send**. **Wait 10 seconds: nothing is sent.** Click **Send**: the line goes out
 once, and the box counts down to the next minute as counted from **Start**, not from your click.
 
-**AV3. [P1] Clicks that must not send.** With `Advert` due:
+**AV3. [P1] Clicks that must not send.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* With `Advert` due:
 - hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over
   **Send**, and let go: nothing is sent;
 - press on **Send**, move off it, let go: nothing is sent;
@@ -327,7 +325,7 @@ once, and the box counts down to the next minute as counted from **Start**, not 
 - walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets
   every key as usual, and the box does nothing.
 
-**AV4. [P1] Skip.** While it counts down, **Skip**: the countdown jumps to the next turn after, and
+**AV4. [P1] Skip.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* While it counts down, **Skip**: the countdown jumps to the next turn after, and
 nothing is sent. When it's due, **Skip**: nothing is sent and it counts down. On `Rally` (**Every
 day**, a time an hour away) open the box: **Skip** moves it to "tomorrow". Set it to **Once**: no **Skip** before its time.
 
@@ -360,7 +358,7 @@ or waiting without hours. Close the game and start it again: the three boxes are
 sent** at the start, on the character select or after a map change. A **Once** whose time passed while the game was closed is
 gone, with one **Missed** entry.
 
-**AV16. [P1] The quick menu and New > Button.** The quick menu (its key, and the icon's right-click menu) has a green **Scheduled**
+**AV16. [P1] The quick menu and New > Button.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* The quick menu (its key, and the icon's right-click menu) has a green **Scheduled**
 row after **Chains**, with folders and each macro's schedule; an open one shows a tick and "next in ...". **A click opens
 its box and sends nothing**; on an open one the border pulses. Type `Adv` in the
 search box: it's under **Scheduled**; press Enter and the arrow keys: nothing is sent, opened or picked there. **New** > **Button** lists them:
@@ -431,19 +429,53 @@ and button fits, **Send** is easy to read on gold, and the box doesn't jump side
 scrolling it costs no stutter, it ends with "Only the first 200 files are listed.", and with one from the middle picked it opens at that one. Click
 **Play** right after opening it: no wait you can notice. Then disable the addon in Nexus while the list is open: the game doesn't hang. Delete the copies.
 
-### AY. Schedule chains (before the release that ships them)
+### AY. Schedule chains (before release: AY1 to AY12)
 
 All new (2026-12-29). Schedule chains (`docs/design.md`, "Schedule chains"): one event made of stages, each with a message, a
-timer and a count. They're in a **Schedule Chains** folder inside **Scheduled**. **This is the library side only:** the box on
-the screen, the quick menu and the wiki page come with the next pull request, so nothing opens a box yet.
-**Nothing is ever sent by itself**: if anything is, that's a fail of the worst kind.
-Start with **Advanced options** off; AY7 runs it on.
+timer and a count. They're in a **Schedule Chains** folder inside **Scheduled**, and one box on the screen follows the whole event (the
+wiki's Schedule chains page).
+**Nothing is ever sent without your click on Start or Send**: if anything is, that's a fail of the worst kind.
+Start with **Advanced options** off; AY7 runs it on. Run the first part of AY1 (the backup) before anything else.
+
+**Setup for the box:** in **Schedule Chains**, `Short`: no start time (**When I click Start**), stages `One`, `Two` and `Three`, each every 1 minute, 2 times,
+each with a line to `/party` (or `/squad`) that says its own name. The whole event takes 5 minutes.
 
 **AY1. [P2] A backup, and the saved file.** With the game closed, copy the whole `<GW2>\addons\GW2_Chat_Messages` folder
 somewhere safe. Start the game: as long as **Schedule Chains** is empty, `macros.json` keeps its old `"format"` (1, 2 or 3).
 Make a schedule chain (**New** > **Schedule chain**), close the game: `macros.json` says `"format": 4` and has a
 `"schedule_chains"` section. Start again: it's still there, as you left it. **At the very end of this session**, after AY6: delete
 everything in **Schedule Chains** and empty the trash bin: the file has its old `"format"` again and no `"schedule_chains"`.
+
+**AY8. [P1] A whole short event.** *(new, 2026-12-29)* On `Short`'s page click **Open box**: a box with "Stage 1 of 3: One", **Start** and **Cancel**; nothing
+was sent. **Start**: `One` is in chat once, and the box counts down with "2/2". At 0:00: a gold border and a gold **Send**. **Wait 10 seconds: nothing is
+sent.** Click **Send**: `One` again, and the box says "Stage 2 of 3: Two", "1/2". Go on to the end, a click for each: `Two` twice, `Three` twice, six posts
+in all, each once and with the text of the stage the box showed. Then "Done: 6 of 6" and **Start** again. Point at the box in between: the list of stages with
+their times and "(you are here)" at the right one, and the text that will be sent.
+
+**AY9. [P1] Clicks that must not send.** *(new, 2026-12-29)* With `Short` started:
+- leave the last message of `One` unanswered with the pointer on **Send**, and click fast and without stopping as the time of `Two`'s first one comes: what's sent is
+  never `One`'s text once the box says `Two`, and a click in the first half second after the change does nothing;
+- right-click the box > **Go to stage** > `Three`: nothing is sent. Keep clicking where **Send** appears: a click in the first half second does nothing;
+- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over **Send**, and let go: nothing. The same
+  over an open **Go to stage** menu: nothing is picked;
+- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets every key, and the box does nothing.
+
+**AY10. [P1] Go to stage.** *(new, 2026-12-29)* While `Short` counts down: **Go to stage** > `Three`: the box is due with "Stage 3 of 3: Three", "1/2", and **nothing was sent**. **Send**:
+`Three`, and the next one is due a minute after you picked the stage. Back to `One`, then the one that says "(now)": each begins at "1/2". Do it before **Start** too: the box offers
+**Send**, not **Start**. A message that was due when you picked is **Skipped** in the send log. With **Wait until I've finished typing in chat** ticked and
+chat open, click **Send**: the waiting box shows and **Go to stage** is greyed. Close chat: that stage's message goes out, once. Again, and **Cancel** in the waiting
+box: nothing is sent, the box is still due, and **Go to stage** works again.
+
+**AY11. [P1] A start time.** *(new, 2026-12-29)* Give `Short` a start time 2 minutes from now, **Every day**. The box: "Starts ..." with a greyed **Start**. At the time it pulses and **Start** can be
+clicked; nothing is sent. Wait until the second minute of the event, then **Start**: it joins there and doesn't begin at the first message (the box named the stage before your click), and the times on the
+chain's page stay true. Leave one message unanswered until the next comes: one **Missed** entry "Short: ..." and nothing sent. **Skip** once: nothing is sent, and it counts down to the one
+after. After the last one: "Starts tomorrow ...". Set the start to an hour from now: **Skip** before Start moves it to tomorrow. **Once** instead of every day: no **Skip**
+before its time, and the box closes at the end.
+
+**AY12. [P1] A restart in the middle.** *(new, 2026-12-29)* Make the stages of `Short` every 2 minutes, 5 times, with a start time 2 minutes from now, every day. **Start**, then
+**Go to stage** > `Two` and **Send**. Close the game and start it again: the box is where it was and still at `Two`, with the number that fits the
+time that passed. **Nothing is sent** at the start, on the character select or after a map change. Click **Send** when it's due: `Two`, once. Then take the start time
+away (**When I click Start**), **Start**, and restart the game: the box is back at **Start**.
 
 **AY3. [P1] Moving macros in and out.** Drag `Say` (hotkey, favourite, on-screen button) onto a schedule chain: a pop-up "Move it
 into the schedule chain?" lists what it loses. **Cancel**: nothing changes. Drag it again, **Move**: it's the last stage, with a
@@ -486,6 +518,22 @@ open with both stages marked; a word from `1st Hour`'s line also finds `2nd Hour
 folders come first in **Schedule Chains**, then schedule chains; the stages keep their order. Give `WvW Rally` a filter (WvW only): in PvE
 it and its stages are dimmed. Clear it. Tick **Advanced options**, link `1st Hour` to a text file (session K) and edit the file: both stages show
 the change. Untick **Advanced options**: both are dimmed with "(advanced option)". Tick it again and unlink it.
+
+**AY13. [P3] A real evening.** *(new, 2026-12-29)* The wiki's example with your guild, or any event of an hour or more in WvW: each message when the chain's page says, the texts you
+wanted, and the box out of the way. Give one stage a filter (PvE only) for a while: in WvW, at that stage, the box says **Not set for this map** and the button reads **Force
+Send**: it sends here, once. At the other stages it says **Send**.
+
+**AY14. [P3] Edits, the log and the menus.** *(new, 2026-12-29)* With `Short` started, at stage `One`: change `Two`'s text and timer, add a stage and delete `Three`: the box goes on, and the
+new text is what `Two` sends. Change `One`'s timer: the box is back at **Start**, and the log says **Cancelled**. Delete the chain: the box closes; **Restore**: no box. The send log
+names the stages ("Short: One") with **Scheduled box, Start** and **Scheduled box**. **Send now** on a stage changes nothing in the box. The quick menu's **Scheduled** has a **Schedule Chains** folder: a click opens the
+box and sends nothing. Its search finds `Short`, and Enter does nothing there. **New** > **Button** lists it: a pick opens the box. **Cancel all...** on **Scheduled** closes it with the others.
+
+**AY15. [P3] Two boxes at once.** *(new, 2026-12-29)* `Short` and `Advert` open and started: each keeps its own time, and a **Send** in one never changes the other. Give `Short` a sound of its own on its
+page: it plays at every stage, once. Both due in the same minute: one sound. No stutter each second, and the frame rate is the same as with the boxes
+closed.
+
+**AY16. [P4] Looks.** *(new, 2026-12-29)* The box in all states, with a long stage name, at the smallest and the biggest text size, in German and French, with a 24-hour clock, and with Pie UI's
+colours if you have it: every text and button fits, and the box doesn't change its width when the stage changes. **Go to stage** with 20 stages fits on the screen.
 
 ### AN. On-screen buttons
 
@@ -674,7 +722,7 @@ scheduled macros (2026.12.24.1435) opens this library **read-only**. AU13 says h
 
 **AU2. [P3] The Scheduled node.** Under **Chains**, just above **Trash bin**: **Scheduled (0)** in light
 green. Hover it: a tooltip says what it is. Click it: the details pane explains scheduled macros,
-says "Contains 0 scheduled macro(s) and 0 schedule chain(s)" and has **New scheduled macro** and **New folder**, but no
+says "Contains 0 scheduled macro(s) and 0 schedule chain(s)" and has **New scheduled macro**, **New schedule chain** and **New folder**, but no
 Rename or Delete. The only thing in it is **Schedule Chains (0)** (session AY). It can't be dragged. Right-click it: **New scheduled macro**, **New folder**,
 **Expand all inside**, **Collapse all inside** and a greyed **Cancel all...** only (and **Sort contents
 A-Z** with **Arrange the library by hand** ticked).
@@ -1990,7 +2038,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
-AY1  AY3 (did Ctrl+F1 send anything after the move?):  AY2  AY4 (did a stage ever change its text by itself?):  AY5  AY6 (read-only, and nothing lost?):  AY7
+AY1  AY8 (was anything sent without a click, or the wrong stage's text?):  AY9 (which click or key did something it shouldn't?):  AY10  AY11  AY12 (was anything sent after the restart?):  AY3 (did Ctrl+F1 send anything after the move?):  AY2  AY4 (did a stage ever change its text by itself?):  AY5  AY6 (read-only, and nothing lost?):  AY7  AY13  AY14  AY15  AY16 (language and text size of what doesn't fit):
 AN11
 AQ20 (did a step key send anything?):  AQ12
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13

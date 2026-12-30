@@ -29,12 +29,13 @@ window) have a link to the macro policy at the bottom, under the version number 
 ## How the addon fits
 
 - **You start every send.** A macro is sent only when you press its hotkey, pick it in the quick
-  menu, click its on-screen button, click **Start** or **Send** in a scheduled macro's box, or click
+  menu, click its on-screen button, click **Start** or **Send** in the box of a scheduled macro or schedule chain, or click
   **Send now**. Nothing is sent on a timer, on a game event, or while you're away.
 - **A schedule only reminds you.** A [scheduled macro](Scheduled-Macros) has times, but when one
   comes, all that happens is that a box on your screen shows a **Send** button (with a sound, if you
   want one). The macro goes out when you click it, once, and every repeat needs a new click. If you're
-  away, nothing is sent, and the turn is listed as missed.
+  away, nothing is sent, and the turn is listed as missed. A [schedule chain](Schedule-Chains) works the same: its box moves on
+  to the next stage by itself, but every message of every stage waits for its own click.
 - **One press, one macro.** A press (or a click on an on-screen button) sends that macro's lines
   once, then stops. Presses that come while a macro is still being sent are ignored, never queued.
 - **Chat only.** The addon opens chat, types the text and presses Enter. It doesn't use skills,

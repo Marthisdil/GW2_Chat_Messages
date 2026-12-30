@@ -54,7 +54,7 @@ paths:
   the real addon DLL with a stand-in for Nexus, the library from `ScreenshotMode::Build`, and a
   script for each picture. `FakeNexus.*` never gives the addon a game window, and its `Guard`
   replaces the Windows functions that reach the player's files, clipboard, keyboard, browser and the
-  internet: a new one the addon uses goes there too. Downloads only get the files a script gives
+  internet: a new one the addon uses goes there too. It gives the addon the local time a script asks for (`clock`). Downloads only get the files a script gives
   (`FakeNexus::Serve`, `files/`), so a picture never counts as a pack's download. Nexus' fonts and look are read from the installed
   Nexus and never committed. `FakeNexus::DrawOptions`
   draws our page of Nexus' options in a plain window, and `DrawIconMenu` the menu on our icon: never

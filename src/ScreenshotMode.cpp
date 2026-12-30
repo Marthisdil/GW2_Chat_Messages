@@ -425,6 +425,24 @@ namespace ScreenshotMode
             ids.Tonight = missions->Id;
             ids.Advert  = Macro(t, &t.Scheduled(), "Squad advert", {To(EChannel::Map, "Open squad for the world bosses, join in!")})->Id; // every 15 minutes
 
+            // A schedule chain: an evening in WvW, the last stage with the message of the one before.
+            Node* evening = t.AddSeries(&t.ScheduleChains(), "WvW rally").Target;
+            evening->Expanded      = true;
+            evening->Start.Kind    = ScheduleChain::EStart::At;
+            evening->Start.At      = 19 * 60 + 45;
+            evening->Start.Days    = Schedule::EDays::Chosen;
+            evening->Start.DayMask = Schedule::D_Tue | Schedule::D_Thu;
+            const auto stage = [](Node* aStage, int aEveryMin, int aTimes) {
+                aStage->Stage.Set      = true;
+                aStage->Stage.EveryMin = aEveryMin;
+                aStage->Stage.Times    = aTimes;
+                return aStage;
+            };
+            stage(Macro(t, evening, "Form Up", {To(EChannel::Guild, "WvW tonight: we form up now and start at 8. Join the squad!")}), 3, 6);
+            stage(Macro(t, evening, "1st Hour", {To(EChannel::Guild, "We're out in WvW with a full squad. Come and join us!"),
+                                                 To(EChannel::Team, "Our squad is open, everyone is welcome.")}), 10, 6);
+            t.SetSameMessage(*stage(Macro(t, evening, "2nd Hour", {}), 15, 2), true);
+
             t.Pin(ids.ReadyCheck);
             t.Pin(ids.GuildHello);
             t.Pin(ids.SiegeUp);
@@ -552,6 +570,7 @@ namespace ScreenshotMode
         s[OnScreenButtons::kSetting]        = buttons.ToJson();
         s[OnScreenButtons::kShownSetting]   = true;
         s[ScheduleBoxes::kSetting]          = std::move(boxes);
+        s[ScheduleBoxes::kSeriesSetting]    = json::array(); // the schedule chain's box is closed
         s[Sound::kOnSetting]                = false;
         s[ChainSteps::kSetting]             = steps.ToJson();
         s[EditorLayout::kSetting]           = EditorLayout::ToJson(sections);

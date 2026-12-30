@@ -29,6 +29,8 @@ namespace FakeNexus
         uint32_t MapId = 50;         // Lion's Arch
         bool     ChatBound = true;   // the Chat key is set in Nexus
         bool     Opens = false;      // the addon is told that a page or folder opened. Nothing ever does
+        int      ZoneSec = 0;        // the addon's local time minus UTC, when FakeZone is on (`clock`)
+        bool     FakeZone = false;
         bool     Title = false;      // TitleFont is wanted (only then: a font more moves the others in the texture)
     };
 

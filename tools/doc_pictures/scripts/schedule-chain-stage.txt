@@ -1,0 +1,15 @@
+# docs/screenshots.md #171
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1200 640
+click "Collapse all"
+click "Scheduled" partly in "##tree" left
+click "Schedule Chains" partly in "##tree" left
+click "WvW rally" partly in "##tree" left
+click "1st Hour" partly in "##tree"
+park
+expect "Stage 2 of 3."
+shot schedule-chain-stage.png at 494 114 752 500

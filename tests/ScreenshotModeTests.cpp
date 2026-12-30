@@ -63,6 +63,7 @@ namespace
         Walk(aTree.Root(), look);
         Walk(aTree.Chains(), look);
         Walk(aTree.Scheduled(), look);
+        Walk(aTree.ScheduleChains(), look);
         return found;
     }
 }
@@ -249,7 +250,7 @@ static void TestGroupLibraries()
     const Demo first = BuildFor("1. First run and updates");
     CHECK(first.Library.Root().Children.size() == 1 && Examples::Find(first.Library) != nullptr);
     CHECK(first.Library.Trash().empty());
-    CHECK(!first.Library.HasScheduled()); // a new player's library has none
+    CHECK(!first.Library.HasScheduled() && first.Library.ScheduleChains().Children.empty()); // a new player's library has none
     CHECK(first.Settings[Welcome::kPendingSetting] == true && first.Settings[Welcome::kShownSetting] == false);
 
     const Demo lib = BuildFor("2. The library window");
@@ -262,6 +263,11 @@ static void TestGroupLibraries()
     CHECK(rally && MacroTree::InScheduled(*rally) && rally->Schedule.Times == 10 && rally->Schedule.Hours);
     CHECK(Schedule::Title(Named(lib.Library, "Missions tonight")->Schedule, true) == "7:15 pm, every day");
     CHECK(Schedule::Title(Named(lib.Library, "Squad advert")->Schedule, true) == "every 15 minutes");
+    const Node* evening = Named(lib.Library, "WvW rally"); // a schedule chain whose box can be opened
+    CHECK(evening && evening->IsSeries() && evening->Children.size() == 3 && evening->Children[2]->SameMessage);
+    CHECK(ScheduleChain::Check(MacroTree::PlanOf(*evening)) == ScheduleChain::EProblem::None);
+    CHECK(ScheduleChain::StartWords(evening->Start, true) == "7:45 pm, Tue, Thu");
+    CHECK(lib.Settings[ScheduleBoxes::kSeriesSetting].empty());
     ChainSteps::Positions pos;
     pos.FromJson(lib.Settings[ChainSteps::kSetting]);
     CHECK(pos.Get(formups->Id) && pos.Get(formups->Id)->Macro == formups->Children[1]->Id);

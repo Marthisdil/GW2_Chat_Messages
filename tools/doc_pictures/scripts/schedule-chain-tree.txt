@@ -1,0 +1,16 @@
+# docs/screenshots.md #173
+screen 2160 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1360 560
+click "Collapse all"
+click "Scheduled" partly in "##tree" left
+click "Schedule Chains" partly in "##tree" left
+click "WvW rally" partly in "##tree" left
+click "Schedule Chains" partly in "##tree"
+park
+expect "every 3 min, 6 times" partly
+expect "(same message)" partly
+shot schedule-chain-tree.png pad 12 "Chat Messages"

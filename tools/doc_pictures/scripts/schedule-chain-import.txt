@@ -1,0 +1,19 @@
+# docs/screenshots.md #177
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+file "imports/WvW evening.json" "../files/wvw-evening.json"
+load
+open library
+place "Chat Messages" 40 40 1100 640
+click "Collapse all"
+click "Import and export"
+click "Import..."
+wait 700
+place "Import macros" 100 40 800 700
+click "WvW evening.json"
+wait 700
+park
+expect "Schedule Chains" partly
+shot schedule-chain-import.png pad 6 "Import macros"

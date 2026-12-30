@@ -2810,11 +2810,11 @@ so the wiki says "about 100".
 ObsydianX's Interface SFX Pack 1. They look right, but OpenGameArt refuses automated reading, and the pack is "name
 your own price" with nothing said about 0. They're added only if the owner opens the page and confirms it.
 
-## Schedule chains (designed 2026-12-28; built up to the library, the box isn't yet)
+## Schedule chains (designed 2026-12-28, built 2026-12-29)
 
-*(Being built in three pull requests, `docs/superpowers/plans/2026-12-28-schedule-chains.md`: 1. the rules, the tree, the
-saved format, exports (merged 2026-12-29, PR #427); 2. the library (built 2026-12-29); 3. the box, the quick menu, the log, the wiki.
-**No release between 2 and 3:** players could make schedule chains but not run them.)*
+*(Built in three pull requests, `docs/superpowers/plans/2026-12-28-schedule-chains.md`: 1. the rules, the tree, the
+saved format, exports (PR #427); 2. the library (PR #433); 3. the box, the quick menu, the log, the wiki ("As built: the box", below).
+The next release ships all three, after the full audit and the checks named in `docs/in-game-tests.md`.)*
 
 *(Brainstormed with the owner 2026-12-28 from the todo list (section 1, item g, "chained, scheduled
 macros").)* A **schedule chain** is one event made of **stages**. Each stage has a message, a timer and
@@ -3049,6 +3049,28 @@ count up in one entry per stage. A click in Recently sent sends that stage's mes
   import that leaves that stage out.
 - **In the code** a schedule chain is a *series* (`Node::Series`, `ESection::ScheduleChains`), so it can't be mixed up with `Node::Chain`.
   Players never see that word.
+
+### As built: the box (2026-12-29)
+
+- **Where it is:** `ScheduleBoxes::List` holds both kinds of box, in the order they were opened. `Box::Series` tells them apart, and the states, `PressGuard`,
+  events, places and the limit of 50 are shared. A schedule chain's box has a copy of the chain's times (`ScheduleChain::Plan`), which `SyncSeries` compares
+  with the library after every change. In `Ui.cpp` one drawing function does both.
+- **Which message a click sends** is decided once, in `ApplyBoxAct`: it brings the box up to date, asks `StageNow`, and sends nothing when
+  that isn't the stage that was drawn at the press.
+- **`s_BoxSend`** remembers which box started the send under way, with the macro. Only `ApplyBoxAct` sets it, so a **Send now** or a hotkey sending the same stage's
+  message never uses up a turn.
+- **Go to stage** counts only when the press began on its item, as the box's buttons do, and is greyed while the box is busy.
+- **After a restart** the saved turn may lie before the day the box is for: Go to stage can begin a run the day before. Such a turn is taken, moves on
+  by the ordinary rule, and is over when its last turn has passed.
+- **A chain that an edit makes too long** (over 23 hours and 30 minutes) while a run goes on doesn't end the run. The box closes when it's over, with one
+  cancelled entry. After a restart of the game in between, it's closed at once.
+- **"Done: N of N"** counts the turns this run really had, so after Go to stage it can be more or less than the chain's.
+- **The list of stages** is in the tooltips of the main button and of the title, since a waiting box has no main button. Stages before the current one have no
+  times there: after Go to stage they'd be made up.
+- **The chain's right-click menu** has **Open box**, which points the box out when it's open, not the tick that scheduled macros have.
+- **The quick menu's list** leaves out schedule chains without stages. Its search finds them, greyed.
+- **The box's width** is that of its widest stage, so it doesn't jump when the stage changes.
+- **The picture tool** can set the time of the day (`clock`), and `due` and `started` know schedule chains. The sample library has one, `WvW rally`.
 
 ### Packs, later
 

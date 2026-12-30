@@ -181,6 +181,7 @@ each task, and at most two on a page.
 | Clip | Wiki page | What it shows | Length | Suggested |
 |---|---|---|---|---|
 | `clip-share-pack.gif` | Share a pack | Right-click a chain > **Export** > **Share to the pack library...**, the texts typed in, the button, and the steps that are left. Several steps in two windows, and most players have never used GitHub. The browser itself can't be shown | 20 to 25 s | 2026-12-29 |
+| `clip-schedule-chain.gif` | Schedule chains | A schedule chain's box: **Start**, a message that's due, the change to the second stage, and **Go to stage**. Several steps, and the countdown is the point. The sends themselves can't be shown | 25 to 30 s | 2026-12-29 |
 
 ## What's never faked
 

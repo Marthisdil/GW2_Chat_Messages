@@ -193,6 +193,9 @@ that's older than this feature can't read such a file.
 
 ![The preview of a file with scheduled macros](../images/import-scheduled.png)
 
+[Schedule chains](Schedule-Chains#import-and-export) go along whole, with their stages, under a **Schedule Chains** heading. They
+go to the top of **Schedule Chains**, and a stage exported on its own becomes an ordinary macro.
+
 ## Importing from Blish HUD
 
 If you used Blish HUD's **Chat Shorts** module, you can bring its macros over instead of typing

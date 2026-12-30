@@ -1,0 +1,62 @@
+{
+  "format": 4,
+  "kind": "export",
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "schedule_chain",
+        "name": "WvW evening",
+        "start": {
+          "kind": "at",
+          "at": "19:45",
+          "days": [
+            "tue",
+            "thu"
+          ]
+        },
+        "children": [
+          {
+            "type": "macro",
+            "name": "Form Up",
+            "stage": {
+              "every_min": 3,
+              "times": 6
+            },
+            "lines": [
+              {
+                "channel": "guild1",
+                "message": "WvW tonight: we form up now and start at 8. Join the squad!"
+              }
+            ]
+          },
+          {
+            "type": "macro",
+            "name": "1st Hour",
+            "stage": {
+              "every_min": 10,
+              "times": 6
+            },
+            "lines": [
+              {
+                "channel": "guild1",
+                "message": "We're out in WvW with a full squad. Come and join us!"
+              }
+            ]
+          },
+          {
+            "type": "macro",
+            "name": "2nd Hour",
+            "stage": {
+              "every_min": 15,
+              "times": 2
+            },
+            "same_message": true
+          }
+        ]
+      }
+    ]
+  }
+}

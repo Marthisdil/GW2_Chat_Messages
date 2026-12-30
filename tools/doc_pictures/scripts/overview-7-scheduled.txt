@@ -4,6 +4,7 @@ scale 2
 setup "6. The quick menu"
 setting advanced_options "false"
 setting screen_buttons "[]"
+clock 19:34
 due "Squad advert"
 load
 drag "Missions tonight" to at 100 450 # out of the picture

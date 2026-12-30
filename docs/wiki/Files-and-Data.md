@@ -5,7 +5,7 @@ when it loads.
 
 | File | What it is |
 |---|---|
-| `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, your [chains](Chained-Macros) (in a `"chains"` section), your [scheduled macros](Scheduled-Macros) (in a `"scheduled"` section), and the trash bin. A folder from the [macro pack library](Get-Packs) keeps which pack it is, with its version and author. |
+| `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, your [chains](Chained-Macros) (in a `"chains"` section), your [scheduled macros](Scheduled-Macros) (in a `"scheduled"` section), your [schedule chains](Schedule-Chains) (in a `"schedule_chains"` section), and the trash bin. A folder from the [macro pack library](Get-Packs) keeps which pack it is, with its version and author. |
 | `macros.json.bak` | The previous version of `macros.json`, kept on every save. |
 | `settings.json` | Addon settings (listed below the table). Safe to delete (back to the defaults; the "Maps you've been to" list starts over). |
 | `settings.json.bak` | The previous version of `settings.json`, kept on every save. |
@@ -30,8 +30,8 @@ when it loads.
   and its spot);
 - the on-screen buttons (which macros, folders and chains have one, where, locked or not, and
   whether they're all shown), and which step each [chain](Chained-Macros) is on;
-- the open boxes of [scheduled macros](Scheduled-Macros) (which, where, locked or hidden until due,
-  the day each is for and its count), and whether a sound plays when one is due, which
+- the open boxes of [scheduled macros](Scheduled-Macros) and [schedule chains](Schedule-Chains) (which, where, locked or hidden
+  until due, the day each is for, its count, and the stage a schedule chain is at), and whether a sound plays when one is due, which
   one and how loud;
 - the maps you've been to;
 - whether the welcome was shown, the examples were added and the game keys steps were shown;
@@ -60,7 +60,7 @@ when it loads.
 - **If you go back to an older version**, nothing is lost: what it doesn't know (new settings,
   a new channel) is kept and saved back untouched. A line for a channel it doesn't know is
   shown as **? name** in red and isn't sent. While you have [chains](Chained-Macros) or
-  [scheduled macros](Scheduled-Macros), your library is saved in a newer format, which a version from
+  [scheduled macros](Scheduled-Macros) or [schedule chains](Schedule-Chains), your library is saved in a newer format, which a version from
   before them opens read-only (below).
 - **If your library was saved by a newer version** in a way this one can't fully read, the
   library window says it's **read-only**: you can send your macros, but changes aren't saved,

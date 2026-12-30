@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Schedule chains: one event made of stages.** Each stage has a message, a timer and a count: every 3 minutes, 6 times,
+  while your guild forms up, say, then every 10 minutes in the first hour. Make one with **New** > **Schedule chain**. They're
+  in **Schedule Chains**, inside **Scheduled**.
+  - **One box on the screen follows the whole event** and says which stage it's at. **Nothing is ever sent without your
+    click** on **Start** or **Send**.
+  - It can begin at a set time on the days you choose, or when you click **Start**. If you're late, the times stay as they are.
+  - **Go to stage** in the box's right-click menu is for an event that starts early or late. It sends nothing.
+  - **Same message as the stage before** is for when only the timer changes.
+  - After a restart of the game, an event with a start time goes on where it was.
+  - They're in exports, share codes, the quick menu, **New** > **Button**, the send log and the trash bin. They can't be in packs of the
+    macro pack library yet.
+  - A library with a schedule chain is saved in a newer format. An older version of the addon opens it read-only.
 - **Share to the pack library...** puts your own macros or chain into the macro pack library, for every player. Right-click a
   folder, chain or macro > **Export**.
   - Say what it's for, and one click copies the pack and opens the library's form on GitHub with your texts filled in. You
@@ -35,7 +47,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   macro says why. Your choice is kept, and plays again once the folder is on your PC.
 
 ### Fixed
-- **Chains**, **Scheduled** and the **Trash bin** in the library stay open or closed as you left them when you start the
+- **Chains**, **Scheduled** (also its **Schedule Chains**) and the **Trash bin** in the library stay open or closed as you left them when you start the
   game again. Before, Chains and Scheduled were always open and the trash bin always closed.
 - Unloading or updating the addon could look frozen, from 21 seconds to more than a minute, when the `sounds` folder was on a network drive
   that had stopped answering.

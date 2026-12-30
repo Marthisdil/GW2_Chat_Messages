@@ -63,6 +63,13 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      `ApplyBoxAct` in `Ui.cpp` may use `ESendFrom::Box` and `BoxStart`**, for a click that passed
      `OnScreenButtons::PressStartedIn` and `ScheduleBoxes::PressGuard`: report any path from a timer,
      a restart, a map or library change, an import or a setting to `SendMacro`.
+   - **The open boxes of schedule chains** (since 2026-12-29, `"schedule_chain_boxes"` in `settings.json`,
+     `ScheduleBoxes::List::SeriesFromJson`): the same checks as for `"scheduled_boxes"`, for an id of a schedule chain that can be opened, with the
+     50 counted over both kinds. The saved turn (`ReadTurn`: the stage's id, the number, the moment in UTC) counts only as a stage of that
+     chain, a number within its count and a bounded moment. A wrong one means the run hasn't begun; none can make a box **Due** for a turn that
+     passed, or send. **Go to stage never sends** (`List::GoToStage`): it makes a turn due, and the **Send** after it needs a new press that passes
+     `PressGuard`. `ApplyBoxAct` sends the stage the box is at now, and drops a press made while another stage was drawn: report a path to the wrong
+     stage's message, or a send counted for a box that didn't start it (`s_BoxSend`).
    - **The boxes' places** (since 2026-12-29, `"scheduled_box_places"` in `settings.json`, `ScheduleBoxes::List::PlacesFromJson`):
      check that at most `kMaxPlaces` are kept, an id only as 16 hex digits and once, a place only with finite, bounded numbers
      and a real screen size; and that a place never opens a box. `"library_headings"` (`EditorLayout`) is three bools.
