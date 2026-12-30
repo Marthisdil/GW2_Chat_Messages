@@ -1,0 +1,70 @@
+# docs/videos.md: the clip on the wiki's Share a pack page. No web page is opened and nothing is shared: the addon is
+# only told that its form did open. GitHub's page can't be shown.
+screen 1440 900
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+opens
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "Meta trains" partly in "##tree" left
+rightclick "Instructions" partly in "##tree" # once before the clip, to put the window in its place
+wait 300
+click "Export"
+wait 300
+click "Share to the pack library..."
+wait 300
+place "Share to the pack library" 16 12 620 412
+click at 621 23 # its X
+never "What is it for?"
+move at 420 420
+
+record clip-share-pack.gif
+caption "Right-click a folder, chain or macro"
+wait 1100
+rightclick "Instructions" partly in "##tree"
+wait 500
+caption "Export, then Share to the pack library"
+wait 1300
+caption # the menu's second part reaches down to it
+click "Export"
+wait 700
+click "Share to the pack library..."
+wait 300
+move at 780 440
+expect "What is it for?"
+wait 700
+pause
+open library # closed: the window stays
+wait 300
+resume
+view 16 78 640 500 # leaves room for the captions under the window
+caption "Say what's in it and what it's for"
+wait 600
+click "Pack name" by 60 24
+key ctrl+a
+type "Squad instructions"
+click "What is it for?" by 60 30
+type "Short messages for a meta event."
+click "Tags" by 60 24
+type "meta, squad"
+click "Name to credit" by 60 24
+type "Alex"
+wait 500
+caption "Notes stay out unless you tick them"
+move at 560 366 # beside the row: its tooltip covers too much
+wait 2000
+caption "The button copies the pack and opens GitHub's form"
+move at 450 408
+wait 2000
+click "Copy the pack and open GitHub's form"
+move at 600 330
+expect "The form is open in your web browser" partly
+caption "On the form, paste the pack and follow these steps"
+wait 3200
+caption "Nothing is shared until you submit the form"
+wait 2600
+stop

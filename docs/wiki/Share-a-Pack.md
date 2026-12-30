@@ -17,6 +17,8 @@ You need a free [GitHub](https://github.com/signup) account. **Nothing is shared
 5. Choose **Type** and **Language**, and tick the boxes at the end. GitHub doesn't let the addon do that.
 6. Check everything, then press the button at the end of the page.
 
+![Clip: a chain is shared to the pack library, its name, description and tags are typed in, and the window lists what's left to do on GitHub's form](../images/clip-share-pack.gif)
+
 ![The Share to the pack library window, filled in](../images/pack-share.png)
 
 <!-- screenshot: pack-share-form.png (docs/screenshots.md) -->

@@ -4,7 +4,8 @@ The plan for the addon's videos (owner, 2026-12-27): one overview, and a short c
 a wiki page explains. They're made by `tools/doc_pictures/`, which draws the addon's real windows
 without the game.
 
-**Status (2026-12-27):** all nine wiki clips are made (a tenth, for schedule chains, on 2026-12-29). The overview is finished,
+**Status (2026-12-27):** all nine wiki clips are made (two more since: schedule chains on 2026-12-29, sharing a pack on
+2026-12-30). The overview is finished,
 and the owner uploads it after the next full release: the title, the description and the steps are in
 "The upload" below.
 
@@ -147,6 +148,7 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | `clip-schedule-chain.gif` | Schedule chains | A schedule chain's box: **Start**, the countdown, a message that's due, the second stage, **Go to stage** | 25 s |
 | `clip-get-packs.gif` | Get packs | A pack found, read in the preview, added, **Show in library** | 23 s |
 | `clip-share-codes.gif` | Share codes | A macro copied as a code, a friend's code pasted, read in the preview and added | 25 s |
+| `clip-share-pack.gif` | Share a pack | A chain shared to the pack library: its texts typed in, the button, and the steps left on GitHub's form | 29 s |
 | `clip-organise.gif` | The macro library | A folder made, a macro dragged into it, a colour, the search | 22 s |
 | `clip-filters.gif` | Filters | A macro and a folder limited to WvW, **Only active in** ticked | 19 s |
 | `clip-restore.gif` | Backups and restore | A deleted macro back from the trash bin, then a backup restored | 28 s |
@@ -181,7 +183,7 @@ each task, and at most two on a page.
 
 | Clip | Wiki page | What it shows | Length | Suggested |
 |---|---|---|---|---|
-| `clip-share-pack.gif` | Share a pack | Right-click a chain > **Export** > **Share to the pack library...**, the texts typed in, the button, and the steps that are left. Several steps in two windows, and most players have never used GitHub. The browser itself can't be shown | 20 to 25 s | 2026-12-29 |
+| *None now* | | | | |
 
 ## What's never faked
 
