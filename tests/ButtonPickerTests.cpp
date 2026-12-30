@@ -149,7 +149,7 @@ static void TestScheduled()
     std::vector<ButtonPicker::Row> rows;
     ButtonPicker::Build(t.Root(), r, rows);
     ButtonPicker::AddChains(t.Chains(), r, rows);
-    ButtonPicker::AddScheduled(t.Scheduled(), r, rows);
+    ButtonPicker::AddScheduled(t.Scheduled(), t.ScheduleChains(), r, rows);
     CHECK(rows.size() == 5); // Hello, the heading, Guild, Rally, Advert
     if (rows.size() == 5)
     {
@@ -161,7 +161,7 @@ static void TestScheduled()
     // Nothing there: no heading.
     Tree none;
     rows.clear();
-    ButtonPicker::AddScheduled(none.Scheduled(), r, rows);
+    ButtonPicker::AddScheduled(none.Scheduled(), none.ScheduleChains(), r, rows);
     CHECK(rows.empty());
     // Schedule chains after the scheduled macros, under the same heading, without their stages.
     Node* events = t.AddFolder(&t.ScheduleChains(), "Events").Target;
