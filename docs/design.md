@@ -1743,6 +1743,247 @@ blocked while the box is off.
   is, with `DrawChainFace` drawing the title row, the main button and the Prev / Next row. See
   "Chained macros", "Sending".
 
+## Button boxes (designed 2026-12-30, not built)
+
+*(Brainstormed with the owner 2026-12-29 and 2026-12-30 from the todo list (section 1a, "one button or container for
+many things"), after a player said they had six or seven on-screen buttons.)* A **button box** is a small window on
+the screen that holds on-screen buttons as coloured **squares**. It does the work of many buttons in one spot. A
+player can have several, for example one for WvW and one for raids.
+
+**Success is:** less clutter, with every click doing what it does today.
+
+**Advanced options: no:** a box only arranges things the player chose to show, and each click still sends at most one
+macro. Everything works the same with the Advanced options box off and on.
+
+**Words used here:** a *button box* is this window; a *box* alone is a scheduled macro's or schedule chain's own
+window, as in "Scheduled macros". A *normal button* is what "On-screen buttons" describes. An *item* is the macro,
+folder, chain, scheduled macro or schedule chain a square stands for.
+
+### Decisions (owner, 2026-12-29 and 2026-12-30)
+
+1. A button dragged into a button box becomes a square with a colour and a character or symbol, both changed by
+   right-click.
+2. Hovering over a square shows what hovering over the button shows.
+3. A click on a chain's square opens the chain's usual window beside the button box. It stays open while the player
+   steps through.
+4. Scheduled macros and schedule chains go in too. When a turn is due, the item's box **opens by itself** beside the
+   button box, and tucks itself away once it's answered.
+5. A player can have several button boxes, each with a name.
+6. The same item can be in more than one button box.
+
+Everything below that isn't in this list is Claude's proposal: most of it was shown to the owner in the brainstorm,
+the smaller rules are new in this text.
+
+**Not wanted:** a click that sends more than one macro; a schedule cancelled by moving or removing a square; a button
+box inside another one.
+
+**Not in this version:** showing a button box only on chosen maps; full-colour pictures or emoji (the addon's fonts
+draw one colour only).
+
+### Approaches (owner, 2026-12-30: A)
+
+| | Way | For and against |
+|---|---|---|
+| **A** | **A new kind of window with its own list of squares** | Picked. It fits every decision. The windows that exist (chain, folder list, schedule box) open beside it, and the sending code isn't touched |
+| B | Normal buttons snapped together into a group | Dropped: an item has one normal button, so it couldn't be in two groups |
+| C | A library folder shown as icons | Dropped: chains and schedules can't be in the same folder as macros, and a macro would need a copy per box |
+
+### The look
+
+```
+┌─────────────────────┐   ┌───────────────────────┐
+│ ⠿ WvW               │   │ ⠿ [WP ] [ ♥ ] [ ★◢]   │   the name row hidden
+│ [WP ] [ ♥ ] [ ★◢]   │   └───────────────────────┘
+│ [ ♞◢] [WR◢] [GM◢]   │
+│       2:14          │   ◢ = a click opens something; no mark = a click sends
+└─────────────────────┘
+```
+
+- **The window:** a grip and the name, then the squares in rows. With the name row hidden, the grip is at the left of
+  the squares. Locked, the grip is hidden, and the name row stays if it's on. It never takes the keyboard and stays
+  behind our other windows, as buttons do.
+- **Its settings,** in a small pop-up with live effect (right-click > **Look...**): **Columns** (1 to 10, starts at
+  4), **Square size** (28 to 56 px at the base text size, starts at 40, follows the text size setting) and **Show the
+  name** (on). When the columns don't fit on the screen, fewer are drawn.
+- **A square** is filled with its colour, with its label in black or white, whichever reads better on it.
+  - **Colour:** the eight folder colours, or **Default**: a folder's or chain's own colour, else the first line's
+    channel colour (a schedule chain: its first stage's).
+  - **Label:** 1 to 3 characters, or one symbol from the built-in font. **Default** is made from the name: the first
+    letters of its first two words ("WvW Rally": WR), or the first two characters of a single word. It follows a
+    rename. Characters that neither font can draw are left out, and with none left it's a dot. A label too wide for
+    its square is drawn smaller.
+- **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
+  without it sends at once.
+- **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the characters,
+  and a grid of the symbols from the character picker's table that the font can draw (its **Arrows**, **Shapes**,
+  **Symbols** and **Numbers** tabs). Nothing is greyed there: these are only drawn on our window, never sent. Each
+  square has its own look, also when its item is in two button boxes.
+
+### What a click does
+
+| Item | Click | Mark |
+|---|---|---|
+| Macro | Sends it, exactly as its normal button does (`ESendFrom::Button`: every check, refusal, the 1-second guard) | none |
+| Folder | Opens the folder window beside the button box; the second click closes it | yes |
+| Chain | Opens the chain's window beside the button box; the second click tucks it away | yes |
+| Scheduled macro, schedule chain | Opens its box beside the button box, which turns the schedule on when it was off; the second click tucks it away | yes |
+
+- **States** are those of "On-screen buttons" (`StateOf`): dimmed when not active here, greyed when gone, in the bin
+  or blocked, with the reason on hover. A chain's window still opens when its step can't be sent here, as Prev and
+  Next work then too.
+- **The tooltip** is the button's own (`ScreenButtonTooltip`; a chain's or box's as its window has it) with the item's
+  full name first. Its last line says what a click does and, while unlocked, that the square can be dragged.
+- **Right-click a square:** what its button's or box's menu has that still makes sense (**Start over** for a chain,
+  **Go to stage** for a schedule chain, **Open in the library**), then **Change look...**, **Take out of the box** and
+  **Remove from the box**. Below them, the button box's own menu.
+
+**Windows opened from a square:**
+- They're the windows that exist, without their grip, **Lock** and **Hide until due**: their place follows the button
+  box.
+- **Where:** beside the button box, on the right when there's room, else on the left, else on the side with more room.
+  The top is level with the square's row, or below the windows already open there. When that side is full, the next
+  column out. Always fully on the screen.
+- **An open window never moves** because another one opens, closes or grows: room is kept for its tallest state. They
+  only follow the button box while it's dragged, or stay on the screen when its size changes.
+- Several chains and boxes can be open at once. The folder window stays one at a time, and closes as it does today.
+- **One window per item.** When its normal button is on the screen, or its window is open beside another button box, a
+  click points that one out (its border pulses) and opens nothing.
+- **When its square or button box goes:** hidden or removed, a chain's window is tucked away with it, the folder
+  window closes, and a schedule's box becomes an ordinary one ("Schedules"). After **Take out of the box** a chain's
+  window is its normal one.
+- Which chain windows are open isn't saved: after a restart they're tucked away.
+- The **Chained macros: previous/next step** keybinds move only chains whose window is open, as now.
+
+### Schedules
+
+An item in Scheduled behaves as if **Hide until due** was on. Its box itself, the turns, the sounds, the send log and
+what a click on **Send** does are unchanged.
+
+- **Schedule off** (no open box): the square is dimmed but its corner mark stays bright, since a click still works.
+  The tooltip says "Off. A click opens its box, which turns the schedule on." An item that has no schedule set is
+  greyed, with the reason.
+- **Schedule on:** normal colour. While it waits, the countdown ("2:14", from an hour on "1 h") is under the label,
+  from a square size of 36 up; the tooltip always has it. Before its time and at **Ready** there's no countdown.
+- **Ready or due:** the square is gold with a gold border, pulsing for 5 seconds and then steady until it's answered,
+  and the box opens by itself. That is when a box hidden until due shows today: hours begin or a turn comes, not when
+  a run ends into **Ready**.
+- **It tucks itself away** once the turn was really sent, skipped or missed. A refused or failed send leaves it open.
+  A box the player opened by a click tucks itself away after its Start or Send too; **Skip** on a coming turn leaves
+  it open.
+- **Tucking a due box away** with a click on its square answers nothing: the square stays gold, and the next turn
+  opens the box again.
+- **Only Cancel (and Cancel all) turns a schedule off.** The square stays, dimmed. The same after a **Once** is over.
+- **In two button boxes:** every square turns gold, and the box opens beside the first button box that's shown, in the
+  order they were made.
+- **When no button box with it is shown,** because it's hidden or removed, the box is an ordinary one again: on the
+  screen, in its own place, with its own **Hide until due** setting. So a due turn is never lost behind a hidden
+  button box. **Show/hide on-screen buttons** still hides everything, and turns then pass as missed. Its item in the
+  Quick Access menu is there while there's a button box, too.
+- **Open box**, the quick menu and **New** > **Button** on an item with a shown square open its box beside the button
+  box, as a click on the square does.
+
+### Making and filling one
+
+- **New** > **Button box...** opens a small window: a name (1 to 40 characters) with **Create**, and below it the list
+  of button boxes, each with **Shown** and **Remove...**. That's also where a hidden one is brought back. A new one
+  appears near the middle of the screen, empty, with "Drag a button here, or right-click > Add...".
+- **Dragging a button in:** drag a normal button by its grip, or a chain's window or a schedule's box also by its
+  title. When the pointer is over a button box, that one lights up and a line shows where the square will go. Letting
+  go makes the square, and the normal button goes (its place is kept, as when **Show a button on the screen** is
+  unticked). A schedule's box goes on as it was. An item that's already in that button box isn't added twice: its
+  square pulses, and the button goes back to where it was.
+- **Add...** (right-click a button box) opens the list of **New** > **Button**. A pick adds a square and leaves a
+  normal button alone. It never turns a schedule on.
+- **Order:** drag a square within its button box, or onto another one, which moves it there.
+- **Taking one out:** drag the square off the button box, and it's a normal button where it's let go, or right-click >
+  **Take out of the box**, which puts it beside the button box. If it has a normal button already, only the square
+  goes. For a schedule that's on, its box is on the screen again; for one that's off, only the square goes, since
+  taking it out must not turn it on.
+- **Remove from the box** only takes the square away. A schedule that's on goes on, in its own box or in another
+  button box.
+- **Right-click a button box** (an empty spot, its name or its grip): **Add...**, **Rename...**, **Look...**, **Lock**
+  / **Unlock**, **Hide this button box**, **Remove this button box...**.
+- **Removing one** asks what happens to its squares: **Turn them into buttons** (each beside the next, near where the
+  button box was) or **Take them off the screen**. Schedules that are on go on either way.
+- **Locked:** nothing can be dragged in, out or around, and **Add...**, **Take out** and **Remove from the box** are
+  greyed. Clicks work as always.
+- **Limits:** 10 button boxes. All 50 places (`kMaxButtons`) are shared: shown normal buttons, squares (also hidden
+  ones), and open schedule boxes without a square. One more is refused through the error window. Turning a schedule on
+  whose item has a square never needs a place of its own.
+- **An item that's gone** keeps its square, greyed. One restored from the bin works again. Its right-click menu has
+  **Remove from the box**.
+
+### Input safety
+
+- **A click counts only when the press began on the same square** (`PressStartedIn`, SEC-071), and the square still
+  stands for the same item at the release.
+- **A drag never sends.** While unlocked, a press that moves past ImGui's drag threshold is a drag until it's let go,
+  also when it ends on the square it began on. Locked, there are no drags, and a release off the square does nothing.
+- **A drag on the game** (turning the camera) that ends over a button box never clicks, drags or opens a menu there
+  (`RightClickedHere` for the right button).
+- **A box that opens by itself** has `PressGuard`'s half second from the moment it can be seen, so a click meant for
+  the game can't land on a **Send** that just appeared. A window drawn unseen takes no clicks.
+- Sending goes only through `SendMacro`: `ESendFrom::Button` from a macro's square, and what the chain windows, the
+  folder window and `ApplyBoxAct` do today. Opening, tucking away, adding and moving never send.
+- `Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`, `PasteRules`, `Clipboard` and `TextInput` aren't
+  touched. No message is stopped. The name and label boxes are ordinary text fields of ours, in pop-ups that only open
+  on a click.
+- **Not in gameplay:** nothing is drawn, as for the buttons.
+
+### Saved files
+
+- **`settings.json`, additive:** `"button_boxes"`, a list in the order they were made:
+
+  ```json
+  {"id": "<16 hex digits>", "name": "WvW", "shown": true, "locked": false, "show_name": true,
+   "columns": 4, "square": 40, "x": 1200, "y": 300, "screen_w": 2560, "screen_h": 1440,
+   "squares": [{"id": "<16 hex digits>", "label": "WP", "colour": "blue"}, {"id": "<16 hex digits>"}]}
+  ```
+
+  `label` and `colour` are left out for **Default**. `x` to `screen_h` are written once it was moved, as for a button.
+  `"screen_buttons"`, `"scheduled_boxes"` and `"schedule_chain_boxes"` keep their meaning.
+- **Reading it (untrusted input):** anything but a list is ignored. Entries that aren't objects, have no valid id or
+  repeat one, or come after the 10th are skipped. Squares are read as strictly, and those past the 50 places are
+  skipped. A wrong name becomes "Button box", numbers outside their limits go to the start value, and a broken place
+  is dropped. A label is cut to 3 characters, without control or invisible ones. A colour key this version doesn't
+  know is kept and drawn as **Default**. Nothing read from it can open a box, turn a schedule on or send.
+- **An older version** ignores the key and keeps it. It shows no buttons for items that are only in a button box, and
+  open schedule boxes as ordinary ones.
+- `macros.json` doesn't change. Exports, share codes and packs leave button boxes out, as they do buttons.
+
+### Rules for the build
+
+- **`src/ButtonBoxes.*`** (no Nexus or ImGui; `tests/ButtonBoxesTests.cpp`): the list and its JSON, the limits,
+  adding, moving and taking out, the default label, black or white on a colour, the grid (which square or gap a point
+  is on), where windows beside a button box go, and which button box shows an item's window. It can't send.
+- **`OnScreenButtons`, `ScheduleBoxes`, `ChainSteps`** keep their rules. `ScheduleBoxes::List` learns nothing about
+  squares: `Ui.cpp` decides whether and where a box is drawn. The places taken by others (`aOthers`) come in from
+  outside, as now.
+- **`Ui.cpp`:** `DrawScreenButtonWindow` and `DrawBox` take a place from outside, and leave out the grip then. The
+  folder window is told its anchor instead of only a button's id. If `Ui.cpp` has been split by then, this gets a file
+  of its own.
+- **Frame rate:** nothing while there's no button box (one boolean). Per shown square each frame: the lookup by id in
+  the buttons' map (rebuilt only when `s_TreeGen` or a list changes), the active-here answer from the cache, one
+  invisible button, and a label kept until the name, look or text size changes. The countdown is rebuilt once a
+  second. The tooltip and the pop-ups' lists are built only while they're open. Saving goes through the writer thread,
+  on changes, and for a drag when it ends.
+- **Test at least:** the JSON with every wrong field; each limit; an item in two button boxes; adding one that's
+  there; every way in and out for each kind of item, with the schedule on and off; the default label for one word, two
+  words, no letters and other scripts; the grid's edges and gaps; the side and stacking of windows near every screen
+  edge; a due turn with the button box shown, hidden and removed, and in two; tucking a due box away and the next
+  turn; a failed send.
+- **In game:** camera drags over a button box, left and right; a drag that ends on its own square; a due box appearing
+  under the pointer; at least two text sizes, a resolution change, and Advanced options off and on.
+- **Two pull requests, released together** (owner, 2026-12-30): 1. button boxes with macros, folders and chains; 2.
+  scheduled macros and schedule chains. Until the second, a schedule's box can't be dragged in, and **Add...** doesn't
+  list them. Both on Opus.
+- **When:** after the next release (sharing, ratings and schedule chains), so its audit and checks don't grow.
+- **Security:** `"button_boxes"` is a new untrusted input, so the release with it needs the **full audit**.
+  `ButtonBoxes` joins the areas in `docs/security-audit.md` and the inputs in `docs/security-review.md`.
+- **With them:** a wiki page **Button boxes**, linked from Home and the sidebar in the same order, texts in every
+  language, in-game checks, pictures (a button box, **Change look...**, a due schedule beside one) and a clip of
+  dragging buttons in, if the owner agrees.
+
 ## The New button
 
 Built 2026-12-16 from the todo list (section 1, "One New button in the library", the owner's
