@@ -57,7 +57,8 @@ paths:
 - `src/EditorLayout.*`: the macro editor's folding sections (which are open, saved as
   `"editor_sections"` in `settings.json`) and the note's one-line summary (`ShortNote`). No Nexus
   or ImGui dependency. Tested by `tests/EditorLayoutTests.cpp`. The layout itself is in `Ui.cpp`
-  (`docs/design.md`, "Macro editor layout").
+  (`docs/design.md`, "Macro editor layout"). Also `Headings` (`"library_headings"`): whether Chains, Scheduled, Schedule Chains
+  and the trash bin are open. `KeepHeadings` in `Ui.cpp` saves them; **code that replaces `s_Tree` calls `ApplyHeadings` right after**.
 - `src/Welcome.*`: the first-run welcome (`Decide`: a real first run only, which also adds the examples; `"welcome_shown"`, `"welcome_pending"`)
   and the library tour's steps (`Steps`, `TX` texts, `NeedsMacro`). `src/ReleaseNotes.*`: "What's
   new" after an update, from `CHANGELOG.md` built in as resource type `NOTES` (`Parse`, `Since`,

@@ -341,7 +341,8 @@ The buttons are in groups:
   **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)) and
   **Scheduled macro** (a macro with times under **Scheduled**, see
   [Scheduled macros](Scheduled-Macros)).
-- **Expand all** / **Collapse all**, and **Sort A-Z** (only with **Arrange the library by hand**
+- **Expand all** / **Collapse all** (what's open stays open the next time you start the game, **Chains**, **Scheduled** and the
+  **Trash bin** too), and **Sort A-Z** (only with **Arrange the library by hand**
   ticked, after asking: see [How the library is ordered](#how-the-library-is-ordered)): sorts
   every folder, folders first and then macros, each alphabetically. It sorts folders of chains
   too, but never the macros inside a chain.

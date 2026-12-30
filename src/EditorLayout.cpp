@@ -28,6 +28,22 @@ nlohmann::json EditorLayout::ToJson(const Sections& aSections)
             {"advanced", aSections.Advanced}, {"schedule", aSections.Schedule}};
 }
 
+EditorLayout::Headings EditorLayout::HeadingsFromJson(const nlohmann::json& aValue)
+{
+    Headings h;
+    if (!aValue.is_object()) return h;
+    ReadBool(aValue, "chains", h.Chains);
+    ReadBool(aValue, "scheduled", h.Scheduled);
+    ReadBool(aValue, "schedule_chains", h.ScheduleChains);
+    ReadBool(aValue, "trash", h.Trash);
+    return h;
+}
+
+nlohmann::json EditorLayout::ToJson(const Headings& aHeadings)
+{
+    return {{"chains", aHeadings.Chains}, {"scheduled", aHeadings.Scheduled}, {"schedule_chains", aHeadings.ScheduleChains}, {"trash", aHeadings.Trash}};
+}
+
 std::string EditorLayout::ShortNote(const std::string& aNote, size_t aMaxBytes)
 {
     const size_t nl = aNote.find('\n');

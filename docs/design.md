@@ -1402,6 +1402,21 @@ coming, we decide again.
   the game closes. Link files sync as at a start (the file wins), so a restore never writes old
   lines into a linked `.txt`.
 
+## The headings' open state
+
+*(Owner, 2026-12-29: with everything collapsed at exit, **Chains** was open again at the next start.)*
+
+- **Chains**, **Scheduled**, **Schedule Chains** and the **Trash bin** come back open or closed as they were. A folder's state is in `macros.json`
+  (`expanded`), but these four aren't folders of the library, so theirs is in `settings.json`: `"library_headings"`
+  (`chains`, `scheduled`, `schedule_chains`, `trash`; **additive**). Missing: Chains, Scheduled and Schedule Chains open, the bin closed, as before. Not in
+  `macros.json`: a display choice shouldn't rewrite the library, and it isn't exported.
+- Whatever opened or closed one counts: a click, **Expand all** / **Collapse all**, or the addon showing something new in it.
+  `KeepHeadings` compares the four once a frame and saves a change. A search holds them open without changing them.
+- A library put in place of the old one (a restore, **Undo import**) gets the current state (`ApplyHeadings`).
+- **Not remembered, on purpose:** the open folders of the quick menu and of the on-screen folder windows (they start closed at
+  every opening: owner, 2026-12-16), and whether the library window was open.
+- Advanced options: **no** (nothing to set, and it's what players expect).
+
 ## Search
 
 *(Decided and built 2026-11-21 from the todo list; matching in `src/Search.*`, tested in
@@ -1829,8 +1844,8 @@ while the box is off).
 **In the library (built):**
 - **The Chains node** is drawn just above the Trash bin, always (even empty, so its right-click
   menu can make the first chain), in its own light blue, as "Chains (N)" with N chains. It isn't
-  a library folder: it can't be renamed, moved, deleted or dragged, and its open state isn't
-  saved (open by default). Its right-click menu: **New chain**, **New folder for chains**, **Sort
+  a library folder: it can't be renamed, moved, deleted or dragged, and its open state is saved
+  apart from the folders' ("The headings' open state"; open by default). Its right-click menu: **New chain**, **New folder for chains**, **Sort
   contents A-Z**, **Expand/Collapse all inside**. Selecting it shows what chains are, with **New
   chain** and **New folder for chains**. The empty space's menu below the tree has **New chain**
   too. **New ▾ > Chained macro** was greyed in PR 1 and is on since PR 2 ("Sending");
@@ -2332,6 +2347,14 @@ reason. The same macro's missed turns in a row count up in one entry, so a forgo
 - **Exports and share codes** carry `"scheduled"` (format 3 then) with the schedule. The preview lists
   them under a **Scheduled** heading, each with its schedule and "your local time"; they go to the top
   of Scheduled, never merged, a taken name gets " (2)". "A whole library" wraps them in a folder, as chains.
+- **`settings.json`, additive** (2026-12-29): `"scheduled_box_places"`: where each box was last left, an object of a macro's
+  id (16 hex digits) -> `x`, `y`, `screen_w`, `screen_h`. A box that opens again, after **Cancel**, its last turn or a restart,
+  opens there; only its place is kept, not **Lock** or **Hide until due**. Only a box that was dragged has one
+  (`SetPlace`): a free place picked for it (`SetFirstPlace`) is kept only while it's open, or it could open on top of a box
+  that took that place meanwhile. An open box's place (below) doesn't say which it was, so one dragged in an older build is
+  remembered from its next drag. At most 500 (`kMaxPlaces`): past
+  that the first one goes. A macro deleted for good leaves its entry behind, so restoring a backup brings
+  the place back too (ids are random 64-bit numbers, so no other macro takes it). Never exported.
 - **`settings.json`, additive:** `"scheduled_boxes"`: per open box its id, place, locked, hide until
   due, the day it's for, and for a run that has begun its turn count. (Not in `"screen_buttons"`:
   an older build would draw a "missing" button for each.) `"scheduled_sound"` (bool). Never exported.
