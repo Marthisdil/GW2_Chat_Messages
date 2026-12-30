@@ -18,7 +18,7 @@ after another, each with its own answer.
 
 **Model:** Opus if the report is about sending, hotkeys, placeholders or anything else in the
 input path (`Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`), or about saved files;
-Sonnet otherwise (`CLAUDE.md`, "Which model for which task"). If the session is on the other one,
+Sonnet otherwise (`CLAUDE.md`, "Which model and effort for which task"). If the session is on the other one,
 say so first and wait.
 
 ## What Claude does
