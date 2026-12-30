@@ -227,6 +227,39 @@ the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
 
+### e) Brainstorm: a reset button for scheduled macros (added 2026-12-30, owner)
+
+**The owner's words:** "brainstorm a reset button (using the word reset or a small, square, icon
+with the reset symbol (something like attached), that would take a scheduled macro back to the
+start of it's schedule". The picture attached was a plain black line icon on white: a circular
+arrow, open at the top, with its arrowhead at the top left (not committed: its licence is unknown).
+
+**What it would be:** one click puts a run back to the start of its schedule, with the box staying
+open. The reset itself sends nothing. Today the nearest thing is **Cancel** (which closes the box
+and turns the schedule off) and then opening it again (`docs/design.md`, "Scheduled macros"). A
+schedule chain has **Go to stage** > stage 1, which starts that stage now, not the event at its
+start time ("Schedule chains").
+
+**Where it would go:** on the box, and perhaps on the macro's page in the library. To discuss: the
+word **Reset**, a small square icon button, or a right-click item (the box is narrow and already
+has **Skip** and **Cancel**), and its tooltip. An icon would be drawn by the addon or taken from a
+set with a known licence, and credited.
+
+**To decide:**
+- What "the start" means: the run as it was right after **Start** (the count back to 1, times from
+  now), or the schedule's own start time today, as if nothing had happened yet.
+- What it does to a turn that is due right now, and to one being sent or waiting for chat to close
+  (suggest greyed, as **Cancel** is).
+- Whether it asks first when turns were already sent in this run.
+- What the send log says (the turns already logged stay).
+- Whether schedule chains get it too, and whether it resets the whole event or only the stage.
+
+**Difficulty:** small to medium. **Model:** Opus, effort medium (`Ui.cpp` and the run's state; high
+if what's saved changes).
+
+**Advanced option?** No (proposed): it sends nothing and only moves a run back, on the player's
+click; scheduled macros already work with the box off.
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
