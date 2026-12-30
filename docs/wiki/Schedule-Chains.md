@@ -4,6 +4,8 @@ A **schedule chain** is one event made of **stages**, one after another. Each st
 timer and a count: every 3 minutes, 6 times, say, and then the next stage takes over. One box on the
 screen follows the whole event.
 
+![Clip: a schedule chain's box is ready to start, counts down, turns gold when a message is due, moves on to the second stage, and Go to stage picks the third](../images/clip-schedule-chain.gif)
+
 **Nothing is ever sent without your click.** The addon only reminds you. Each message needs its own
 click, and nothing is sent on a timer, after a restart or while you're away (see
 [ArenaNet's policies](ArenaNet-Policies)).

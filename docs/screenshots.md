@@ -201,6 +201,7 @@ screen a clip shows runs its script again and replaces the file in `docs/images/
 | `clip-hotkey-quick-menu.gif` | `clip-hotkey-quick-menu.txt` | The editor's **Hotkey and favourite** section, the quick menu window and its search | Sending macros |
 | `clip-run-a-chain.gif` | `clip-run-a-chain.txt` | A chain's window from its first step to its last, and its tooltips | Chained macros |
 | `clip-scheduled-macro.gif` | `clip-scheduled-macro.txt` | The **New** menu, the name pop-up, the **Schedule** section with **At a set time**, a scheduled macro's box waiting and due, and its tooltip | Scheduled macros |
+| `clip-schedule-chain.gif` | `clip-schedule-chain.txt` | A schedule chain's box ready, waiting and due, its tooltip, and its right-click menu with **Go to stage** | Schedule chains |
 | `clip-get-packs.gif` | `clip-get-packs.txt` | The toolbar's **Get packs** button, the Get packs window with a search and a pack, before and after it's added, its import preview, and the pack's folder in the library | Get packs |
 | `clip-share-codes.gif` | `clip-share-codes.txt` | A macro's right-click menu with **Export**, the message after **Copy share code**, the **Import and export** menu, the Import window with a pasted code's preview, and **Undo import** | Share codes |
 | `clip-organise.gif` | `clip-organise.txt` | The **New** menu, the New folder name box, a macro dragged onto a folder, a folder's details with its **Colour** row, and the search with its matches | The macro library |
