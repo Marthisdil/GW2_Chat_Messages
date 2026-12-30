@@ -29,11 +29,14 @@ fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros) and 2
 Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed
 2026-12-23, owner).
 
-**Now (2026-12-28):** scheduled macros (section 7, item x), the Get packs window (section 1a, item a)
-and the scheduled macros' sounds (section 7, items z and aa) are released, after a full security audit.
-The follow-ups the owner put after that release are built and merged (section 7, items bb to ff), but not
-released or checked in game yet. The open in-game checks are in `docs/in-game-tests.md`, "What to run
-next": 7 for the next release, then 153. The next release's security scans start from commit `9ea52a3`.
+**Now (2026-12-30):** scheduled macros (section 7, item x), the Get packs window (item gg there) and the
+scheduled macros' sounds (items z and aa) are released, after a full security audit. Merged since and not
+released: the follow-ups the owner put after that release (items bb to ff), rating and sharing packs from
+the game (item gg) and schedule chains as far as the library (item hh). **The next release waits for the
+box of schedule chains** (item e below; owner, 2026-12-30 UTC). The open in-game checks are in
+`docs/in-game-tests.md`, "What to run next": sessions AX (rating and sharing) and AY (schedule chains)
+haven't been run, and of the checks for items bb to ff only N7 is left. The next release's security scans
+start from commit `9ea52a3`.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -78,17 +81,15 @@ same shape would do for pass 2, asked for by name.
 
 ### c) Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
 
-**Status (2026-12-14):** not started; nothing decided yet (no `docs/videos.md`, no clips, and many
-screenshot rows in `docs/screenshots.md` are still "Needed"). The suggested first step below
-awaits the owner's go.
+**Status (2026-12-30):** made, except that the overview isn't posted yet. `tools/doc_pictures/` draws the
+addon's real windows without the game, way (b) below (trial 2026-12-26, owner: "Start the trial"). All
+nine wiki clips are made and on their wiki pages (section 7, item ii). The overview is finished and the
+owner uploads it: that waited for the first full release with **Get packs**, 2026.12.28.2303, which is
+out. No address is recorded yet, so the links in the README, the wiki and on Raidcore wait too
+(`docs/videos.md`, "The upload"). One more clip, `clip-share-pack.gif`, is suggested and waits for the
+owner's answer (`docs/videos.md`, "When a feature needs a clip").
 
-**Trial (2026-12-26, owner: "Start the trial"):** `tools/doc_pictures/` draws the addon's real
-windows without the game (way (b) below, "screens rendered from the real UI"), as pictures or as a
-clip with a moving mouse, typing and captions, from a script that can be run again. Made with it:
-three pictures from `docs/screenshots.md` and the clip *Make a macro* (20 seconds, captions only).
-Nothing is published yet. Next, if the owner likes it: the rest of the pictures group by group,
-then the clips. Still open: a picture of the game for behind the on-screen buttons and boxes, and
-where the clips are hosted.
+The brainstorm below is kept as the record; what was decided is in `docs/videos.md`.
 
 **The owner's words:** "add to the todo in section 1 - if possible, create an video (or
 videos), walking through all features/usage - even if it's just generated and not recorded in
@@ -154,7 +155,7 @@ each one and its source rows; the wiki links are changed with the clip.
 
 **Advanced option?** **No:** it's documentation, not a feature of the addon.
 
-**Suggested first step (a recommendation to confirm):** 4-6 short captioned clips made with
+**Suggested first step** (from before the trial; `docs/videos.md` replaced it): 4-6 short captioned clips made with
 approach (b) from the existing screenshots with ffmpeg: *What it is*, *Make a macro*, *Send it
 (hotkey and quick menu)*, *Filters*, *Import and export*, and *Backups*. Captions only, English
 first, YouTube, linked from the README, Home and the wiki pages. It costs no game time and shows
@@ -225,14 +226,27 @@ the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
 
-### e) Brainstorm: chained, scheduled macros (added 2026-12-26, owner; with "Scheduled chains", added 2026-12-23, owner) (moved from sections 3 and 6 to section 1, 2026-12-28, owner; was 3h; was 3j; was 6n; was 1g)
+### e) Schedule chains: the box is still to build (added 2026-12-26, owner, as "Brainstorm: chained, scheduled macros"; with "Scheduled chains", added 2026-12-23, owner) (moved from sections 3 and 6 to section 1, 2026-12-28, owner; was 3h; was 3j; was 6n; was 1g)
 
-**Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner, 2026-12-28).
-It's for a brainstorm session: nothing here is a decided design.
+**Status (2026-12-30):** brainstormed and designed with the owner on 2026-12-28 (`docs/design.md`,
+"Schedule chains"). A schedule chain is one event made of **stages**, each with a message, a timer and a
+count, and one box follows it. Nothing is sent without a click. It's built in three pull requests
+(`docs/superpowers/plans/2026-12-28-schedule-chains.md`):
+1. The rules, the tree, the saved format and exports: **merged** (section 7, item hh).
+2. The library: **merged** (section 7, item hh).
+3. **Open:** the box that sends the messages, with the quick menu, the send log and the wiki. Until it's
+   built, players can make schedule chains but not run them.
+
+**The next release waits for part 3** (owner, 2026-12-30 UTC): it has rating and sharing packs and schedule
+chains together, instead of going out sooner with schedule chains hidden. The full security audit comes
+before it (two new untrusted inputs). The in-game checks of the box are added with it.
 
 **The owner's words:** "brainstorm the idea of chained, scheduled, macros" (2026-12-26), and
 "scheduled macros that can be chained? basically a series of chained macros with different
 repeating/timers" (2026-12-28).
+
+**The notes from before the brainstorm** are kept below as the record. Where they differ from the design,
+the design counts.
 
 What it would be: a chain whose steps come due at set times, so a meta train follows the clock, for
 example a chain in the Scheduled section where each turn's **Send** sends the chain's next step.
@@ -273,78 +287,21 @@ decided): treat them as two features, and design the timed chain first, as it fi
   today.
 - **The send log:** each step's send is logged with the chain's name, as "Recently sent" shows it.
 
-**Difficulty:** large. **Model:** Opus (it changes the saved schedule and chain formats, and
-`Ui.cpp`).
+**Difficulty:** large. **Model:** Opus (`Ui.cpp`, and a new saved setting for the boxes).
 
-**Advanced option?** No (proposed): nothing is sent without a click, and chains and scheduled macros
-already work with the box off. A time on a step only changes when a box is due. Reconsider only if
-steps would ever send by themselves, which is not proposed (ArenaNet's macro policy).
+**Advanced option?** No (owner, 2026-12-28): nothing is sent without a click, and anyone who runs events
+may need it.
 
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
-chain packs that fill it.
+chain packs that fill it. The library is built (section 7, item gg).
 
-### a) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3h) (moved from section 4 to section 1, 2026-12-22, owner; was 4m) (moved from section 1, 2026-12-23, owner; was 1e)
-
-(Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) The owner's words:
-"setting up a separate repo for chained macro packs - where users can submit them, they get
-reviewed/checked/scanned, then posted - where users can open the macro library and grab a macro
-pack for an event, raid, whatever."
-- **Agreed and designed 2026-12-25** ([PR #345](https://github.com/Marthisdil/GW2_Chat_Messages/pull/345)):
-  the details are in `docs/design.md`, "Macro pack library" (chain packs and macro packs). The
-  library is its own repository, https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs.
-  Advanced options: no.
-- **Plans for part 1:** `docs/superpowers/plans/2026-12-25-pack-check.md` and
-  `docs/superpowers/plans/2026-12-25-macro-pack-library-repo.md`.
-- **Where it stands (2026-12-25),** in the design's build order:
-  1. **The library: done.** PackCheck (`tools/pack_check/`) is built ([PR #346](https://github.com/Marthisdil/GW2_Chat_Messages/pull/346),
-     merged 2026-12-25). The library is open at https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/
-     with our 48 packs, which were moved out of this repository in
-     [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348) (2026-12-25).
-  2. **The addon's Get packs window:** all three pull requests are built: the list, search and downloads
-     ([PR #359](https://github.com/Marthisdil/GW2_Chat_Messages/pull/359)), and the window with **Get this
-     pack** ([PR #362](https://github.com/Marthisdil/GW2_Chat_Messages/pull/362)), and **Check for updates**, **Update...** and
-     connecting a folder without a mark (2026-12-26, branch `feature/pack-updates`). Released in 2026.12.28.2303: every
-     check in in-game session AW passed (two parts of AW17 can't be run yet) and the full audit is done.
-     Its design was settled with the owner on 2026-12-26
-     ([PR #350](https://github.com/Marthisdil/GW2_Chat_Messages/pull/350); `docs/design.md`, "Macro
-     pack library", "The Get packs window" and "Updates"); the plan is
-     `docs/superpowers/plans/2026-12-26-get-packs-window.md`.
-  3. **Ratings and sharing from the game:** open.
-     - **Idea: submit a pack from the addon with a share code** (added 2026-12-28, owner; not decided).
-       The owner asked: "is it possible to have a feature in the addon where a user can submit a chain
-       macro pack directly?" Nearly: the addon can do everything but the last click, which stays on
-       GitHub's page.
-       - **The idea,** on top of the designed **Share to the pack library...** window (`docs/design.md`,
-         "Rating and sharing from the game"): the addon copies the pack to the clipboard as a share code
-         and opens GitHub's **Share a pack** form, and the player pastes it with Ctrl+V instead of
-         dragging a file in (a link can't attach a file). Saving the file and dragging it in stays as
-         the fallback.
-       - **In the pack library's repository** (`GW2_Chat_Messages_Macro_Packs`): a text field for the
-         code in the `share-a-pack.yml` form, the file no longer required (one of the two must be
-         there), and the submission check reading a share code as well as a file. A code is an
-         untrusted input there, like the file.
-       - **To decide or find out:** how large a pack fits as a code (GitHub limits an issue's length:
-         measure it, and try our own largest packs) and what the window says when one doesn't fit;
-         whether what the player already typed in the addon's window (name, description, tags, name to
-         credit) goes into the address, within the limits measured for the report forms
-         (`docs/design.md`, "Reports from the game"; dropdowns and ticks can't be filled in).
-       - **Advised against:** a server of our own (cost, upkeep, spam; already ruled out in the
-         library's design); a GitHub token in the DLL (anyone could take it out; ruled out for the
-         reports); the player signing in to GitHub from the addon (a token to keep safe for each
-         player and more to build and audit, only to save one click).
-       - **Advanced options:** no (suggested, not confirmed by the owner): an everyday feature, and
-         nothing is sent without the player.
-       - **Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner,
-         2026-12-28).
-- **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
-
-### b) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
+### a) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner; was item b) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
 
 Claude generates importable chain packs for GW2 meta events and world bosses; first a **pilot with
 Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), measured with
-`/usage`, before the rest. The goal is section 1a, item a's pack library; the pilot is an importable export file.
+`/usage`, before the rest. The goal is section 7, item gg's pack library; the pilot is an importable export file.
 - **Findings (2026-12-19):** the wiki's Meta_event page has 134 entries on 61 maps (about 90
   separate trains); world bosses are on the separate "World boss" page. Waypoint chat codes are
   computed from the wiki's waypoint ids (`id=2013` -> `[&BN0HAAA=]`, matches `src/Examples.cpp`).
@@ -372,7 +329,7 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   9. Shipped as a download, not in the addon (only the Tarir example stays built in).
   10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
 - **The packs have moved (2026-12-25,** [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348)**):**
-  they're now in the macro pack library (item a) and no longer in `packs/` here, so the
+  they're now in the macro pack library (section 7, item gg) and no longer in `packs/` here, so the
   `packs/en/...` paths below are where they used to be.
 - **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
   and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
@@ -398,7 +355,7 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
   Agreement.
 
-### c) Brainstorm: one button or container for many things (added 2026-12-28, owner)
+### b) Brainstorm: one button or container for many things (added 2026-12-28, owner; was item c)
 
 **The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
 things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
@@ -898,7 +855,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **A themes repository with user submissions:** a separate GitHub repository where players
   submit a theme (an issue or PR form), each reviewed and checked before it's published
   (validated against the format, size limits, readable contrast), with a preview picture. It is
-  like the chain packs repository idea (section 1a, item a): the addon lists the themes
+  like the macro pack library (section 7, item gg): the addon lists the themes
   from an **address built into the addon** (never one from a file or a macro), fetched through
   `Http` on a worker thread and shown in a picker; a download goes through the same checks as a
   theme file. Open: who reviews, the licence for submitted themes, versioning and updates.
@@ -1618,7 +1575,7 @@ Details and the owner's decisions of 2026-12-04 and 2026-12-16: `docs/design.md`
 **Prev**, **Next** and **Start over**, the quick menu's Chains entry, **New** > **Chained macro**,
 the example chain). In-game sessions AP and AQ; wiki page "Chained macros". Advanced options: no.
 Left out and added to section 3: "A compact chain window" (section 3, item e); the chain packs repository
-stayed an idea (section 1a, item a). The owner's request, kept as the record:
+stayed an idea then (built since: section 7, item gg). The owner's request, kept as the record:
 
 **The owner's request (2026-12-04, verbatim):**
 
@@ -1794,7 +1751,7 @@ problems found in review, PR #376 the player's own WAV files. Advanced options: 
 
 ### bb) ~~Get packs: show only the packs you don't have~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1e)
 
-Details: `docs/design.md`, "The Get packs window": the **Only packs I don't have** tick. In-game check AW22.
+Details: `docs/design.md`, "The Get packs window": the **Only packs I don't have** tick. In-game check AW22, passed with `71e8bd9`.
 Advanced options: no.
 
 ### cc) ~~A Get packs button in the library's toolbar~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1f)
@@ -1805,19 +1762,54 @@ older ways to open the window stay. Advanced options: no.
 ### dd) ~~Show a button on the screen from the library's right-click menu~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1h)
 
 Details: `docs/design.md`, "On-screen buttons". Chains have the item too; for a scheduled macro it takes the place
-of **Open box**. In-game checks AN13, AN14 and AW21. Advanced options: no.
+of **Open box**. In-game checks AN13, AN14 and AW21, passed with `71e8bd9`. Advanced options: no.
 
 ### ee) ~~Error alerts get cut off on the right side of the screen~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #424](https://github.com/Marthisdil/GW2_Chat_Messages/pull/424); was 1i)
 
 Details: `docs/design.md`, "Alerts on the screen": Nexus draws an alert on one line, so the addon puts the line
-breaks in. **Still owed:** in-game checks N6 and N7 haven't been run. Not done: asking Nexus' author to wrap
+breaks in. In-game check N6 passed with `71e8bd9`. **Still owed:** check N7. Not done: asking Nexus' author to wrap
 alerts, which the item also suggested. Advanced options: no.
 
 ### ff) ~~Unloading the addon can wait for a slow sound file~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #423](https://github.com/Marthisdil/GW2_Chat_Messages/pull/423); was 1j)
 
 Details: `docs/design.md`, "A sounds folder on a network drive" (SEC-087): the addon no longer uses a `sounds`
-folder on a network drive. **Still owed:** in-game checks L5 and AV30, and area A's security scan before the next
+folder on a network drive. In-game checks L5 and AV30 passed with `71e8bd9`. **Still owed:** area A's security scan before the next
 release; a network drive that dies while in use wasn't tried. Advanced options: no.
+
+### gg) ~~A macro pack library: a separate repository to share chain packs and macro packs, with Get packs, ratings and sharing from the game~~ (added 2026-12-13 as "Chain packs: a separate repository to share chained macros", owner; built 2026-12-25 to 2026-12-29, merged by 2026-12-30 UTC, [PR #345](https://github.com/Marthisdil/GW2_Chat_Messages/pull/345), [PR #346](https://github.com/Marthisdil/GW2_Chat_Messages/pull/346), [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348), [PR #359](https://github.com/Marthisdil/GW2_Chat_Messages/pull/359), [PR #362](https://github.com/Marthisdil/GW2_Chat_Messages/pull/362), [PR #365](https://github.com/Marthisdil/GW2_Chat_Messages/pull/365), [PR #432](https://github.com/Marthisdil/GW2_Chat_Messages/pull/432), [PR #434](https://github.com/Marthisdil/GW2_Chat_Messages/pull/434); was 1a a; was 3h; was 4m; was 1e)
+
+(Split from "Chained macros", item g.) The owner's words: "setting up a separate repo for chained macro
+packs - where users can submit them, they get reviewed/checked/scanned, then posted - where users can open
+the macro library and grab a macro pack for an event, raid, whatever."
+
+Details: `docs/design.md`, "Macro pack library". The library is its own repository,
+https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs. Advanced options: no.
+1. **The library:** PackCheck (`tools/pack_check/`) and our 48 packs moved there, 2026-12-25 (PRs #346
+   and #348).
+2. **The Get packs window:** search, downloads, updates and connecting folders (PRs #359, #362 and #365),
+   released in 2026.12.28.2303.
+3. **Ratings and sharing from the game:** PRs #432 (sharing) and #434 (ratings), merged 2026-12-30 UTC
+   ("Rating and sharing from the game"). It includes the idea of submitting a pack from the addon with a
+   share code (added 2026-12-28; the owner asked "is it possible to have a feature in the addon where a
+   user can submit a chain macro pack directly?"): the addon copies the pack and opens GitHub's form, and
+   the player pastes and submits it. Ruled out: a server of our own, a GitHub token in the DLL and signing
+   in from the addon.
+
+**Still owed:** part 3 isn't released (the next release waits for the box of schedule chains, section 1,
+item e) or checked in game (session AX), and the full security audit comes before that release.
+
+### hh) ~~Schedule chains, parts 1 and 2: events made of stages, in the library~~ (added 2026-12-26, owner, as "chained, scheduled macros"; merged 2026-12-29 and 2026-12-30 UTC, [PR #427](https://github.com/Marthisdil/GW2_Chat_Messages/pull/427), [PR #433](https://github.com/Marthisdil/GW2_Chat_Messages/pull/433); part of section 1, item e)
+
+Details: `docs/design.md`, "Schedule chains". Part 1 is the rules, the tree, the saved format and exports;
+part 2 the library: a **Schedule Chains** folder inside **Scheduled**, its pages, moving macros in, the
+trash bin, search and import. `macros.json` changes in a **breaking** way (format 4, written only while
+there's something in it). Advanced options: no. **Still owed:** not released, in-game session AY not run.
+The box is still to build (section 1, item e).
+
+### ii) ~~Walk-through videos: the nine wiki clips~~ (added 2026-12-13, owner; built 2026-12-27, merged 2026-12-27 and 2026-12-28 UTC, [PR #390](https://github.com/Marthisdil/GW2_Chat_Messages/pull/390), [PR #392](https://github.com/Marthisdil/GW2_Chat_Messages/pull/392), [PR #394](https://github.com/Marthisdil/GW2_Chat_Messages/pull/394), [PR #395](https://github.com/Marthisdil/GW2_Chat_Messages/pull/395), [PR #396](https://github.com/Marthisdil/GW2_Chat_Messages/pull/396), [PR #398](https://github.com/Marthisdil/GW2_Chat_Messages/pull/398), [PR #400](https://github.com/Marthisdil/GW2_Chat_Messages/pull/400); part of section 1, item c)
+
+Details: `docs/videos.md`. GIFs made by `tools/doc_pictures/`, each on the wiki page it explains. The
+overview video is scripted and finished (PRs #391 and #401) but not posted: section 1, item c.
 
 ## 8. Removed
 
