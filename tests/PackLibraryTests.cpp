@@ -87,6 +87,7 @@ static void TestList()
     if (!eod) return;
     CHECK(eod->Name == "End of Dragons" && eod->Author == "Chat Messages" && eod->Type == "metas" && eod->Language == "en");
     CHECK(eod->Version == 2 && eod->Folders == 1 && eod->Chains == 7 && eod->Macros == 37 && eod->Downloads == 10);
+    CHECK(eod->Votes == 12 && eod->Comments == 5 && eod->Average == 4.6 && eod->Score == 4.523);
     CHECK(eod->Official && !eod->MachineTranslated && !eod->NeedsAdvanced && eod->ExportFormat == 2 && eod->MinAddon.empty());
     CHECK(eod->Size == 19318 && eod->Sha256.size() == 64 && eod->Tags.size() == 10 && eod->Tags[0] == "eod");
     CHECK(eod->Maps.size() == 6 && eod->Maps[0].Id == 1422 && eod->Maps[0].Name == "Dragon's End");
@@ -194,6 +195,35 @@ static void TestBadLists()
         CHECK(!l.Error.empty() && l.Packs.empty());
     }
 
+    // A rating with anything wrong in it: that pack isn't rated, keeps its downloads, and the others keep theirs.
+    const json ratings = json::parse(ReadSample("packs_ratings.json"));
+    const auto withField = [&ratings](const char* aField, const json& aValue)
+    {
+        json j = ratings;
+        json& pack = j["packs"]["end-of-dragons"];
+        if (aValue.is_null()) pack.erase(aField);
+        else pack[aField] = aValue;
+        return ReadList(Sample().dump(), j.dump());
+    };
+    const std::vector<std::pair<const char*, json>> wrong = {
+        {"votes", 0}, {"votes", -1}, {"votes", 1.5}, {"votes", "3"}, {"votes", 4}, {"votes", 2000000000}, {"votes", nullptr},
+        {"average", 0.9}, {"average", 5.1}, {"average", 1e308}, {"average", -4.6}, {"average", "4.6"}, {"average", nullptr},
+        {"score", 0.9}, {"score", 5.1}, {"score", 1e308}, {"score", "4.6"}, {"score", nullptr},
+        {"comments", 13}, {"comments", -1}, {"comments", 1.5}, {"comments", "5"}, {"comments", nullptr}};
+    for (const auto& w : wrong)
+    {
+        const List l = withField(w.first, w.second);
+        const Pack* eod = ById(l, "end-of-dragons");
+        const Pack* bosses = ById(l, "world-bosses");
+        CHECK(eod && eod->Downloads == 10 && eod->Votes == 0 && eod->Comments == 0 && eod->Average == 0.0 && eod->Score == 0.0);
+        CHECK(bosses && bosses->Downloads == 5 && bosses->Votes == 1);
+    }
+    {
+        const List l = withField("average", 5); // a whole number is one too
+        const Pack* eod = ById(l, "end-of-dragons");
+        CHECK(eod && eod->Votes == 12 && eod->Average == 5.0);
+    }
+
     // The ratings are only numbers to show: without them the list is still good.
     for (const char* bad : {"nonsense", "", "[]", "{}", "{\"format\":2,\"packs\":{\"end-of-dragons\":{\"downloads\":9}}}",
                             "{\"format\":1,\"packs\":5}", "{\"format\":1,\"packs\":{\"end-of-dragons\":5}}",
@@ -247,6 +277,17 @@ static void TestNamesAndAddresses()
     CHECK(FileUrl("../x", 2).empty() && FileUrl("abc", 0).empty() && FileUrl("abc", -1).empty() && FileUrl("", 1).empty());
     CHECK(ReportUrl("abc") == "https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/issues/new?template=report-a-pack.yml&pack=abc");
     CHECK(ReportUrl("a&b").empty());
+
+    CHECK(RateUrl("end-of-dragons", 4) ==
+          "https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/issues/new?template=rate-a-pack.yml&pack=end-of-dragons&rating=4");
+    CHECK(!RateUrl("abc", 1).empty() && !RateUrl("abc", 5).empty());
+    CHECK(RateUrl("abc", 0).empty() && RateUrl("abc", 6).empty() && RateUrl("abc", -1).empty() && RateUrl("../x", 4).empty());
+    CHECK(CommentsUrl("end-of-dragons") ==
+          "https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/issues?q=is%3Aissue+label%3A%22rated%3Aend-of-dragons%22");
+    const std::string longest(60, 'a'); // "rated:" and 44 characters: a label has room for 50
+    CHECK(CommentsUrl(longest) ==
+          "https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/issues?q=is%3Aissue+label%3A%22rated%3A" + std::string(44, 'a') + "%22");
+    CHECK(CommentsUrl("a&b").empty());
 }
 
 // --- Search, filters and order ---------------------------------------------------------------------
@@ -386,7 +427,7 @@ static void TestFilters()
     const std::map<std::string, int> none;
     f = {};
     f.Mine = &mine;
-    for (const ESort sort : {ESort::Downloads, ESort::Newest, ESort::Name}) // those with a newer version first
+    for (const ESort sort : {ESort::Downloads, ESort::Newest, ESort::Name, ESort::Best}) // those with a newer version first
     {
         f.Sort = sort;
         CHECK(l.Of(l.Rows(f)) == (Ids{"end-of-dragons", "world-bosses"}));
@@ -430,6 +471,8 @@ static void TestOrder()
     add("two", "boss 2", 5, 300);
     add("zoo", "Zoo", 9, 200);
     add("elegie", "\xC3\x89l\xC3\xA9gie", 0, 200);
+    list.Packs[1].Score = 4.2; // "boss 2"
+    list.Packs[3].Score = 4.7; // "Elegie"
     const Library l(std::move(list));
     Filter f;
     CHECK(l.Of(l.Rows(f)) == (Ids{"zoo", "two", "ten", "elegie"})); // most downloaded, then A-Z
@@ -437,6 +480,9 @@ static void TestOrder()
     CHECK(l.Of(l.Rows(f)) == (Ids{"two", "elegie", "zoo", "ten"}));
     f.Sort = ESort::Name;
     CHECK(l.Of(l.Rows(f)) == (Ids{"two", "ten", "elegie", "zoo"}));
+    f.Sort = ESort::Best; // the ones nobody rated last, A-Z
+    CHECK(l.Of(l.Rows(f)) == (Ids{"elegie", "two", "ten", "zoo"}));
+    f.Sort = ESort::Name;
 
     // An index of another list never makes it read past that list's end: with another number of packs
     // nothing is found, and with the same number a place that isn't there gives an empty text.
@@ -487,7 +533,7 @@ static void TestSettings()
     const auto isDefault = [](const Settings& s) { return s.Type.empty() && !s.Language && s.Sort == ESort::Downloads; };
 
     // Remembered: each kind of value, "All" languages too (not the same as never chosen).
-    for (const ESort sort : {ESort::Downloads, ESort::Newest, ESort::Name})
+    for (const ESort sort : {ESort::Downloads, ESort::Newest, ESort::Name, ESort::Best})
         for (const std::optional<std::string>& language : {std::optional<std::string>(), std::optional<std::string>(""), std::optional<std::string>("de")})
         {
             Settings s;
@@ -501,7 +547,7 @@ static void TestSettings()
 
     // Anything else is the default, each value on its own.
     for (const char* bad : {"{}", "[]", R"({"packs":[]})", R"({"packs":{"type":1,"language":2,"sort":3}})",
-                            R"({"packs":{"type":"none","language":"xx","sort":"best"}})"})
+                            R"({"packs":{"type":"none","language":"xx","sort":"worst"}})"})
         CHECK(isDefault(read(bad)));
     const Settings some = read(R"({"packs":{"type":"none","language":"fr","sort":1}})");
     CHECK(some.Type.empty() && some.Language == std::string("fr") && some.Sort == ESort::Downloads);
@@ -528,6 +574,22 @@ static void TestSettings()
     json many = json::array();
     for (int i = 1; i <= 300; i++) many.push_back({{"folder", std::to_string(i)}, {"pack", "a-pack"}});
     CHECK(SettingsFromJson(json{{kSetting, {{"not_connected", many}}}}).NotConnected.size() == PackLibrary::kMaxNotConnected);
+
+    // The player's own stars: a wrong one is skipped alone, at most 500, and a full list still changes one it has.
+    Settings mine;
+    CHECK(PackLibrary::SetMyRating(mine, "end-of-dragons", 3) && PackLibrary::SetMyRating(mine, "end-of-dragons", 4));
+    CHECK(!PackLibrary::SetMyRating(mine, "end-of-dragons", 0) && !PackLibrary::SetMyRating(mine, "end-of-dragons", 6) &&
+          !PackLibrary::SetMyRating(mine, "../x", 4));
+    const Settings stars = SettingsFromJson(json{{kSetting, ToJson(mine)}});
+    CHECK(stars.MyRatings.size() == 1 && stars.MyRatings.at("end-of-dragons") == 4);
+    const Settings oddStars = read(R"({"packs":{"type":"raids","my_ratings":{"a-pack":5,"../x":4,"b-pack":0,"c-pack":6,"d-pack":"4","e-pack":1.5,"f-pack":-2}}})");
+    CHECK(oddStars.Type == "raids" && oddStars.MyRatings.size() == 1 && oddStars.MyRatings.at("a-pack") == 5);
+    CHECK(read(R"({"packs":{"my_ratings":[5]}})").MyRatings.empty() && !ToJson(Settings{}).contains("my_ratings"));
+    json manyStars = json::object();
+    for (int i = 0; i <= static_cast<int>(PackLibrary::kMaxMyRatings); i++) manyStars["pack-" + std::to_string(1000 + i)] = 2u;
+    Settings full = SettingsFromJson(json{{kSetting, {{"my_ratings", manyStars}}}});
+    CHECK(full.MyRatings.size() == PackLibrary::kMaxMyRatings);
+    CHECK(!PackLibrary::SetMyRating(full, "one-more", 5) && PackLibrary::SetMyRating(full, "pack-1000", 5) && full.MyRatings.at("pack-1000") == 5);
 
     MacroTree::Tree tree; // folders that are gone are forgotten when it's saved
     const MacroTree::Node* folder = tree.AddFolder(nullptr, "Mine").Target;

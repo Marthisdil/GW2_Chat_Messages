@@ -4092,7 +4092,7 @@ refused, with the offer to replace the letter with a space. That stays; the wiki
 
 The packs are downloads, so players get them at the merge, without a new release.
 
-## Macro pack library (designed 2026-12-25; the library, the window and updates are built, ratings aren't)
+## Macro pack library (designed 2026-12-25; built, with ratings and sharing from the game since 2026-12-29)
 
 `docs/todo.md`, section 1a, item a. Players share chain packs and macro packs with each other: a
 separate public repository holds them, each one checked and approved before it's published, and the
@@ -4427,7 +4427,7 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   library** brings the library in front of the window, which stays open (2026-12-27).
 - **The import preview shows a macro's lines** when you point at it, for every import (Claude's call):
   until now it showed only the names, so a stranger's messages couldn't be read before importing.
-- **Best rated**, **Read comments** and the stars come with part 3 and aren't shown before. **Report a
+- **Best rated**, **Read comments** and the stars came with part 3 ("Ratings in the Get packs window"). **Report a
   problem** opens the packs repository's own form (part 1) with the pack's id filled in.
 - **When it goes online:** the first time the window is opened in a session, on **Check for updates**,
   on **Get this pack** and **Update...**, and on **Yes** to connecting a folder. Never at start, never by itself. GitHub Pages lets copies
@@ -4623,7 +4623,7 @@ The details (owner, 2026-12-26):
 
 ### Rating and sharing from the game
 
-*(Settled with the owner on 2026-12-28, not built. "Claude's call" marks what the owner saw as a proposal,
+*(Settled with the owner on 2026-12-28, built 2026-12-29. "Claude's call" marks what the owner saw as a proposal,
 or what was filled in while writing this down.)*
 
 **In both cases the addon sends nothing.** It opens GitHub's form in the browser, filled in, and the player
@@ -4647,6 +4647,9 @@ Downloads: 98                     Rated 4.6 by 12 players  [Read comments (5)]
   with votes. The details say **Not rated yet** for the others.
 - **Best rated** sorts by `score`; packs without votes come last, A-Z. **Most downloaded** stays the choice
   at first.
+- **Built 2026-12-29** (`PackLibrary`: `Pack::Votes`, `ESort::Best`, `RateUrl`, `CommentsUrl`, `SetMyRating`; `DrawPackRating` and
+  `DrawStar` in `Ui.cpp`). The player's stars are in `settings.json`, in `"packs"` as `"my_ratings"` (id to 1 to 5, at most 500), and
+  stay when the pack is deleted.
 - **Your rating** is there only for a pack in the player's library. Clicking a star opens the rating form
   with the pack's id and the number. The addon keeps the player's stars on this PC and shows them again. It
   can't know whether the form was sent, so it never says "counted". Another click changes them, and opens

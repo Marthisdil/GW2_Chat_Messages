@@ -3,13 +3,21 @@
  "updated": "2026-12-26T10:58:47Z",
  "packs": {
   "end-of-dragons": {
-   "downloads": 10
+   "downloads": 10,
+   "votes": 12,
+   "average": 4.6,
+   "score": 4.523,
+   "comments": 5
   },
   "end-of-dragons-de": {
    "downloads": 5
   },
   "world-bosses": {
-   "downloads": 5
+   "downloads": 5,
+   "votes": 1,
+   "average": 5.0,
+   "score": 4.7,
+   "comments": 0
   },
   "gone-pack": {
    "downloads": 3

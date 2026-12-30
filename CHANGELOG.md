@@ -13,6 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Hotkeys and links to text files are left out. Your notes too, unless you tick **Include the notes**, and you can
     read them all first.
   - A pack that's too long to paste is saved as a file that you drag into the form.
+- **Ratings in the Get packs window.** A pack shows its average and how many players rated it, and **Sort** has **Best rated**.
+  - For a pack in your library, click 1 to 5 stars under **Your rating**. GitHub's form opens in your web browser with the
+    pack and your stars filled in, and your rating counts once you send it there. You need a free GitHub account.
+  - **Read comments** opens what players wrote about a pack, on GitHub.
 - **Get packs** has a button of its own at the top of the library, next to **Import and export**. The two other ways
   to open it are still there.
 - **Only packs I don't have** in the Get packs window leaves out the packs that are in your library. Ticking it unticks

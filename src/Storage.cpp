@@ -433,6 +433,16 @@ bool Storage::OpenPackReport(const std::string& aPackId)
     return OpenWebPage(PackLibrary::ReportUrl(aPackId).c_str()); // "" for an id that isn't valid: refused
 }
 
+bool Storage::OpenPackRating(const std::string& aPackId, int aStars)
+{
+    return OpenWebPage(PackLibrary::RateUrl(aPackId, aStars).c_str()); // "" unless both are valid: refused
+}
+
+bool Storage::OpenPackComments(const std::string& aPackId)
+{
+    return OpenWebPage(PackLibrary::CommentsUrl(aPackId).c_str());
+}
+
 bool Storage::OpenPackShare(const std::string& aUrl)
 {
     return PackShare::IsFormAddress(aUrl) && OpenWebPage(aUrl.c_str());

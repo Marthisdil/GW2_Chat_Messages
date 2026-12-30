@@ -106,7 +106,10 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
        `format` is refused, that every text goes through `PackMark::CleanText` (control, direction-changing and
        invisible characters) and reaches ImGui only as a `%s` argument, unformatted, or through
        `LabelText::Label`, never as an ID or a format.
-     - **The ratings** (`ratings.json`): the same cap, numbers only, and a pack without any is still shown.
+     - **The ratings** (`ratings.json`): the same cap, numbers only, and a pack without any is still shown. A rating counts whole
+       or not at all: votes from 1, an average and a score from 1 to 5, no more comments than votes. No comment's text is
+       ever read. The two addresses (`RateUrl`, `CommentsUrl`) are built from a checked id and a number from 1 to 5, and
+       open only on a click. The player's own stars (`"my_ratings"`) are read with the same checks, at most 500.
      - **A pack's file:** at most 1 MB, exactly the size and SHA-256 in the list, an export (not a whole library)
        with at most one plain folder at the top of each section, and a mark with the id and version asked for
        (`CheckFile`). Then it's read and previewed as any import, with **Keep hotkeys** off. Only the newest version may be

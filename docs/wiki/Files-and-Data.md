@@ -40,7 +40,7 @@ when it loads.
   clipboard;
 - waiting until you've finished typing in chat (and its delay);
 - which of the macro editor's sections are open, and the last 16 special characters you picked;
-- the type, language and sorting you chose in the [Get packs](Get-Packs) window, and the folders you
+- the type, language and sorting you chose in the [Get packs](Get-Packs) window, the stars you gave packs, and the folders you
   didn't want to connect to a pack;
 - the name to credit you typed last in the [Share to the pack library](Share-a-Pack) window.
 
