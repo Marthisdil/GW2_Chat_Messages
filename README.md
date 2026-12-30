@@ -35,6 +35,8 @@ chat for you, from a hotkey, a menu or a button.
 - **Scheduled macros:** give a macro times, like every 15 minutes between 7:30 and 10:00 pm, or
   Thursdays at 7:15 pm. When one comes, a small box on the screen reminds you, and your click sends
   the macro. Nothing is ever sent by itself. It can play a sound too: one of Windows' or your own.
+- **Schedule chains:** an event made of stages, like every 3 minutes while your guild forms up, then every
+  10 minutes in the first hour. One box follows the whole evening, and each message waits for your click.
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
   channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
@@ -145,7 +147,7 @@ your own risk and are responsible for following ArenaNet's rules. More in the wi
 ## Documentation
 
 Full usage documentation is in the [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki): installation, the macro
-library, editing and sending macros, chains, Get packs and the meta chain packs, scheduled macros, filters, placeholders, import and
+library, editing and sending macros, chains, Get packs and the meta chain packs, scheduled macros, schedule chains, filters, placeholders, import and
 export, share codes, languages, files, backups, troubleshooting, frame rate and ArenaNet's policies.
 
 ## Building from source

@@ -31,11 +31,11 @@ paths:
   `DrawScreenButtonWindow`: the window chained macros will reuse, `DrawFolderWindow`); the
   "Show/hide on-screen buttons" InputBind is in `entry.cpp`. The box (`DrawScreenButtonBox`), the right-click
   menu's item (`DrawScreenButtonItem`) and **New** > **Button** all go through `SetScreenButton`; a scheduled
-  macro's item opens or cancels its box instead.
+  macro's item opens or cancels its box instead, and a schedule chain has **Open box**.
 - `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
   New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
   trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or
-  nothing; never a second button). Scheduled macros are listed too: a pick opens the box (`OpenBox`). No Nexus or ImGui dependency. Tested by
+  nothing; never a second button). Scheduled macros and schedule chains are listed too (`AddScheduled`): a pick opens the box (`OpenBox`). No Nexus or ImGui dependency. Tested by
   `tests/ButtonPickerTests.cpp`. `Ui.cpp` draws the **New** menu and the picker (`DrawToolbar`,
   `DrawButtonPicker`); a pick goes through `SetScreenButton`, the box's own code.
 - `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it

@@ -5,6 +5,7 @@
 - raid-night-v1.json, raid-night-v2.json: two versions of a pack that isn't in the macro pack library;
 - raid-night-old.json: version 1 without what says which pack it is, for connecting a folder to its pack;
 - guild-evenings.json: scheduled macros, one with a sound file that isn't there, for the import's preview;
+- wvw-evening.json: a schedule chain with three stages, for the import's preview;
 - friend-code.txt: a friend's share code, a folder with three macros;
 - guild-library.json: a folder with 160 macros, too long to paste into the macro pack library's form with its notes;
 - raid-night-list1.json, raid-night-list2.json: the library's list, with one and then the other;
@@ -185,6 +186,23 @@ write("guild-evenings.json", json.dumps({
                       {"kind": "at", "at": "19:15", "days": ["thu"], "sound": "file:horn.wav"}),
             scheduled("Squad advert", "map", "Open squad for the world bosses, join in!",
                       {"kind": "every", "every_min": 15, "from": "19:30", "to": "22:00", "days": "daily"}),
+        ]},
+    ]}}, indent=2) + "\n")
+
+
+# --- wvw-evening.json ---------------------------------------------------------------------------
+
+def stage(name, every_min, times, *messages):
+    lines = {"lines": [{"channel": "guild1", "message": m} for m in messages]} if messages else {"same_message": True}
+    return {"type": "macro", "name": name, "stage": {"every_min": every_min, "times": times}, **lines}
+
+
+write("wvw-evening.json", json.dumps({
+    "format": 4, "kind": "export", "root": {"children": []}, "schedule_chains": {"children": [
+        {"type": "schedule_chain", "name": "WvW evening", "start": {"kind": "at", "at": "19:45", "days": ["tue", "thu"]}, "children": [
+            stage("Form Up", 3, 6, "WvW tonight: we form up now and start at 8. Join the squad!"),
+            stage("1st Hour", 10, 6, "We're out in WvW with a full squad. Come and join us!"),
+            stage("2nd Hour", 15, 2),
         ]},
     ]}}, indent=2) + "\n")
 

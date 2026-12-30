@@ -98,6 +98,10 @@ them into chat for you, from a hotkey, a menu or a button.
   is ever sent by itself, and you can skip one or cancel the rest.
 - **A sound if you want one:** one of Windows' sounds or your own WAV file, the same for all of
   them or a different one for each macro.
+- **Schedule chains for a whole evening:** make one event of stages, each with its own message, timer
+  and count: every 3 minutes while your guild forms up, then every 10 minutes in the first hour. One box follows it
+  all, and each message waits for your click.
+  [How schedule chains work](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Schedule-Chains)
 
 ![A scheduled macro's box when its message is due](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/scheduled-box-due.png)
 

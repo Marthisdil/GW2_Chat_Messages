@@ -39,7 +39,7 @@ then names what's missing, with a button to copy each text.
 ## What's in the pack
 
 - Everything in the folder, chain or macro: names, lines, filters, folder colours, cooldowns and the times of
-  [scheduled macros](Scheduled-Macros).
+  [scheduled macros](Scheduled-Macros). [Schedule chains](Schedule-Chains) can't be in a pack yet.
 - **Not in it:** hotkeys, [links to text files](Advanced-Options#text-file-links), favourites and on-screen buttons. The
   window says how many hotkeys and links are left out.
 - **Notes only if you tick them.** **Include the notes** is off at first, because everyone will be able to read them.

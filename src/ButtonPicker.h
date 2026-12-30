@@ -46,14 +46,10 @@ namespace ButtonPicker
     // chain is shown. Appended to aOut.
     void AddChains(const MacroTree::Node& aChains, const Search::Result& aResult, std::vector<Row>& aOut);
 
-    // Last the scheduled macros (docs/design.md, "Scheduled macros"), the same way: a "Scheduled"
-    // heading, the folders and the macros in aScheduled that aResult shows. Picking a macro opens its
-    // box, which never sends; a folder can't be picked.
-    void AddScheduled(const MacroTree::Node& aScheduled, const Search::Result& aResult, std::vector<Row>& aOut);
-
-    // The same with the schedule chains (docs/design.md, "Schedule chains") after the scheduled macros, under
-    // the same heading: the folders and schedule chains in aScheduleChains that aResult shows. A schedule
-    // chain can be picked (it opens its box, which never sends); its stages aren't listed.
+    // Last the scheduled macros and schedule chains (docs/design.md, "Scheduled macros", "Schedule chains"), the
+    // same way: a "Scheduled" heading, the folders and the macros in aScheduled that aResult shows, then the
+    // folders and the schedule chains in aScheduleChains. Picking a macro or a schedule chain opens its box,
+    // which never sends; a folder can't be picked, and a chain's stages aren't listed.
     void AddScheduled(const MacroTree::Node& aScheduled, const MacroTree::Node& aScheduleChains, const Search::Result& aResult,
                       std::vector<Row>& aOut);
 

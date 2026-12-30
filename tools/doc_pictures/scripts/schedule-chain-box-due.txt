@@ -1,0 +1,18 @@
+# docs/screenshots.md #175. Takes up to a minute: the box is due when the next minute begins.
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+setting screen_buttons "[]"
+setting scheduled_boxes "[]"
+clock 20:09
+due "WvW rally"
+load
+park
+expect "next in" partly
+waitfor "due " 65
+wait 6000 # the border's pulse
+expect "Stage 2 of 3: 1st Hour"
+expect "1/6"
+expect "due 8:10 pm"
+shot schedule-chain-box-due.png pad 40 "WvW rally"

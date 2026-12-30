@@ -1,0 +1,79 @@
+# docs/videos.md: the clip on the wiki's Schedule chains page. Takes about four minutes: the box really becomes due.
+# What a send does can't be shown, so the steps after one are reached with Go to stage and Skip, while the clip pauses.
+screen 1440 900
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+setting screen_buttons "[]"
+setting scheduled_boxes "[]"
+clock 19:45
+started "WvW rally"
+load
+drag "WvW rally" to at 400 250
+move at 700 480
+wait 6000 # the border's pulse
+view 258 160 700
+expect "Stage 1 of 3: Form Up"
+
+record clip-schedule-chain.gif
+caption "One box follows the whole event, stage by stage"
+wait 2200
+caption "At its start time, Start sends the first message"
+move "Start"
+wait 2800
+pause
+rightclick "WvW rally"
+wait 300
+move "Go to stage"
+wait 400
+click "1. Form Up" partly
+move at 700 480
+wait 900
+click "Skip"
+move at 700 480
+wait 400
+expect "2/6"
+resume
+caption "Then the box counts down to the next one"
+wait 2600
+pause
+waitfor "due " 190
+expect "due 7:48 pm"
+resume
+caption "When it's due, the box turns gold: click Send"
+wait 1500
+move "Send"
+wait 2600
+pause
+move at 700 480
+wait 900
+rightclick "WvW rally"
+wait 300
+move "Go to stage"
+wait 400
+click "2. 1st Hour"
+move at 700 480
+wait 900
+click "Skip"
+move at 700 480
+wait 400
+expect "Stage 2 of 3: 1st Hour"
+expect "2/6"
+expect "next in 9:5" partly
+resume
+caption "The next stage takes over, with its own message and timer"
+wait 3200
+caption "The event runs early or late? Right-click > Go to stage"
+rightclick "WvW rally"
+wait 900
+move "Go to stage"
+wait 900
+move "3. 2nd Hour"
+wait 1000
+click "3. 2nd Hour"
+move at 700 480
+wait 300
+expect "Stage 3 of 3: 2nd Hour"
+caption "That stage's message is due at once. Nothing is sent"
+wait 3000
+stop

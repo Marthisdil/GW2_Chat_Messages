@@ -55,7 +55,7 @@ Your own language files used to be behind this box too. They now have their own 
 the Language dropdown, so you can use a language file without the other advanced features (see
 [Languages](Languages#more-languages)).
 
-[Scheduled macros](Scheduled-Macros) and [chains](Chained-Macros) aren't behind the box: they work the
+[Scheduled macros](Scheduled-Macros), [schedule chains](Schedule-Chains) and [chains](Chained-Macros) aren't behind the box: they work the
 same with it on or off. Features added later that fit here will be behind the checkbox too, and listed
 here when they're built.
 

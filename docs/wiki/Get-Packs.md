@@ -60,7 +60,7 @@ Point at a mark to read what it means.
 
 A pack always goes into **new folders**: its macros at the top level, its chains under **Chains**, its
 scheduled macros under **Scheduled**. It never changes a folder you have. If you already have a folder
-with that name, the new one gets " (2)", and the preview says so.
+with that name, the new one gets " (2)", and the preview says so. [Schedule chains](Schedule-Chains) aren't in packs yet.
 
 Packs never bring hotkeys, and importing never sends anything. After that the macros are yours: read
 them before you use them, and change what you like.

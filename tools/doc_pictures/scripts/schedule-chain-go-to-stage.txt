@@ -1,0 +1,19 @@
+# docs/screenshots.md #176
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+setting screen_buttons "[]"
+setting scheduled_boxes "[]"
+clock 20:09
+due "WvW rally"
+load
+wait 500
+rightclick "WvW rally"
+wait 300
+move "Go to stage"
+wait 500
+expect "2. 1st Hour (now)"
+move "3. 2nd Hour"
+wait 300
+shot schedule-chain-go-to-stage.png pad 30 "WvW rally" "Hide until due" "3. 2nd Hour"

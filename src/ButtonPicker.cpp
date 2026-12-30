@@ -103,11 +103,6 @@ void ButtonPicker::AddScheduled(const MacroTree::Node& aScheduled, const MacroTr
     if (!macros && !chains) aOut.resize(at);
 }
 
-void ButtonPicker::AddScheduled(const MacroTree::Node& aScheduled, const Search::Result& aResult, std::vector<Row>& aOut)
-{
-    AddScheduled(aScheduled, MacroTree::Node(), aResult, aOut);
-}
-
 void ButtonPicker::Build(const MacroTree::Node& aRoot, const Search::Result& aResult, std::vector<Row>& aOut)
 {
     aOut.clear();

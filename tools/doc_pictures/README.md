@@ -14,8 +14,8 @@ copy the good ones to `docs\images\` by hand (`docs/screenshots.md` says what ea
 clips' scripts start with `clip-` (`docs/videos.md`, which also says when a feature needs a new one and
 how to make it).
 
-Don't take the pictures of the scheduled macros' boxes from 23:00 to 00:20: their times run past midnight,
-and the scripts stop.
+A script with `due` or `started` needs `clock` before `load`: from 23:00 to 00:20 the times would run past
+midnight, and the script stops.
 
 It needs Visual Studio, `ffmpeg` on the PATH (for clips) and Nexus installed on the PC. Nothing is
 sent, and the player's files, clipboard, keyboard and the internet are out of its reach (the top
@@ -71,8 +71,9 @@ Before `load`:
 | `nochatkey` | The game's Chat key isn't set in Nexus (it is without this) |
 | `opens` | The addon is told that a web page or folder it opens did open, for what it shows then. Nothing is opened; without this it's told so |
 | `gamefolder` | The addon's folder is in `C:\Users\Public\Games\Guild Wars 2`, which must not be there yet and is deleted at the end. For a picture that shows a path: the work folder's has your Windows user name in it |
-| `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
-| `started "MACRO"` | That scheduled macro's run began this minute, every 15 minutes: its box counts down |
+| `clock HH:MM` | It's that time of the day for the addon (24 hours), as if the PC were in another time zone. It waits for an early moment in a minute (up to 20 seconds) |
+| `due "MACRO"` | That scheduled macro's box is due when the next minute begins. A schedule chain's: its second stage's first message is |
+| `started "MACRO"` | That scheduled macro's run began this minute, every 15 minutes: its box counts down. A schedule chain's event begins this minute: its box can be started |
 | `serve "ADDRESS" "FILE"` | The addon gets this file when it downloads from an address that ends like that (`"packs.json"`). Every other download fails. Also after `load`, for a newer file |
 | `background "FILE"` | A picture behind everything, instead of the plain one |
 | `load` | Loads the addon |

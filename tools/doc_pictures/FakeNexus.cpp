@@ -284,6 +284,17 @@ namespace
     int   WINAPI NormalCursor(int) { return 32; } // asked for the cursor's size only
     BOOL  WINAPI NoBeep(UINT) { return TRUE; }
     MMRESULT WINAPI NoSpeakers(LPHWAVEOUT, UINT, LPCWAVEFORMATEX, DWORD_PTR, DWORD_PTR, DWORD) { return MMSYSERR_NODRIVER; }
+    // Local time, for a picture that needs a certain time of the day (`clock` in a script).
+    BOOL  WINAPI LocalTime(const TIME_ZONE_INFORMATION* aZone, const SYSTEMTIME* aUtc, LPSYSTEMTIME aLocal)
+    {
+        if (!s_Options.FakeZone) return SystemTimeToTzSpecificLocalTime(aZone, aUtc, aLocal);
+        FILETIME f{};
+        if (!SystemTimeToFileTime(aUtc, &f)) return FALSE;
+        const int64_t t = ((static_cast<int64_t>(f.dwHighDateTime) << 32) | f.dwLowDateTime) + static_cast<int64_t>(s_Options.ZoneSec) * 10000000;
+        f.dwLowDateTime  = static_cast<DWORD>(t & 0xFFFFFFFF);
+        f.dwHighDateTime = static_cast<DWORD>(t >> 32);
+        return FileTimeToSystemTime(&f, aLocal);
+    }
     BOOL  WINAPI NoMessage(HWND, UINT, WPARAM, LPARAM) { return FALSE; }
     // The addon finds Nexus by its functions, which are in this program: it gets the real Nexus' file, for
     // the version its error texts name.
@@ -347,6 +358,7 @@ namespace
             {"UnregisterHotKey", reinterpret_cast<void*>(NoHotKey)},
             {"GetCursorInfo", reinterpret_cast<void*>(NoCursor)},
             {"GetSystemMetrics", reinterpret_cast<void*>(NormalCursor)},
+            {"SystemTimeToTzSpecificLocalTime", reinterpret_cast<void*>(LocalTime)},
             {"MessageBeep", reinterpret_cast<void*>(NoBeep)},
             {"waveOutOpen", reinterpret_cast<void*>(NoSpeakers)},
             {"PostMessageW", reinterpret_cast<void*>(NoMessage)},

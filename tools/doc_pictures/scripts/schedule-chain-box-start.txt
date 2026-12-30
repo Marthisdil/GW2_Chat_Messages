@@ -1,0 +1,16 @@
+# docs/screenshots.md #174
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+setting screen_buttons "[]"
+setting scheduled_boxes "[]"
+clock 19:45
+started "WvW rally"
+load
+park
+wait 6000 # the border's pulse
+expect "Stage 1 of 3: Form Up"
+expect "Until 9:30 pm"
+expect "Start"
+shot schedule-chain-box-start.png pad 40 "WvW rally"

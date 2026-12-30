@@ -23,6 +23,8 @@ release.
   (a meta event).
 - [Scheduled macros](Scheduled-Macros): macros with times. A small box on the screen reminds you, and
   your click sends them, with examples (a squad advert every 15 minutes, a weekly guild rally).
+- [Schedule chains](Schedule-Chains): one event made of stages, each with its own message, timer and count,
+  followed by one box on the screen, with an evening in WvW as the example.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts,
   special characters, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys, the quick menu and on-screen buttons.

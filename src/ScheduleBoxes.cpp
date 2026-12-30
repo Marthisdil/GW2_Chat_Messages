@@ -126,6 +126,61 @@ namespace ScheduleBoxes
             return buf;
         }
 
+        EDays   DaysOf(const Box& b) { return b.Series ? b.Plan.Begin.Days : b.Times.Days; }
+        uint8_t MaskOf(const Box& b) { return b.Series ? b.Plan.Begin.DayMask : b.Times.DayMask; }
+
+        const ScheduleChain::Step* StageOf(const ScheduleChain::Plan& p, uint64_t aId)
+        {
+            for (const ScheduleChain::Step& s : p.Stages)
+                if (s.Id == aId) return &s;
+            return nullptr;
+        }
+
+        // What a box runs: without a newer version's fields.
+        ScheduleChain::Plan Bare(ScheduleChain::Plan p)
+        {
+            p.Begin.Extra.reset();
+            for (ScheduleChain::Step& s : p.Stages) s.Time.Extra.reset();
+            return p;
+        }
+
+        bool SamePlan(const ScheduleChain::Plan& a, const ScheduleChain::Plan& b)
+        {
+            return ScheduleChain::SameStart(a.Begin, b.Begin) &&
+                   std::equal(a.Stages.begin(), a.Stages.end(), b.Stages.begin(), b.Stages.end(),
+                              [](const ScheduleChain::Step& x, const ScheduleChain::Step& y) { return x.Id == y.Id && ScheduleChain::SameTimer(x.Time, y.Time); });
+        }
+
+        // {"stage": id, "number": n, "at": seconds, UTC}: a turn of this plan that can be the coming or due one now.
+        bool ReadTurn(const json& aObj, const ScheduleChain::Plan& aPlan, int64_t aNow, ScheduleChain::Turn& aOut)
+        {
+            const auto it = aObj.find("turn");
+            if (it == aObj.end() || !it->is_object()) return false;
+            const auto stage = it->find("stage"), number = it->find("number"), at = it->find("at");
+            if (stage == it->end() || !stage->is_string() || number == it->end() || !number->is_number_integer() || at == it->end() ||
+                !at->is_number_integer())
+                return false;
+            uint64_t id = 0;
+            if (!ParseId(stage->get_ref<const std::string&>(), id)) return false;
+            const ScheduleChain::Step* s = StageOf(aPlan, id);
+            const auto within = [](const json& j, int64_t aMin, int64_t aMax) {
+                if (j.is_number_unsigned() && j.get<uint64_t>() > static_cast<uint64_t>(aMax)) return false;
+                const int64_t v = j.get<int64_t>();
+                return v >= aMin && v <= aMax;
+            };
+            // No turn is further off than the longest timer.
+            if (!s || !within(*number, 1, s->Time.Times) || !within(*at, 0, aNow + Schedule::kDayMinutes * 60)) return false;
+            aOut = {id, number->get<int>(), static_cast<double>(at->get<int64_t>())};
+            return true;
+        }
+
+        std::string IdText(uint64_t aId)
+        {
+            char buf[17];
+            std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(aId));
+            return buf;
+        }
+
         const char* DayWord(int64_t aDay) { return Localization::Translate(Schedule::DayName(WeekdayOf(aDay))); }
 
         // "7:30 pm", or "Thu 7:30 pm" when it isn't today.
@@ -219,16 +274,34 @@ namespace ScheduleBoxes
     bool HasSkip(const Box& b)
     {
         if (b.State == EState::Waiting || b.State == EState::Due) return true;
-        return b.Times.UsesDays() && b.Times.Days != EDays::Once;
+        return Dated(b) && DaysOf(b) != EDays::Once;
     }
+
+    bool Dated(const Box& b) { return b.Series ? b.Plan.Begin.Kind == ScheduleChain::EStart::At : b.Times.UsesDays(); }
 
     bool ShowsNow(const Box& b)
     {
         return !b.HideUntilDue || b.Busy || b.State == EState::Ready || b.State == EState::Due;
     }
 
+    int TurnsOf(const Box& b)
+    {
+        if (!b.Series) return b.Times.Times;
+        const ScheduleChain::Step* s = StageOf(b.Plan, b.At.Stage);
+        return s ? s->Time.Times : 0;
+    }
+
+    uint64_t StageNow(const Box& b, const Now& aNow)
+    {
+        if (!b.Series || b.Plan.Stages.empty()) return 0;
+        if (b.Busy || b.State == EState::Waiting || b.State == EState::Due) return b.At.Stage;
+        if (b.State != EState::Ready || !Dated(b)) return b.Plan.Stages.front().Id;
+        return ScheduleChain::Join(b.Plan, static_cast<double>(b.Hours.Start), static_cast<double>(aNow.Utc)).Answers.Stage;
+    }
+
     int TurnShown(const Box& b)
     {
+        if (b.Series) return b.State == EState::Waiting || b.State == EState::Due ? b.At.Number : 0;
         if (b.Times.Kind != EKind::Every || b.Times.Times <= 0) return 0;
         const bool running = b.State == EState::Waiting || b.State == EState::Due;
         return running ? std::min(b.Turns + 1, b.Times.Times) : 1;
@@ -250,7 +323,8 @@ namespace ScheduleBoxes
         case EWhy::ByUser:      return TR("Its box was closed.");
         case EWhy::AllByUser:   return TR("Every box was closed.");
         case EWhy::Changed:     return TR("Its schedule was changed.");
-        case EWhy::Gone:        return TR("The macro isn't in Scheduled any more.");
+        case EWhy::Gone:
+            return e.Series ? TR("The schedule chain is gone.") : TR("The macro isn't in Scheduled any more.");
         }
         return {};
     }
@@ -287,7 +361,22 @@ namespace ScheduleBoxes
 
     double List::Clock(const Box& b, const Now& aNow) const
     {
-        return b.Times.UsesDays() ? static_cast<double>(aNow.Utc) : aNow.Steady;
+        return Dated(b) ? static_cast<double>(aNow.Utc) : aNow.Steady;
+    }
+
+    Window List::HoursOf(const Box& b, int64_t aDay) const
+    {
+        if (!b.Series) return WindowOf(b.Times, aDay, m_Offset);
+        Window w;
+        w.Start = MomentOf(aDay, b.Plan.Begin.At, m_Offset);
+        w.End   = w.Start + static_cast<int64_t>(ScheduleChain::SpanMinutes(b.Plan)) * 60 + kLastTurnSec;
+        return w;
+    }
+
+    void List::SetTurn(Box& b, const ScheduleChain::Turn& aTurn)
+    {
+        b.At   = aTurn;
+        b.Turn = aTurn.At;
     }
 
     int64_t List::DayAt(int64_t aUtc) const { return FloorDiv(aUtc + m_Offset(aUtc), kDaySec); }
@@ -295,7 +384,7 @@ namespace ScheduleBoxes
     void List::LocalTurn(const Box& b, const Now& aNow, int64_t& aDay, int& aMinute) const
     {
         int64_t at;
-        if (!b.Times.UsesDays()) at = aNow.Utc + static_cast<int64_t>(std::llround(b.Turn - aNow.Steady));
+        if (!Dated(b)) at = aNow.Utc + static_cast<int64_t>(std::llround(b.Turn - aNow.Steady));
         else if (b.State == EState::Waiting || b.State == EState::Due) at = static_cast<int64_t>(b.Turn);
         else at = b.Hours.Start;
         const int64_t local = at + m_Offset(at);
@@ -305,13 +394,13 @@ namespace ScheduleBoxes
 
     bool List::Allowed(const Box& b, int64_t aDay) const
     {
-        return b.Times.Days != EDays::Chosen || (b.Times.DayMask & (1u << WeekdayOf(aDay))) != 0;
+        return DaysOf(b) != EDays::Chosen || (MaskOf(b) & (1u << WeekdayOf(aDay))) != 0;
     }
 
     // Hours are over at their end, a set time once it has come.
     bool List::Over(const Box& b, const Window& w, int64_t aUtc) const
     {
-        return b.Times.Kind == EKind::At ? w.Start < aUtc : w.End <= aUtc;
+        return !b.Series && b.Times.Kind == EKind::At ? w.Start < aUtc : w.End <= aUtc;
     }
 
     int64_t List::NextDay(const Box& b, int64_t aAfter, const Now& aNow) const
@@ -319,14 +408,14 @@ namespace ScheduleBoxes
         // From yesterday: hours past midnight belong to the day they began on.
         const int64_t first = std::max(DayAt(aNow.Utc) - 1, aAfter + 1);
         for (int64_t d = first; d < first + 16; d++)
-            if (Allowed(b, d) && !Over(b, WindowOf(b.Times, d, m_Offset), aNow.Utc)) return d;
+            if (Allowed(b, d) && !Over(b, HoursOf(b, d), aNow.Utc)) return d;
         return first + 1; // never: a set schedule has a day in every week
     }
 
     void List::SetDay(Box& b, int64_t aDay)
     {
         b.Day         = aDay;
-        b.Hours       = WindowOf(b.Times, aDay, m_Offset);
+        b.Hours       = HoursOf(b, aDay);
         b.OffsetStart = m_Offset(b.Hours.Start);
         b.OffsetEnd   = m_Offset(b.Hours.End);
     }
@@ -337,7 +426,8 @@ namespace ScheduleBoxes
         b.Turns = b.Done = 0;
         b.DoneDay = -1;
         b.Turn    = 0.0;
-        if (!b.Times.UsesDays())
+        b.At      = {};
+        if (!Dated(b))
         {
             b.State = EState::Ready;
             return;
@@ -365,31 +455,47 @@ namespace ScheduleBoxes
     }
 
     // The turn in b.Turn was sent, skipped or missed: on to the next one.
-    bool List::UseTurn(Box& b, const Now& aNow)
+    bool List::UseTurn(Box& b, const Now& aNow, int64_t aEnd)
     {
         b.Turns++;
         b.Alert = false;
-        double next;
-        if (!NextTurn(b, b.Turn, next)) return RunOver(b, aNow);
-        b.Turn  = next;
+        if (b.Series)
+        {
+            ScheduleChain::Turn next;
+            if (!ScheduleChain::Next(b.Plan, b.At, next)) return RunOver(b, aNow, aEnd);
+            SetTurn(b, next);
+        }
+        else
+        {
+            double next;
+            if (!NextTurn(b, b.Turn, next)) return RunOver(b, aNow, aEnd);
+            b.Turn = next;
+        }
         b.State = EState::Waiting;
         Changed();
         return true;
     }
 
-    bool List::RunOver(Box& b, const Now& aNow)
+    bool List::RunOver(Box& b, const Now& aNow, int64_t aEnd)
     {
         const int turns = b.Turns;
         b.Begun = false;
         b.Turns = 0;
         b.Alert = false;
         Changed();
-        if (!b.Times.UsesDays())
+        // It got too long while it ran (SyncSeries): that run went on, but there's no next one.
+        if (b.Series && ScheduleChain::Check(b.Plan) != ScheduleChain::EProblem::None)
+        {
+            AddBoxEvent(b, EEvent::Cancelled, EWhy::Changed, aNow);
+            return false;
+        }
+        if (!Dated(b))
         {
             b.Done  = turns;
             b.State = EState::Ready;
             return true;
         }
+        if (b.Series) return SeriesOver(b, aNow, aEnd);
         if (b.Times.Days == EDays::Once) return false;
         b.DoneDay      = b.Day;
         b.SkippedAhead = false;
@@ -398,23 +504,44 @@ namespace ScheduleBoxes
         return true;
     }
 
+    // A schedule chain's run may begin early or on another day (Go to stage), so what comes next is the first start
+    // from the run's end on. One that passed while the run went on is left out without an event.
+    bool List::SeriesOver(Box& b, const Now& aNow, int64_t aEnd)
+    {
+        if (DaysOf(b) == EDays::Once)
+        {
+            if (b.Hours.Start < aEnd || b.DoneDay >= b.Day) return false;
+            b.State = EState::Before; // a try-out: its own start is still to come
+            return true;
+        }
+        int64_t past = DayAt(aEnd); // the last day whose start came before the end
+        if (HoursOf(b, past).Start >= aEnd) past--;
+        b.DoneDay         = std::max(b.DoneDay, past); // a day that was skipped stays skipped
+        const int64_t day = NextDay(b, b.DoneDay, aNow);
+        b.SkippedAhead    = b.SkippedAhead && day == b.Day;
+        SetDay(b, day);
+        b.State = EState::Before;
+        return true;
+    }
+
     // The zone changed or the clock was set back: the moments are worked out again. A turn that
     // was answered stays answered, and nothing is counted as missed by it.
     bool List::FollowClock(Box& b, const Now& aNow, bool aSetBack)
     {
-        if (!b.Times.UsesDays()) return true;
+        if (!Dated(b)) return true;
         const bool zone = m_Offset(b.Hours.Start) != b.OffsetStart || m_Offset(b.Hours.End) != b.OffsetEnd;
         if (!zone && !aSetBack) return true;
         if (zone)
         {
             SetDay(b, b.Day);
             Changed(false);
+            if (b.Begun && b.Series) return true; // its turns are so many minutes apart, wherever the player is
             if (b.State == EState::Due && b.Times.Kind == EKind::At) b.Turn = static_cast<double>(b.Hours.Start);
             const auto& marks = b.Hours.Marks;
             if (b.State == EState::Waiting && !std::binary_search(marks.begin(), marks.end(), static_cast<int64_t>(b.Turn)))
             {
                 double next;
-                if (!NextTurn(b, static_cast<double>(aNow.Utc), next)) return RunOver(b, aNow); // none left
+                if (!NextTurn(b, static_cast<double>(aNow.Utc), next)) return RunOver(b, aNow, aNow.Utc); // none left
                 b.Turn = next;
             }
         }
@@ -447,10 +574,10 @@ namespace ScheduleBoxes
                 if (now >= static_cast<double>(b.Hours.End))
                 {
                     AddRunEvent(b, EEvent::Missed, aNow);
-                    if (!RunOver(b, aNow)) return false;
+                    if (!RunOver(b, aNow, b.Hours.End)) return false;
                     break;
                 }
-                b.State        = b.Times.Kind == EKind::At ? EState::Due : EState::Ready;
+                b.State        = !b.Series && b.Times.Kind == EKind::At ? EState::Due : EState::Ready;
                 b.Turn         = static_cast<double>(b.Hours.Start);
                 b.Alert        = true;
                 b.SkippedAhead = false;
@@ -458,11 +585,11 @@ namespace ScheduleBoxes
                 break;
 
             case EState::Ready:
-                if (!b.Times.UsesDays()) return true;
+                if (!Dated(b)) return true;
                 if (now >= static_cast<double>(b.Hours.End))
                 {
                     AddRunEvent(b, EEvent::Missed, aNow);
-                    if (!RunOver(b, aNow)) return false;
+                    if (!RunOver(b, aNow, b.Hours.End)) return false;
                     break;
                 }
                 if (now < static_cast<double>(b.Hours.Start) - kJitterSec) // the clock was set back
@@ -484,18 +611,29 @@ namespace ScheduleBoxes
             {
                 if (now < b.Turn - kJitterSec) // the clock was set back: it comes again
                 {
-                    b.State = b.Times.Kind == EKind::At ? EState::Before : EState::Waiting;
+                    b.State = !b.Series && b.Times.Kind == EKind::At ? EState::Before : EState::Waiting;
                     b.Alert = false;
                     Changed(false);
                     return true;
                 }
                 double next = 0.0;
-                b.Turns++; // as if it were used up: is there one after it?
-                const bool hasNext = NextTurn(b, b.Turn, next);
-                b.Turns--;
-                if (now < (hasNext ? next : b.Turn + kLastTurnSec)) return true;
+                bool   hasNext;
+                if (b.Series)
+                {
+                    ScheduleChain::Turn after;
+                    hasNext = ScheduleChain::Next(b.Plan, b.At, after);
+                    next    = after.At;
+                }
+                else
+                {
+                    b.Turns++; // as if it were used up: is there one after it?
+                    hasNext = NextTurn(b, b.Turn, next);
+                    b.Turns--;
+                }
+                const double until = hasNext ? next : b.Turn + kLastTurnSec;
+                if (now < until) return true;
                 AddTurnEvent(b, EEvent::Missed, aNow);
-                if (!UseTurn(b, aNow)) return false;
+                if (!UseTurn(b, aNow, static_cast<int64_t>(until))) return false;
                 break;
             }
             }
@@ -507,7 +645,7 @@ namespace ScheduleBoxes
         if (!m_Events.empty())
         {
             Event& last = m_Events.back();
-            if (e.Kind == EEvent::Missed && last.Kind == e.Kind && last.Id == e.Id && last.Why == e.Why)
+            if (e.Kind == EEvent::Missed && last.Kind == e.Kind && last.Id == e.Id && last.Why == e.Why && last.Stage == e.Stage)
             {
                 e.Count += last.Count;
                 last = e;
@@ -520,9 +658,11 @@ namespace ScheduleBoxes
     void List::AddTurnEvent(const Box& b, EEvent aKind, const Now& aNow)
     {
         Event e;
-        e.Id   = b.Id;
-        e.Kind = aKind;
-        e.Why  = EWhy::Turn;
+        e.Id     = b.Id;
+        e.Series = b.Series;
+        e.Stage  = b.Series ? b.At.Stage : 0;
+        e.Kind   = aKind;
+        e.Why    = EWhy::Turn;
         LocalTurn(b, aNow, e.Day, e.Minute);
         e.Today = DayAt(aNow.Utc);
         Add(e);
@@ -533,14 +673,39 @@ namespace ScheduleBoxes
     {
         Event e;
         e.Id            = b.Id;
+        e.Series        = b.Series;
         e.Kind          = aKind;
-        e.Why           = b.Times.Kind == EKind::At ? EWhy::Turn : EWhy::Run;
+        e.Why           = !b.Series && b.Times.Kind == EKind::At ? EWhy::Turn : EWhy::Run;
         const int64_t local = b.Hours.Start + m_Offset(b.Hours.Start);
         e.Day    = FloorDiv(local, kDaySec);
         e.Minute = static_cast<int>((local - e.Day * kDaySec) / 60);
-        e.Until  = b.Times.To;
+        e.Until  = b.Series ? LastTurnMinute(b) : b.Times.To;
+        e.Today  = DayAt(aNow.Utc);
+        // An event of one message has no hours to name.
+        if (b.Series && aKind == EEvent::Missed && ScheduleChain::Total(b.Plan) == 1) e.Why = EWhy::Turn;
+        Add(e);
+    }
+
+    void List::AddBoxEvent(const Box& b, EEvent aKind, EWhy aWhy, const Now& aNow)
+    {
+        Event e;
+        e.Id     = b.Id;
+        e.Series = b.Series;
+        e.Kind   = aKind;
+        e.Why    = aWhy;
         e.Today  = DayAt(aNow.Utc);
         Add(e);
+    }
+
+    int List::LastTurnMinute(const Box& b) const
+    {
+        return MinuteAt(b.Hours.End - kLastTurnSec);
+    }
+
+    int List::MinuteAt(int64_t aUtc) const
+    {
+        const int64_t local = aUtc + m_Offset(aUtc);
+        return static_cast<int>((local - FloorDiv(local, kDaySec) * kDaySec) / 60);
     }
 
     EOpen List::Open(uint64_t aId, const Setting& aSetting, const Now& aNow, size_t aOthers)
@@ -560,15 +725,42 @@ namespace ScheduleBoxes
         return EOpen::Opened;
     }
 
+    EOpen List::OpenSeries(uint64_t aId, const ScheduleChain::Plan& aPlan, const Now& aNow, size_t aOthers)
+    {
+        if (Find(aId)) return EOpen::Already;
+        if (aId == 0 || ScheduleChain::Check(aPlan) != ScheduleChain::EProblem::None) return EOpen::NotSet;
+        if (m_Boxes.size() + aOthers >= kMaxBoxes) return EOpen::Full;
+        Box b;
+        b.Id     = aId;
+        b.Series = true;
+        b.Plan   = Bare(aPlan);
+        for (const auto& [id, place] : m_Places)
+            if (id == aId) b.Place = place; // where it was left the last time
+        Begin(b, aNow);
+        m_Boxes.push_back(std::move(b));
+        Changed();
+        return EOpen::Opened;
+    }
+
+    bool List::GoToStage(uint64_t aId, uint64_t aStage, const Now& aNow)
+    {
+        Box* b = FindMutable(aId);
+        if (!b || !b->Series || b->Busy || !StageOf(b->Plan, aStage)) return false;
+        if (b->State == EState::Due) AddTurnEvent(*b, EEvent::Skipped, aNow);
+        if (!b->Begun) b->Turns = b->Done = 0;
+        b->Begun = true;
+        SetTurn(*b, {aStage, 1, Clock(*b, aNow)});
+        b->State = EState::Due;
+        b->Alert = false; // the player is looking at it
+        Changed();
+        return true;
+    }
+
     void List::Cancel(uint64_t aId, EWhy aWhy, const Now& aNow)
     {
-        if (!Find(aId)) return;
-        Event e;
-        e.Id    = aId;
-        e.Kind  = EEvent::Cancelled;
-        e.Why   = aWhy;
-        e.Today = DayAt(aNow.Utc);
-        Add(e);
+        const Box* b = Find(aId);
+        if (!b) return;
+        AddBoxEvent(*b, EEvent::Cancelled, aWhy, aNow);
         Erase(aId);
     }
 
@@ -585,7 +777,7 @@ namespace ScheduleBoxes
         if (b->State == EState::Waiting || b->State == EState::Due)
         {
             AddTurnEvent(*b, EEvent::Skipped, aNow);
-            open = UseTurn(*b, aNow);
+            open = UseTurn(*b, aNow, aNow.Utc);
         }
         else
         {
@@ -609,6 +801,10 @@ namespace ScheduleBoxes
         b->Busy    = true;
         b->Clicked = aNow;
         b->Alert   = false;
+        // Which turn a click on Start stands in for is settled now, not when the message goes out.
+        if (b->Series && b->State == EState::Ready)
+            SetTurn(*b, Dated(*b) ? ScheduleChain::Join(b->Plan, static_cast<double>(b->Hours.Start), static_cast<double>(aNow.Utc)).Answers
+                                  : ScheduleChain::First(b->Plan, aNow.Steady));
         Changed(false);
     }
 
@@ -619,7 +815,17 @@ namespace ScheduleBoxes
         b->Busy = false;
         Changed(false);
         bool open = true;
-        if (aSent && b->State == EState::Due) open = UseTurn(*b, aNow);
+        if (aSent && b->Series)
+        {
+            if (b->State == EState::Ready)
+            {
+                b->Begun = true;
+                b->Turns = b->Done = 0;
+                if (Dated(*b)) b->DoneDay = std::max(b->DoneDay, b->Day); // also when it's over in its first second
+            }
+            open = UseTurn(*b, aNow, b->Clicked.Utc);
+        }
+        else if (aSent && b->State == EState::Due) open = UseTurn(*b, aNow, aNow.Utc);
         else if (aSent && b->State == EState::Ready)
         {
             b->Begun    = true;
@@ -635,7 +841,7 @@ namespace ScheduleBoxes
                 b->State = EState::Waiting;
                 Changed();
             }
-            else open = RunOver(*b, aNow);
+            else open = RunOver(*b, aNow, aNow.Utc);
         }
         if (!open || !Step(*b, aNow)) Erase(aId);
     }
@@ -659,19 +865,12 @@ namespace ScheduleBoxes
         std::vector<uint64_t> gone;
         for (Box& b : m_Boxes)
         {
+            if (b.Series) continue;
             const Setting* s = aLookup(b.Id);
             if (!s) gone.push_back(b.Id);
             else if (!Schedule::SameTimes(*s, b.Times))
             {
-                if (b.Begun || !s->IsSet())
-                {
-                    Event e;
-                    e.Id    = b.Id;
-                    e.Kind  = EEvent::Cancelled;
-                    e.Why   = EWhy::Changed;
-                    e.Today = DayAt(aNow.Utc);
-                    Add(e);
-                }
+                if (b.Begun || !s->IsSet()) AddBoxEvent(b, EEvent::Cancelled, EWhy::Changed, aNow);
                 if (!s->IsSet() || !Schedule::Valid(*s))
                 {
                     b.Id = 0; // erased below
@@ -687,10 +886,60 @@ namespace ScheduleBoxes
         while (Find(0)) Erase(0);
     }
 
+    void List::SyncSeries(const PlanFn& aPlans, const Now& aNow)
+    {
+        using ScheduleChain::EProblem;
+        std::vector<uint64_t> gone, closed;
+        for (Box& b : m_Boxes)
+        {
+            if (!b.Series) continue;
+            const ScheduleChain::Plan* p = aPlans(b.Id);
+            if (!p)
+            {
+                gone.push_back(b.Id);
+                continue;
+            }
+            if (SamePlan(*p, b.Plan)) continue;
+            const bool     running = b.Begun || b.Busy; // it has a turn: the coming or due one, or the one Start stands in for
+            const EProblem problem = ScheduleChain::Check(*p);
+            const ScheduleChain::Step *was = StageOf(b.Plan, b.At.Stage), *is = StageOf(*p, b.At.Stage);
+            const bool sameStart = ScheduleChain::SameStart(p->Begin, b.Plan.Begin);
+            const bool goesOn    = running && sameStart && was && is && ScheduleChain::SameTimer(was->Time, is->Time);
+            // An event that got too long still goes on to its end: a slip in a later stage's count mustn't end it.
+            if (problem != EProblem::None && !(goesOn && problem == EProblem::TooLong))
+            {
+                AddBoxEvent(b, EEvent::Cancelled, EWhy::Changed, aNow);
+                closed.push_back(b.Id);
+                continue;
+            }
+            b.Plan = Bare(*p);
+            Changed();
+            if (goesOn || (!running && sameStart))
+            {
+                if (Dated(b))
+                {
+                    SetDay(b, b.Day); // it may end at another time now
+                    if (!running && Over(b, b.Hours, aNow.Utc))
+                    {
+                        SetDay(b, NextDay(b, b.Day, aNow));
+                        b.State = EState::Before;
+                        b.Alert = false;
+                    }
+                }
+                if (!Step(b, aNow)) closed.push_back(b.Id);
+                continue;
+            }
+            if (b.Begun) AddBoxEvent(b, EEvent::Cancelled, EWhy::Changed, aNow);
+            Begin(b, aNow);
+        }
+        for (const uint64_t id : gone) Cancel(id, EWhy::Gone, aNow);
+        for (const uint64_t id : closed) Erase(id);
+    }
+
     void List::Restart(uint64_t aId, const Setting& aSetting, const Now& aNow)
     {
         Box* b = aId != 0 ? FindMutable(aId) : nullptr;
-        if (!b || !aSetting.IsSet() || !Schedule::Valid(aSetting)) return;
+        if (!b || b->Series || !aSetting.IsSet() || !Schedule::Valid(aSetting)) return;
         b->Times = aSetting;
         b->Times.Extra.reset();
         Begin(*b, aNow);
@@ -757,7 +1006,7 @@ namespace ScheduleBoxes
 
     void List::FromJson(const json& aJson, const LookupFn& aLookup, const Now& aNow)
     {
-        m_Boxes.clear();
+        m_Boxes.erase(std::remove_if(m_Boxes.begin(), m_Boxes.end(), [](const Box& b) { return !b.Series; }), m_Boxes.end());
         m_Events.clear();
         m_Ticked = false;
         Changed(false);
@@ -767,7 +1016,7 @@ namespace ScheduleBoxes
         const int64_t today = DayAt(aNow.Utc);
         for (const json& j : aJson)
         {
-            if (seen.size() >= kMaxBoxes) break;
+            if (seen.size() >= kMaxBoxes || m_Boxes.size() >= kMaxBoxes) break;
             if (!j.is_object()) continue;
             const auto id = j.find("id");
             Box b;
@@ -806,16 +1055,11 @@ namespace ScheduleBoxes
             {
                 if (b.Times.Days == EDays::Once)
                 {
-                    Event e;
-                    e.Id    = b.Id;
-                    e.Kind  = EEvent::Missed;
-                    e.Why   = EWhy::WhileClosed;
-                    e.Today = today;
-                    Add(e);
+                    AddBoxEvent(b, EEvent::Missed, EWhy::WhileClosed, aNow);
                     m_Unsaved = true;
                     continue;
                 }
-                open = RunOver(b, aNow);
+                open = RunOver(b, aNow, aNow.Utc);
             }
             if (!b.Begun)
             {
@@ -835,14 +1079,106 @@ namespace ScheduleBoxes
         json out = json::array();
         for (const Box& b : m_Boxes)
         {
-            char buf[17];
-            std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(b.Id));
-            json j{{"id", buf}, {"locked", b.Locked}, {"hide_until_due", b.HideUntilDue}};
+            if (b.Series) continue;
+            json j{{"id", IdText(b.Id)}, {"locked", b.Locked}, {"hide_until_due", b.HideUntilDue}};
             if (b.Place.Valid) WritePlace(j, b.Place);
             if (b.Times.UsesDays())
             {
                 j["day"] = DateText(b.Day);
                 if (b.Begun) j["turns"] = b.Turns;
+            }
+            out.push_back(std::move(j));
+        }
+        return out;
+    }
+
+    void List::SeriesFromJson(const json& aJson, const PlanFn& aPlans, const Now& aNow)
+    {
+        m_Boxes.erase(std::remove_if(m_Boxes.begin(), m_Boxes.end(), [](const Box& b) { return b.Series; }), m_Boxes.end());
+        Changed(false);
+        if (!aJson.is_array()) return;
+        std::vector<uint64_t> seen; // also the closed ones
+        const int64_t today = DayAt(aNow.Utc);
+        for (const json& j : aJson)
+        {
+            if (seen.size() >= kMaxBoxes || m_Boxes.size() >= kMaxBoxes) break;
+            if (!j.is_object()) continue;
+            const auto id = j.find("id");
+            Box b;
+            if (id == j.end() || !id->is_string() || !ParseId(id->get_ref<const std::string&>(), b.Id)) continue;
+            if (Find(b.Id) || std::find(seen.begin(), seen.end(), b.Id) != seen.end()) continue;
+            const ScheduleChain::Plan* p = aPlans(b.Id);
+            if (!p || ScheduleChain::Check(*p) != ScheduleChain::EProblem::None) continue;
+            seen.push_back(b.Id);
+            b.Series       = true;
+            b.Plan         = Bare(*p);
+            b.Place        = ReadPlace(j);
+            b.Locked       = ReadBool(j, "locked");
+            b.HideUntilDue = ReadBool(j, "hide_until_due");
+
+            int64_t day = 0;
+            if (!Dated(b) || !ReadDay(j, day) || day > today + kMaxDaysAhead)
+            {
+                Begin(b, aNow);
+                m_Boxes.push_back(std::move(b));
+                continue;
+            }
+            SetDay(b, day);
+            b.State = EState::Before;
+            ScheduleChain::Turn turn;
+            bool    passed = false;
+            int64_t end    = b.Hours.End;
+            if (ReadTurn(j, b.Plan, aNow.Utc, turn))
+            {
+                // Its run goes on at the next turn still to come.
+                b.Begun = true;
+                b.State = EState::Waiting;
+                SetTurn(b, turn);
+                while (!passed && b.Turn <= static_cast<double>(aNow.Utc))
+                {
+                    ScheduleChain::Turn next;
+                    if (ScheduleChain::Next(b.Plan, b.At, next)) SetTurn(b, next);
+                    else passed = true;
+                }
+                end = static_cast<int64_t>(b.Turn);
+            }
+            else passed = Over(b, b.Hours, aNow.Utc);
+            bool open = true;
+            if (passed)
+            {
+                open = RunOver(b, aNow, end);
+                if (!open)
+                {
+                    AddBoxEvent(b, EEvent::Missed, EWhy::WhileClosed, aNow);
+                    m_Unsaved = true;
+                    continue;
+                }
+            }
+            if (!b.Begun)
+            {
+                // A day beyond the next one was skipped to or followed a run that began early, which a Once can't be.
+                const int64_t next = NextDay(b, -1, aNow);
+                if (!passed && (!Allowed(b, b.Day) || (DaysOf(b) == EDays::Once && b.Day > next))) SetDay(b, next);
+                b.SkippedAhead = b.Day > next;
+            }
+            open    = Step(b, aNow);
+            b.Alert = false;
+            if (open) m_Boxes.push_back(std::move(b));
+        }
+    }
+
+    json List::SeriesToJson() const
+    {
+        json out = json::array();
+        for (const Box& b : m_Boxes)
+        {
+            if (!b.Series) continue;
+            json j{{"id", IdText(b.Id)}, {"locked", b.Locked}, {"hide_until_due", b.HideUntilDue}};
+            if (b.Place.Valid) WritePlace(j, b.Place);
+            if (Dated(b))
+            {
+                j["day"] = DateText(b.Day);
+                if (b.Begun) j["turn"] = {{"stage", IdText(b.At.Stage)}, {"number", b.At.Number}, {"at", static_cast<int64_t>(b.At.At)}};
             }
             out.push_back(std::move(j));
         }
@@ -870,9 +1206,7 @@ namespace ScheduleBoxes
         json out = json::object();
         for (const auto& [id, place] : m_Places)
         {
-            char buf[17];
-            std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(id));
-            WritePlace(out[buf], place);
+            WritePlace(out[IdText(id)], place);
         }
         return out;
     }
@@ -891,7 +1225,7 @@ namespace ScheduleBoxes
     std::string When(const List& aList, const Box& b, const Now& aNow, bool a12Hours)
     {
         using Localization::Fmt;
-        const std::string every = Schedule::EveryText(b.Times.EveryMin, true);
+        const std::string every = b.Series ? std::string() : Schedule::EveryText(b.Times.EveryMin, true);
         const int64_t today = aList.DayAt(aNow.Utc);
         int64_t day    = 0;
         int     minute = 0;
@@ -902,6 +1236,13 @@ namespace ScheduleBoxes
             aList.LocalTurn(b, aNow, day, minute);
             const std::string at    = Schedule::Clock(minute, a12Hours);
             const long long   ahead = day - today;
+            if (b.Series)
+            {
+                if (ahead <= 0) return Fmt(TR("Starts %s"), at.c_str());
+                if (ahead == 1) return Fmt(TR("Starts tomorrow %s"), at.c_str());
+                if (ahead < 7) return Fmt(TR("Starts %s %s"), DayWord(day), at.c_str());
+                return Fmt(TR("Starts %s %s (in %d days)"), DayWord(day), at.c_str(), static_cast<int>(ahead));
+            }
             const bool        set   = b.Times.Kind == EKind::At;
             if (ahead <= 0) return set ? Fmt(TR("At %s"), at.c_str()) : Fmt(TR("Starts %s, %s"), at.c_str(), every.c_str());
             if (ahead == 1)
@@ -916,10 +1257,13 @@ namespace ScheduleBoxes
         }
         case EState::Ready:
             if (b.Done > 0) return Fmt(TR("Done: %d of %d"), b.Done, b.Done);
+            if (b.Series)
+                return Dated(b) ? Fmt(TR("Until %s"), Schedule::Clock(aList.LastTurnMinute(b), a12Hours).c_str())
+                                : ScheduleChain::StageWords(b.Plan.Stages.front().Time, true);
             return b.Times.Hours ? Fmt(TR("Until %s, %s"), Schedule::Clock(b.Times.To, a12Hours).c_str(), every.c_str()) : every;
         case EState::Waiting:
         {
-            const double left = b.Turn - (b.Times.UsesDays() ? static_cast<double>(aNow.Utc) : aNow.Steady);
+            const double left = b.Turn - (Dated(b) ? static_cast<double>(aNow.Utc) : aNow.Steady);
             return Fmt(TR("next in %s"), Countdown(static_cast<int64_t>(std::ceil(left))).c_str());
         }
         case EState::Due:
@@ -929,9 +1273,49 @@ namespace ScheduleBoxes
         return {};
     }
 
+    std::vector<StageTime> StageTimes(const List& aList, const Box& b, const Now& aNow)
+    {
+        std::vector<StageTime> out;
+        if (!b.Series) return out;
+        const std::vector<ScheduleChain::Between> times = ScheduleChain::Times(b.Plan);
+        const uint64_t here   = StageNow(b, aNow);
+        const bool     inTurn = b.State == EState::Waiting || b.State == EState::Due;
+        // When the plan's minute 0 was: the start, or worked back from the current turn.
+        double zero = static_cast<double>(b.Hours.Start);
+        for (size_t i = 0; inTurn && i < times.size(); i++)
+            if (b.Plan.Stages[i].Id == b.At.Stage)
+                zero = b.Turn - (times[i].From + (b.At.Number - 1) * b.Plan.Stages[i].Time.EveryMin) * 60.0;
+        if (!Dated(b)) zero += static_cast<double>(aNow.Utc) - aNow.Steady;
+        const auto clock = [&](int aMinute) {
+            const int64_t at = static_cast<int64_t>(std::llround(zero)) + static_cast<int64_t>(aMinute) * 60;
+            return aList.MinuteAt(at);
+        };
+        bool passed = inTurn;
+        for (size_t i = 0; i < times.size(); i++)
+        {
+            StageTime t;
+            t.Id   = b.Plan.Stages[i].Id;
+            t.Here = t.Id == here;
+            if (t.Here) passed = false;
+            t.Kind = passed ? EStageTime::Over : inTurn || Dated(b) ? EStageTime::Clock : EStageTime::AfterStart;
+            if (t.Kind == EStageTime::Clock)
+            {
+                t.From = clock(times[i].From);
+                t.To   = clock(times[i].To);
+            }
+            else if (t.Kind == EStageTime::AfterStart)
+            {
+                t.From = times[i].From;
+                t.To   = times[i].To;
+            }
+            out.push_back(t);
+        }
+        return out;
+    }
+
     const char* ButtonWord(const Box& b, bool aForce)
     {
-        const bool start = b.State != EState::Due && b.Times.Kind != EKind::At;
+        const bool start = b.State != EState::Due && (b.Series || b.Times.Kind != EKind::At);
         if (aForce) return start ? TX("Force Start") : TX("Force Send");
         return start ? TX("Start") : TX("Send");
     }

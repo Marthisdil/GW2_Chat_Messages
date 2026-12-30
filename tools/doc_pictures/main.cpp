@@ -50,6 +50,7 @@ namespace
     std::string        s_Group;     // the screenshot mode's set-up
     std::string        s_DueMacro;  // its box is about to be due
     bool               s_DueSoon = true; // when the next minute begins; false: in just under 15 minutes
+    std::string        s_Clock;     // the time of the day it is for the addon, like "19:45"; none: the PC's
     json               s_Settings = json::object(); // put over the set-up's
     std::map<std::string, float> s_Sounds; // the player's own sound files: their seconds
     std::map<std::string, std::string> s_Files; // more files in the addon's folder: where, and what's in them
@@ -106,8 +107,47 @@ namespace
     // A scheduled macro's run began earlier today, as if the game was closed since. `due`: it sends every
     // minute, so its box is due when the next one begins. `started`: every 15, from this minute, so its
     // box counts down. Nothing is ever sent (FakeNexus.h).
+    // A schedule chain with a start time, every day. `started`: it begins this minute, so its box can be
+    // started. `due`: its second stage's first turn is due when the next minute begins.
+    void MakeSeriesDue(ScreenshotMode::Demo& aDemo, MacroTree::Node& aSeries, std::time_t aNow)
+    {
+        const std::vector<ScheduleChain::Between> times = ScheduleChain::Times(MacroTree::PlanOf(aSeries));
+        if (times.size() < 2) Fail(s_DueMacro + " needs two stages");
+        const std::time_t minute = aNow / 60 * 60, start = s_DueSoon ? minute + 60 - times[1].From * 60 : minute;
+        std::tm local{};
+        localtime_s(&local, &start);
+        aSeries.Start.At   = local.tm_hour * 60 + local.tm_min;
+        aSeries.Start.Days = Schedule::EDays::Daily;
+        char id[17], stage[17], day[16];
+        std::snprintf(id, sizeof(id), "%016llx", static_cast<unsigned long long>(aSeries.Id));
+        std::snprintf(stage, sizeof(stage), "%016llx", static_cast<unsigned long long>(aSeries.Children[1]->Id));
+        std::snprintf(day, sizeof(day), "%04d-%02d-%02d", local.tm_year + 1900, local.tm_mon + 1, local.tm_mday);
+        json box{{"id", id}, {"day", day}};
+        if (s_DueSoon) box["turn"] = {{"stage", stage}, {"number", 1}, {"at", static_cast<int64_t>(minute + 60)}};
+        aDemo.Settings[ScheduleBoxes::kSeriesSetting] = json::array({box});
+    }
+
+    // clock "19:45": the PC's time zone is one in which it's that time now, for the addon and for us.
+    void SetLocalTime(const std::string& aText)
+    {
+        int hour = -1, minute = -1;
+        if (sscanf_s(aText.c_str(), "%d:%d", &hour, &minute) != 2 || hour < 0 || hour > 23 || minute < 0 || minute > 59) Fail("clock needs a time like 19:45");
+        // Early in a minute, so a box that's due at the next one can be seen counting down first.
+        while (std::time(nullptr) % 60 >= 40) std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        int ahead = hour * 60 + minute - static_cast<int>(std::time(nullptr) / 60 % (24 * 60)); // of UTC
+        ahead += ahead <= -12 * 60 ? 24 * 60 : ahead > 12 * 60 ? -24 * 60 : 0;
+        char zone[32]; // the C runtime counts it the other way round
+        std::snprintf(zone, sizeof(zone), "TZ=DOC%c%02d:%02d", ahead > 0 ? '-' : '+', std::abs(ahead) / 60, std::abs(ahead) % 60);
+        _putenv(zone);
+        _tzset();
+        s_Options.ZoneSec  = ahead * 60;
+        s_Options.FakeZone = true;
+    }
+
     void MakeDue(ScreenshotMode::Demo& aDemo, std::time_t aNow)
     {
+        if (MacroTree::Node* series = FindMacro(aDemo.Library.ScheduleChains(), s_DueMacro); series && series->IsSeries())
+            return MakeSeriesDue(aDemo, *series, aNow);
         MacroTree::Node* macro = FindMacro(aDemo.Library.Scheduled(), s_DueMacro);
         if (!macro) Fail("No scheduled macro called " + s_DueMacro);
         std::tm local{};
@@ -675,6 +715,7 @@ namespace
         if (s_Options.Width <= 0) Fail("The script needs `screen W H` first");
         Renderer::Start(s_Options.Width, s_Options.Height);
         if (!s_BackgroundFile.empty()) s_Background = Renderer::LoadPng(s_BackgroundFile.data(), s_BackgroundFile.size());
+        if (!s_Clock.empty()) SetLocalTime(s_Clock);
         MakeHome();
         s_NextFrame = Clock::now();
         FakeNexus::Load(s_Options);
@@ -685,12 +726,13 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "file", "savedkeys", "nochatkey", "opens", "maplist", "gamefolder", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "clock", "due", "started", "setting", "sound", "file", "savedkeys", "nochatkey", "opens", "maplist", "gamefolder", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
         if (c == "map") { s_Options.MapId = static_cast<uint32_t>(Number(At(w, 1))); return; }
         if (c == "setup") { s_Group = At(w, 1); return; }
+        if (c == "clock") { s_Clock = At(w, 1); return; }
         if (c == "due" || c == "started") { s_DueMacro = At(w, 1); s_DueSoon = c == "due"; return; }
         if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
         if (c == "sound") { s_Sounds[At(w, 1)] = Number(At(w, 2)); return; }

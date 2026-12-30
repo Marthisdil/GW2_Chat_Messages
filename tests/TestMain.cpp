@@ -30,6 +30,7 @@ void RunScheduleChainTests();
 void RunSoundTests();
 void RunSoundPlayerTests();
 void RunScheduleBoxesTests();
+void RunSeriesBoxesTests();
 void RunScheduledTests();
 void RunSeriesTests();
 void RunChainStepsTests();
@@ -107,6 +108,7 @@ int main()
     RunSoundTests();
     RunSoundPlayerTests();
     RunScheduleBoxesTests();
+    RunSeriesBoxesTests();
     RunScheduledTests();
     RunSeriesTests();
     RunChainStepsTests();

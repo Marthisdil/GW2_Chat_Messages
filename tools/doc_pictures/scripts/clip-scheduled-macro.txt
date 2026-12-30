@@ -1,11 +1,11 @@
 # docs/videos.md: the clip on the wiki's Scheduled macros page. Takes up to two minutes: the box really becomes due.
-# Can't be made from 23:00 to 00:20.
 screen 1440 900
 scale 1.5
 setup "2. The library window"
 setting advanced_options "false"
 setting scheduled_boxes "[]"
 setting screen_buttons "[]"
+clock 19:00
 load
 open library
 place "Chat Messages" 16 12 928 500

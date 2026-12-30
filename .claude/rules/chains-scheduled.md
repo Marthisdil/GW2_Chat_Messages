@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/{ChainSteps,Schedule,ScheduleChain,ScheduleBoxes,Sound,SoundPlayer,MacroTree}.*"
-  - "tests/{Chain,ChainSteps,Schedule,ScheduleChain,ScheduleBoxes,Scheduled,Sound,SoundPlayer}Tests.cpp"
+  - "tests/{Chain,ChainSteps,Schedule,ScheduleChain,ScheduleBoxes,Series,SeriesBoxes,Scheduled,Sound,SoundPlayer}Tests.cpp"
   - "src/Ui.cpp"
 ---
 
@@ -38,7 +38,11 @@ paths:
   `tests/ScheduleBoxesTests.cpp`. `Ui.cpp` draws the boxes (`DrawBox`, sharing
   `DragButtonWindow` with the on-screen buttons), steps them (`StepBoxes`) and acts on a click
   (`ApplyBoxAct`: the only place that may use `ESendFrom::Box` and `BoxStart`); opening one always goes
-  through `OpenBox`, which never sends.
+  through `OpenBox`, which never sends. **Schedule chains' boxes** are in the same `List` (`Box::Series`; `OpenSeries`, `SyncSeries`,
+  `GoToStage`, `StageNow`, `SeriesToJson`/`SeriesFromJson` for `"schedule_chain_boxes"`, an untrusted input): one box for the whole chain, whose run is only
+  its current turn. Tested by `tests/SeriesBoxesTests.cpp`. In `Ui.cpp`: `BoxStage` and `BoxStageLines` (texts, once a second), `DrawGoToStage`, and
+  `s_BoxSend` (which box started the send under way: only `ApplyBoxAct` sets it, so a **Send now** never counts for a box). `ApplyBoxAct` sends the stage
+  `StageNow` gives, and nothing when that isn't the one that was drawn at the press.
 - `src/Sound.*`: the scheduled macros' sounds (`docs/design.md`, "Sounds for scheduled macros"): the names
   they're saved under (ids that never change, or `file:` and a file name), a macro's choice (`Choice`: as in General, on, off) and
   its `"sound"` field, General's three settings, which sound plays (`Resolve`), one sound for boxes due together

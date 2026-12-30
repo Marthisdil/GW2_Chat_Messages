@@ -261,7 +261,7 @@ go to the box, never to the game.
 only**. They're listed under a **Chains** heading after the matching macros. **Enter never sends a
 chain** and the arrow keys skip them: click the chain to send its current step. (It's too easy to
 press Enter out of habit at the end of a search.) [Scheduled macros](Scheduled-Macros) are found the
-same way, under a **Scheduled** heading: click one to open its box, which sends nothing.
+same way, under a **Scheduled** heading, and so are [schedule chains](Schedule-Chains): click one to open its box, which sends nothing.
 
 ### Chains in the quick menu
 
@@ -279,7 +279,8 @@ current step isn't set for this map, the row is faded and does nothing. See
 After **Chains**, a **Scheduled** row opens your [scheduled macros](Scheduled-Macros) with their
 folders. Each row shows its schedule or, while its box is open, what the box shows ("next in 4:12") and
 a tick. All of them are listed, on every map; one that isn't set for where you are is faded. **A click only opens the box
-on the screen**, and never sends (one without a schedule is greyed).
+on the screen**, and never sends (one without a schedule is greyed). Your [schedule chains](Schedule-Chains) are in a
+**Schedule Chains** folder, first in the list.
 
 ## On-screen buttons
 
@@ -355,7 +356,8 @@ starts on the button. Every button and mouse-over of it is described in
 
 **A scheduled macro's box** is another small window: it reminds you when the macro is due, with a
 button to send it. It can be moved, locked and hidden like an on-screen button, and counts toward the
-50. See [Scheduled macros](Scheduled-Macros#the-box-on-the-screen).
+50. See [Scheduled macros](Scheduled-Macros#the-box-on-the-screen). A [schedule chain](Schedule-Chains#the-box) has one box for all
+its stages.
 
 On-screen buttons aren't an [advanced option](Advanced-Options): they work the same with
 **Advanced options** on or off. Exports leave them out.
@@ -379,7 +381,7 @@ ticked (settings, **General** tab, **Sending macros**; off by default), it waits
 out once you're done:
 
 - It's for **Send now**, the **quick menu**, and **on-screen buttons** (chain windows and
-  scheduled macros' boxes too).
+  the boxes of scheduled macros and schedule chains too).
   **Hotkeys never wait**: while you type, their
   keys are letters going into chat, so they're ignored as before.
 - The wait starts when you **close chat**. The macro goes out after the delay you set next to
@@ -414,7 +416,8 @@ newest first. Open it with **Send log** in the library's toolbar, in the Quick A
 
 Each row has the time, the macro, how you started it (**Send now**, **Hotkey** with its key,
 **Quick menu**, **On-screen button**, or **Scheduled box** and **Scheduled box, Start** for a
-[scheduled macro's box](Scheduled-Macros)), its channels and what happened:
+[scheduled macro's](Scheduled-Macros) or [schedule chain's box](Schedule-Chains)), its channels and what happened. A schedule
+chain's stage is named with its chain ("WvW rally: Form Up"):
 
 - **Sent** (green): every line went out (for a macro that sends one line at random: which line,
   like "Sent line 3 of 5").

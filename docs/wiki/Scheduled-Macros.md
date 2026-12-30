@@ -7,6 +7,9 @@ Thursdays. When one comes, a small box on the screen reminds you, with a big **S
 after a restart or while you're away: each message needs its own click (see
 [ArenaNet's policies](ArenaNet-Policies)).
 
+**An event whose message and timer change as it goes on** (form up, then the first hour, then a last call)
+is easier with a [schedule chain](Schedule-Chains): one box follows all its stages.
+
 Scheduled macros aren't behind [Advanced options](Advanced-Options): they work the same with the box
 off and on.
 
@@ -158,7 +161,7 @@ It isn't there when there's nothing to skip to: before Start for **Once**, or wi
 
 **Cancel** closes the box and turns the schedule off, for every day. The macro stays in the library:
 open its box again whenever you like. Unticking **Show a button on the screen** in the macro's right-click menu does
-the same. To close them all, right-click **Scheduled** in the library >
+the same. To close them all, also those of [schedule chains](Schedule-Chains), right-click **Scheduled** in the library >
 **Cancel all...**; it asks first.
 
 ![The question before all boxes are cancelled](../images/scheduled-cancel-all.png)
@@ -297,8 +300,9 @@ Nothing is sent when the game starts.
 
 ## The Scheduled node
 
-**Scheduled (N)** (N is how many macros it has) can't be renamed, moved or deleted. Select it to
-read what it's for, with **New scheduled macro** and **New folder** buttons. Right-click it for the same,
+**Scheduled (N)** (N is how many macros and schedule chains it has) can't be renamed, moved or deleted. Its first
+entry is **Schedule Chains**, for [events made of stages](Schedule-Chains). Select it to
+read what it's for, with **New scheduled macro**, **New schedule chain** and **New folder** buttons. Right-click it for **New scheduled macro**, **New folder**,
 **Sort contents A-Z** (only with **Arrange the library by hand** ticked), **Expand all inside**,
 **Collapse all inside** and **Cancel all...**.
 
@@ -313,7 +317,7 @@ schedule or the box.
 ## Quick menu, search and New > Button
 
 - The [quick menu](Sending-Macros#quick-menu) has a **Scheduled** row after **Chains**, with all your
-  scheduled macros. Each shows its schedule, or, while its box is open, what the box shows ("next in 4:12")
+  scheduled macros, and your [schedule chains](Schedule-Chains) in a folder of their own. Each shows its schedule, or, while its box is open, what the box shows ("next in 4:12")
   and a tick. **A click opens the box and never sends.** If it's open already, its border pulses
   so you can find it.
 - The quick menu's search finds them by **name**, under a **Scheduled** heading. Enter and the arrow keys skip

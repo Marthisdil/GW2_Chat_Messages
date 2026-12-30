@@ -105,6 +105,8 @@ Examples
   top of Chains (see [Chained macros](Chained-Macros#making-chains-and-folders)).
 - **New** > **Scheduled macro** makes a macro with times under **Scheduled**: a box on the screen
   reminds you and your click sends it (see [Scheduled macros](Scheduled-Macros)).
+- **New** > **Schedule chain** makes an event with stages under **Scheduled** > **Schedule Chains** (see
+  [Schedule chains](Schedule-Chains)).
 - When you create or rename a folder, the name box also has **Active in:** PvE, WvW, PvP: the
   game modes everything in the folder is limited to (see
   [Filters on folders](Filters#filters-on-folders)).
@@ -201,6 +203,8 @@ Right-click any item in the tree for:
   chain (see [Chained macros](Chained-Macros#putting-macros-in-a-chain)).
 - **Move to Scheduled...** / **Copy to Scheduled...** (macros): put the macro, or a copy of it, under
   **Scheduled** to give it times (see [Scheduled macros](Scheduled-Macros#making-a-scheduled-macro)).
+- **Move to schedule chain...** / **Copy to schedule chain...** (macros): make it a stage of a
+  [schedule chain](Schedule-Chains#adding-moving-and-copying-stages).
 - **Make a chain from this folder** (folders): a new chain under **Chains** with a copy of every
   macro inside, in order; the folder isn't changed.
 - **Export**: copy a [share code](Share-Codes) for Discord, save as a .json or .txt file, copy
@@ -219,10 +223,10 @@ Right-click any item in the tree for:
 ![The Move to... window](../images/move-to.png)
 
 Right-click the **empty space** under the tree for **New folder at the top level**, **New macro
-at the top level**, **New chain**, **New scheduled macro**, **Expand all**, **Collapse all** and, with
+at the top level**, **New chain**, **New scheduled macro**, **New schedule chain**, **Expand all**, **Collapse all** and, with
 **Arrange the library by hand** ticked, **Sort A-Z** (the same as the toolbar's buttons, but new items
-go to the top level, a new chain to the top of Chains and a new scheduled macro to the top of
-Scheduled).
+go to the top level, a new chain to the top of Chains, a new scheduled macro to the top of
+Scheduled and a new schedule chain to the top of Schedule Chains).
 
 ## Chains
 
@@ -244,6 +248,9 @@ that reminds you when it's time, and your click sends the macro. Nothing is sent
 hotkey. Right-click the entry for **New scheduled macro**, **New folder** and **Cancel all...** (closes every
 open box). Drag a macro onto it, or use **Move to Scheduled...** / **Copy to Scheduled...**. See
 [Scheduled macros](Scheduled-Macros) for everything about them, with examples.
+
+Its first entry, **Schedule Chains**, holds events made of stages, each with its own message, timer and count: see
+[Schedule chains](Schedule-Chains).
 
 ![The tree with Scheduled open: a folder with two scheduled macros, each row with its schedule](../images/scheduled-tree.png)
 
@@ -338,9 +345,10 @@ The buttons are in groups:
 
 - **New**: a menu with **Macro** and **Folder** (they go into the selected folder; the line under
   the toolbar says which), **Button** (a button on the screen for a macro or folder you have),
-  **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)) and
+  **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)),
   **Scheduled macro** (a macro with times under **Scheduled**, see
-  [Scheduled macros](Scheduled-Macros)).
+  [Scheduled macros](Scheduled-Macros)) and **Schedule chain** (an event with stages, see
+  [Schedule chains](Schedule-Chains)).
 - **Expand all** / **Collapse all** (what's open stays open the next time you start the game, **Chains**, **Scheduled** and the
   **Trash bin** too), and **Sort A-Z** (only with **Arrange the library by hand**
   ticked, after asking: see [How the library is ordered](#how-the-library-is-ordered)): sorts

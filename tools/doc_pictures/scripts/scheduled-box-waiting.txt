@@ -2,6 +2,7 @@
 screen 1920 1500
 scale 1.5
 setup "6. The quick menu"
+clock 19:34
 started "Squad advert"
 load
 park
