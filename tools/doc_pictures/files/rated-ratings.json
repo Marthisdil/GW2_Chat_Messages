@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "updated": "2026-12-26T10:58:47Z",
+ "packs": {
+  "raid-night": {
+   "downloads": 86,
+   "votes": 12,
+   "average": 4.6,
+   "score": 4.503,
+   "comments": 5
+  },
+  "guild-parties": {
+   "downloads": 41,
+   "votes": 3,
+   "average": 4.7,
+   "score": 4.4,
+   "comments": 1
+  },
+  "keep-defence": {
+   "downloads": 142,
+   "votes": 21,
+   "average": 3.9,
+   "score": 3.968,
+   "comments": 8
+  },
+  "story-night": {
+   "downloads": 9
+  }
+ }
+}

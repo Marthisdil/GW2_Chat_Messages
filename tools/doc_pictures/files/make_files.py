@@ -7,7 +7,8 @@
 - guild-evenings.json: scheduled macros, one with a sound file that isn't there, for the import's preview;
 - friend-code.txt: a friend's share code, a folder with three macros;
 - guild-library.json: a folder with 160 macros, too long to paste into the macro pack library's form with its notes;
-- raid-night-list1.json, raid-night-list2.json: the library's list, with one and then the other.
+- raid-night-list1.json, raid-night-list2.json: the library's list, with one and then the other;
+- rated-list.json, rated-ratings.json: a list with version 1 and three more made-up packs, and made-up ratings.
 
 Usage: py tools/doc_pictures/files/make_files.py
 Every name and message is made up. The files with real content aren't made here: end-of-dragons.json is
@@ -133,6 +134,24 @@ def pack_file(version):
                        "pack": {**PACK, "version": version}, "root": {"children": []}}, indent=2) + "\n"
 
 
+# Three more for the picture of the ratings: only their names are shown, and none can be downloaded.
+RATED = [({}, {"downloads": 86, "votes": 12, "average": 4.6, "score": 4.503, "comments": 5}),
+         ({"id": "guild-parties", "name": "Guild parties", "type": "fun"}, {"downloads": 41, "votes": 3, "average": 4.7, "score": 4.4, "comments": 1}),
+         ({"id": "keep-defence", "name": "Keep defence", "type": "wvw"}, {"downloads": 142, "votes": 21, "average": 3.9, "score": 3.968, "comments": 8}),
+         ({"id": "story-night", "name": "Story night", "type": "roleplay"}, {"downloads": 9})]
+
+
+def rated_list():
+    out = json.loads(pack_list(1))
+    out["packs"] = [{**out["packs"][0], **changes} for changes, _ in RATED]
+    return json.dumps(out, indent=1) + "\n"
+
+
+def rated_ratings():
+    return json.dumps({"format": 1, "updated": "2026-12-26T10:58:47Z",
+                       "packs": {changes.get("id", PACK["id"]): numbers for changes, numbers in RATED}}, indent=1) + "\n"
+
+
 def pack_list(version):
     data = pack_file(version).encode("utf-8")
     entry = {**PACK, "description": "Squad messages for a guild's raid night.", "type": "guild", "language": "en",
@@ -148,6 +167,8 @@ write("macros.db", chat_shorts())
 for v in VERSIONS:
     write(f"raid-night-v{v}.json", pack_file(v))
     write(f"raid-night-list{v}.json", pack_list(v))
+write("rated-list.json", rated_list())
+write("rated-ratings.json", rated_ratings())
 old = json.loads(pack_file(1))
 del old["pack"]  # as the oldest files: it doesn't say which pack it is
 write("raid-night-old.json", json.dumps(old, indent=2) + "\n")

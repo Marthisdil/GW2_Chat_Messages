@@ -141,6 +141,7 @@ namespace
     const ImVec4 kErrorColor {1.00f, 0.45f, 0.40f, 1.0f};
     const ImVec4 kOkColor    {0.55f, 0.85f, 0.50f, 1.0f}; // "Check my setup": OK
     const ImVec4 kFolderColor{0.88f, 0.86f, 0.70f, 1.0f};
+    const ImVec4 kStarColor{1.0f, 0.78f, 0.25f, 1.0f}; // a pack's rating
     const ImVec4 kTrashColor {0.62f, 0.62f, 0.62f, 1.0f};
     const ImVec4 kChainsColor{0.70f, 0.82f, 0.95f, 1.0f}; // the Chains node's name
     const ImVec4 kScheduledColor{0.74f, 0.93f, 0.82f, 1.0f}; // the Scheduled node's name
@@ -12012,7 +12013,35 @@ namespace
         }
     }
 
-    // One pack: its name, its downloads and marks, and why it was found. aHeight is every row's.
+    // A star as a shape, so it looks the same in every font: ten points, every second one further in.
+    void DrawStar(ImVec2 aCentre, float aRadius, bool aFilled, ImU32 aColour)
+    {
+        constexpr float kStep = 3.14159265f / 5.0f;
+        ImVec2 p[10];
+        for (int i = 0; i < 10; i++)
+        {
+            const float r = i % 2 == 0 ? aRadius : aRadius * 0.45f, angle = kStep * static_cast<float>(i);
+            p[i] = ImVec2(aCentre.x + r * std::sin(angle), aCentre.y - r * std::cos(angle));
+        }
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+        if (!aFilled)
+        {
+            draw->AddPolyline(p, 10, aColour, true, std::max(1.0f, aRadius * 0.13f));
+            return;
+        }
+        // It isn't convex, so in parts: the five points, and what's between them.
+        const ImVec2 inner[5] = {p[1], p[3], p[5], p[7], p[9]};
+        draw->AddConvexPolyFilled(inner, 5, aColour);
+        for (int i = 0; i < 10; i += 2) draw->AddTriangleFilled(p[(i + 9) % 10], p[i], p[i + 1], aColour);
+    }
+
+    // "Rated 4.6 by 12 players"; only for a pack with votes.
+    std::string PackRatingText(const PackLibrary::Pack& aPack)
+    {
+        return aPack.Votes == 1 ? Fmt(T("Rated %.1f by one player"), aPack.Average) : Fmt(T("Rated %.1f by %zu players"), aPack.Average, aPack.Votes);
+    }
+
+    // One pack: its name, its rating, downloads and marks, and why it was found. aHeight is every row's.
     void DrawPackRow(const PackLibrary::Row& aRow, float aHeight)
     {
         const PackLibrary::Pack& pack = s_Packs.List->Packs[aRow.Pack];
@@ -12025,12 +12054,23 @@ namespace
             ImGui::BeginTooltip();
             UiFont::PushTooltipWrap();
             ImGui::TextUnformatted(pack.Name.c_str());
+            if (pack.Votes > 0) ImGui::TextUnformatted(PackRatingText(pack).c_str());
             for (const PackMarkText& m : marks) PackMarkTooltip(m);
             ImGui::PopTextWrapPos();
             ImGui::EndTooltip();
         }
         ImGui::SetCursorPos(at);
         ImGui::TextUnformatted(pack.Name.c_str());
+        if (pack.Votes > 0)
+        {
+            const float  size = ImGui::GetTextLineHeight();
+            const ImVec2 from = ImGui::GetCursorScreenPos();
+            DrawStar(ImVec2(from.x + size * 0.5f, from.y + size * 0.5f), size * 0.45f, true, ImGui::GetColorU32(kStarColor));
+            ImGui::Dummy(ImVec2(size, size));
+            ImGui::SameLine(0.0f, ImGui::GetStyle().ItemInnerSpacing.x);
+            ImGui::Text("%.1f (%zu)", pack.Average, pack.Votes);
+            ImGui::SameLine();
+        }
         ImGui::TextDisabled(T("Downloads: %zu"), pack.Downloads);
         for (const PackMarkText& m : marks)
         {
@@ -12193,6 +12233,62 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", T("Opens the library's report form in your browser, with this pack filled in.\n"
                                       "You need a GitHub account to send it."));
+    }
+
+    // The pack's rating and, for a pack the player has, their own stars. A click only opens GitHub's form, so
+    // nothing here says that it counted.
+    void DrawPackRating(const PackLibrary::Pack& aPack, bool aHave)
+    {
+        const auto failed = [](const char* aWhat, const std::string& aUrl)
+        {
+            ShowError(Fmt(T("Clicked %s"), aWhat), Fmt(T("Windows couldn't open the web page. Copy this address into your browser: %s"), aUrl.c_str()));
+        };
+        if (aPack.Votes == 0) ImGui::TextDisabled("%s", T("Not rated yet"));
+        else
+        {
+            UiFont::Row row;
+            if (aPack.Comments > 0) ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(PackRatingText(aPack).c_str());
+            if (aPack.Comments > 0)
+            {
+                const std::string label = Fmt(T("Read comments (%zu)"), aPack.Comments) + "###comments";
+                row.Next(UiFont::ButtonWidth(label.c_str()));
+                if (ImGui::Button(label.c_str()) && !Storage::OpenPackComments(aPack.Id))
+                    failed(Fmt(T("Read comments (%zu)"), aPack.Comments).c_str(), PackLibrary::CommentsUrl(aPack.Id));
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Opens this pack's ratings with a comment on GitHub, in your web browser."));
+            }
+        }
+        if (!aHave) return;
+
+        const auto saved = s_Packs.Settings.MyRatings.find(aPack.Id);
+        const int  mine  = saved != s_Packs.Settings.MyRatings.end() ? saved->second : 0;
+        const float size = ImGui::GetFrameHeight();
+        UiFont::Row row;
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Your rating"));
+        row.Next(size * 5.0f);
+        const ImVec2 from = ImGui::GetCursorScreenPos();
+        int pointed = 0, clicked = 0;
+        for (int star = 1; star <= 5; star++)
+        {
+            if (star > 1) ImGui::SameLine(0.0f, 0.0f);
+            ImGui::PushID(star);
+            if (ImGui::InvisibleButton("##star", ImVec2(size, size))) clicked = star;
+            if (ImGui::IsItemHovered()) pointed = star;
+            ImGui::PopID();
+        }
+        const int filled = pointed > 0 ? pointed : mine; // up to the mouse
+        for (int star = 1; star <= 5; star++)
+            DrawStar(ImVec2(from.x + size * (static_cast<float>(star) - 0.5f), from.y + size * 0.5f), size * 0.4f, star <= filled,
+                     star <= filled ? ImGui::GetColorU32(kStarColor) : ImGui::GetColorU32(ImGuiCol_TextDisabled));
+        if (pointed > 0)
+            ImGui::SetTooltip("%s", Fmt(T("Give it %d of 5. Opens GitHub's form in your web browser, with this pack and your stars filled in.\n"
+                                          "It counts once you've sent the form. You need a (free) GitHub account, and everyone can read your rating."),
+                                        pointed).c_str());
+        if (clicked == 0) return;
+        if (!Storage::OpenPackRating(aPack.Id, clicked)) failed(T("Your rating"), PackLibrary::RateUrl(aPack.Id, clicked));
+        else if (clicked != mine && PackLibrary::SetMyRating(s_Packs.Settings, aPack.Id, clicked))
+            Storage::SaveSetting(PackLibrary::kSetting, PackLibrary::ToJson(s_Packs.Settings)); // the list stays as it is
     }
 
     // Selects the pack's folder in the library.
@@ -12421,6 +12517,7 @@ namespace
             DrawGetPackButton(pack, buttons);
             buttons.Next(UiFont::ButtonWidth(T("Report a problem")));
             DrawPackReportButton(pack.Id);
+            DrawPackRating(pack, mine != w.Owned.end());
             if (mine != w.Owned.end())
             {
                 if (w.Newer.count(pack.Id) != 0)
@@ -12541,7 +12638,8 @@ namespace
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Leaves out the packs that are in your library."));
         constexpr std::pair<PackLibrary::ESort, const char*> kSorts[] = {{PackLibrary::ESort::Downloads, TX("Most downloaded")},
                                                                          {PackLibrary::ESort::Newest, TX("Newest")},
-                                                                         {PackLibrary::ESort::Name, TX("A-Z")}};
+                                                                         {PackLibrary::ESort::Name, TX("A-Z")},
+                                                                         {PackLibrary::ESort::Best, TX("Best rated")}};
         const char* sort = "";
         std::vector<const char*> sorts;
         for (const auto& s : kSorts)

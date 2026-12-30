@@ -27,7 +27,7 @@ chat for you, from a hotkey, a menu or a button.
   macro pack library, in English, German, French or Spanish (the last three machine-translated).
 - **Get packs:** find ready-made macros and chains, mine and other players', in the
   [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) and add them without
-  leaving the game. You see every line before anything is added, and a pack always goes into folders of its own.
+  leaving the game. You see every line before anything is added, and a pack always goes into folders of its own. Players rate the packs with 1 to 5 stars.
 - **Share your own:** right-click a folder, chain or macro to
   [share it](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Share-a-Pack) with every player. The addon fills in the
   form, and you check and submit it on GitHub.

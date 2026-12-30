@@ -211,18 +211,50 @@ namespace PackLibrary
             return true;
         }
 
-        // The downloads by pack id. Anything wrong: that count, or all of them, is 0.
-        std::unordered_map<std::string, size_t> ReadDownloads(const std::string& aRatings)
+        // A number from 1 to 5, else 0.
+        double Stars(const json& aObject, const char* aKey)
         {
-            std::unordered_map<std::string, size_t> out;
+            const json* j = Field(aObject, aKey);
+            if (!j || !j->is_number()) return 0.0;
+            const double n = j->get<double>();
+            return n >= 1.0 && n <= 5.0 ? n : 0.0;
+        }
+
+        struct Numbers
+        {
+            size_t Downloads = 0, Votes = 0, Comments = 0;
+            double Average = 0.0, Score = 0.0;
+        };
+
+        // The numbers by pack id. Anything wrong: that count, or all of them, is 0. A rating counts whole or
+        // not at all.
+        std::unordered_map<std::string, Numbers> ReadNumbers(const std::string& aRatings)
+        {
+            std::unordered_map<std::string, Numbers> out;
             if (aRatings.empty() || aRatings.size() > kMaxListBytes) return out;
             const json j = json::parse(aRatings, nullptr, false);
             if (!j.is_object() || Number(j, "format", 1000000) != kListFormat) return out;
             const json* packs = Field(j, "packs");
             if (!packs || !packs->is_object()) return out;
             for (const auto& p : packs->items())
-                if (p.value().is_object())
-                    out[p.key()] = static_cast<size_t>(Number(p.value(), "downloads", 1000000000));
+            {
+                if (!p.value().is_object()) continue;
+                constexpr uint64_t kMost = 1000000000;
+                Numbers n;
+                n.Downloads = static_cast<size_t>(Number(p.value(), "downloads", kMost));
+                const size_t votes    = static_cast<size_t>(Number(p.value(), "votes", kMost));
+                const json*  comments = Field(p.value(), "comments");
+                const double average  = Stars(p.value(), "average"), score = Stars(p.value(), "score");
+                const bool   whole    = comments && comments->is_number_unsigned() && comments->get<uint64_t>() <= votes;
+                if (votes > 0 && average > 0.0 && score > 0.0 && whole)
+                {
+                    n.Votes    = votes;
+                    n.Comments = static_cast<size_t>(comments->get<uint64_t>());
+                    n.Average  = average;
+                    n.Score    = score;
+                }
+                out[p.key()] = n;
+            }
             return out;
         }
 
@@ -265,7 +297,7 @@ namespace PackLibrary
                 return Failed(TR("The list needs a newer version of the addon. Update the addon to see it."));
             if (!packs || !packs->is_array()) return Failed(TR("The list couldn't be read."));
 
-            const auto downloads = ReadDownloads(aRatings);
+            const auto numbers = ReadNumbers(aRatings);
             List l;
             l.Updated = Date(j, "updated");
             std::unordered_set<std::string> ids;
@@ -277,8 +309,14 @@ namespace PackLibrary
                     l.LeftOut++;
                     continue;
                 }
-                const auto d = downloads.find(p.Id);
-                if (d != downloads.end()) p.Downloads = d->second;
+                if (const auto n = numbers.find(p.Id); n != numbers.end())
+                {
+                    p.Downloads = n->second.Downloads;
+                    p.Votes     = n->second.Votes;
+                    p.Comments  = n->second.Comments;
+                    p.Average   = n->second.Average;
+                    p.Score     = n->second.Score;
+                }
                 l.Packs.push_back(std::move(p));
             }
             return l;
@@ -321,6 +359,20 @@ namespace PackLibrary
     {
         if (!PackMark::ValidId(aId)) return {};
         return std::string(kRepository) + "/issues/new?template=report-a-pack.yml&pack=" + aId;
+    }
+
+    std::string RateUrl(const std::string& aId, int aStars)
+    {
+        if (!PackMark::ValidId(aId) || aStars < 1 || aStars > 5) return {};
+        return std::string(kRepository) + "/issues/new?template=rate-a-pack.yml&pack=" + aId + "&rating=" + std::to_string(aStars);
+    }
+
+    std::string CommentsUrl(const std::string& aId)
+    {
+        if (!PackMark::ValidId(aId)) return {};
+        constexpr size_t kMaxLabel = 50; // GitHub's: the library cuts the label the same way (scripts/ratings.py)
+        const std::string prefix = "rated:";
+        return std::string(kRepository) + "/issues?q=is%3Aissue+label%3A%22rated%3A" + aId.substr(0, kMaxLabel - prefix.size()) + "%22";
     }
 
     // --- A downloaded pack ---
@@ -623,6 +675,7 @@ namespace PackLibrary
                 if (newer(a) != newer(b)) return newer(a);
                 if (aFilter.Sort == ESort::Downloads && a.Downloads != b.Downloads) return a.Downloads > b.Downloads;
                 if (aFilter.Sort == ESort::Newest && a.Added != b.Added) return a.Added > b.Added;
+                if (aFilter.Sort == ESort::Best && a.Score != b.Score) return a.Score > b.Score;
                 return aIndex.m_Entries[aA.Pack].Rank < aIndex.m_Entries[aB.Pack].Rank;
             });
             return rows;
@@ -685,7 +738,7 @@ namespace PackLibrary
     namespace
     {
         struct SortKey { ESort Sort; const char* Id; };
-        constexpr SortKey kSorts[] = {{ESort::Downloads, "downloads"}, {ESort::Newest, "newest"}, {ESort::Name, "name"}};
+        constexpr SortKey kSorts[] = {{ESort::Downloads, "downloads"}, {ESort::Newest, "newest"}, {ESort::Name, "name"}, {ESort::Best, "best"}};
 
         bool IsOneOf(const std::vector<std::string>& aKeys, const std::string& aKey)
         {
@@ -748,6 +801,15 @@ namespace PackLibrary
         }), all.end());
     }
 
+    bool SetMyRating(Settings& aSettings, const std::string& aPack, int aStars)
+    {
+        if (!PackMark::ValidId(aPack) || aStars < 1 || aStars > 5) return false;
+        const auto mine = aSettings.MyRatings.find(aPack);
+        if (mine == aSettings.MyRatings.end() && aSettings.MyRatings.size() >= kMaxMyRatings) return false;
+        aSettings.MyRatings[aPack] = aStars;
+        return true;
+    }
+
     Settings SettingsFromJson(const json& aSettings)
     {
         Settings out;
@@ -768,6 +830,8 @@ namespace PackLibrary
                 const uint64_t id = folder ? ItemId(*folder) : 0;
                 if (id != 0 && pack && PackMark::ValidId(*pack)) DontConnect(out, id, *pack);
             }
+        if (const json* mine = Field(*saved, "my_ratings"); mine && mine->is_object())
+            for (const auto& r : mine->items()) SetMyRating(out, r.key(), static_cast<int>(Number(*mine, r.key().c_str(), 5)));
         return out;
     }
 
@@ -778,6 +842,7 @@ namespace PackLibrary
         for (const SortKey& s : kSorts)
             if (aSettings.Sort == s.Sort) j["sort"] = s.Id;
         for (const Settings::Folder& f : aSettings.NotConnected) j["not_connected"].push_back({{"folder", ItemIdText(f.Id)}, {"pack", f.Pack}});
+        for (const auto& r : aSettings.MyRatings) j["my_ratings"][r.first] = r.second;
         return j;
     }
 

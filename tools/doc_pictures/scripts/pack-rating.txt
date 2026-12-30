@@ -1,0 +1,39 @@
+# docs/screenshots.md #164
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../files/rated-list.json"
+serve "ratings.json" "../files/rated-ratings.json"
+serve "raid-night-v1/raid-night.json" "../files/raid-night-v1.json"
+opens
+load
+open library
+click "Import and export"
+click "Get packs..."
+waitfor "List from" 20
+click "Raid night"
+click "Get this pack"
+waitfor "Check the preview" 20
+click "Import selected" # the pack is in the library now, so it can be rated
+wait 500
+open library # closed
+place "Get packs" 60 40 900 560
+click "Most downloaded"
+click "Best rated"
+wait 300
+click "Your rating" right by 85 0 # the fourth star
+wait 300
+park
+expect "Rated 4.6 by 12 players"
+expect "Read comments (5)"
+texts
+shot pack-rating.png pad 6 "Get packs"
+move "Your rating" right by 40 0
+wait 700
+pointer on
+shot tmp-rating-hover.png pad 6 "Get packs"
+place "Get packs" 60 40 420 760
+wait 300
+park
+shot tmp-rating-narrow.png pad 6 "Get packs"

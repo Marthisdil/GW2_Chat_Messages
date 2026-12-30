@@ -28,7 +28,7 @@ Open it in one of these ways:
 - **Only my packs** shows the packs that are in your library.
 - **Only packs I don't have** leaves those out, so you see what's new to you. Ticking one of these two
   unticks the other.
-- **Sort**: most downloaded, newest, or A-Z.
+- **Sort**: most downloaded, newest, A-Z, or best rated.
 
 The type, language and sorting are remembered. The ticks aren't, so the window never opens nearly
 empty after a restart.
@@ -142,6 +142,29 @@ A folder looks like a pack when it has at least half of its macros, with the sam
 folders. The name and the place of the folder itself don't matter.
 
 ![The question whether to connect a folder to its pack](../images/pack-connect.png)
+
+## Rate a pack
+
+A pack that players have rated shows a star, its average and the number of votes in the list. Its details say the
+same in words, and **Not rated yet** if nobody has. **Best rated** in **Sort** puts the best ones first. A pack with only
+one or two votes counts for less there, so a single 5 doesn't beat a 4.6 from 40 players.
+
+![A pack's details with its rating, the Read comments button and Your rating](../images/pack-rating.png)
+
+To rate a pack, it has to be in your library:
+
+1. Select the pack and click one of the stars next to **Your rating**.
+2. GitHub's form opens in your web browser, with the pack and your stars filled in. Add a comment if you like.
+3. Send the form there. You need a free [GitHub](https://github.com) account.
+
+Your rating counts a few minutes after you send the form, not with the click. Everyone can read it, with your GitHub name.
+Each account has one vote for a pack: click other stars and send the form again to change yours. You can't rate a pack you
+shared yourself.
+
+The window remembers the stars you clicked, on this PC only. It can't know whether you sent the form.
+
+**Read comments** is there when players wrote something. It opens their ratings on GitHub: the addon never shows
+other people's comments in the game.
 
 ## Report a problem with a pack
 

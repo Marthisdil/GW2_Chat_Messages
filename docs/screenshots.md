@@ -86,7 +86,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 163; 150 to 159 are kept for schedule chains, 164 to 169 for pack ratings).
+  next one (the last given is 164; 150 to 159 are kept for schedule chains).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -355,3 +355,4 @@ its row goes back to **Needed** in the list above.
 | 160 | `pack-share.png` | With **Advanced options** off (the same with it on): the **Share to the pack library** window for a small chain with a note (demo library: `Instructions`), every field filled in with made-up texts, **Include the notes (1)** unticked, and the button. | Share a pack | Captured (2026-12-29) |
 | 161 | `pack-share-notes.png` | With **Advanced options** off: the same window for a folder with two notes, two hotkeys and a whisper to a name (demo library: `Raids`): **Include the notes** ticked, the notes shown under it, the grey line about what's left out and the yellow one about the whisper. | Share a pack | Captured (2026-12-29) |
 | 162 | `pack-share-too-big.png` | With **Advanced options** off: the same window for a folder that's too long to paste with its notes (the picture tool's `Guild library`): the notes ticked, the yellow text, and the button **Save the file and open GitHub's form**. | Share a pack | Captured (2026-12-29) |
+| 164 | `pack-rating.png` | With **Advanced options** off (the same with it on): the **Get packs** window sorted by **Best rated**, with made-up packs and numbers. The selected one is in the library: its average, **Read comments (5)** and four of five stars at **Your rating**. | Get packs | Captured (2026-12-29) |

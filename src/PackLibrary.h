@@ -58,6 +58,8 @@ namespace PackLibrary
         size_t      Size = 0; // of its file, in bytes
         size_t      Folders = 0, Chains = 0, Macros = 0; // counted from Names
         size_t      Downloads = 0; // all versions together
+        size_t      Votes = 0, Comments = 0;    // Votes 0: not rated, and the other three are 0 too
+        double      Average = 0.0, Score = 0.0; // 1 to 5; Score is for the order (ESort::Best)
         std::time_t Added = 0, Updated = 0; // 0: not known
         bool        Official = false;
         bool        MachineTranslated = false;
@@ -75,7 +77,7 @@ namespace PackLibrary
     };
 
     // packs.json and ratings.json. aRatings may be empty or unreadable: every download count is then
-    // 0. Never throws.
+    // 0 and no pack is rated. A pack with a wrong number in its rating counts as not rated, alone. Never throws.
     List ReadList(const std::string& aPacks, const std::string& aRatings);
 
     // The library's fixed keys, in the order to show them, and their English names (TX: look them up
@@ -92,6 +94,8 @@ namespace PackLibrary
     // Built from a checked id and version only; "" when either isn't valid.
     std::string FileUrl(const std::string& aId, int aVersion);
     std::string ReportUrl(const std::string& aId); // the form to report a pack, with its id filled in
+    std::string RateUrl(const std::string& aId, int aStars); // the form to rate it, with both filled in; aStars 1 to 5
+    std::string CommentsUrl(const std::string& aId); // its ratings with a comment, by the label the library gives them
 
     // --- A downloaded pack ---
 
@@ -113,7 +117,7 @@ namespace PackLibrary
 
     // --- Search, filters and order (the same rules as the library's website, site/search.js) ---
 
-    enum class ESort : uint8_t { Downloads, Newest, Name }; // equal ones go A-Z
+    enum class ESort : uint8_t { Downloads, Newest, Name, Best }; // equal ones go A-Z; Best: by Score, unrated ones last
 
     // Where a search was found, the best reasons first. Never the pack's name: that's on the row anyway.
     enum class EWhy : uint8_t { Map, Chain, Macro, Folder, Tag, Author, Type, Description };
@@ -192,7 +196,7 @@ namespace PackLibrary
 
     // --- What the window remembers (settings.json) ---
 
-    // {"type": "", "language": "", "sort": "downloads"}, all optional.
+    // {"type": "", "language": "", "sort": "downloads", "not_connected": [], "my_ratings": {}}, all optional.
     constexpr const char* kSetting = "packs";
     struct Settings
     {
@@ -202,8 +206,12 @@ namespace PackLibrary
         // The folders the player said No to ("Your folder looks like this pack"), each for one pack, the last one last.
         struct Folder { uint64_t Id = 0; std::string Pack; };
         std::vector<Folder>        NotConnected;
+        // The stars the player clicked, 1 to 5 by pack id. Whether they sent GitHub's form isn't known here.
+        std::map<std::string, int> MyRatings;
     };
     constexpr size_t kMaxNotConnected = 200;
+    constexpr size_t kMaxMyRatings    = 500;
+    bool SetMyRating(Settings& aSettings, const std::string& aPack, int aStars); // false: not valid, or full
     void DontConnect(Settings& aSettings, uint64_t aFolder, const std::string& aPack);  // the oldest ones go when it's full
     void ConnectAgain(Settings& aSettings, uint64_t aFolder, const std::string& aPack); // takes it back
     bool IsNotConnected(const Settings& aSettings, uint64_t aFolder, const std::string& aPack);

@@ -87,7 +87,8 @@ paths:
 - **The Get packs window** (`Ui.cpp`, "Get packs"; `docs/design.md`, "The Get packs window"): all its state is `s_Packs`.
   `UpdatePacks` runs once a frame while it's open: it takes `PackFetch`'s answers, walks the library for marks and
   finds again only when something changed (`FindAgain`, `s_TreeGen` at most every `kCacheRefreshSec`). `OpenPacks` opens
-  it, at a pack if given its id. `PackFit`s are folders to connect. "Update a pack" is `s_PackUpdate`. The rules and texts from outside are in `pack-library.md`.
+  it, at a pack if given its id. `PackFit`s are folders to connect. "Update a pack" is `s_PackUpdate`. A pack's rating and
+  the player's stars: `DrawPackRating`, `DrawStar` (a shape, never a character); a click only opens GitHub's form, so no text says it counted. The rules and texts from outside are in `pack-library.md`.
 - **The share window** (`Ui.cpp`, "Share to the pack library..."; `docs/design.md`, "Sharing a pack"): state in `s_PackShare`,
   `DrawPackShare`, `###chatmsg_packshare`. The code's size, the notes and the counts are worked out only when it opens, when the notes
   tick changes and after a library change (`UpdatePackShare`, at most every `kCacheRefreshSec`), the address only after a typed
