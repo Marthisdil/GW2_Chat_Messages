@@ -1770,7 +1770,8 @@ folder, chain, scheduled macro or schedule chain a square stands for.
    button box, and tucks itself away once it's answered.
 5. A player can have several button boxes, each with a name.
 6. The same item can be in more than one button box.
-7. Besides the character picker's symbols, squares get a group of **game symbols** of their own ("Game symbols" below).
+7. Squares have **game symbols** of their own, sorted by game mode, then an **Other** group. Of the character picker's
+   symbols only the simple shapes, arrows and numbers are offered ("Game symbols" below).
 
 Everything below that isn't in this list is Claude's proposal: most of it was shown to the owner in the brainstorm,
 the smaller rules are new in this text.
@@ -1809,40 +1810,86 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
 - **A square** is filled with its colour, with its label in black or white, whichever reads better on it.
   - **Colour:** the eight folder colours, or **Default**: a folder's or chain's own colour, else the first line's
     channel colour (a schedule chain: its first stage's).
-  - **Label:** 1 to 3 characters, or one symbol (a game symbol, or one of the character picker's). **Default** is
+  - **Label:** 1 to 3 characters, or one symbol from **Change look...**. **Default** is
     made from the name: the first letters of its first two words ("WvW Rally": WR), or the first two characters of a
     single word. It follows a rename. Characters that neither font can draw are left out. With none left, a chosen
     label falls back to the default one, and the default one to a dot. A label too wide for its square is drawn
     smaller.
 - **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
   without it sends at once.
-- **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the characters,
-  and a grid of symbols: the **Game** group first, then the character picker's **Arrows**, **Shapes**, **Symbols** and
-  **Numbers** tabs (about 350), as far as the font can draw them. Nothing is greyed there: these are only drawn on our
-  window, never sent. Each square has its own look, also when its item is in two button boxes.
+- **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the letters, and
+  the symbols ("The symbol list" below). Each square has its own look, also when its item is in two button boxes.
 
 ### Game symbols
 
-*(Owner, 2026-12-30.)* The picker's table only has characters seen in the game's chat, and most of those are arrows,
-shapes and numbers. A square's symbol is never sent, so it needn't be one the chat can show.
+*(Owner, 2026-12-30: first a group of 30 to 40, then this longer list in place of the character picker's 350.)* A
+square's symbol is only drawn on our window, never sent, so it needn't be one the game's chat can show.
 
-- **About 30 to 40, one colour,** for what players mark in the game. To start from: crossed swords, shield, flag, bow,
-  target, anchor, crown, key, lightning, fire, snowflake, sun, gear, crossed hammers, scales, potion, hourglass, clock,
-  check mark, cross mark, warning, stop, house, envelope, eye, raised hand, fist, music note. The final list goes to
-  the owner as a picture before it's built in. The picker's symbols that fit (heart, skull, star, rook) are shown in
-  this group too.
+- **298 symbols, one colour:** 111 in eight game groups (**Calls**, **World vs World**, **Player vs Player**, **Player
+  vs Environment**, **Raids**, **Fractals**, **Roleplaying**, **Fighting and elements**), 138 in **Other** (animals,
+  creatures, nature, food and drink, things, armour, people and signs), and 49 in **Shapes, arrows and numbers**.
+- **The list,** with each icon's name and artist: `docs/reference/button-box-symbols.md`.
+- **Shapes, arrows and numbers** come from the character picker's font: ■ □ ▲ △ ▼ ▽ ◀ ▶ ◆ ◇ ● ○, ← ↑ → ↓ ↖ ↗ ↘ ↙ ↺ ↻,
+  ★ ☆ ♥ ♡ ♠ ♣ ♦ and ① to ⑳. The picker's other symbols aren't offered, but one pasted into the letters box is drawn.
 - **Left out, as in the picker:** political and religious symbols. Nothing is copied from the game's own art.
-- **A list of its own** (`src/ButtonBoxes.*`), never in `src/CharTable.cpp`: the character picker offers what's there
-  for chat lines, and these mostly can't be sent. The picker doesn't show them, and a message or name box still treats
-  them as before.
-- **Where they come from:** the fonts `symbols.ttf` is made of, as far as they have them (to be checked at the build),
-  then another font whose licence allows it, credited as "Attribution" in `CLAUDE.md` says. One that no such font has is
-  drawn by us. `tools/build_symbol_font.py` reads this list too, and a test checks that the font has every one.
-- **Up to U+FFFF only:** ImGui's characters are 16 bits here. A symbol above that (the shield, the bow and fire are)
-  gets a place in the font's private range, U+E000 on. Its number is saved in `"label"`, so it's never changed or used
-  again for another symbol.
-- `SymbolFont::Init` gives Nexus these characters as well, or a released Nexus leaves them out of the font.
+- **Not for chat:** the icons are a list of their own (`src/ButtonBoxes.*`), never in `src/CharTable.cpp`. The character
+  picker doesn't show them, and a message or name box treats them as before.
+
+**The icons** are from [game-icons.net](https://game-icons.net), under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- **A font of their own,** `resources/fonts/game-icons.ttf` ("Chat Game Icons"), made by a script in `tools/` from the
+  icons' files at the commit in the list, with the black background left out. They can't go into `symbols.ttf`: the SIL
+  Open Font License wants a changed font to stay under that licence as a whole.
+- **Numbers:** ImGui's characters are 16 bits here, so each icon gets a place in the private range, U+E000 on, in the
+  list's order. That number is saved in `"label"`: it's never changed or used again, and new icons go at the end.
+- **Loading:** as `SymbolFont` does, and Nexus gets one text with all of them, or a released Nexus leaves them out. The
+  build measures what the font adds to the DLL and to Nexus' font texture. Icons are drawn at any square size from one
+  size.
 - **An older or newer version** that lacks a symbol draws the default label and keeps the saved one.
+
+**Credits, in the same pull request as the icons** ("Attribution" in `CLAUDE.md`). The licence asks for the artists'
+names, the icons' names, the source, the licence, and that they were changed (here: turned into a font, without their
+background). Nothing may suggest that the artists endorse the addon.
+
+| Where | What |
+|---|---|
+| `THIRD-PARTY-NOTICES.txt`, so also **Licences** in the addon | A section of its own: the ten artists, each with their icons' names, both links, what was changed. `LicencesTests` checks that every artist in the list is there |
+| **Change look...** in the addon | Under the symbols: "Icons from game-icons.net". Hovering names the artists and the licence; a click opens the site |
+| Wiki, **Button boxes**, the part on picking a symbol | "The icons come from [game-icons.net](https://game-icons.net)", with the artists and the licence |
+| Wiki, **Button boxes** and **Home**, "Credits" | The same, next to the fonts' credit on Home |
+| README, "Credits" and "License" | The same. "License" says that the icon font isn't under the LGPL |
+| `docs/nexus-library-listing.md` and its HTML copy, "Thanks" | One line with the link |
+
+### The symbol list
+
+```
+Colour   [■][■][■][■][■][■][■][■]          ┌──────┐
+Letters  [WP ]                             │  WP  │  the square as it will be
+Symbol   [Search...            ]           └──────┘
+┌─────────────────────────────────────────────────┐
+│ Recent                                          │
+│ [ ][ ][ ]                                       │
+│ v Calls                                         │
+│ [ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]                  │
+│ v World vs World ...                            │
+│ > Other                                         │
+│ > Shapes, arrows and numbers                    │
+└─────────────────────────────────────────────────┘
+Icons from game-icons.net
+[Default look]                              [Close]
+```
+
+- **One scrolling list,** the game groups first and open, **Other** and **Shapes, arrows and numbers** after them and
+  folded. **Other** has a small heading for each of its parts. Which ones are folded is remembered.
+- **Hovering** over a symbol shows its name and previews it on the square. A click picks it, and the window stays open
+  to try another. Picking a symbol empties the letters box, and typing letters drops the symbol.
+- **Search** matches names in every group, folded or not, and shows what fits under its group's heading. Folding isn't
+  changed by it. "No symbol with this name." when nothing fits.
+- **Recent:** the last 10 picked, newest first. It isn't there until one was picked, and its order stays while the window
+  is open.
+- **Default look** puts the colour and the label back to **Default**.
+- **Texts:** the headings are in every language. The symbols' names are English only at first, as in the character
+  picker, so the search is too.
 
 ### What a click does
 
@@ -1967,6 +2014,9 @@ what a click on **Send** does are unchanged.
 
   `label` and `colour` are left out for **Default**. `x` to `screen_h` are written once it was moved, as for a button.
   `"screen_buttons"`, `"scheduled_boxes"` and `"schedule_chain_boxes"` keep their meaning.
+- **`"button_box_symbols"`,** additive too: `{"recent": ["★"], "folded": ["other", "shapes"]}`, the last symbols picked
+  and the folded groups, by fixed keys. Read as untrusted: at most 10 symbols, only ones in the list, and unknown keys
+  are skipped.
 - **Reading it (untrusted input):** anything but a list is ignored. Entries that aren't objects, have no valid id or
   repeat one, or come after the 10th are skipped. Squares are read as strictly, and those past the 50 places are
   skipped. A wrong name becomes "Button box", numbers outside their limits go to the start value, and a broken place
@@ -1991,11 +2041,12 @@ what a click on **Send** does are unchanged.
 - **Frame rate:** nothing while there's no button box (one boolean). Per shown square each frame: the lookup by id in
   the buttons' map (rebuilt only when `s_TreeGen` or a list changes), the active-here answer from the cache, one
   invisible button, and a label kept until the name, look or text size changes. The countdown is rebuilt once a
-  second. The tooltip and the pop-ups' lists are built only while they're open. Saving goes through the writer thread,
+  second. The tooltip and the pop-ups' lists are built only while they're open, and the symbol
+  list again only when the search, a folded group or the text size changes. Saving goes through the writer thread,
   on changes, and for a drag when it ends.
 - **Test at least:** the JSON with every wrong field; each limit; an item in two button boxes; adding one that's
-  there; every game symbol in the font, none of them in the character picker, and a label the font lacks; every way
-  in and out for each kind of item, with the schedule on and off; the default label for one word,
+  there; every icon in its font under its own number, none of them in the character picker, and a label no font has; every
+  way in and out for each kind of item, with the schedule on and off; the default label for one word,
   two words, no letters and other scripts; the grid's edges and gaps; the side and stacking of windows near every screen
   edge; a due turn with the button box shown, hidden and removed, and in two; tucking a due box away and the next
   turn; a failed send.
