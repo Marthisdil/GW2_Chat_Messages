@@ -36,7 +36,8 @@ the game (item gg) and schedule chains, now complete (item hh). **The next relea
 rating packs and schedule chains together** (owner, 2026-12-30 UTC). It waits for the in-game checks in
 `docs/in-game-tests.md`, "What to run next", and then for the full security audit from commit `9ea52a3`.
 Sessions AX (rating and sharing) and AY (schedule chains) haven't been run, AV1 to AV4 and AV16 are due
-again, and of the checks for items bb to ff only N7 is left.
+again, and of the checks for items bb to ff only N7 is left. Button boxes (section 1a, item b) are
+designed and not built: they come after that release.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -289,60 +290,20 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
   Agreement.
 
-### b) Brainstorm: one button or container for many things (added 2026-12-28, owner; was item c)
+### b) Button boxes: one button or container for many things (added 2026-12-28, owner; was item c)
 
 **The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
 things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
 they were using 6-7 different buttons on their screen for things. so i told them i'd brainstorm about
 it."
 
-**What it would be:** one on-screen window that holds several of the things an on-screen button holds
-today (a folder, a macro, a chain, and later others), so one spot on the screen does the work of six
-or seven buttons. Each item acts as its own button does today: a macro sends on one click, a folder
-opens its window, a chain moves or sends as its window does. The container sends nothing by itself.
-Today every on-screen button is one window with one entry in `settings.json` `"screen_buttons"`
-(`docs/design.md`, "On-screen buttons" and "Chained macros").
-
-The limit is 50 buttons (`OnScreenButtons::kMaxButtons`), not 6, so the six or seven buttons of that
-user are well within it. The case for a container is screen clutter and placement, not the limit.
-(The 6-folder limit is a different thing and doesn't change.)
-
-Related ideas, so they can share one design: section 7, item dd (show a button from the right-click
-menu), section 3, item e (a compact chain window), item f (show all steps in a chain window), item g
-(an on-screen icon bar for macros), and section 4, item g (themes): a container would share their look
-and where it sits on the screen.
-
-Nothing here is decided. It's a brainstorm.
-
-**To decide:**
-- **What goes inside:** folders, macros and chains first; later, other things. Can a container hold
-  another container? Suggested no, to keep it flat.
-- **How it looks:** a panel with one row per item; a grid of icons (see section 3, item g); tabs; or a
-  folder-style pop-up that opens from the container's own button. It has to work with the Advanced
-  options box off and on.
-- **How a click works:** suggested, each item sends or opens exactly as its own button does now, with
-  the same one-second guard, the same dimming and greying, and the same tooltip. Open: does a folder
-  inside open its own window beside the container, as its button does?
-- **The container's own button:** what it shows (its name, a picture, a count of items), and whether it
-  has its own lock, grip and hide, as a button has today.
-- **How its contents are saved:** a new key in `settings.json` (for example `"screen_containers"`,
-  additive), so the existing per-button entries in `"screen_buttons"` keep their meaning. Each container
-  has an id, its place, and its items in order. An item is named by its macro, folder or chain id, so a
-  moved or restored item still works. A deleted item shows greyed inside the container, as a button does
-  now. Open: is a container a new kind of entry beside buttons, or a new value of the same list?
-- **The limit:** does a container count as one button towards the 50, or does each item count? Suggested:
-  one container counts once, with a cap on its items (for example 12), so a container can't hide the
-  limit.
-
-**Difficulty:** large: a new window kind, a new saved key, and a new list of items in `Ui.cpp` and its
-rules module, with both looks checked in game.
-
-**Model:** Opus (a new `Ui.cpp` feature and a saved-file format).
-
-**Advanced option?** **No** (recommended): it only groups buttons the player chose to show, and each
-click still sends one macro the player picked, as a button does today. It arranges sends; it adds no
-new way to send. Reconsider only if one click could send several macros, which would surprise players
-and would need the box.
+**Designed 2026-12-30** ([PR #439](https://github.com/Marthisdil/GW2_Chat_Messages/pull/439)), **not
+built.** The design is in `docs/design.md`, "Button boxes".
+- **When:** after the next release.
+- **How:** two pull requests, released together: 1. button boxes with macros, folders and chains;
+  2. scheduled macros and schedule chains.
+- **Model:** Opus.
+- **Advanced option?** **No.**
 
 ## 2. Requests from players
 
@@ -539,6 +500,8 @@ click still sends one macro the player chose, as the quick menu does.
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
 version of this; its window code is the base for the bar (one window per button, or one window
 with many).
+
+**Owner to decide (2026-12-30):** button boxes (section 1a, item b) cover much of this; is it still needed?
 
 Explore a small on-screen window that shows macros as icons, so a macro can be sent with one
 click.
