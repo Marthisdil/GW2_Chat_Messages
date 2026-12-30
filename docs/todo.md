@@ -32,11 +32,11 @@ Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-m
 **Now (2026-12-30):** scheduled macros (section 7, item x), the Get packs window (item gg there) and the
 scheduled macros' sounds (items z and aa) are released, after a full security audit. Merged since and not
 released: the follow-ups the owner put after that release (items bb to ff), rating and sharing packs from
-the game (item gg) and schedule chains as far as the library (item hh). **The next release waits for the
-box of schedule chains** (item e below; owner, 2026-12-30 UTC). The open in-game checks are in
-`docs/in-game-tests.md`, "What to run next": sessions AX (rating and sharing) and AY (schedule chains)
-haven't been run, and of the checks for items bb to ff only N7 is left. The next release's security scans
-start from commit `9ea52a3`.
+the game (item gg) and schedule chains, now complete (item hh). **The next release ships sharing and
+rating packs and schedule chains together** (owner, 2026-12-30 UTC). It waits for the in-game checks in
+`docs/in-game-tests.md`, "What to run next", and then for the full security audit from commit `9ea52a3`.
+Sessions AX (rating and sharing) and AY (schedule chains) haven't been run, AV1 to AV4 and AV16 are due
+again, and of the checks for items bb to ff only N7 is left.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -83,11 +83,11 @@ same shape would do for pass 2, asked for by name.
 
 **Status (2026-12-30):** made, except that the overview isn't posted yet. `tools/doc_pictures/` draws the
 addon's real windows without the game, way (b) below (trial 2026-12-26, owner: "Start the trial"). All
-nine wiki clips are made and on their wiki pages (section 7, item ii). The overview is finished and the
+nine wiki clips are made and on their wiki pages (section 7, item ii), and two more since:
+`clip-schedule-chain.gif` (PR #436) and `clip-share-pack.gif` (PR #437). The overview is finished and the
 owner uploads it: that waited for the first full release with **Get packs**, 2026.12.28.2303, which is
 out. No address is recorded yet, so the links in the README, the wiki and on Raidcore wait too
-(`docs/videos.md`, "The upload"). One more clip, `clip-share-pack.gif`, is suggested and waits for the
-owner's answer (`docs/videos.md`, "When a feature needs a clip").
+(`docs/videos.md`, "The upload"). No other clip is suggested at the moment.
 
 The brainstorm below is kept as the record; what was decided is in `docs/videos.md`.
 
@@ -225,72 +225,6 @@ the same PR, so the diff can be checked as "the same code in another place".
 the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
-
-### e) Schedule chains: the box is still to build (added 2026-12-26, owner, as "Brainstorm: chained, scheduled macros"; with "Scheduled chains", added 2026-12-23, owner) (moved from sections 3 and 6 to section 1, 2026-12-28, owner; was 3h; was 3j; was 6n; was 1g)
-
-**Status (2026-12-30):** brainstormed and designed with the owner on 2026-12-28 (`docs/design.md`,
-"Schedule chains"). A schedule chain is one event made of **stages**, each with a message, a timer and a
-count, and one box follows it. Nothing is sent without a click. It's built in three pull requests
-(`docs/superpowers/plans/2026-12-28-schedule-chains.md`):
-1. The rules, the tree, the saved format and exports: **merged** (section 7, item hh).
-2. The library: **merged** (section 7, item hh).
-3. **Open:** the box that sends the messages, with the quick menu, the send log and the wiki. Until it's
-   built, players can make schedule chains but not run them.
-
-**The next release waits for part 3** (owner, 2026-12-30 UTC): it has rating and sharing packs and schedule
-chains together, instead of going out sooner with schedule chains hidden. The full security audit comes
-before it (two new untrusted inputs). The in-game checks of the box are added with it.
-
-**The owner's words:** "brainstorm the idea of chained, scheduled, macros" (2026-12-26), and
-"scheduled macros that can be chained? basically a series of chained macros with different
-repeating/timers" (2026-12-28).
-
-**The notes from before the brainstorm** are kept below as the record. Where they differ from the design,
-the design counts.
-
-What it would be: a chain whose steps come due at set times, so a meta train follows the clock, for
-example a chain in the Scheduled section where each turn's **Send** sends the chain's next step.
-Chains and scheduled macros are both built (scheduled macros: section 7, item x). Every step is still
-sent only by the player's click (ArenaNet's macro policy). The times are also touched by section 6,
-items n (schedules in UTC) and o (event presets), and item m there covers snoozing a due box.
-
-**Starting point for the brainstorm** (Claude's suggestion, included at the owner's request; not
-decided): treat them as two features, and design the timed chain first, as it fits meta trains best.
-- A **timed chain:** steps in order, each with a clock time or a delay after the step before.
-- A **scheduled group:** scheduled macros with separate repeats, started and stopped together.
-
-**Points to consider:**
-- **When the steps come due:**
-  - One schedule for the whole chain (each turn is the next step), or a time on each step (step 1 at
-    7:30, step 2 at 7:45). A meta train may need its own times.
-  - A different repeat for each step, for example step 1 every 2 hours and step 2 every 30 minutes.
-    If the steps repeat independently, there is no clear "next step" any more.
-  - A timer that starts from the step before, for example step 2 comes due 5 minutes after step 1 was
-    sent. It keeps the order and suits events that don't start at a fixed time.
-- **The box and the current step:**
-  - The box shows the step before **Send** is clicked: its title and where it sits ("Next: step 3 of
-    7").
-  - What happens after the last step.
-  - Going back a step from the box.
-  - One saved step: the chain's on-screen window (**Next**) and a scheduled box must move the same
-    step, so they can't disagree.
-- **Missed, skipped and stopped:**
-  - Whether a skipped or missed turn moves the chain on.
-  - A missed turn on a step with its own time: sent late with a click, skipped, or shown as missed.
-  - A closed chain: one whose window is closed, or whose schedule is cancelled in the middle of a run,
-    keeps its saved step, so reopening resumes there, not at step 1. A chain deleted during a run
-    closes its box, and its schedule goes to the bin with it.
-- **Imports:** a chain from another expansion or a pack: an imported scheduled chain arrives not
-  started (an import never starts anything), and its times, which someone else wrote, are shown before
-  the player starts it.
-- **Sending:** a step for a map that isn't active here uses **Force Send**, as a scheduled macro does
-  today.
-- **The send log:** each step's send is logged with the chain's name, as "Recently sent" shows it.
-
-**Difficulty:** large. **Model:** Opus (`Ui.cpp`, and a new saved setting for the boxes).
-
-**Advanced option?** No (owner, 2026-12-28): nothing is sent without a click, and anyone who runs events
-may need it.
 
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
@@ -1795,16 +1729,81 @@ https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs. Advanced options: n
    the player pastes and submits it. Ruled out: a server of our own, a GitHub token in the DLL and signing
    in from the addon.
 
-**Still owed:** part 3 isn't released (the next release waits for the box of schedule chains, section 1,
-item e) or checked in game (session AX), and the full security audit comes before that release.
+**Still owed:** part 3 isn't released (the next release ships it together with schedule chains, item hh) or
+checked in the game (session AX), and the full security audit comes before that release.
 
-### hh) ~~Schedule chains, parts 1 and 2: events made of stages, in the library~~ (added 2026-12-26, owner, as "chained, scheduled macros"; merged 2026-12-29 and 2026-12-30 UTC, [PR #427](https://github.com/Marthisdil/GW2_Chat_Messages/pull/427), [PR #433](https://github.com/Marthisdil/GW2_Chat_Messages/pull/433); part of section 1, item e)
+### hh) ~~Schedule chains: events made of stages, each message sent by your click~~ (added 2026-12-26, owner, as "Brainstorm: chained, scheduled macros"; with "Scheduled chains", added 2026-12-23, owner; moved from sections 3 and 6 to section 1, 2026-12-28, owner; built and merged 2026-12-29 and 2026-12-30 UTC, [PR #427](https://github.com/Marthisdil/GW2_Chat_Messages/pull/427), [PR #433](https://github.com/Marthisdil/GW2_Chat_Messages/pull/433), [PR #436](https://github.com/Marthisdil/GW2_Chat_Messages/pull/436); was 1e; was 3h; was 3j; was 6n; was 1g)
 
-Details: `docs/design.md`, "Schedule chains". Part 1 is the rules, the tree, the saved format and exports;
-part 2 the library: a **Schedule Chains** folder inside **Scheduled**, its pages, moving macros in, the
-trash bin, search and import. `macros.json` changes in a **breaking** way (format 4, written only while
-there's something in it). Advanced options: no. **Still owed:** not released, in-game session AY not run.
-The box is still to build (section 1, item e).
+Details: `docs/design.md`, "Schedule chains". A schedule chain is one event made of **stages**, each with a
+message, a timer and a count, and one box follows it. Nothing is sent without a click. Brainstormed and
+designed with the owner on 2026-12-28, and built in three pull requests
+(`docs/superpowers/plans/2026-12-28-schedule-chains.md`):
+1. **PR #427:** the rules, the tree, the saved format and exports.
+2. **PR #433:** the library: a **Schedule Chains** folder inside **Scheduled**, its pages, moving macros in,
+   the trash bin, search and import.
+3. **PR #436** (merged 2026-12-30 UTC): the box on the screen that sends the messages, with the quick menu,
+   the send log, the wiki, pictures #170 to #177 and `clip-schedule-chain.gif`.
+
+`macros.json` changes in a **breaking** way (format 4, written only while there's something in it); the open
+boxes are an additive key in `settings.json`. Advanced options: no.
+
+**The owner's decision (2026-12-30 UTC):** the next release waits for part 3 (since merged): it has rating and
+sharing packs and schedule chains together, instead of going out sooner with schedule chains hidden. The
+full security audit comes before it (two new untrusted inputs).
+
+**Still owed:** not released and not checked in the game: session AY, and AV1 to AV4 and AV16 again (the
+boxes' code changed). The full security audit comes before the release.
+
+**The owner's words:** "brainstorm the idea of chained, scheduled, macros" (2026-12-26), and
+"scheduled macros that can be chained? basically a series of chained macros with different
+repeating/timers" (2026-12-28).
+
+**The notes from before the brainstorm** are kept below as the record. Where they differ from the design,
+the design counts.
+
+What it would be: a chain whose steps come due at set times, so a meta train follows the clock, for
+example a chain in the Scheduled section where each turn's **Send** sends the chain's next step.
+Chains and scheduled macros are both built (scheduled macros: section 7, item x). Every step is still
+sent only by the player's click (ArenaNet's macro policy). The times are also touched by section 6,
+items n (schedules in UTC) and o (event presets), and item m there covers snoozing a due box.
+
+**Starting point for the brainstorm** (Claude's suggestion, included at the owner's request; not
+decided): treat them as two features, and design the timed chain first, as it fits meta trains best.
+- A **timed chain:** steps in order, each with a clock time or a delay after the step before.
+- A **scheduled group:** scheduled macros with separate repeats, started and stopped together.
+
+**Points to consider:**
+- **When the steps come due:**
+  - One schedule for the whole chain (each turn is the next step), or a time on each step (step 1 at
+    7:30, step 2 at 7:45). A meta train may need its own times.
+  - A different repeat for each step, for example step 1 every 2 hours and step 2 every 30 minutes.
+    If the steps repeat independently, there is no clear "next step" any more.
+  - A timer that starts from the step before, for example step 2 comes due 5 minutes after step 1 was
+    sent. It keeps the order and suits events that don't start at a fixed time.
+- **The box and the current step:**
+  - The box shows the step before **Send** is clicked: its title and where it sits ("Next: step 3 of
+    7").
+  - What happens after the last step.
+  - Going back a step from the box.
+  - One saved step: the chain's on-screen window (**Next**) and a scheduled box must move the same
+    step, so they can't disagree.
+- **Missed, skipped and stopped:**
+  - Whether a skipped or missed turn moves the chain on.
+  - A missed turn on a step with its own time: sent late with a click, skipped, or shown as missed.
+  - A closed chain: one whose window is closed, or whose schedule is cancelled in the middle of a run,
+    keeps its saved step, so reopening resumes there, not at step 1. A chain deleted during a run
+    closes its box, and its schedule goes to the bin with it.
+- **Imports:** a chain from another expansion or a pack: an imported scheduled chain arrives not
+  started (an import never starts anything), and its times, which someone else wrote, are shown before
+  the player starts it.
+- **Sending:** a step for a map that isn't active here uses **Force Send**, as a scheduled macro does
+  today.
+- **The send log:** each step's send is logged with the chain's name, as "Recently sent" shows it.
+
+**Difficulty:** large. **Model:** Opus (`Ui.cpp`, and a new saved setting for the boxes).
+
+**Advanced option?** No (owner, 2026-12-28): nothing is sent without a click, and anyone who runs events
+may need it.
 
 ### ii) ~~Walk-through videos: the nine wiki clips~~ (added 2026-12-13, owner; built 2026-12-27, merged 2026-12-27 and 2026-12-28 UTC, [PR #390](https://github.com/Marthisdil/GW2_Chat_Messages/pull/390), [PR #392](https://github.com/Marthisdil/GW2_Chat_Messages/pull/392), [PR #394](https://github.com/Marthisdil/GW2_Chat_Messages/pull/394), [PR #395](https://github.com/Marthisdil/GW2_Chat_Messages/pull/395), [PR #396](https://github.com/Marthisdil/GW2_Chat_Messages/pull/396), [PR #398](https://github.com/Marthisdil/GW2_Chat_Messages/pull/398), [PR #400](https://github.com/Marthisdil/GW2_Chat_Messages/pull/400); part of section 1, item c)
 
