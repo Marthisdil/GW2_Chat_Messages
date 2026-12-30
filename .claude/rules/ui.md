@@ -88,6 +88,11 @@ paths:
   `UpdatePacks` runs once a frame while it's open: it takes `PackFetch`'s answers, walks the library for marks and
   finds again only when something changed (`FindAgain`, `s_TreeGen` at most every `kCacheRefreshSec`). `OpenPacks` opens
   it, at a pack if given its id. `PackFit`s are folders to connect. "Update a pack" is `s_PackUpdate`. The rules and texts from outside are in `pack-library.md`.
+- **The share window** (`Ui.cpp`, "Share to the pack library..."; `docs/design.md`, "Sharing a pack"): state in `s_PackShare`,
+  `DrawPackShare`, `###chatmsg_packshare`. The code's size, the notes and the counts are worked out only when it opens, when the notes
+  tick changes and after a library change (`UpdatePackShare`, at most every `kCacheRefreshSec`), the address only after a typed
+  change; notes out of view aren't laid out. It makes nothing public: the button copies or saves the pack and opens the
+  form (`Storage::OpenPackShare`). The rules are in `pack-library.md`.
 - `src/PieTheme.*`: Pie UI's theme contract (event names, the payload layout, written from its
   published `PieUiAPI.h`, never copied) and `Copy`, which checks the untrusted payload (null,
   version, count) before reading it; the `"pie_ui_theme"` setting. No Nexus or ImGui

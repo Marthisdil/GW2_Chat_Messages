@@ -1,0 +1,25 @@
+# docs/screenshots.md #161
+screen 1920 1500
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1010 800
+rightclick "Raids" partly in "##tree"
+wait 300
+click "Export"
+wait 300
+click "Share to the pack library..."
+wait 300
+open library # closed: the window stays
+place "Share to the pack library" 100 40 560 760
+click "Include the notes" partly left
+click "Show the notes" partly
+park
+wait 300
+expect "Hide the notes" partly
+expect "Hotkeys left out: 2." partly
+expect "Whispers to a name you typed: 1." partly
+texts
+shot pack-share-notes.png pad 6 "Share to the pack library"

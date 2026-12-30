@@ -68,6 +68,9 @@ namespace Storage
     // The macro pack library's form to report a pack: PackLibrary::ReportUrl of a checked id, and
     // nothing else. Only ever on a click.
     bool OpenPackReport(const std::string& aPackId);
+    // The macro pack library's form to share a pack, filled in by PackShare::Build. Anything else is refused
+    // (PackShare::IsFormAddress checks every character). Only ever on a click.
+    bool OpenPackShare(const std::string& aUrl);
 
     // Writes via a temporary file and rename so a crash can't leave a half-written file.
     // With aKeepBackup, the previous file is first copied to "<file>.bak".

@@ -23,9 +23,11 @@ the game" for the address rules.
 1. The owner has approved the design and said to start.
 2. The packs repository's side is live ([its plan](2026-12-28-pack-library-codes-and-ratings.md)): the form's code
    field for PR 1, `rate-a-pack.yml` for PR 2. Its trial gave the biggest code that works: `kMaxPasteCode` below.
-3. The smaller release (todo section 7, items bb to ff) is out. Anything of this merged earlier would go into it and
-   make it need the full audit.
+3. **Changed 2026-12-29 (owner):** both PRs go into the next release, together with what's on `main` since
+   2026.12.28.2303. That release needs scans of areas A, C and D anyway (schedule chains part 1, #427), so it's
+   one round of scans instead of two.
 4. No other session has unmerged work in `src/Ui.cpp` (`gh pr list`); otherwise the owner says who goes first.
+   **2026-12-29 (owner): pack sharing first,** then schedule chains part 2 and the remembered headings.
 
 ## Global Constraints
 

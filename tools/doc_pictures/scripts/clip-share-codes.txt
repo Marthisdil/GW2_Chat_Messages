@@ -23,6 +23,7 @@ wait 500
 caption "Export, then Copy share code"
 click "Export"
 wait 500
+move at 400 539 # straight across into its menu, which opens higher up
 click "Copy share code"
 move at 640 420
 expect "Copied a share code for" partly

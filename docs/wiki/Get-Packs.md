@@ -5,6 +5,7 @@ squad messages, greetings. The **Get packs** window finds them in the
 [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) and adds them to
 yours, without leaving the game. My own packs, like the [meta chain packs](Chain-Packs), are marked
 **Official**. The others are from players, and each one was checked and approved before it was listed.
+Yours can be one of them: see [Share a pack](Share-a-Pack).
 
 Open it in one of these ways:
 

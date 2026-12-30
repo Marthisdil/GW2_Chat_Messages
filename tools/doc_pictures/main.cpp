@@ -685,7 +685,7 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "file", "savedkeys", "nochatkey", "maplist", "gamefolder", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "file", "savedkeys", "nochatkey", "opens", "maplist", "gamefolder", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
@@ -704,6 +704,7 @@ namespace
         if (c == "maplist") { s_MapIds = json::parse(ReadFile(aScriptDir / fs::u8path(At(w, 1)))); return; }
         if (c == "savedkeys") { s_SavedKeys = true; return; }
         if (c == "nochatkey") { s_Options.ChatBound = false; return; }
+        if (c == "opens") { s_Options.Opens = true; return; }
         if (c == "gamefolder") { s_WantsGameFolder = true; return; }
         if (c == "background")
         {

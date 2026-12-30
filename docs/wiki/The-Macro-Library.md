@@ -203,8 +203,8 @@ Right-click any item in the tree for:
   **Scheduled** to give it times (see [Scheduled macros](Scheduled-Macros#making-a-scheduled-macro)).
 - **Make a chain from this folder** (folders): a new chain under **Chains** with a copy of every
   macro inside, in order; the folder isn't changed.
-- **Export**: copy a [share code](Share-Codes) for Discord, save as a .json or .txt file, or copy
-  to the clipboard (see [Import and export](Import-and-Export))
+- **Export**: copy a [share code](Share-Codes) for Discord, save as a .json or .txt file, copy
+  to the clipboard (see [Import and export](Import-and-Export)), or [share it with every player](Share-a-Pack)
 - **Import into this folder...** (folders)
 - **Sort contents A-Z** (folders; only with **Arrange the library by hand** ticked, it doesn't ask
   first), **Expand all inside**, **Collapse all inside** (folders)

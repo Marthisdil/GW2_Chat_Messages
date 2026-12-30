@@ -27,6 +27,8 @@ chains, see [Get packs](Get-Packs)), **Import...**, **Export all**, **Export som
 - **Right-click a folder, chain or macro (scheduled ones too) > Export** for just that item:
   - **Copy share code**: the item as one line of text to paste into Discord. See
     [Share codes](Share-Codes).
+  - **Share to the pack library...**: for every player, through a form on GitHub. See
+    [Share a pack](Share-a-Pack).
   - **Save as a .json file**: the folder with everything inside it, or the macro, with its lines,
     filters and hotkey.
   - **Save as a .txt file** (macros only): the lines as raw text, one per row, like

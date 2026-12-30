@@ -56,6 +56,27 @@ namespace Exchange
     // ShareCode::kMaxCodeBytes, which couldn't be pasted back.
     std::string    ShareCodeText(const Node& aNode, int aFormat = MacroTree::kFormatVersion);
 
+    // --- A pack to share with the macro pack library (docs/design.md, "Sharing a pack") ---
+    // As a share code to paste into the library's form ("" if it's over ShareCode::kMaxCodeBytes), and as a
+    // file with the same in it. Left out: hotkeys, link files, favourites, ids. Notes only with aNotes, a
+    // macro's without the line an import put first (HasSourceTime). A library pack's mark stays, unlike in
+    // ShareCodeText: the library's reviewer sees from it that the pack was somebody's before.
+    std::string LibraryCode(const Node& aNode, bool aNotes, int aFormat = MacroTree::kFormatVersion);
+    std::string LibraryFileText(const Node& aNode, bool aNotes, int aFormat = MacroTree::kFormatVersion);
+    // What the window tells the player about such a pack.
+    struct ShareFacts
+    {
+        struct Note { std::string Path, Text; }; // "Chain > Macro", and the note as it would be shared
+        size_t            Hotkeys = 0, Links = 0; // left out
+        size_t            NamedWhispers = 0;      // lines that whisper to a written-out name (HasWrittenName)
+        size_t            OwnSounds = 0;          // items whose sound is a file of the player's: the library refuses those
+        std::vector<Note> Notes;                  // chains' and macros', only those with something left to share
+    };
+    ShareFacts FactsFor(const Node& aNode);
+    // Whether a whisper's recipient has any text of its own, beside what placeholders fill in: a name.
+    // The library refuses such a line (tools/pack_check/), so both ask here.
+    bool HasWrittenName(const std::string& aRecipient);
+
     // --- Exporting a selection (the Export window's checkboxes) ---
     // The ticked folders and macros, by id (the library can change while the window is open; ids
     // of items that are gone are ignored). The same rules as the import preview: ticking or

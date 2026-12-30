@@ -41,7 +41,8 @@ when it loads.
 - waiting until you've finished typing in chat (and its delay);
 - which of the macro editor's sections are open, and the last 16 special characters you picked;
 - the type, language and sorting you chose in the [Get packs](Get-Packs) window, and the folders you
-  didn't want to connect to a pack.
+  didn't want to connect to a pack;
+- the name to credit you typed last in the [Share to the pack library](Share-a-Pack) window.
 
 ## Saving
 
@@ -125,3 +126,6 @@ The addon only goes online for:
   counts how often each pack was downloaded.
 
 No macro and no pack can make it go anywhere else.
+
+**Share to the pack library...** sends nothing itself: it opens a page in your web browser, with the texts you typed in its
+address. See [Share a pack](Share-a-Pack).
