@@ -111,29 +111,43 @@ to the todo list", add it there (don't start building it). Move agreed items int
 - Rules and how to check a change: `docs/performance.md`. A PR that changes code says
   "Render-thread budget: ..." in its body (what runs per frame, or "no change").
 
-## Which model for which task (owner, 2026-11-29, a trial)
+## Which model and effort for which task (owner, 2026-11-29; effort added 2026-12-30, a trial)
 
-To make the usage limits last, a task runs on the cheapest model that does it well. The owner
-switches the model in the app. Claude can't do it unasked.
-- **Opus:**
-  - the input path (the files listed in `docs/security-audit.md`, "When to run what");
-  - code reviews and security reviews or scans;
-  - new features or bigger changes in `Ui.cpp`;
-  - design decisions and anything about saved-file formats.
-- **Haiku:**
-  - viewing or showing the todo list (`docs/todo.md`), read only (owner, 2026-12-18).
-- **Sonnet:**
-  - merge cleanups, publishing the wiki, restore zips;
-  - todo and docs-only PRs, translations. Every change to the todo list runs in a Sonnet
-    session (owner, 2026-12-18), also one asked for inside a Haiku session: that session never
-    edits `docs/todo.md`, it starts a new Sonnet sub-session for the change;
-  - screenshot and in-game-test list updates, small fixes outside the input path.
+To make the usage limits last, a task runs on the cheapest model and effort that do it well. The
+owner switches the main session in the app. Claude can't do it unasked.
+
+| Task | Model | Effort |
+|---|---|---|
+| The input path (the files in `docs/security-audit.md`, "When to run what"), saved-file formats, imports, network code | Opus | high |
+| Design for those areas, or for a feature of several PRs | Opus | high |
+| Other design; new features or bigger changes in `Ui.cpp` | Opus | medium (high for a large new window or a hard bug) |
+| Code reviews, security reviews and scans | Opus | medium for the session; the review or scan itself keeps its documented level |
+| Picture and clip scripts (`tools/doc_pictures/`) | Sonnet | medium |
+| Small fixes outside the input path | Sonnet | medium (high if the cause is unclear) |
+| Todo changes, docs-only PRs, wiki, merge cleanups, restore zips, screenshot and in-game-test lists | Sonnet | medium |
+| Translations | Sonnet, checked by Opus | medium |
+| Viewing the todo list (`docs/todo.md`), read only | Haiku | low |
+
+- **The todo list (owner, 2026-12-18):** every change to it runs in a Sonnet session, also one
+  asked for inside a Haiku session: that session never edits `docs/todo.md`.
+- **Side sessions (owner, 2026-12-30):** Claude picks the model and effort from the table, always
+  passes both to `start_session` (a left-out effort is inherited), and says which it used.
+- **Start side sessions from Opus:** a session can't start one with a stronger model or a higher
+  effort than its own. If a task needs more, ask the owner to switch; never run it on less.
+- **Check the 5-hour window before big work** (a feature PR, a scan): run one large Opus session
+  at a time. With less than about 40% left, say so and suggest waiting or doing Sonnet work first.
+- **After a break of over an hour, start a new task in a new session.** A quick merge cleanup
+  stays in the session that's already open: a separate one usually costs as much or more.
+- **Group todo changes** into one Sonnet session where possible.
 - **Ask before starting, only at a break:** at the start of a new session or a big new task,
-  the first reply names the model the task needs. If the session is on another one, it stops
-  until the owner has switched and says go. Don't suggest a switch in the middle of a long
-  session for a small task: the cache is per model, so re-reading the conversation costs more
-  than the switch saves. Say "stay on <model>" instead. If a task turns into the other kind
-  halfway through (a docs PR that needs code in the input path), stop and say so.
+  the first reply names the model and effort the task needs. If the session is on another model,
+  or on a lower effort, it stops until the owner has switched and says go. Don't suggest a switch
+  in the middle of a long session for a small task: the cache is per model, so re-reading the
+  conversation costs more than the switch saves. Say "stay on <model>" instead. If a task turns
+  into the other kind halfway through (a docs PR that needs code in the input path), stop and say
+  so.
+- **Trial of medium effort:** on or after 2027-01-13, compare the code reviews' findings and the
+  usage with the weeks before, and ask the owner whether to keep it.
 - **Undo:** if the owner says to stop this (for example "drop the model rule"), remove this
   section in a docs-only PR and delete the `model-per-task` memory note.
 
