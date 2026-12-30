@@ -69,16 +69,13 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 162 checks that are left, across the sessions: the 7 the next release waits for, then rounds, the
+order to run the 155 checks that are left, across the sessions: in rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 7 checks
+### Before the next release: no checks left
 
-| Checks | Why the release waits for them | Setup |
-|---|---|---|
-| AN14, AN13, AW22, AW21 | New on 2026-12-28: **Show a button on the screen** in the right-click menu opens and cancels a scheduled macro's box (nothing may be sent), the toolbar every player sees has a new button, and Get packs has a third tick. | AU3's `Advert` (or any scheduled macro with a schedule), a chain, and one pack in your library. About 15 minutes. |
-| L5, AV30 | The sounds can no longer hold up unloading the addon (SEC-087), and your own sounds must still play. | About 10 minutes, one after the other: both use a link in place of the `sounds` folder. |
-| N6 | New on 2026-12-28: on-screen alerts have line breaks now, and only the game can show that Nexus draws them. | A macro with a `★` and a hotkey, and a picture on your clipboard. About 5 minutes. |
+All 7 checks the next release waited for passed with `71e8bd9` on 2026-12-29: AN14, AN13, AW22, AW21, L5, AV30
+and N6. A change merged after that build may add a check here, or make one due again.
 
 All 14 checks release 2026.12.28.2303 waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
 `233e5e4`, and L2, AW8, AW9, AW13 to AW16 and AW19 with `cd8f408`. The release has **Get packs**, the scheduled macros'
@@ -163,7 +160,7 @@ other people's macros into your library. **A8** (typing as soon as the name box 
 addon or the game does.
 
 **N6** (an alert's line breaks, new 2026-12-28) is **Before** for the release that ships them: every player sees these
-alerts, and whether Nexus draws the lines can only be seen in the game.
+alerts, and whether Nexus draws the lines can only be seen in the game. It passed with `71e8bd9` (2026-12-29).
 
 **The owner's decision (2026-12-28):** a shorter round is enough before that release: A8, L2, AV12, AV26, AV27, AW1,
 AW5, AW8, AW9, AW13 to AW16 and AW19. The other 17 (AV22 to AV25, AV28, AV29, AW2 to AW4, AW6, AW7, AW10 to AW12,
@@ -191,10 +188,10 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. AV30: a Command Prompt as administrator, right after L5. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet; AV30 new (2026-12-28) | Before: AV30. The rest can wait |
-| 2 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. AN13: a chain. AN14: AU3's `Advert`. All new (2026-12-16); AN13 and AN14 new (2026-12-28). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28, in Done). AN13 and AN14 not run yet. AN11 skipped (no macro linked to a text file). | Before (AN13, AN14) |
+| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28), AV30 (`71e8bd9`, 2026-12-29), all in Done. The rest not run yet | Can wait |
+| 2 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
 | 3 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
-| 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. L5: a Command Prompt as administrator, a WAV file and AU's `Advert`. | L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), in Done. L5 new (2026-12-28), not run yet | Before: L5 |
+| 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
 | 5 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 6 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 7 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
@@ -218,7 +215,7 @@ current build.
 | 25 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
 | 26 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). AM4 passed (`8f37fc8`, 2026-12-19, in Done; the first report's failure was a note box left focused). AM14 not run yet. | Can wait |
 | 27 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
-| 28 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. AW21, AW23: a pack in the library. All new (2026-12-26); AW21 to AW23 new (2026-12-28). | AW21 to AW23 not run yet. AW1 to AW7 and AW10 to AW12 passed (`233e5e4`), AW8, AW9 and AW13 to AW20 (`cd8f408`), all 2026-12-28, in Done. Two parts of AW17 can't be run yet (no pack has them). | Before (AW21, AW22) |
+| 28 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. AW23: a pack in the library. All new (2026-12-26); AW23 new (2026-12-28). | AW23 not run yet. AW1 to AW7 and AW10 to AW12 passed (`233e5e4`), AW8, AW9 and AW13 to AW20 (`cd8f408`), all 2026-12-28, AW21 and AW22 (`71e8bd9`, 2026-12-29), all in Done. Two parts of AW17 can't be run yet (no pack has them). | Can wait |
 | 29 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 30 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 31 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`), AI8 (`cd8f408`, 2026-12-28), all in Done. AI3 to AI7 to run (the forms in the game). | Can wait |
@@ -226,7 +223,7 @@ current build.
 | 33 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). AR11: a chain, a scheduled macro, something in the trash bin, and the game restarted twice. All new (2026-12-17); AR11 new (2026-12-29). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
-| 36 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). N6, N7: a macro with a `★` and a hotkey, a picture to copy. N7 also a windowed game, the game's Interface Size and the addon's language, and Advanced options on for its last part. N6 and N7 new (2026-12-28). | N1 to N3 and N5 passed (`2ca43dd`, in Done). N4 re-test (2026-12-23: the form in the game). N6 and N7 not run yet. | Before (N6) |
+| 36 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). N7: a macro with a `★` and a hotkey, a picture to copy; also a windowed game, the game's Interface Size and the addon's language, and Advanced options on for its last part. N7 new (2026-12-28). | N1 to N3 and N5 passed (`2ca43dd`), N6 (`71e8bd9`, 2026-12-29), in Done. N4 re-test (2026-12-23: the form in the game). N7 not run yet. | Can wait |
 | 37 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | I1 to I4 and I7 to I9 passed (`2ca43dd`), I6 after its rewrite (`6baa4ee`, 2026-12-13), all in Done. I5 to re-test (2026-12-26): downloads work differently inside. | Can wait |
 | 38 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Can wait |
 | 39 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
@@ -281,7 +278,7 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 what you didn't ask for. The sessions with something left to run come first, then the ones that are
 done.
 
-### AV. Scheduled macros: the boxes (before release: AV30)
+### AV. Scheduled macros: the boxes
 
 All new (2026-12-24). The boxes on the screen (`docs/design.md`, "Scheduled macros"; the wiki's
 Scheduled macros page). The rule to watch in every check: **nothing is ever sent without your click on
@@ -387,14 +384,6 @@ up. Tick it again and unlink it.
 **AV21. [P3] Frame rate.** Three open boxes over the game, one due: no stutter each second, and the frame
 rate is the same as with the boxes closed.
 
-**AV30. [P3] Your own sounds on a network drive that works.** *(new, 2026-12-28)* Right after L5, with the game closed. In the same Command Prompt:
-`rmdir sounds` (that takes out only the link), then `mklink /D sounds \\localhost\C$\Windows\Media`: your own PC, reached as if it were a network
-drive, with plenty of WAV files. Start the game:
-- The list of sounds opens at once. It has Windows' sounds, and none under **Your sounds**. `Advert` shows "horn.wav (can't be used)" with the reason.
-- Export `Advert` and import the file: the preview says "horn.wav, not on this PC" in yellow. Cancel.
-- Close the game, run `rmdir sounds` again, and rename `sounds.keep` back to `sounds`. Start the game: `horn.wav` is still
-  picked, isn't yellow any more, and **Play** plays it.
-
 **AV22. [P3] A macro's own sound.** `Advert`'s **Schedule** section has **Play a sound when it's due**, "as in General", with
 **Default (Chimes)**. General unticked: tick it on `Advert` and pick **Tada**: it's **Tada** when it's due, and `Rally` is silent.
 Untick `Advert` while its **Play** plays **Alarm**: it's silent at once.
@@ -427,30 +416,14 @@ and button fits, **Send** is easy to read on gold, and the box doesn't jump side
 scrolling it costs no stutter, it ends with "Only the first 200 files are listed.", and with one from the middle picked it opens at that one. Click
 **Play** right after opening it: no wait you can notice. Then disable the addon in Nexus while the list is open: the game doesn't hang. Delete the copies.
 
-### AN. On-screen buttons (before release: AN13, AN14)
+### AN. On-screen buttons
 
 All new (2026-12-16). A macro or a folder can have a small button on the screen: a macro's
 button sends it, a folder's opens a window beside it with what's inside (`docs/design.md`,
-"On-screen buttons"). Every check but AN11 passed (`233e5e4`): their text is in
+"On-screen buttons"). Every check but AN11 passed (AN13 and AN14 with `71e8bd9`, the rest with `233e5e4`): their text is in
 [Done](#done-passed-checks). AN11 needs A3's `Test`
 folder (with `Test > Inner` and a macro in it, as for AM), `Say`, `Two` and a long macro, and a
-key for **Show/hide on-screen buttons** in Nexus > Options > Keybinds (no key by default). AN13 and AN14 are new
-(2026-12-28): the library's right-click menu.
-
-**AN14. [P1] A scheduled macro's right-click menu.** *(new, 2026-12-28)* Right-click `Advert` (AU3) in the library:
-**Show a button on the screen** is there without a tick, and there's no **Open box**. Click it: its box opens and
-**nothing is sent**. Right-click again: the item is ticked. Click it: the box closes, and nothing is sent. Open it again,
-click **Start** in the box, then untick the item while the box counts down: the box goes, and nothing more is sent when
-the time comes. Open it once more, click **Start**, right-click the box > **Hide until due**: the box hides, and the item has
-no tick. Click the item: the box is back with its count and time as they were, not cancelled. The same after hiding all
-the buttons with your key. A scheduled macro whose schedule is "not set" has the item greyed, with the reason in its tooltip.
-A folder under **Scheduled** doesn't have the item.
-
-**AN13. [P3] A macro, a folder and a chain.** *(new, 2026-12-28)* Right-click `Say` > **Show a button on the screen**: its
-button appears, the box in its details is ticked, and so is the item the next time. Click it again: the button goes. Turn it
-on once more: the button is back where it was. The same with the folder `Test` and with a chain (its window appears).
-Hide all the buttons with your key and turn one on this way: they're all shown again. A macro inside a chain and a folder
-under **Chains** don't have the item. The same with **Advanced options** on.
+key for **Show/hide on-screen buttons** in Nexus > Options > Keybinds (no key by default).
 
 **AN11. [P3] Advanced options on, and a blocked macro.** Tick **Advanced options**: AN1 to AN3 and
 AN6 look and work the same (the buttons aren't behind the box). With a macro linked to a text
@@ -503,25 +476,12 @@ for another map: `Meta` is gone from the menu, and with nothing else in Chains s
 row. A chain isn't offered under Favourites or pinned (right-click its row: no pin menu). There
 is no **Prev** or **Next** in the menu.
 
-### L. Final checks (before release: L5)
+### L. Final checks
 
-L1 to L3 passed (L1 and L3 with `2ca43dd`, L2 again with `cd8f408`): their text is in
+L1 to L3 and L5 passed (L1 and L3 with `2ca43dd`, L2 again with `cd8f408`, L5 with `71e8bd9`): their text is in
 [Done](#done-passed-checks). L1 is still
 worth a quick look at the end of any play session with a new build: game input works as
 normal and no key feels stuck.
-
-**L5. [P2] Unloading with a sounds folder that doesn't answer.** *(new, 2026-12-28)* This stands in for a network drive that's
-gone, without touching one of yours: nobody has the address `192.0.2.1`.
-- First with your real `sounds` folder: put a `horn.wav` in it and pick it for `Advert`; **Play** plays it. Pick **Alarm**, click **Play** and
-  unload the addon in Nexus > Addons while it plays: silent at once, no freeze. Load it, open the list of sounds and unload again right away: no
-  freeze. Load it, pick `horn.wav` again, and close the game.
-- In the addon's folder (`<GW2>\addons\GW2_Chat_Messages`), rename `sounds` to `sounds.keep`. Open a Command Prompt as administrator, go to that folder
-  (`cd /d "<the folder>"`) and run `mklink /D sounds \\192.0.2.1\x\sounds`.
-- Start the game and select `Advert`: "horn.wav (can't be used)" in yellow, and pointing at it says that the sounds folder is on a network drive. Open the
-  list and click **Play**: Windows' default sound at once, no wait and no stutter. (Don't click **Open sounds folder**: Windows itself
-  looks for the address then.)
-- Click **Play** once more and unload the addon right away: it's done **at once**. Before the fix that took about 21 seconds.
-- Leave the link for AV30. Not running AV30 now: take it out as its last step says.
 
 ### AE. Characters the game shows
 
@@ -1089,23 +1049,11 @@ and its arrow fit, the toolbar wraps without a gap in front of a moved group, an
 its rows and its buttons fit. **Get packs** (new, 2026-12-28) is in the toolbar too. Take the tour from the options page:
 step 2 outlines the toolbar, **New** included, and its text says that **Get packs** has ready-made macros.
 
-### AW. Get packs (before release: AW21, AW22)
+### AW. Get packs
 
-AW21 to AW23 are new (2026-12-28). Every check before them passed (AW1 to AW7 and AW10 to AW12 with `233e5e4`, AW8, AW9 and AW13 to AW20 with `cd8f408`,
-2026-12-28): their text is in [Done](#done-passed-checks). Two parts of AW17 can't be run until a pack has them: a
+AW23 is new (2026-12-28). Every other check passed (AW1 to AW7 and AW10 to AW12 with `233e5e4`, AW8, AW9 and AW13 to AW20 with `cd8f408`,
+2026-12-28, AW21 and AW22 with `71e8bd9`, 2026-12-29): their text is in [Done](#done-passed-checks). Two parts of AW17 can't be run until a pack has them: a
 new order in a pack's chain, and an updated scheduled macro whose box is open.
-
-**AW22. [P2] The toolbar's button.** *(new, 2026-12-28)* The library's toolbar has **Get packs** right before **Import and
-export**, with a wider gap in front of it. Point at it: the tooltip says what it does, and that it downloads the list. Click
-it: the window opens in front. Make the library narrow: the buttons wrap, none is cut off or covers another. **Import and
-export** > **Get packs...** and right-click **Chains** > **Get packs...** still open the same window. The same with
-**Advanced options** on.
-
-**AW21. [P3] Only packs I don't have.** *(new, 2026-12-28)* With one pack in your library, tick **Only packs I don't have**: that
-pack is gone from the list, and the others are there. Tick **Only my packs**: the new tick goes off by itself, and only your
-pack is left. Tick the new one again: **Only my packs** goes off. Search for your pack's name: "You already have every pack
-that fits." On your pack's folder in the library, click **Show in Get packs**: every tick is off, and the pack is selected.
-Restart the game and open the window: every tick is off.
 
 **AW23. [P3] Getting a pack while it's ticked.** *(new, 2026-12-28)* Tick **Only packs I don't have** and get a small pack: after
 **Import selected** it leaves the list, and its details on the right have **Added** and **Show in library**. **Undo
@@ -1469,9 +1417,10 @@ favourite or pinned. Open `macros.json` (game closed) in a text editor: a top-le
 list of ids, in your order. Take the line out and start the game: the favourites are in library
 order, nothing else lost.
 
-### N. The error window (before release: N6)
+### N. The error window
 
-N1 to N3 and N5 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). N4 is due again.
+N1 to N3 and N5 passed (`2ca43dd`), N6 (`71e8bd9`): their text is in [Done](#done-passed-checks). N4 is due again.
+N7 uses N6's macro `Star`.
 
 These look at the error window itself. The other sessions have already opened it many times:
 note anything odd you saw there too.
@@ -1494,16 +1443,6 @@ Then:
 - make a duplicate name in the **New folder** box (the error shows inside it), **Copy to
   clipboard**: the question waits until you click **OK** in that error, then opens;
 - at the biggest text size: the question and its buttons fit.
-
-**N6. [P3] A long alert fits the screen.** *(new, 2026-12-28)* Advanced options off. Make a macro `Star` with
-the line `Hello ★`, give it a hotkey and close the library. Copy a picture (Windows+Shift+S, then drag over
-something) and press the hotkey: nothing is sent. Look at the yellow alert near the top of the screen:
-- it's on three lines, one under the other, and nothing is cut off on the left or the right;
-- the second line ends in "...", and the third says "The rest is in the error window.";
-- the error window opens without taking focus, and has the whole message.
-
-Then a short one: press a hotkey that's set on two active macros. That alert takes one or two
-lines, and doesn't mention the error window. Note your game window's size and the game's Interface Size.
 
 **N7. [P4] Alerts in a small window, in German, with a long name.** *(new, 2026-12-28)* Play in a window,
 make it as small as it goes, and set the game's Interface Size to **Larger** and the addon to German. Rename `Star` to a name
@@ -1931,10 +1870,9 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV30 (did your own sound come back?):  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
-AN14 (was anything sent?):  AN13  AN11
+AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
+AN11
 AQ20 (did a step key send anything?):  AQ12
-L5 (did the game hang when you unloaded?):
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP15 (was the note ever sent?):  AP5  AP7  AP8  AP9  AP10  AP11  AP4  AP6  AP12  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):  AP13  AP14
 R5  R7
@@ -1944,13 +1882,13 @@ V10 (any Alt code giving another character?):  V11 (at which width did a bar sho
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AO5
-AW22  AW21  AW23
+AW23
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI7  AI6
 H3  H1  H2  H5  H6  H9  H10  H4 (map: mode, map id):  H7  H8
 AR5  AR6  AR8  AR2 (did a macro row take a drop?):  AR3  AR4  AR9  AR11 (what was open or closed wrongly?):  AR7  AR10 (the Sort A-Z? window's text):
 U2  U1  U4 (did the name clash show an error?):  U5  U6  U7  U3
 AL1  AL2  AL3  AL4  AL6  AL7  AL8  AL5  AL9
-N4  N6 (how many lines, anything cut off? window and Interface Size):  N7
+N4  N7
 I5
 Y5  Y7  Y10  Y11
 K1  K6  K8  K2  K3  K4  K5  K7  K9
@@ -2325,6 +2263,13 @@ under their old names, and start again: your own library, no examples added.
 | AW19 | Passed | `cd8f408` | Updating while sending. |
 | AW20 | Passed | `cd8f408` | The update window's looks. |
 | AI8 | Passed | `cd8f408` | Discord Post. |
+| AV30 | Passed | `71e8bd9` | Own sounds on a network drive that works: refused, and back once the folder is on the PC. |
+| AN14 | Passed | `71e8bd9` | A scheduled macro's right-click menu: its box opens and closes, nothing sent. |
+| AN13 | Passed | `71e8bd9` | The menu item on a macro, a folder and a chain. |
+| L5 | Passed | `71e8bd9` | Unloading with a sounds folder that doesn't answer. |
+| AW22 | Passed | `71e8bd9` | The toolbar's Get packs button. |
+| AW21 | Passed | `71e8bd9` | Only packs I don't have. |
+| N6 | Passed | `71e8bd9` | A long alert fits the screen. |
 
 **A4. The line editor.** On `Two`:
 - *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
@@ -4038,3 +3983,61 @@ pack**, and the third row in Get packs, can be read. With **Advanced options** o
 Raidcore Discord, that you need to be signed in and in that server, and shows the address. Click it:
 your browser (or the Discord app, if your PC opens such links there) shows the addon's post. In full
 screen it opens behind the game: Alt+Tab. With **Advanced options** on, the entry is the same.
+
+**AV30. Your own sounds on a network drive that works.** *(new, 2026-12-28)* Right after L5, with the game closed. In the same Command Prompt:
+`rmdir sounds` (that takes out only the link), then `mklink /D sounds \\localhost\C$\Windows\Media`: your own PC, reached as if it were a network
+drive, with plenty of WAV files. Start the game:
+- The list of sounds opens at once. It has Windows' sounds, and none under **Your sounds**. `Advert` shows "horn.wav (can't be used)" with the reason.
+- Export `Advert` and import the file: the preview says "horn.wav, not on this PC" in yellow. Cancel.
+- Close the game, run `rmdir sounds` again, and rename `sounds.keep` back to `sounds`. Start the game: `horn.wav` is still
+  picked, isn't yellow any more, and **Play** plays it.
+
+**AN14. A scheduled macro's right-click menu.** *(new, 2026-12-28)* Right-click `Advert` (AU3) in the library:
+**Show a button on the screen** is there without a tick, and there's no **Open box**. Click it: its box opens and
+**nothing is sent**. Right-click again: the item is ticked. Click it: the box closes, and nothing is sent. Open it again,
+click **Start** in the box, then untick the item while the box counts down: the box goes, and nothing more is sent when
+the time comes. Open it once more, click **Start**, right-click the box > **Hide until due**: the box hides, and the item has
+no tick. Click the item: the box is back with its count and time as they were, not cancelled. The same after hiding all
+the buttons with your key. A scheduled macro whose schedule is "not set" has the item greyed, with the reason in its tooltip.
+A folder under **Scheduled** doesn't have the item.
+
+**AN13. A macro, a folder and a chain.** *(new, 2026-12-28)* Right-click `Say` > **Show a button on the screen**: its
+button appears, the box in its details is ticked, and so is the item the next time. Click it again: the button goes. Turn it
+on once more: the button is back where it was. The same with the folder `Test` and with a chain (its window appears).
+Hide all the buttons with your key and turn one on this way: they're all shown again. A macro inside a chain and a folder
+under **Chains** don't have the item. The same with **Advanced options** on.
+
+**L5. Unloading with a sounds folder that doesn't answer.** *(new, 2026-12-28)* This stands in for a network drive that's
+gone, without touching one of yours: nobody has the address `192.0.2.1`.
+- First with your real `sounds` folder: put a `horn.wav` in it and pick it for `Advert`; **Play** plays it. Pick **Alarm**, click **Play** and
+  unload the addon in Nexus > Addons while it plays: silent at once, no freeze. Load it, open the list of sounds and unload again right away: no
+  freeze. Load it, pick `horn.wav` again, and close the game.
+- In the addon's folder (`<GW2>\addons\GW2_Chat_Messages`), rename `sounds` to `sounds.keep`. Open a Command Prompt as administrator, go to that folder
+  (`cd /d "<the folder>"`) and run `mklink /D sounds \\192.0.2.1\x\sounds`.
+- Start the game and select `Advert`: "horn.wav (can't be used)" in yellow, and pointing at it says that the sounds folder is on a network drive. Open the
+  list and click **Play**: Windows' default sound at once, no wait and no stutter. (Don't click **Open sounds folder**: Windows itself
+  looks for the address then.)
+- Click **Play** once more and unload the addon right away: it's done **at once**. Before the fix that took about 21 seconds.
+- Leave the link for AV30. Not running AV30 now: take it out as its last step says.
+
+**AW22. The toolbar's button.** *(new, 2026-12-28)* The library's toolbar has **Get packs** right before **Import and
+export**, with a wider gap in front of it. Point at it: the tooltip says what it does, and that it downloads the list. Click
+it: the window opens in front. Make the library narrow: the buttons wrap, none is cut off or covers another. **Import and
+export** > **Get packs...** and right-click **Chains** > **Get packs...** still open the same window. The same with
+**Advanced options** on.
+
+**AW21. Only packs I don't have.** *(new, 2026-12-28)* With one pack in your library, tick **Only packs I don't have**: that
+pack is gone from the list, and the others are there. Tick **Only my packs**: the new tick goes off by itself, and only your
+pack is left. Tick the new one again: **Only my packs** goes off. Search for your pack's name: "You already have every pack
+that fits." On your pack's folder in the library, click **Show in Get packs**: every tick is off, and the pack is selected.
+Restart the game and open the window: every tick is off.
+
+**N6. A long alert fits the screen.** *(new, 2026-12-28)* Advanced options off. Make a macro `Star` with
+the line `Hello ★`, give it a hotkey and close the library. Copy a picture (Windows+Shift+S, then drag over
+something) and press the hotkey: nothing is sent. Look at the yellow alert near the top of the screen:
+- it's on three lines, one under the other, and nothing is cut off on the left or the right;
+- the second line ends in "...", and the third says "The rest is in the error window.";
+- the error window opens without taking focus, and has the whole message.
+
+Then a short one: press a hotkey that's set on two active macros. That alert takes one or two
+lines, and doesn't mention the error window. Note your game window's size and the game's Interface Size.
