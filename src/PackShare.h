@@ -23,6 +23,7 @@ namespace PackShare
     // The longest code the window offers to paste. GitHub takes 65,536 characters for an issue, with the
     // form's other texts. Tried 2026-12-28: a code of 59,981 characters arrived whole.
     constexpr size_t kMaxPasteCode = 60000;
+    constexpr size_t kMaxFile      = 1024 * 1024; // the library's limit for a file, in bytes
 
     // The library's limits (scripts/packlib.py in its repository), in characters as Python counts them.
     constexpr size_t kMinName = 3, kMaxName = 60, kMaxDescription = 300, kMaxTags = 15, kMaxTag = 30, kMaxAuthor = 60;

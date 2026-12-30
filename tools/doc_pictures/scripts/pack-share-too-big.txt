@@ -1,0 +1,37 @@
+# docs/screenshots.md #162
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+file "imports/Guild library.json" "../files/guild-library.json"
+load
+open library
+click "Import and export"
+click "Import..."
+wait 300
+place "Import macros" 100 40 700 900
+click "Guild library.json"
+wait 300
+click "Import selected"
+wait 500
+place "Chat Messages" 40 40 1010 800
+rightclick "Guild library" partly in "##tree"
+wait 300
+click "Export"
+wait 300
+click "Share to the pack library..."
+wait 300
+open library # closed: the window stays
+place "Share to the pack library" 100 40 560 560
+click "What is it for?" by 60 30
+type "Everything our guild says on its ten evenings."
+click "Name to credit" by 60 24
+type "Alex"
+click "Include the notes" partly left
+click "Shares" partly
+park
+wait 300
+expect "Without the notes it can be pasted." partly
+expect "Save the file and open GitHub's form"
+texts
+shot pack-share-too-big.png pad 6 "Share to the pack library"

@@ -15,6 +15,7 @@
 - [Import and export](Import-and-Export)
 - [Share codes](Share-Codes)
 - [Get packs](Get-Packs)
+- [Share a pack](Share-a-Pack)
 - [Meta chain packs](Chain-Packs)
 - [Languages](Languages)
 - [Files and data](Files-and-Data)

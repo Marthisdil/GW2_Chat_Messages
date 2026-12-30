@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Share to the pack library...** puts your own macros or chain into the macro pack library, for every player. Right-click a
+  folder, chain or macro > **Export**.
+  - Say what it's for, and one click copies the pack and opens the library's form on GitHub with your texts filled in. You
+    paste the pack there, check it and submit it. Nothing is shared before that. You need a free GitHub account.
+  - Hotkeys and links to text files are left out. Your notes too, unless you tick **Include the notes**, and you can
+    read them all first.
+  - A pack that's too long to paste is saved as a file that you drag into the form.
 - **Get packs** has a button of its own at the top of the library, next to **Import and export**. The two other ways
   to open it are still there.
 - **Only packs I don't have** in the Get packs window leaves out the packs that are in your library. Ticking it unticks

@@ -1,0 +1,34 @@
+# docs/screenshots.md #160
+screen 1920 1500
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1010 800
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "Meta trains" partly in "##tree" left
+rightclick "Instructions" partly in "##tree"
+wait 300
+click "Export"
+wait 300
+click "Share to the pack library..."
+wait 300
+open library # closed: the window stays
+place "Share to the pack library" 100 40 560 560
+click "Pack name" by 60 24
+key ctrl+a
+type "Meta train: instructions"
+click "What is it for?" by 60 30
+type "Three short messages for the squad before a meta event starts."
+click "Tags" by 60 24
+type "meta, squad, boons"
+click "Name to credit" by 60 24
+type "Alex"
+click "Shares" partly # no cursor in the field
+park
+wait 300
+expect "Include the notes (1). Everyone can read them." partly
+texts
+shot pack-share.png pad 6 "Share to the pack library"

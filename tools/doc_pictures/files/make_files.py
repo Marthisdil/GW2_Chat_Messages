@@ -6,6 +6,7 @@
 - raid-night-old.json: version 1 without what says which pack it is, for connecting a folder to its pack;
 - guild-evenings.json: scheduled macros, one with a sound file that isn't there, for the import's preview;
 - friend-code.txt: a friend's share code, a folder with three macros;
+- guild-library.json: a folder with 160 macros, too long to paste into the macro pack library's form with its notes;
 - raid-night-list1.json, raid-night-list2.json: the library's list, with one and then the other.
 
 Usage: py tools/doc_pictures/files/make_files.py
@@ -178,4 +179,13 @@ friend = {"format": 1, "root": {"children": [{"type": "folder", "name": "Fractal
     macro("Break the bar", "Break the bar now!"),
     macro("Well played", "Well played, see you tomorrow!"),
 ]}]}}
+write("guild-library.json", json.dumps({"format": 1, "kind": "export", "root": {"children": [
+    {"type": "folder", "name": "Guild library", "children": [
+        {"type": "folder", "name": f"Evening {evening}", "children": [
+            {**macro(f"Step {step}", f"Evening {evening}, step {step}: gather at the tag, food and utility on, please.",
+                     "Wait for the count before you start."),
+             "note": f"Evening {evening}, step {step}. Say it slowly, wait until everyone has read it, and answer questions first."}
+            for step in range(1, 17)]}
+        for evening in range(1, 11)]}]}}, separators=(",", ":")) + "\n")
+
 write("friend-code.txt", "CHATMSG1:" + base64.b64encode(json.dumps(friend, separators=(",", ":")).encode("utf-8")).decode("ascii"))

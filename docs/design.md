@@ -4635,12 +4635,12 @@ Right-click a folder, chain or macro > **Export** > **Share to the pack library.
 
 ```
 Share to the pack library
-Name            [Dragon's End: fast run      ]
+Pack name       [Dragon's End: fast run      ]
 What is it for? [Callouts for a fast run ... ]
 Tags            [meta, jade sea, soo-won     ]
 Name to credit  [                            ]
-[ ] Include the 44 notes. Everyone can read them.   [Show them]
-Left out: 3 hotkeys, 1 link file.
+[ ] Include the notes (44). Everyone can read them.   [Show the notes]
+Hotkeys left out: 3. Link files left out: 1.
 
 [Copy the pack and open GitHub's form]
 ```
@@ -4652,6 +4652,8 @@ Left out: 3 hotkeys, 1 link file.
   credit 60). A field that breaks one says so, and the button is grey until it's right. An empty field is
   fine: GitHub asks for the ones it needs. The name starts as the folder's. The name to credit is
   remembered.
+- **Built 2026-12-29** (`PackShare`, `Exchange::LibraryCode`, `DrawPackShare` in `Ui.cpp`). The fields have the form's own names.
+  The menu item isn't there for schedule chains: the library's check can't read their format yet.
 - **The code** is an ordinary share code (`CHATMSG1:`) with two differences: the notes when ticked, and the
   mark of a library pack, so a reviewer sees that it was made from another pack. Hotkeys, link files,
   favourites and ids are left out. The line an import put at the top of a note is left out too: it's about
