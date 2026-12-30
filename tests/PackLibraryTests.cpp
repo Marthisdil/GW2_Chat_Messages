@@ -586,7 +586,7 @@ static void TestSettings()
     CHECK(oddStars.Type == "raids" && oddStars.MyRatings.size() == 1 && oddStars.MyRatings.at("a-pack") == 5);
     CHECK(read(R"({"packs":{"my_ratings":[5]}})").MyRatings.empty() && !ToJson(Settings{}).contains("my_ratings"));
     json manyStars = json::object();
-    for (int i = 0; i <= static_cast<int>(PackLibrary::kMaxMyRatings); i++) manyStars["pack-" + std::to_string(1000 + i)] = 2;
+    for (int i = 0; i <= static_cast<int>(PackLibrary::kMaxMyRatings); i++) manyStars["pack-" + std::to_string(1000 + i)] = 2u;
     Settings full = SettingsFromJson(json{{kSetting, {{"my_ratings", manyStars}}}});
     CHECK(full.MyRatings.size() == PackLibrary::kMaxMyRatings);
     CHECK(!PackLibrary::SetMyRating(full, "one-more", 5) && PackLibrary::SetMyRating(full, "pack-1000", 5) && full.MyRatings.at("pack-1000") == 5);

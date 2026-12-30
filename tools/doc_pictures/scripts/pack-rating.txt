@@ -19,21 +19,13 @@ click "Import selected" # the pack is in the library now, so it can be rated
 wait 500
 open library # closed
 place "Get packs" 60 40 900 560
-click "Most downloaded"
+click "Sort" left
 click "Best rated"
 wait 300
-click "Your rating" right by 85 0 # the fourth star
+click "Your rating" right by 68 0 # the fourth star
 wait 300
 park
 expect "Rated 4.6 by 12 players"
 expect "Read comments (5)"
 texts
 shot pack-rating.png pad 6 "Get packs"
-move "Your rating" right by 40 0
-wait 700
-pointer on
-shot tmp-rating-hover.png pad 6 "Get packs"
-place "Get packs" 60 40 420 760
-wait 300
-park
-shot tmp-rating-narrow.png pad 6 "Get packs"

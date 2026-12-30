@@ -842,7 +842,7 @@ namespace PackLibrary
         for (const SortKey& s : kSorts)
             if (aSettings.Sort == s.Sort) j["sort"] = s.Id;
         for (const Settings::Folder& f : aSettings.NotConnected) j["not_connected"].push_back({{"folder", ItemIdText(f.Id)}, {"pack", f.Pack}});
-        for (const auto& r : aSettings.MyRatings) j["my_ratings"][r.first] = r.second;
+        for (const auto& r : aSettings.MyRatings) j["my_ratings"][r.first] = static_cast<unsigned>(r.second); // read back as such
         return j;
     }
 
