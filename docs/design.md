@@ -3858,6 +3858,8 @@ folder**.)*
   - **Left out:** hotkeys, link files, ids, favourites, `saved_by`, `kind`, and fields at their
     default. A hotkey put in by hand is dropped on import (`ClearHotkeys`), also with Keep hotkeys
     ticked.
+  - **The pack library's code** (`Exchange::LibraryCode`, part 3 of "Macro pack library") is the same with the
+    pack's mark, and with the notes when the player ticks them.
   - **Notes are left out:** they're the player's own and never sent, so passing them on could
     surprise, and they cost too much room. Measured on the packs: the Heart of Thorns chains are
     1,657 to 2,485 characters without notes (three of four fit in a Discord message) and 2,377 to
@@ -4662,12 +4664,12 @@ Right-click a folder, chain or macro > **Export** > **Share to the pack library.
 
 ```
 Share to the pack library
-Name            [Dragon's End: fast run      ]
+Pack name       [Dragon's End: fast run      ]
 What is it for? [Callouts for a fast run ... ]
 Tags            [meta, jade sea, soo-won     ]
 Name to credit  [                            ]
-[ ] Include the 44 notes. Everyone can read them.   [Show them]
-Left out: 3 hotkeys, 1 link file.
+[ ] Include the notes (44). Everyone can read them.   [Show the notes]
+Hotkeys left out: 3. Link files left out: 1.
 
 [Copy the pack and open GitHub's form]
 ```
@@ -4679,6 +4681,8 @@ Left out: 3 hotkeys, 1 link file.
   credit 60). A field that breaks one says so, and the button is grey until it's right. An empty field is
   fine: GitHub asks for the ones it needs. The name starts as the folder's. The name to credit is
   remembered.
+- **Built 2026-12-29** (`PackShare`, `Exchange::LibraryCode`, `DrawPackShare` in `Ui.cpp`). The fields have the form's own names.
+  The menu item isn't there for schedule chains: the library's check can't read their format yet.
 - **The code** is an ordinary share code (`CHATMSG1:`) with two differences: the notes when ticked, and the
   mark of a library pack, so a reviewer sees that it was made from another pack. Hotkeys, link files,
   favourites and ids are left out. The line an import put at the top of a note is left out too: it's about
@@ -4686,9 +4690,8 @@ Left out: 3 hotkeys, 1 link file.
 - **Its size:** at most **60,000 characters**. GitHub allows 65,536 for an issue, and the form's other texts
   need up to 2,500. Measured 2026-12-28 on our 48 packs with the addon's own code: at most 40,481 characters
   (`core-tyria-fr`) without notes. With notes three are over it, Core Tyria in German, French and Spanish
-  (65,301 to 67,221); it has 58,349 in English, and the next biggest pack 27,389. **Not tested yet:**
-  whether the form's page takes that much. It's tried once with a real submission before the addon's part is
-  built, and only this number changes.
+  (65,301 to 67,221); it has 58,349 in English, and the next biggest pack 27,389. **Tried 2026-12-28** with a
+  real submission: a code of 59,981 characters arrived whole and passed the check. Longer ones weren't tried.
 - **Too big for a code:** the window says so. With the notes ticked, it says whether the pack fits without
   them. The button is then **Save the file and open GitHub's form**: it saves the same contents as a
   .json file in `exports\`, opens that folder and the form, and the player drags the file in.
@@ -4702,6 +4705,7 @@ Left out: 3 hotkeys, 1 link file.
   version only from the account that shared the pack.
 - **A whisper to a written-out name** is refused by the library, so the window says how many there are
   before the browser opens. It doesn't block the button: the library decides.
+  The same for a sound that's the player's own file (`ShareFacts::OwnSounds`).
 - **One folder, chain or macro** at a time. A pack with parts in the library, in Chains and in Scheduled is
   still sent as a file from the **Export** window.
 - When Windows can't open the page, the error window gives the form's plain address. The code stays on the

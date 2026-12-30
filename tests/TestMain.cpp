@@ -14,6 +14,7 @@ void RunLinkSyncTests();
 void RunTextSizeTests();
 void RunErrorReportTests();
 void RunReportFormTests();
+void RunPackShareTests();
 void RunSetupCheckTests();
 void RunSettingsFileTests();
 void RunChecklistTests();
@@ -90,6 +91,7 @@ int main()
     RunTextSizeTests();
     RunErrorReportTests();
     RunReportFormTests();
+    RunPackShareTests();
     RunSetupCheckTests();
     RunSettingsFileTests();
     RunChecklistTests();

@@ -28,6 +28,9 @@ chat for you, from a hotkey, a menu or a button.
 - **Get packs:** find ready-made macros and chains, mine and other players', in the
   [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) and add them without
   leaving the game. You see every line before anything is added, and a pack always goes into folders of its own.
+- **Share your own:** right-click a folder, chain or macro to
+  [share it](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Share-a-Pack) with every player. The addon fills in the
+  form, and you check and submit it on GitHub.
   When there's a newer version, you choose what to take: your own changes stay.
 - **Scheduled macros:** give a macro times, like every 15 minutes between 7:30 and 10:00 pm, or
   Thursdays at 7:15 pm. When one comes, a small box on the screen reminds you, and your click sends

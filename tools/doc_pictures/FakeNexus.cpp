@@ -27,6 +27,7 @@ namespace
     std::string        s_Home; // for the API, which wants char*
     std::wstring       s_Documents;
     bool               s_ChatBound = true;
+    bool               s_Opens     = false;
     HMODULE            s_Dll = nullptr;
     AddonDefinition_t* s_Def = nullptr;
     AddonAPI_t         s_Api{};
@@ -268,7 +269,7 @@ namespace
 
     HINSTANCE WINAPI NoShell(HWND, LPCWSTR, LPCWSTR, LPCWSTR, LPCWSTR, INT)
     {
-        return reinterpret_cast<HINSTANCE>(static_cast<INT_PTR>(SE_ERR_ACCESSDENIED));
+        return reinterpret_cast<HINSTANCE>(static_cast<INT_PTR>(s_Opens ? 42 : SE_ERR_ACCESSDENIED)); // over 32: it opened
     }
     UINT  WINAPI NoInput(UINT, LPINPUT, int) { return 0; }
     BOOL  WINAPI NoClipboard(HWND) { return FALSE; }
@@ -446,6 +447,7 @@ void FakeNexus::Load(const Options& aOptions)
     s_Options   = aOptions;
     s_Home      = aOptions.Home.u8string();
     s_ChatBound = aOptions.ChatBound;
+    s_Opens     = aOptions.Opens;
     s_Documents = (aOptions.Home / "no_documents").wstring();
     ReadNexus();
     s_Link.Width      = static_cast<uint32_t>(aOptions.Width);

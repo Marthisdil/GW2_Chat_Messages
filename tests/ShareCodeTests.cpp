@@ -306,8 +306,132 @@ namespace
     }
 }
 
+namespace
+{
+    // Whether aKey is anywhere in aJson, as an object's key. Not inside a pack's mark, which has an id of its own.
+    bool HasKey(const json& aJson, const char* aKey)
+    {
+        if (aJson.is_object() && aJson.contains(aKey)) return true;
+        for (const auto& item : aJson.items())
+            if (item.value().is_structured() && item.key() != "pack" && HasKey(item.value(), aKey)) return true;
+        return false;
+    }
+
+    std::shared_ptr<const PackMark::Mark> SomeMark()
+    {
+        return std::make_shared<const PackMark::Mark>(PackMark::Mark{"end-of-dragons", 2, "Name", "Author"});
+    }
+
+    // A pack to share with the macro pack library: as a code and as a file.
+    void TestLibraryCode()
+    {
+        Tree t;
+        Node* f = t.AddFolder(nullptr, "Raids").Target;
+        f->Pack = SomeMark();
+        Node* m = AddFull(t, f, "Ready check");
+        Node* chain = t.AddChain(nullptr, "Tarir").Target;
+        chain->Note = "Imported 2026-12-05 23:41 UTC: the player's own words"; // an import never writes a chain's note
+        Tree other;
+        Node* step = t.CopyToChain(*AddFull(other, nullptr, "Formup"), *chain).Target;
+        CHECK(step != nullptr);
+        if (!step) return;
+        const json before = t.ToJson();
+
+        for (const Node* n : {static_cast<const Node*>(f), static_cast<const Node*>(chain), static_cast<const Node*>(m)})
+        {
+            const json with = PayloadOf(Exchange::LibraryCode(*n, true, t.Format()));
+            const json without = PayloadOf(Exchange::LibraryCode(*n, false, t.Format()));
+            for (const char* key : {"id", "expanded", "hotkey", "link_file", "favourite", "saved_by", "kind"})
+                CHECK(!HasKey(with, key) && !HasKey(without, key));
+            CHECK(HasKey(with, "note") && !HasKey(without, "note") && !HasKey(without, "chain_note"));
+            CHECK(HasKey(with, "chain_note") == (n == chain));
+            CHECK(HasKey(with, "pack") == (n == f) && HasKey(without, "pack") == (n == f)); // the mark: for the reviewer
+            CHECK(!HasKey(PayloadOf(Exchange::ShareCodeText(*n, t.Format())), "pack"));     // not in an ordinary code
+
+            // The file has the same in it.
+            for (const bool notes : {false, true})
+            {
+                json file = json::parse(Exchange::LibraryFileText(*n, notes, t.Format()), nullptr, false);
+                CHECK(file.value("kind", std::string()) == "export" && file.erase("saved_by") == 1 && file.erase("kind") == 1);
+                CHECK(file == (notes ? with : without));
+            }
+            CHECK(Exchange::FromShareCode(Exchange::LibraryCode(*n, true, t.Format())).Ok());
+        }
+        CHECK(PayloadOf(Exchange::LibraryCode(*chain, true))["chains"]["children"][0]["chain_note"] == chain->Note);
+        CHECK(t.ToJson() == before); // the library isn't changed
+
+        // The line an import put at a macro's note is the player's, not the pack's: whatever language it's in.
+        const auto noteOf = [&](const std::string& aNote) -> std::string {
+            m->Note = aNote;
+            const json j = PayloadOf(Exchange::LibraryCode(*m, true))["root"]["children"][0];
+            const auto facts = Exchange::FactsFor(*m); // the window shows the same
+            CHECK(facts.Notes.size() == j.count("note") && (facts.Notes.empty() || facts.Notes[0].Text == j["note"]));
+            return j.contains("note") ? j["note"].get<std::string>() : "(none)";
+        };
+        CHECK(noteOf("Imported 2026-12-05 23:41 UTC from an export file.\nWait for the tag") == "Wait for the tag");
+        CHECK(noteOf("Importiert 2026-12-26 10:00 UTC aus der Makropaket-Bibliothek.\nEins\nZwei") == "Eins\nZwei");
+        CHECK(noteOf("Imported 2026-12-05 23:41 UTC from an export file.") == "(none)");
+        CHECK(noteOf("Wait\n2026-12-05 23:41 UTC") == "Wait\n2026-12-05 23:41 UTC"); // only a first line
+        CHECK(noteOf("") == "(none)");
+    }
+
+    // What the window says about a pack before it's shared.
+    void TestShareFacts()
+    {
+        Tree t;
+        Node* f = t.AddFolder(nullptr, "Raids").Target;
+        Node* m = AddFull(t, f, "Ready check"); // a hotkey, a link file, a note, a whisper to a name
+        CHECK(t.AddMacro(f, "Plain").Ok);
+        Node* inner = t.AddFolder(f, "Inner").Target;
+        Node* w = t.AddMacro(inner, "Whispers").Target;
+        for (const char* to : {"", " ", "{random 1 2}", "Other Name.1234"})
+        {
+            Line l;
+            l.Channel = EChannel::Whisper;
+            l.Message = "hi";
+            l.WhisperTo = to;
+            w->Lines.push_back(l);
+        }
+        w->Lines.push_back(Line{}); // not a whisper: what's in its name field isn't sent
+        w->Lines.back().WhisperTo = "Old Name.1234";
+
+        const Exchange::ShareFacts facts = Exchange::FactsFor(*f);
+        CHECK(facts.Hotkeys == 1 && facts.Links == 1 && facts.NamedWhispers == 2);
+        CHECK(facts.Notes.size() == 1 && facts.Notes[0].Path == "Raids > Ready check" && facts.Notes[0].Text == m->Note);
+        CHECK(!Exchange::HasWrittenName("") && !Exchange::HasWrittenName("  ") && Exchange::HasWrittenName("Some Name.1234"));
+
+        Node* chain = t.AddChain(nullptr, "Tarir").Target;
+        chain->Note = "Starts at 01:00 UTC";
+        const Exchange::ShareFacts c = Exchange::FactsFor(*chain);
+        CHECK(c.Hotkeys == 0 && c.Links == 0 && c.NamedWhispers == 0);
+        CHECK(c.Notes.size() == 1 && c.Notes[0].Path == "Tarir" && c.Notes[0].Text == chain->Note);
+
+        // Two stages with the same message: once in the chain, and with a stage shared on its own.
+        Node* series = t.AddSeries(nullptr, "Rally").Target;
+        CHECK(t.CopyToSeries(*w, *series).Ok);
+        Node* second = t.CopyToSeries(*w, *series).Target;
+        CHECK(second != nullptr);
+        if (!second) return;
+        CHECK(t.SetSameMessage(*second, true).Ok && second->Lines.empty());
+        CHECK(Exchange::FactsFor(*series).NamedWhispers == 1 && Exchange::FactsFor(*second).NamedWhispers == 1);
+        // A sound that's the player's own file, on a macro and on a schedule chain; not one that's off or Windows'.
+        MacroTree::Node sounds, own, off, windows;
+        for (MacroTree::Node* n : {&own, &off, &windows}) n->Type = MacroTree::ENodeType::Macro;
+        own.Schedule.Sound     = {Sound::EUse::On, "file:mine.wav"};
+        off.Schedule.Sound     = {Sound::EUse::Off, "file:mine.wav"};
+        windows.Schedule.Sound = {Sound::EUse::On, Sound::kDefault};
+        CHECK(Exchange::FactsFor(own).OwnSounds == 1 && Exchange::FactsFor(off).OwnSounds == 0);
+        CHECK(Exchange::FactsFor(windows).OwnSounds == 0);
+        sounds.SeriesSound = {Sound::EUse::On, "file:mine.wav"};
+        CHECK(Exchange::FactsFor(sounds).OwnSounds == 1);
+        CHECK(HasKey(PayloadOf(Exchange::LibraryCode(*second, false)), "whisper_to"));
+    }
+}
+
 void RunShareCodeTests()
 {
+    TestLibraryCode();
+    TestShareFacts();
     TestNoPackMark();
     TestBase64();
     TestIsCode();

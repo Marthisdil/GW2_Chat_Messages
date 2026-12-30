@@ -40,7 +40,7 @@ says so (`ReadNexus` in `FakeNexus.cpp`).
 ## Files
 
 `files/` has what the import and export pictures need. `make_files.py` writes the made-up Blish HUD
-macros and the made-up pack with two versions (its first lines say what's what). `end-of-dragons.json`
+macros, the made-up pack with two versions and a folder that's too big for a share code (its first lines say what's what). `end-of-dragons.json`
 (CC BY 4.0) and `ratings.json` are copies from the
 [macro pack library](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs), so taking a
 picture never counts as a download there. `FILE` in a script is seen from the `scripts` folder.
@@ -69,6 +69,7 @@ Before `load`:
 | `maplist "FILE"` | The ids of every map, for "Map list: N maps" (`files/map-ids.json`). Without it the list only has the few maps the pictures name |
 | `savedkeys` | The player has saved their game keys (Save Bindings): the game's own, but for Autorun |
 | `nochatkey` | The game's Chat key isn't set in Nexus (it is without this) |
+| `opens` | The addon is told that a web page or folder it opens did open, for what it shows then. Nothing is opened; without this it's told so |
 | `gamefolder` | The addon's folder is in `C:\Users\Public\Games\Guild Wars 2`, which must not be there yet and is deleted at the end. For a picture that shows a path: the work folder's has your Windows user name in it |
 | `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
 | `started "MACRO"` | That scheduled macro's run began this minute, every 15 minutes: its box counts down |

@@ -35,6 +35,7 @@ release.
   the codes are made and read.
 - [Get packs](Get-Packs): find ready-made macros and chains in the macro pack library, from other
   players and from me, and add them to yours without leaving the game.
+- [Share a pack](Share-a-Pack): put your own macros or a chain into the pack library, starting in the game.
 - [Meta chain packs](Chain-Packs): ready-made chains for meta events and world bosses, and which
   pack to get.
 - [Languages](Languages): show the addon in English, German, French, Spanish, or a language

@@ -88,6 +88,7 @@
 #include "PackFetch.h"
 #include "PackLibrary.h"
 #include "PackMark.h"
+#include "PackShare.h"
 #include "PackUpdate.h"
 #include "PathText.h"
 #include "Perf.h"
@@ -987,6 +988,7 @@ namespace
 
     void OpenReportForm(ReportForm::EKind aKind, bool aFromError); // "Reports from the game" (below)
     void OpenPacks(const std::string& aPackId = {}, bool aCheck = false); // "Get packs" (below)
+    void OpenPackShareWindow(const Node& aNode);                   // "Share to the pack library..." (below)
     void OpenImport(uint64_t aTarget);                             // the Import window (below)
 
     // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
@@ -1078,6 +1080,7 @@ namespace
                                      ImGui::FindWindowByName("###chatmsg_import"),
                                      ImGui::FindWindowByName("###chatmsg_export"),
                                      ImGui::FindWindowByName("###chatmsg_packupdate"),
+                                     ImGui::FindWindowByName("###chatmsg_packshare"),
                                      ImGui::FindWindowByName("###chatmsg_welcome"),
                                      ImGui::FindWindowByName("###chatmsg_settings"),
                                      ImGui::FindWindowByName("###chatmsg_sendlog"),
@@ -3326,6 +3329,13 @@ namespace
                 ImGui::SetTooltip("%s", T("Copies it as one line of text to paste into Discord. Whoever gets it copies the line and clicks\n"
                                           "Paste from clipboard in the Import window. Hotkeys and notes aren't in it.\n"
                                           "It's too long for the game's chat, and a big folder or chain for a Discord message: use a file then."));
+            if (section != ESection::ScheduleChains) // the library doesn't take those yet
+            {
+                if (ImGui::MenuItem(T("Share to the pack library..."))) OpenPackShareWindow(aNode); // the tree is untouched
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("%s", T("For everyone who plays with Chat Messages: opens a window where you say what it's for,\n"
+                                              "then the pack library's form on GitHub. Nothing is shared until you submit that form."));
+            }
             if (ImGui::MenuItem(T("Save as a .json file"))) ExportToFile(one, aNode.Name, false);
             if (aNode.IsMacro() && ImGui::MenuItem(T("Save as a .txt file"))) ExportToFile(one, aNode.Name, true);
             if (random && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
@@ -5123,6 +5133,405 @@ namespace
         if (open) return;
         s_ShowReportForm = false;
         if (draft.Opened) draft = ReportDraft{}; // done; a report that wasn't opened keeps what was typed
+    }
+
+    // --- "Share to the pack library..." (docs/design.md, "Sharing a pack") ----------------------
+    // One folder, chain or macro: what the player says about it, what's in it, and one button that puts
+    // the pack on the clipboard as a share code and opens the library's form with those words filled in.
+    // Nothing is sent from here: the player pastes the code there and submits it.
+
+    struct PackShareWindow
+    {
+        enum class EDone : uint8_t { Nothing, Copied, Saved };
+
+        uint64_t           Id = 0;          // what's shared; 0: the window is closed
+        bool               Focus = false, Top = false;
+        PackShare::Form    Form;
+        PackShare::Page    Page;            // the address, made again only after a change (Dirty)
+        std::string        Problems[std::size(PackShare::kFields)]; // by EField: why the library would refuse it (Dirty)
+        bool               Dirty      = true;
+        bool               NewVersion = false; // ticked: a new version of the pack its folder is marked with
+        bool               Notes = false, ShowNotes = false;
+        EDone              Done = EDone::Nothing; // what the button did: the steps left are shown
+        bool               Opened = false;  // and the form's page opened
+        std::string        File;            // the file it saved (its name)
+        std::string        Copied;          // the button last copied from, for "Copied."
+        double             CopiedUntil = 0.0;
+        float              FooterH = 0.0f;
+
+        // Worked out from the library: when the window opens, and after a change to the tick or the library.
+        uint64_t           Gen = ~0ull;     // the library as it was then
+        uint64_t           SeenGen = ~0ull; // and as it was last seen, since SeenAt
+        double             SeenAt = 0.0;
+        bool               SizedNotes = false;
+        Exchange::ShareFacts Facts;
+        size_t             Size = 0;        // of the code in characters, 0: too big for any code
+        bool               Fits = false, FitsWithout = false; // for pasting; without the notes
+        bool               TooBigFile = false; // not even as a file
+        bool               Failed = false;  // it couldn't be made (in the Nexus log)
+
+        // The notes' heights as drawn, so only the visible ones are laid out.
+        std::vector<float> NoteHeights;
+        float              NotesWidth = 0.0f, NotesLine = 0.0f;
+    };
+    PackShareWindow   s_PackShare;
+    UiFont::WindowFit s_PackShareFit;
+    std::string       s_PackCredit; // the name to credit used last (settings.json "pack_credit")
+
+    // The pack as a share code, or as a file's text. An exception must never leave the render callback.
+    std::string PackText(const Node& aNode, bool aNotes, bool aFile, bool& aFailed)
+    {
+        try { return aFile ? Exchange::LibraryFileText(aNode, aNotes, s_Tree.Format()) : Exchange::LibraryCode(aNode, aNotes, s_Tree.Format()); }
+        catch (const std::exception& e)
+        {
+            LogF(LOGL_WARNING, "Could not make the pack: %s", e.what());
+            aFailed = true;
+            return {};
+        }
+    }
+
+    void OpenPackShareWindow(const Node& aNode)
+    {
+        PackShareWindow& w = s_PackShare;
+        if (w.Id != aNode.Id) // the same one again goes on with what was typed
+        {
+            w = PackShareWindow{};
+            w.Id          = aNode.Id;
+            w.Form.Name   = PackShare::CutTo(PackShare::Clean(aNode.Name), PackShare::kMaxName);
+            w.Form.Author = s_PackCredit;
+        }
+        w.Focus = w.Top = true;
+    }
+
+    void UpdatePackShare(const Node& aNode)
+    {
+        PackShareWindow& w = s_PackShare;
+        const double now = ImGui::GetTime();
+        if (w.SeenGen != s_TreeGen)
+        {
+            w.SeenGen = s_TreeGen;
+            w.SeenAt  = now;
+        }
+        // Only once the edits have stopped: making a big pack takes a while.
+        const bool changed = w.Gen != s_TreeGen && (w.Gen == ~0ull || now - w.SeenAt >= kCacheRefreshSec);
+        if (changed || w.SizedNotes != w.Notes)
+        {
+            w.Gen        = s_TreeGen;
+            w.Facts      = Exchange::FactsFor(aNode);
+            w.NoteHeights.clear();
+            if (w.Facts.Notes.empty()) w.Notes = false;
+            w.SizedNotes = w.Notes;
+            w.Failed     = false;
+            const auto fits = [](size_t aSize) { return aSize > 0 && aSize <= PackShare::kMaxPasteCode; };
+            w.Size        = PackText(aNode, w.Notes, false, w.Failed).size();
+            w.Fits        = fits(w.Size);
+            w.FitsWithout = !w.Fits && w.Notes && fits(PackText(aNode, false, false, w.Failed).size());
+            w.TooBigFile  = !w.Fits && PackText(aNode, w.Notes, true, w.Failed).size() > PackShare::kMaxFile;
+        }
+        // The mark can go while the window is open (a folder has it, nothing else).
+        const std::string updateOf = w.NewVersion && aNode.Pack ? aNode.Pack->Id : std::string();
+        if (updateOf != w.Form.UpdateOf)
+        {
+            w.Form.UpdateOf = updateOf;
+            w.Dirty = true;
+        }
+        if (w.Dirty)
+        {
+            w.Page  = PackShare::Build(w.Form);
+            for (const PackShare::EField f : PackShare::kFields) w.Problems[static_cast<size_t>(f)] = PackShare::ProblemWith(w.Form, f);
+            w.Dirty = false;
+        }
+    }
+
+    // A field's name, its box, and below it why the library would refuse it.
+    void DrawPackShareField(PackShare::EField aField, std::string& aText, const char* aHint, bool aLines = false)
+    {
+        ImGui::PushID(static_cast<int>(aField));
+        ImGui::TextUnformatted(PackShare::FieldName(aField));
+        bool changed = false;
+        if (aLines)
+            changed = InputStringMultiline("##field", aText, ImVec2(-1.0f, ImGui::GetTextLineHeight() * 3.0f + ImGui::GetStyle().FramePadding.y * 2.0f));
+        else
+        {
+            ImGui::SetNextItemWidth(-1.0f);
+            changed = InputString("##field", aHint, aText);
+        }
+        if (changed) s_PackShare.Dirty = true;
+        const std::string& problem = s_PackShare.Problems[static_cast<size_t>(aField)];
+        if (!problem.empty()) ImGui::TextColored(kErrorColor, "%s", problem.c_str());
+        ImGui::PopID();
+    }
+
+    void DrawPackShareNotes()
+    {
+        PackShareWindow& w = s_PackShare;
+        if (w.Facts.Notes.empty()) return;
+        UiFont::Row row;
+        const std::string tick = Fmt(T("Include the notes (%d). Everyone can read them."), static_cast<int>(w.Facts.Notes.size())) + "###notes";
+        // What was copied or saved isn't this any more: the steps go, so the button has to be pressed again.
+        if (ImGui::Checkbox(tick.c_str(), &w.Notes)) w.Done = PackShareWindow::EDone::Nothing;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("The notes on your macros and chains. Whoever gets the pack sees them in the game.\n"
+                                      "The line about where you imported a macro from is left out."));
+        const char* show = w.ShowNotes ? T("Hide the notes###shownotes") : T("Show the notes###shownotes");
+        row.Next(UiFont::ButtonWidth(show));
+        if (ImGui::SmallButton(show)) w.ShowNotes = !w.ShowNotes;
+        if (!w.ShowNotes) return;
+
+        ImGui::BeginChild("##notes", ImVec2(0.0f, ImGui::GetTextLineHeightWithSpacing() * 9.0f), true);
+        ImGui::PushTextWrapPos(0.0f);
+        const float width = ImGui::GetContentRegionAvail().x, line = ImGui::GetTextLineHeight();
+        if (w.NoteHeights.size() != w.Facts.Notes.size() || width != w.NotesWidth || line != w.NotesLine)
+        {
+            w.NoteHeights.assign(w.Facts.Notes.size(), 0.0f);
+            w.NotesWidth = width;
+            w.NotesLine  = line;
+        }
+        for (size_t i = 0; i < w.Facts.Notes.size(); i++)
+        {
+            float& height = w.NoteHeights[i];
+            if (height > 0.0f && !ImGui::IsRectVisible(ImVec2(1.0f, height)))
+            {
+                ImGui::Dummy(ImVec2(0.0f, height));
+                continue;
+            }
+            ImGui::BeginGroup();
+            ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+            ImGui::TextUnformatted(w.Facts.Notes[i].Path.c_str());
+            ImGui::PopStyleColor();
+            ImGui::TextUnformatted(w.Facts.Notes[i].Text.c_str());
+            ImGui::EndGroup();
+            height = ImGui::GetItemRectSize().y;
+        }
+        ImGui::PopTextWrapPos();
+        ImGui::EndChild();
+    }
+
+    void DrawPackShareFields(const Node& aNode)
+    {
+        PackShareWindow& w = s_PackShare;
+        using PackShare::EField;
+        DrawPackShareField(EField::Name, w.Form.Name, "");
+        DrawPackShareField(EField::Description, w.Form.Description, "", true);
+        DrawPackShareField(EField::Tags, w.Form.Tags, T("Words people may search for, with commas between them"));
+        DrawPackShareField(EField::Author, w.Form.Author, T("Shown with the pack. It doesn't have to be your account name."));
+        ImGui::Spacing();
+        if (aNode.Pack)
+        {
+            const std::string& name = aNode.Pack->Name.empty() ? aNode.Pack->Id : aNode.Pack->Name;
+            const std::string  tick = LabelText::Label(Fmt(T("This is a new version of \"%s\""), name.c_str())) + "###newversion";
+            if (ImGui::Checkbox(tick.c_str(), &w.NewVersion)) w.Done = PackShareWindow::EDone::Nothing; // as for the notes
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Only for a pack you shared yourself: the library takes a new version\n"
+                                          "only from the GitHub account that shared the pack."));
+            if (!w.NewVersion)
+                ImGui::TextDisabled("%s", T("This folder is from the pack library. If the pack is somebody else's, name its author above, "
+                                            "under what it's for."));
+        }
+        DrawPackShareNotes();
+        std::string left;
+        if (w.Facts.Hotkeys > 0) left = Fmt(T("Hotkeys left out: %d."), static_cast<int>(w.Facts.Hotkeys));
+        if (w.Facts.Links > 0) left += (left.empty() ? "" : " ") + Fmt(T("Link files left out: %d."), static_cast<int>(w.Facts.Links));
+        if (!left.empty()) ImGui::TextDisabled("%s", left.c_str());
+        if (w.Facts.NamedWhispers > 0)
+            ImGui::TextColored(kWarnColor, T("Whispers to a name you typed: %d. The library doesn't take those: nobody's name may be in a pack."),
+                               static_cast<int>(w.Facts.NamedWhispers));
+        if (w.Facts.OwnSounds > 0)
+            ImGui::TextColored(kWarnColor, T("Sounds that are your own files: %d. The library doesn't take those: nobody else has the file."),
+                               static_cast<int>(w.Facts.OwnSounds));
+    }
+
+    bool PackShareCopy(const Node& aNode)
+    {
+        PackShareWindow&  w = s_PackShare;
+        bool              failed = false;
+        const std::string code = PackText(aNode, w.Notes, false, failed);
+        if (failed || code.empty() || code.size() > PackShare::kMaxPasteCode) return false; // it changed just now: sized again next
+        ImGui::SetClipboardText(code.c_str());
+        return true;
+    }
+
+    // The button: the pack on the clipboard, or in a file with its folder open, then the form.
+    void SharePack(const Node& aNode, const char* aClicked)
+    {
+        PackShareWindow& w = s_PackShare;
+        const std::string action = Fmt(T("Clicked %s"), aClicked);
+        if (w.Fits)
+        {
+            if (!PackShareCopy(aNode))
+            {
+                w.Gen = ~0ull;
+                ShowError(action, T("The pack couldn't be made. Check the Nexus log."));
+                return;
+            }
+            w.Done = PackShareWindow::EDone::Copied;
+        }
+        else
+        {
+            bool failed = false;
+            const std::string           text = PackText(aNode, w.Notes, true, failed);
+            const std::filesystem::path dir  = Storage::ExportsDir();
+            if (failed || dir.empty())
+            {
+                ShowError(action, failed ? T("The pack couldn't be made. Check the Nexus log.") : T("The exports folder isn't available."));
+                return;
+            }
+            const std::filesystem::path file = Storage::FreeFile(dir, Exchange::FileNameFor(aNode.Name, ".json"));
+            if (!Storage::WriteText(file, text))
+            {
+                ShowError(action, T("The export couldn't be written. Check the Nexus log."));
+                return;
+            }
+            w.File = PathText::Utf8(file.filename());
+            w.Done = PackShareWindow::EDone::Saved;
+            OpenFolderOrError(dir, aClicked);
+        }
+        const std::string credit = PackShare::Clean(w.Form.Author);
+        if (credit != s_PackCredit)
+        {
+            s_PackCredit = credit;
+            Storage::SaveSetting(PackShare::kCreditSetting, credit);
+        }
+        w.Opened = Storage::OpenPackShare(w.Page.Url);
+        if (!w.Opened)
+            ShowError(action, Fmt(T("Windows couldn't open the web page. Copy this address into your browser: %s"), PackShare::kFormUrl));
+    }
+
+    // What's left to do on the form's page, which the addon can't do from here. GitHub's page is in English.
+    void DrawPackShareSteps(const Node& aNode)
+    {
+        PackShareWindow& w = s_PackShare;
+        const double now = ImGui::GetTime();
+        const auto copied = [&](const char* aId) { w.Copied = aId; w.CopiedUntil = now + 3.0; };
+        if (w.Opened)
+            ImGui::TextColored(kOkColor, "%s", T("The form is open in your web browser. In full screen, the browser is behind the game (Alt+Tab)."));
+        const bool saved = w.Done == PackShareWindow::EDone::Saved;
+        if (saved) ImGui::TextWrapped(T("1. Drag the file %s from the folder that opened into \"%s\"."), w.File.c_str(), "The pack's file");
+        else ImGui::TextWrapped(T("1. Click into \"%s\" and paste the pack with Ctrl+V."), "Share code");
+        ImGui::TextWrapped(T("2. Choose \"%s\" and \"%s\", and tick the boxes at the end."), "Type", "Language");
+        ImGui::TextWrapped("%s", T("3. Check everything, then press the button at the end of the page."));
+
+        UiFont::Row row;
+        bool first = true;
+        const auto next = [&](const char* aLabel) { if (!first) row.Next(UiFont::ButtonWidth(aLabel)); first = false; };
+        if (saved)
+        {
+            next(T("Open exports folder"));
+            if (ImGui::Button(T("Open exports folder"))) OpenFolderOrError(Storage::ExportsDir(), T("Open exports folder"));
+        }
+        else
+        {
+            next(T("Copy the pack again"));
+            if (ImGui::Button(T("Copy the pack again")))
+            {
+                if (PackShareCopy(aNode)) copied("pack");
+                else
+                {
+                    w.Gen = ~0ull; // it has grown: the button changes to the file's
+                    ShowError(Fmt(T("Clicked %s"), T("Copy the pack again")), T("The pack is too big to copy now. Share it as a file instead."));
+                }
+            }
+        }
+        if (now < w.CopiedUntil)
+        {
+            row.Next(UiFont::TextWidth(T("Copied.")));
+            ImGui::TextDisabled("%s", T("Copied."));
+        }
+        if (w.Page.LeftOut.empty()) return;
+        ImGui::TextColored(kWarnColor, "%s", T("These were too long to fill in. Copy each one and paste it into its field:"));
+        UiFont::Row fields;
+        first = true;
+        for (const PackShare::EField f : w.Page.LeftOut)
+        {
+            const std::string label = Fmt(T("Copy: %s"), PackShare::FieldName(f)) + "##field" + std::to_string(static_cast<int>(f));
+            if (!first) fields.Next(UiFont::ButtonWidth(label.c_str()));
+            first = false;
+            if (ImGui::Button(label.c_str()))
+            {
+                ImGui::SetClipboardText(PackShare::Clean(PackShare::TextOf(w.Form, f)).c_str());
+                copied("field");
+            }
+        }
+    }
+
+    void DrawPackShareFooter(const Node& aNode, bool& aOpen)
+    {
+        PackShareWindow& w = s_PackShare;
+        ImGui::Separator();
+        if (w.Failed) ImGui::TextColored(kErrorColor, "%s", T("The pack couldn't be made. Check the Nexus log."));
+        else if (w.TooBigFile)
+            ImGui::TextColored(kErrorColor, "%s", T("This is too big for the library, which takes files of at most 1 MB. Share a part of it."));
+        else if (!w.Fits)
+            ImGui::TextColored(kWarnColor, "%s",
+                               w.FitsWithout ? T("With the notes this is too long to paste, so it's saved as a file that you drag into the form. "
+                                                 "Without the notes it can be pasted.")
+                                             : T("This is too long to paste, so it's saved as a file that you drag into the form."));
+        bool can = !w.Failed && !w.TooBigFile;
+        for (const PackShare::EField f : PackShare::kFields) can = can && w.Problems[static_cast<size_t>(f)].empty();
+
+        const char* label = w.Fits || w.Failed ? T("Copy the pack and open GitHub's form") : T("Save the file and open GitHub's form");
+        UiFont::Row row;
+        if (!can)
+        {
+            ImGui::PushItemFlag(ImGuiItemFlags_Disabled, true);
+            ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        }
+        const bool clicked = ImGui::Button(label);
+        if (!can)
+        {
+            ImGui::PopStyleVar();
+            ImGui::PopItemFlag();
+        }
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("%s", can ? T("Opens the pack library's form in your web browser with these texts filled in.\n"
+                                            "Nothing is sent until you submit it there. You need a (free) GitHub account.")
+                                        : T("First correct what's marked in red."));
+        if (clicked && can) SharePack(aNode, label);
+        row.Next(UiFont::ButtonWidth(T("Close")));
+        if (ImGui::Button(T("Close"))) aOpen = false;
+        if (w.Done != PackShareWindow::EDone::Nothing) DrawPackShareSteps(aNode);
+    }
+
+    void DrawPackShare()
+    {
+        PackShareWindow& w = s_PackShare;
+        if (w.Id == 0) return;
+        const Node* node = s_Tree.Find(w.Id);
+        if (!node) // deleted
+        {
+            w = PackShareWindow{};
+            return;
+        }
+        UpdatePackShare(*node);
+        UiFont::BeforeBegin(s_PackShareFit, ImVec2(540.0f, 560.0f), ImVec2(360.0f, 300.0f));
+        if (w.Focus) ImGui::SetNextWindowFocus();
+        w.Focus = false;
+        bool open = true;
+        const bool shown = ImGui::Begin(T("Share to the pack library###chatmsg_packshare"), &open, ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_PackShareFit);
+        if (shown)
+        {
+            ImGui::PushTextWrapPos(0.0f);
+            // At least a few lines of the fields, however small the window: the buttons then scroll.
+            const float height = std::max(ImGui::GetContentRegionAvail().y - w.FooterH, ImGui::GetTextLineHeightWithSpacing() * 6.0f);
+            ImGui::BeginChild("##fields", ImVec2(0.0f, height));
+            if (w.Top) ImGui::SetScrollY(0.0f);
+            w.Top = false;
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextWrapped(T("Shares \"%s\" with everyone who plays with Chat Messages."), node->Name.c_str());
+            ImGui::TextDisabled("%s", T("What you type here is filled in on GitHub's form, where you check and submit it. What you leave "
+                                        "empty you can fill in there. Everyone can read it: take out anything private first."));
+            ImGui::Spacing();
+            DrawPackShareFields(*node);
+            ImGui::PopTextWrapPos();
+            ImGui::EndChild();
+            const float top = ImGui::GetCursorPosY();
+            DrawPackShareFooter(*node, open);
+            w.FooterH = ImGui::GetCursorPosY() - top + ImGui::GetStyle().ItemSpacing.y;
+            ImGui::PopTextWrapPos();
+        }
+        ImGui::End();
+        if (!open) w = PackShareWindow{};
     }
 
     // aUnknown: a newer version's channel the line has (Line::UnknownChannel), shown as "? name".
@@ -17095,6 +17504,9 @@ namespace
         s_ClearClipboard = Advanced::ClearFromSettings(aSettings); // off by default; kept while Advanced options are off
         s_WaitForChat    = ChatWait::OnFromSettings(aSettings);    // off by default
         s_Packs.Settings  = PackLibrary::SettingsFromJson(aSettings);
+        const auto credit = aSettings.find(PackShare::kCreditSetting);
+        s_PackCredit = credit != aSettings.end() && credit->is_string()
+                           ? PackShare::CutTo(PackShare::Clean(credit->get<std::string>()), PackShare::kMaxAuthor) : std::string();
         s_Packs.FindAgain = true;
         s_WaitForChatSec = ChatWait::DelayFromSettings(aSettings); // 2-10 s, 2 by default
         s_MenuKeepOpen   = QuickWindow::KeepOpenFromSettings(aSettings); // on by default
@@ -17243,6 +17655,7 @@ namespace
         // As RestoreBackup does, and everything else that was about the library before.
         CloseImport();
         s_PackUpdate  = PackUpdateWindow{};
+        s_PackShare   = PackShareWindow{};
         CancelCapture();
         s_UndoImport.reset();
         s_ShowExport  = false;
@@ -17667,6 +18080,8 @@ void Ui::Shutdown()
     s_OpenInLibraryFront = false;
     s_Packs  = PacksWindow{};
     s_PackUpdate = PackUpdateWindow{};
+    s_PackShare  = PackShareWindow{};
+    s_PackCredit.clear();
     s_Picker = ButtonPickerState{};
     s_CharPickOpen = false;
     s_CharPick     = CharPickState{};
@@ -17782,6 +18197,7 @@ void Ui::Render()
         DrawSortAskWindow();
         DrawSendLogWindow();
         DrawReportForm();
+        DrawPackShare();
         DrawChatWaitBox();
     }
 #ifdef CHATMSG_PERF_RECORDER

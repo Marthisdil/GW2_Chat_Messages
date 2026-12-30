@@ -22,6 +22,7 @@
 #include "Localization.h"
 #include "MacroTree.h"
 #include "PackLibrary.h"
+#include "PackShare.h"
 #include "PathText.h"
 #include "ReportForm.h"
 #include "SettingsFile.h"
@@ -430,6 +431,11 @@ bool Storage::OpenReportForm(const std::string& aUrl)
 bool Storage::OpenPackReport(const std::string& aPackId)
 {
     return OpenWebPage(PackLibrary::ReportUrl(aPackId).c_str()); // "" for an id that isn't valid: refused
+}
+
+bool Storage::OpenPackShare(const std::string& aUrl)
+{
+    return PackShare::IsFormAddress(aUrl) && OpenWebPage(aUrl.c_str());
 }
 
 bool Storage::WriteJson(const fs::path& aFile, const nlohmann::json& aJson, bool aKeepBackup)

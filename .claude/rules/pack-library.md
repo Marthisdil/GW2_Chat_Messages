@@ -1,7 +1,7 @@
 ---
 paths:
-  - "src/{PackLibrary,PackFetch,PackMark,PackUpdate,PackConnect,Sha256}.*"
-  - "tests/{PackLibrary,PackFetch,PackMark,PackUpdate,PackConnect}Tests.cpp"
+  - "src/{PackLibrary,PackFetch,PackMark,PackUpdate,PackConnect,PackShare,Sha256}.*"
+  - "tests/{PackLibrary,PackFetch,PackMark,PackUpdate,PackConnect,PackShare}Tests.cpp"
   - "tests/samples/packs_*.json"
 ---
 
@@ -38,6 +38,11 @@ None of these files depends on Nexus or ImGui, and nothing here sends to chat.
 - `src/PackConnect.*`: folders without a mark that came from a pack: `NameIndex` (built on the download thread, given with the
   list), `Find` (walks the library: only when it or the list changed) and `Compare` (which version). Tested by
   `tests/PackConnectTests.cpp` with the live list (`tests/samples/packs_list_full.json`).
+- `src/PackShare.*`: sharing a pack (`docs/design.md`, "Sharing a pack"): what the player typed, the library's limits
+  (`ProblemWith`: the same as its `scripts/packlib.py`, so change both), the address of its form (`Build`, within
+  `ReportForm`'s caps) and `IsFormAddress`, which `Storage::OpenPackShare` asks before opening anything. The field ids are those of
+  the packs repository's `share-a-pack.yml`; only text fields can be filled in. What's in the pack is `Exchange::LibraryCode`.
+  The addon never submits. Tested by `tests/PackShareTests.cpp`.
 - `src/Sha256.*`: SHA-256 of a text through Windows' CNG. Tested by `tests/PackMarkTests.cpp`.
 
 - **What the window needs** is in `PackLibrary` too, so it can be tested: what's remembered (`Settings`, `"packs"` in

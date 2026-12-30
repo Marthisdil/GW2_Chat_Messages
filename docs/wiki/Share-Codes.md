@@ -24,6 +24,9 @@ The message at the top of the library says how many characters the code has:
 - A code can have at most 262,144 characters (256 KB). For anything bigger, only the file works.
 - No code fits in the game's own chat, where a message has at most 199 characters.
 
+To share it with every player and not only with a friend, put it into the pack library: see [Share a pack](Share-a-Pack).
+Its form takes a share code of up to 60,000 characters.
+
 ## Use a code you got
 
 1. Copy the **whole** code, from `CHATMSG` to its end, and nothing else.

@@ -88,19 +88,6 @@ namespace
             aErrors.Add("The pack's name is empty or has spaces around it.");
     }
 
-    // Whether a whisper's recipient has any text of its own, beside what placeholders fill in: a name.
-    bool HasWrittenName(const std::string& aRecipient)
-    {
-        Placeholders::Context any;
-        any.Random  = [](long long aMin, long long) { return aMin; };
-        any.MapName = [](std::string& aName, std::string&) { aName = "X"; return true; };
-        const Placeholders::Result r = Placeholders::Expand(aRecipient, any);
-        if (!r.Error.empty()) return true; // it can't be sent either
-        for (size_t i = 0; i < r.Text.size(); i++)
-            if (!r.FromValue[i] && r.Text[i] != ' ') return true;
-        return false;
-    }
-
     // A scheduled macro's or a schedule chain's sound.
     void CheckSound(const Sound::Choice& aSound, const std::string& aPath, ErrorList& aErrors)
     {
@@ -140,7 +127,7 @@ namespace
                 aErrors.Add(where + "{txt} and {json} aren't available any more.");
                 continue;
             }
-            if (whisper && HasWrittenName(line.WhisperTo))
+            if (whisper && Exchange::HasWrittenName(line.WhisperTo))
                 aErrors.Add(where + "it's a whisper to a name. Leave the name empty, so each player fills in their own.");
             if (line.Message.empty()) continue;
             anyText = true;

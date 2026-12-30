@@ -72,6 +72,7 @@ Only these need you. Everything else marked **Needed** below is made with the pi
 | 4. Advanced options on | `hotkey-cooldown.png` |
 | 5. Sending in game | `chat-result.png` (retake), `send-alert.png`, `send-log.png`, `send-log-scheduled.png` |
 | 6. The quick menu | `chain-keybinds.png` |
+| 7. Import and export | `pack-share-form.png` (in your browser, at check AX2) |
 | 8. The options page in Nexus | `tooltip-cursor.png`, `nexus-game-keybinds.png`, `uninstall-nexus.png` |
 | 10. Pie UI's colours | `pie-ui-theme.png` |
 
@@ -85,7 +86,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 149).
+  next one (the last given is 163; 150 to 159 are kept for schedule chains, 164 to 169 for pack ratings).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -146,10 +147,11 @@ What's left needs Nexus: keys set for this addon in Nexus > Options > Keybinds f
 
 ### 7. Import and export
 
-Nothing left to take: the picture tool and a browser made them all (2026-12-27). Share codes are pasted from the tool's own clipboard, never the PC's. The tool reads the pack library's list from a file, so no picture counts as a download.
+Left to take: `pack-share-form.png`, in your browser. The picture tool and a browser made the others. Share codes are pasted from the tool's own clipboard, never the PC's. The tool reads the pack library's list from a file, so no picture counts as a download.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 163 | `pack-share-form.png` | **In your browser, signed in to GitHub.** After the window's button: GitHub's form with the name, the description and the tags filled in and the code pasted into **Share code**. Crop out your account's picture and name. Close the page without submitting. | Share a pack | Needed |
 
 ### 8. The options page in Nexus
 
@@ -295,7 +297,7 @@ its row goes back to **Needed** in the list above.
 | 14 | `import-window.png` | With **Advanced options** ticked (options page, Advanced tab): the Import window with something loaded: the target folder, the options, **Note where it came from** (ticked), **Select all / Deselect all**, and the preview with its checkboxes (one item unticked), at least one **NAME TAKEN** item and its choice box, a macro marked **REMOVED PLACEHOLDER**, and (with **Keep hotkeys** ticked) one marked **YOUR HOTKEY** with its notice above the preview. In-game check J10 sets this up (use **Keep both (rename)**). | Import and export | Captured (2026-12-27) |
 | 47 | `import-blish.png` | With **Advanced options** off: the Import window with **From Blish HUD** chosen and a Chat Shorts `macros.db` loaded (**Load from Blish HUD**): the three-way choice (**Macros**, **From Blish HUD**, no **A whole library**), the **Load from Blish HUD** button, step 2's folder name (`Imported`), and the preview with the new folder holding the macros A to Z. | Import and export | Captured (2026-12-27) |
 | 21 | `import-library.png` | With **Advanced options** ticked (options page, Advanced tab): the Import window with **A whole library** chosen and a file like `Alex.json` loaded: step 2's folder name (`From Alex`), **Keep hotkeys** unticked, and the preview with the new folder holding their folders and macros. | Import and export | Captured (2026-12-27) |
-| 13 | `export-menu.png` | Right-click a macro > **Export** submenu open, with **Copy share code** at the top. | Import and export | Captured (2026-12-27) |
+| 13 | `export-menu.png` | Right-click a macro > **Export** submenu open, with **Copy share code** and **Share to the pack library...** at the top (2026-12-29). | Import and export | Captured (2026-12-27) |
 | 72 | `pinned-settings-list.png` | With **Advanced options** off: our Settings window, **Library** tab, **Quick menu** part: **Recently sent in the quick menu** and under it **Pinned favourites, in the order they're listed** with 3 rows (grab handle, name with its folders in brackets, up and down arrows, **X**), one handle being dragged so the drop line shows. Crop to that part. | Sending macros | Captured (2026-12-27) |
 | 74 | `quick-menu-settings.png` | With **Advanced options** off: our Settings window, **Library** tab, **Quick menu** part: the line about the key, the grey text about the window, the pointer and **Keep it here**, **Keep the quick menu open until I send a macro** (ticked) with its **[?]**, and **Close the quick menu after this many idle seconds:** with its box (0) and **[?]**, above **Recently sent in the quick menu**. The mouse over the first **[?]** so its tooltip shows. Crop to that part. | Sending macros | Captured (2026-12-27) |
 | 98 | `settings-library-order.png` | With **Advanced options** off (the same with it on): our Settings window, **Library** tab, **How macros look** part: **Show each macro's channels after its name**, and under it **Arrange the library by hand** ticked with its **[?]**. Crop to that part. | The macro library | Captured (2026-12-27) |
@@ -350,3 +352,6 @@ its row goes back to **Needed** in the list above.
 | 147 | `error-window-send.png` | With **Advanced options** off: the error window after a send that was refused (**Send now** while the game's chat box is open): the error, "What you did", **OK** and **Copy to clipboard**, and under them **Check my setup** and **Send log** with their explanations. Crop to the window. | Safety and troubleshooting | Captured (2026-12-28) |
 | 148 | `overview-video.png` | The picture that links to the overview video (`docs/videos.md`, "The upload"), 1280 x 720: the library with a macro open, a play mark of our own over it, and the line "GW2 Chat Messages: see what it does". | README, wiki Home and Raidcore page (once the video is up), YouTube's thumbnail | Captured (2026-12-28) |
 | 3 | `quick-menu.png` | With **Advanced options** off: the menu from right-clicking the chat bubble icon, without Nexus' bar around it: the empty search box, **Favourites**, **Recently sent**, the folders with **Chains** and **Scheduled**, **Open macro library**, **Settings** and **Send log**, two folders open beside it, and the mouse over a macro with a note, so its note and lines show. | README, Raidcore page, Quick start guide, Sending macros | Captured (2026-12-28) |
+| 160 | `pack-share.png` | With **Advanced options** off (the same with it on): the **Share to the pack library** window for a small chain with a note (demo library: `Instructions`), every field filled in with made-up texts, **Include the notes (1)** unticked, and the button. | Share a pack | Captured (2026-12-29) |
+| 161 | `pack-share-notes.png` | With **Advanced options** off: the same window for a folder with two notes, two hotkeys and a whisper to a name (demo library: `Raids`): **Include the notes** ticked, the notes shown under it, the grey line about what's left out and the yellow one about the whisper. | Share a pack | Captured (2026-12-29) |
+| 162 | `pack-share-too-big.png` | With **Advanced options** off: the same window for a folder that's too long to paste with its notes (the picture tool's `Guild library`): the notes ticked, the yellow text, and the button **Save the file and open GitHub's form**. | Share a pack | Captured (2026-12-29) |
