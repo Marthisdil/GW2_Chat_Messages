@@ -31,6 +31,27 @@ static void TestSections()
     CHECK(partial.Where && partial.Hotkey && partial.Note && !partial.Advanced);
 }
 
+static void TestHeadings()
+{
+    const Headings def;
+    CHECK(def.Chains && def.Scheduled && !def.Trash); // as before they were saved
+
+    Headings h;
+    h.Chains    = false;
+    h.Scheduled = false;
+    h.Trash     = true;
+    CHECK(HeadingsFromJson(ToJson(h)) == h);
+    CHECK(ToJson(h).dump() == R"({"chains":false,"scheduled":false,"trash":true})");
+    CHECK(h != def);
+
+    // Missing, wrong types and unknown keys keep the defaults.
+    CHECK(HeadingsFromJson(nlohmann::json()) == def);
+    CHECK(HeadingsFromJson(nlohmann::json::array({false})) == def);
+    CHECK(HeadingsFromJson(nlohmann::json::parse(R"({"chains":0,"scheduled":"no","trash":null})")) == def);
+    const Headings partial = HeadingsFromJson(nlohmann::json::parse(R"({"chains":false,"later":true})"));
+    CHECK(!partial.Chains && partial.Scheduled && !partial.Trash);
+}
+
 static void TestShortNote()
 {
     CHECK(ShortNote("") == "");
@@ -46,5 +67,6 @@ static void TestShortNote()
 void RunEditorLayoutTests()
 {
     TestSections();
+    TestHeadings();
     TestShortNote();
 }

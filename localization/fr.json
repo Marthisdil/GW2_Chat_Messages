@@ -465,6 +465,7 @@
     "Hotkeys left out: %d.": "Raccourcis laissés de côté : %d.",
     "Link files left out: %d.": "Fichiers liés laissés de côté : %d.",
     "Whispers to a name you typed: %d. The library doesn't take those: nobody's name may be in a pack.": "Messages privés à un nom que vous avez écrit : %d. La bibliothèque ne les accepte pas : un pack ne doit contenir le nom de personne.",
+    "Sounds that are your own files: %d. The library doesn't take those: nobody else has the file.": "Sons qui sont vos propres fichiers : %d. La bibliothèque ne les accepte pas : personne d'autre n'a le fichier.",
     "The pack couldn't be made. Check the Nexus log.": "Le pack n'a pas pu être créé. Consultez le journal de Nexus.",
     "The form is open in your web browser. In full screen, the browser is behind the game (Alt+Tab).": "Le formulaire est ouvert dans votre navigateur. En plein écran, le navigateur est derrière le jeu (Alt+Tab).",
     "1. Drag the file %s from the folder that opened into \"%s\".": "1. Faites glisser le fichier %s du dossier qui s'est ouvert dans « %s ».",

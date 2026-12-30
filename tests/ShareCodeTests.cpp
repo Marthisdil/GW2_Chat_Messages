@@ -414,6 +414,16 @@ namespace
         if (!second) return;
         CHECK(t.SetSameMessage(*second, true).Ok && second->Lines.empty());
         CHECK(Exchange::FactsFor(*series).NamedWhispers == 1 && Exchange::FactsFor(*second).NamedWhispers == 1);
+        // A sound that's the player's own file, on a macro and on a schedule chain; not one that's off or Windows'.
+        MacroTree::Node sounds, own, off, windows;
+        for (MacroTree::Node* n : {&own, &off, &windows}) n->Type = MacroTree::ENodeType::Macro;
+        own.Schedule.Sound     = {Sound::EUse::On, "file:mine.wav"};
+        off.Schedule.Sound     = {Sound::EUse::Off, "file:mine.wav"};
+        windows.Schedule.Sound = {Sound::EUse::On, Sound::kDefault};
+        CHECK(Exchange::FactsFor(own).OwnSounds == 1 && Exchange::FactsFor(off).OwnSounds == 0);
+        CHECK(Exchange::FactsFor(windows).OwnSounds == 0);
+        sounds.SeriesSound = {Sound::EUse::On, "file:mine.wav"};
+        CHECK(Exchange::FactsFor(sounds).OwnSounds == 1);
         CHECK(HasKey(PayloadOf(Exchange::LibraryCode(*second, false)), "whisper_to"));
     }
 }

@@ -471,6 +471,7 @@
     "Hotkeys left out: %d.": "",
     "Link files left out: %d.": "",
     "Whispers to a name you typed: %d. The library doesn't take those: nobody's name may be in a pack.": "",
+    "Sounds that are your own files: %d. The library doesn't take those: nobody else has the file.": "",
     "The pack couldn't be made. Check the Nexus log.": "",
     "The form is open in your web browser. In full screen, the browser is behind the game (Alt+Tab).": "",
     "1. Drag the file %s from the folder that opened into \"%s\".": "",

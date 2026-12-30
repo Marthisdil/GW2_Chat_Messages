@@ -69,6 +69,7 @@ namespace Exchange
         struct Note { std::string Path, Text; }; // "Chain > Macro", and the note as it would be shared
         size_t            Hotkeys = 0, Links = 0; // left out
         size_t            NamedWhispers = 0;      // lines that whisper to a written-out name (HasWrittenName)
+        size_t            OwnSounds = 0;          // items whose sound is a file of the player's: the library refuses those
         std::vector<Note> Notes;                  // chains' and macros', only those with something left to share
     };
     ShareFacts FactsFor(const Node& aNode);

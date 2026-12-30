@@ -69,7 +69,7 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 165 checks that are left, across the sessions: the 12 the next release waits for, then rounds, the
+order to run the 167 checks that are left, across the sessions: the 12 the next release waits for, then rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
 ### Before the next release: 12 checks
@@ -86,7 +86,7 @@ All 14 checks release 2026.12.28.2303 waited for passed on 2026-12-28: A8, AW1, 
 sounds, the name box fix and the **Discord Post** link. It was published on 2026-12-28 as 2026.12.28.2303, after the full
 security audit.
 
-### After the release: 153 checks
+### After the release: 155 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -95,7 +95,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 |---|---|---|---|
 | **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV1 to AV4, AV6 to AV8, AV10, AV16 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
-| **3. The rest of this release's new things, and the first run** | AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
+| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
@@ -192,7 +192,7 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. AV30: a Command Prompt as administrator, right after L5. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet; AV30 new (2026-12-28) | Before: AV30. The rest can wait |
+| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. AV30: a Command Prompt as administrator, right after L5. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet; AV30 new (2026-12-28) | Before: AV30. The rest can wait |
 | 2 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. AN13: a chain. AN14: AU3's `Advert`. All new (2026-12-16); AN13 and AN14 new (2026-12-28). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28, in Done). AN13 and AN14 not run yet. AN11 skipped (no macro linked to a text file). | Before (AN13, AN14) |
 | 3 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
 | 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. L5: a Command Prompt as administrator, a WAV file and AU's `Advert`. | L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), in Done. L5 new (2026-12-28), not run yet | Before: L5 |
@@ -225,7 +225,7 @@ current build.
 | 31 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 32 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`), AI8 (`cd8f408`, 2026-12-28), all in Done. AI3 to AI7 to run (the forms in the game). | Can wait |
 | 33 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on, and administrator rights (it edits the Windows `hosts` file for a while). | Not run yet | Can wait |
-| 34 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
+| 34 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). AR11: a chain, a scheduled macro, something in the trash bin, and the game restarted twice. All new (2026-12-17); AR11 new (2026-12-29). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
 | 35 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 36 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
 | 37 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). N6, N7: a macro with a `★` and a hotkey, a picture to copy. N7 also a windowed game, the game's Interface Size and the addon's language, and Advanced options on for its last part. N6 and N7 new (2026-12-28). | N1 to N3 and N5 passed (`2ca43dd`, in Done). N4 re-test (2026-12-23: the form in the game). N6 and N7 not run yet. | Before (N6) |
@@ -413,6 +413,10 @@ without a sound. Set it back. The game's own volume sliders change nothing; the 
 and import it: the preview says "sound: Tada" beside its schedule, and the new macro has it. Then a missing one: with the game closed, change `"tada"` to `"file:horn.wav"` in
 that export (Notepad) and import it: the preview says "horn.wav, not on this PC" in yellow, the macro shows "horn.wav (not found)" in yellow
 with the reason on hover, and **Play** plays Windows' default sound. (Have no `horn.wav` in the `sounds` folder yet.)
+
+**AV31. [P3] A closed box comes back where it was.** *(new, 2026-12-29)* Open `Advert`'s box, drag it to a corner and click **Cancel**. **Open
+box** again: it's in that corner, at **Start**, and nothing was sent. Cancel it, restart the game and open it: the same corner. `Rally`'s
+box, never dragged, still opens near the middle.
 
 **AV20. [P4] Looks.** Boxes in all states (Ready, waiting, due, not set for this map, done, a long name) at the smallest and the biggest
 text size, in German and French, with a 24-hour clock, and with Pie UI's colours if you have it: every text
@@ -1327,6 +1331,12 @@ order as the library, and a new macro shows in its place. **Favourites** keep th
 and **Recently sent** the newest first. With the box ticked and a hand order set: the same views
 follow that order.
 
+**AR11. [P3] Open and closed headings after a restart.** *(new, 2026-12-29)* With a chain, a scheduled macro and something in the trash bin:
+- Click **Collapse all**, close the trash bin too, and close the game. Start it again and open the library: every folder,
+  **Chains**, **Scheduled** and the **Trash bin** are closed.
+- Open **Chains** and the **Trash bin**, leave **Scheduled** closed, and restart: the same again.
+- Search for a macro in **Scheduled**: it opens for the search, and is closed again once the search is cleared.
+
 **AR7. [P4] Updating with a library you arranged by hand.** With the previous release (2026.12.17.1920)
 in game, arrange a few folders by hand (not A-Z), then update to this build (the DLL replaced,
 game restarted): nothing is reordered, **Arrange the library by hand** is ticked, and **What's
@@ -1958,7 +1968,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV30 (did your own sound come back?):  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
+AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV30 (did your own sound come back?):  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
 AN14 (was anything sent?):  AN13  AN11
 AQ20 (did a step key send anything?):  AQ12
 L5 (did the game hang when you unloaded?):
@@ -1975,7 +1985,7 @@ AW22  AW21  AW23
 AX1 (any note or hotkey that shouldn't be there?):  AX2 (which field wasn't filled in?):  AX5  AX3  AX4
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI7  AI6
 H3  H1  H2  H5  H6  H9  H10  H4 (map: mode, map id):  H7  H8
-AR5  AR6  AR8  AR2 (did a macro row take a drop?):  AR3  AR4  AR9  AR7  AR10 (the Sort A-Z? window's text):
+AR5  AR6  AR8  AR2 (did a macro row take a drop?):  AR3  AR4  AR9  AR11 (what was open or closed wrongly?):  AR7  AR10 (the Sort A-Z? window's text):
 U2  U1  U4 (did the name clash show an error?):  U5  U6  U7  U3
 AL1  AL2  AL3  AL4  AL6  AL7  AL8  AL5  AL9
 N4  N6 (how many lines, anything cut off? window and Interface Size):  N7

@@ -17,11 +17,10 @@ You need a free [GitHub](https://github.com/signup) account. **Nothing is shared
 5. Choose **Type** and **Language**, and tick the boxes at the end. GitHub doesn't let the addon do that.
 6. Check everything, then press the button at the end of the page.
 
-<!-- screenshot: pack-share.png (docs/screenshots.md) -->
-*Screenshot to come: the Share to the pack library window, filled in*
+![The Share to the pack library window, filled in](../images/pack-share.png)
 
 <!-- screenshot: pack-share-form.png (docs/screenshots.md) -->
-*Screenshot to come: GitHub's form with the pack pasted*
+> 📷 *Screenshot to come: GitHub's form with the pack pasted.*
 
 The window stays open and lists the steps. If you copied something else in between, click **Copy the pack again**.
 
@@ -47,11 +46,13 @@ then names what's missing, with a button to copy each text.
   **Show the notes** lists them all, so you can look before you tick. The line that says where you imported a macro from is
   always left out.
 
-<!-- screenshot: pack-share-notes.png (docs/screenshots.md) -->
-*Screenshot to come: the window with the notes shown*
+![The window with the notes shown](../images/pack-share-notes.png)
 
 **No other player's name.** The library doesn't take whispers to a name you typed. The window says how many there are, so
 you can change them first.
+
+**No sounds of your own.** A scheduled macro's sound that's your own file isn't in the pack, only its name, so the library
+doesn't take it. The window says how many there are: pick **Default** or one of Windows' sounds.
 
 ## When it's too long to paste
 
@@ -60,8 +61,7 @@ A pack over 60,000 characters doesn't fit into GitHub's form. The window says so
 Drag the file into **The pack's file** at the end of the form, and leave **Share code** empty. Sometimes the pack fits
 without its notes; the window says that too.
 
-<!-- screenshot: pack-share-too-big.png (docs/screenshots.md) -->
-*Screenshot to come: the window for a pack that's too long to paste*
+![The window for a pack that's too long to paste](../images/pack-share-too-big.png)
 
 The library takes files up to 1 MB. For anything bigger, share a part of it.
 

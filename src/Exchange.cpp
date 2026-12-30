@@ -921,6 +921,8 @@ namespace Exchange
         {
             if (!aNode.Hotkey.Empty()) aFacts.Hotkeys++;
             if (!aNode.LinkFile.empty()) aFacts.Links++;
+            for (const Sound::Choice* sound : {&aNode.Schedule.Sound, &aNode.SeriesSound})
+                if (sound->Use == Sound::EUse::On && Sound::IsFile(sound->Name)) aFacts.OwnSounds++;
             const std::string note = aNode.IsMacro() ? NoteToShare(aNode.Note) : aNode.IsPlainFolder() ? std::string() : aNode.Note;
             if (!note.empty()) aFacts.Notes.push_back({aPath, note});
             // A stage with an earlier one's message is counted there, but shared on its own it takes the message along.

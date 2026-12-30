@@ -341,6 +341,29 @@ namespace
     // Trash bin (docs/design.md, "Trash bin"). Items are selected by the id of their top node.
     bool     s_TrashOn    = true;  // settings.json "trash_bin"; off = Delete removes for good
     bool     s_TrashOpen  = false; // the bin's tree node
+    EditorLayout::Headings s_Headings; // settings.json "library_headings": Chains, Scheduled and the bin as last saved
+
+    // Puts the saved state on a library that was just loaded or put in place of the old one: its
+    // own Chains and Scheduled nodes start open.
+    void ApplyHeadings()
+    {
+        s_Tree.Chains().Expanded    = s_Headings.Chains;
+        s_Tree.Scheduled().Expanded = s_Headings.Scheduled;
+        s_TrashOpen                 = s_Headings.Trash;
+    }
+
+    // Once a frame: saves them when one was opened or closed, by a click or by the addon.
+    void KeepHeadings()
+    {
+        EditorLayout::Headings now;
+        now.Chains    = s_Tree.Chains().Expanded;
+        now.Scheduled = s_Tree.Scheduled().Expanded;
+        now.Trash     = s_TrashOpen;
+        if (now == s_Headings) return;
+        s_Headings = now;
+        if (!Storage::SaveSetting(EditorLayout::kHeadingsSetting, EditorLayout::ToJson(s_Headings)))
+            LogF(LOGL_WARNING, "The library's open headings couldn't be saved.");
+    }
     uint64_t s_TrashSelId = 0;     // selected bin item (shown when nothing in the tree is selected)
     uint64_t s_RestoreId  = 0;     // restore pop-up: its folder is gone
     uint64_t s_PurgeId    = 0;     // delete-permanently pop-up (0 with s_PurgeAll = empty the bin)
@@ -3782,7 +3805,7 @@ namespace
         ImGui::PushStyleColor(ImGuiCol_Text, aLook.Colour);
         const bool open = ImGui::TreeNodeEx(aLook.NodeId, flags, aLook.Label, aLook.Count);
         ImGui::PopStyleColor();
-        if (!forced && !aTop.Children.empty()) aTop.Expanded = open; // not saved
+        if (!forced && !aTop.Children.empty()) aTop.Expanded = open; // saved by KeepHeadings
         if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) { s_SelectedId = aTop.Id; s_TrashSelId = 0; }
         if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload()) ImGui::SetTooltip("%s", aLook.Hint);
         if (!s_Search.Active) HandleDropTarget(aTop, true);
@@ -4871,6 +4894,7 @@ namespace
         bool               Focus = false, Top = false;
         PackShare::Form    Form;
         PackShare::Page    Page;            // the address, made again only after a change (Dirty)
+        std::string        Problems[std::size(PackShare::kFields)]; // by EField: why the library would refuse it (Dirty)
         bool               Dirty      = true;
         bool               NewVersion = false; // ticked: a new version of the pack its folder is marked with
         bool               Notes = false, ShowNotes = false;
@@ -4882,8 +4906,9 @@ namespace
         float              FooterH = 0.0f;
 
         // Worked out from the library: when the window opens, and after a change to the tick or the library.
-        uint64_t           Gen = ~0ull;
-        double             At  = 0.0;
+        uint64_t           Gen = ~0ull;     // the library as it was then
+        uint64_t           SeenGen = ~0ull; // and as it was last seen, since SeenAt
+        double             SeenAt = 0.0;
         bool               SizedNotes = false;
         Exchange::ShareFacts Facts;
         size_t             Size = 0;        // of the code in characters, 0: too big for any code
@@ -4928,11 +4953,16 @@ namespace
     {
         PackShareWindow& w = s_PackShare;
         const double now = ImGui::GetTime();
-        const bool   changed = w.Gen != s_TreeGen && (w.Gen == ~0ull || now < w.At || now - w.At >= kCacheRefreshSec);
+        if (w.SeenGen != s_TreeGen)
+        {
+            w.SeenGen = s_TreeGen;
+            w.SeenAt  = now;
+        }
+        // Only once the edits have stopped: making a big pack takes a while.
+        const bool changed = w.Gen != s_TreeGen && (w.Gen == ~0ull || now - w.SeenAt >= kCacheRefreshSec);
         if (changed || w.SizedNotes != w.Notes)
         {
             w.Gen        = s_TreeGen;
-            w.At         = now;
             w.Facts      = Exchange::FactsFor(aNode);
             w.NoteHeights.clear();
             if (w.Facts.Notes.empty()) w.Notes = false;
@@ -4954,6 +4984,7 @@ namespace
         if (w.Dirty)
         {
             w.Page  = PackShare::Build(w.Form);
+            for (const PackShare::EField f : PackShare::kFields) w.Problems[static_cast<size_t>(f)] = PackShare::ProblemWith(w.Form, f);
             w.Dirty = false;
         }
     }
@@ -4972,7 +5003,7 @@ namespace
             changed = InputString("##field", aHint, aText);
         }
         if (changed) s_PackShare.Dirty = true;
-        const std::string problem = PackShare::ProblemWith(s_PackShare.Form, aField);
+        const std::string& problem = s_PackShare.Problems[static_cast<size_t>(aField)];
         if (!problem.empty()) ImGui::TextColored(kErrorColor, "%s", problem.c_str());
         ImGui::PopID();
     }
@@ -4983,7 +5014,8 @@ namespace
         if (w.Facts.Notes.empty()) return;
         UiFont::Row row;
         const std::string tick = Fmt(T("Include the notes (%d). Everyone can read them."), static_cast<int>(w.Facts.Notes.size())) + "###notes";
-        ImGui::Checkbox(tick.c_str(), &w.Notes);
+        // What was copied or saved isn't this any more: the steps go, so the button has to be pressed again.
+        if (ImGui::Checkbox(tick.c_str(), &w.Notes)) w.Done = PackShareWindow::EDone::Nothing;
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", T("The notes on your macros and chains. Whoever gets the pack sees them in the game.\n"
                                       "The line about where you imported a macro from is left out."));
@@ -5034,7 +5066,7 @@ namespace
         {
             const std::string& name = aNode.Pack->Name.empty() ? aNode.Pack->Id : aNode.Pack->Name;
             const std::string  tick = LabelText::Label(Fmt(T("This is a new version of \"%s\""), name.c_str())) + "###newversion";
-            ImGui::Checkbox(tick.c_str(), &w.NewVersion);
+            if (ImGui::Checkbox(tick.c_str(), &w.NewVersion)) w.Done = PackShareWindow::EDone::Nothing; // as for the notes
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("Only for a pack you shared yourself: the library takes a new version\n"
                                           "only from the GitHub account that shared the pack."));
@@ -5050,6 +5082,9 @@ namespace
         if (w.Facts.NamedWhispers > 0)
             ImGui::TextColored(kWarnColor, T("Whispers to a name you typed: %d. The library doesn't take those: nobody's name may be in a pack."),
                                static_cast<int>(w.Facts.NamedWhispers));
+        if (w.Facts.OwnSounds > 0)
+            ImGui::TextColored(kWarnColor, T("Sounds that are your own files: %d. The library doesn't take those: nobody else has the file."),
+                               static_cast<int>(w.Facts.OwnSounds));
     }
 
     bool PackShareCopy(const Node& aNode)
@@ -5178,7 +5213,7 @@ namespace
                                                  "Without the notes it can be pasted.")
                                              : T("This is too long to paste, so it's saved as a file that you drag into the form."));
         bool can = !w.Failed && !w.TooBigFile;
-        for (const PackShare::EField f : PackShare::kFields) can = can && PackShare::ProblemWith(w.Form, f).empty();
+        for (const PackShare::EField f : PackShare::kFields) can = can && w.Problems[static_cast<size_t>(f)].empty();
 
         const char* label = w.Fits || w.Failed ? T("Copy the pack and open GitHub's form") : T("Save the file and open GitHub's form");
         UiFont::Row row;
@@ -9957,6 +9992,7 @@ namespace
     void LoadBoxes(const nlohmann::json& aSettings)
     {
         ResetBoxes();
+        if (const auto p = aSettings.find(ScheduleBoxes::kPlacesSetting); p != aSettings.end()) s_Boxes.PlacesFromJson(*p);
         const auto it = aSettings.find(ScheduleBoxes::kSetting);
         if (it == aSettings.end()) return;
         std::unordered_map<uint64_t, const Node*> items;
@@ -9989,6 +10025,14 @@ namespace
         }
         if (s_Boxes.TakeUnsaved() && !Storage::SaveSetting(ScheduleBoxes::kSetting, s_Boxes.ToJson()))
             LogF(LOGL_WARNING, "The open boxes of scheduled macros couldn't be saved.");
+        if (s_Boxes.TakePlacesUnsaved() && !Storage::SaveSetting(ScheduleBoxes::kPlacesSetting, s_Boxes.PlacesToJson()))
+            LogF(LOGL_WARNING, "The places of scheduled macros' boxes couldn't be saved.");
+    }
+
+    // Its box closed by itself (its last turn is over, say) while it was dragged: the next one opens there.
+    void KeepDragged(uint64_t aId, const BoxWin& aWin)
+    {
+        if (aWin.Win.Dragging) s_Boxes.RememberPlace(aId, QuickWindow::SpotFor(aWin.Win.Pos, ScreenSize()));
     }
 
     // Once a frame, after the sender's result and the held macro were looked at: a few compares while no
@@ -10025,7 +10069,11 @@ namespace
                     }, now);
                 FlushBoxes(); // while a closed box's name is still known
                 for (auto it = s_BoxWins.begin(); it != s_BoxWins.end();)
-                    it = s_Boxes.Find(it->first) ? std::next(it) : s_BoxWins.erase(it);
+                {
+                    if (s_Boxes.Find(it->first)) { ++it; continue; }
+                    KeepDragged(it->first, it->second);
+                    it = s_BoxWins.erase(it);
+                }
                 for (const ScheduleBoxes::Box& b : s_Boxes.Boxes())
                 {
                     BoxWin& w = s_BoxWins[b.Id];
@@ -10044,6 +10092,7 @@ namespace
         else if (!s_BoxWins.empty())
         {
             FlushBoxes();
+            for (const auto& kv : s_BoxWins) KeepDragged(kv.first, kv.second);
             s_BoxWins.clear();
             s_BoxItemsGen = ~0ull;
         }
@@ -10367,9 +10416,10 @@ namespace
                 OnScreenButtons::PressStartedIn({press.x, press.y}, {win->Pos.x, win->Pos.y}, {win->Pos.x + win->Size.x, win->Pos.y + win->Size.y}))
                 ImGui::OpenPopup("##boxctx");
             if (const EBoxAct menu = DrawBoxContext(aBox); menu != EBoxAct::None) act = menu;
-            // Its first place is kept too, so it stays put when another box closes.
-            if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen) || (!hidden && !aBox.Place.Valid && !w.Dragging))
+            if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen))
                 s_Boxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
+            else if (!hidden && !aBox.Place.Valid && !w.Dragging) // kept while it's open, so it stays put when another box closes
+                s_Boxes.SetFirstPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
             w.Size = {win->Size.x, win->Size.y};
         }
         ImGui::End();
@@ -11543,6 +11593,7 @@ namespace
                 // All or nothing: the library goes back to how it was, as Undo import does.
                 std::vector<std::string> ignored;
                 s_Tree.FromJson(*s_UndoImport, &ignored);
+                ApplyHeadings();
                 s_UndoImport.reset();
                 s_SelectedId = 0;
                 s_TrashSelId = 0;
@@ -11581,6 +11632,7 @@ namespace
         {
             std::vector<std::string> ignored;
             s_Tree.FromJson(*s_UndoImport, &ignored);
+            ApplyHeadings();
             s_UndoImport.reset();
             s_SelectedId = 0;
             s_TrashSelId = 0; // the bin goes back to how it was before the import too
@@ -12721,6 +12773,7 @@ namespace
         {
             std::vector<std::string> ignored;
             s_Tree.FromJson(*s_UndoImport, &ignored);
+            ApplyHeadings();
             s_UndoImport.reset();
             s_SelectedId = 0;
             s_TrashSelId = 0;
@@ -15949,6 +16002,7 @@ namespace
         s_UndoIsRestore = true;
         s_UndoText      = Fmt(T("Restored the backup from %s at %s UTC."), Backups::DateText(when).c_str(), Backups::TimeText(when).c_str());
         s_Tree       = std::move(tree);
+        ApplyHeadings();
         // Linked macros sync again as at a start: a link file that exists wins, so a restore never
         // writes old lines into the user's .txt files.
         s_LinkStates.clear();
@@ -16759,6 +16813,8 @@ namespace
         s_KeysAsked = asked != aSettings.end() && asked->is_boolean() && asked->get<bool>();
         const auto sections = aSettings.find(EditorLayout::kSetting);
         s_Sections = sections != aSettings.end() ? EditorLayout::FromJson(*sections) : EditorLayout::Sections{};
+        const auto headings = aSettings.find(EditorLayout::kHeadingsSetting);
+        s_Headings = headings != aSettings.end() ? EditorLayout::HeadingsFromJson(*headings) : EditorLayout::Headings{};
         return out;
     }
 
@@ -16915,6 +16971,7 @@ namespace
         const nlohmann::json settings = ScreenshotMode::SettingsOver(Storage::LoadSettings(), demo.Settings);
         Storage::SaveSettings(settings);
         const LoadedSettings loaded = ReadUiSettings(settings);
+        ApplyHeadings();
         LoadBoxes(settings);
         UiFont::Init();
         s_ManualSort = loaded.Sort.Manual;
@@ -17066,6 +17123,7 @@ void Ui::Init()
     s_SortedGen = ~0ull;
     s_SortAsk   = ESortAsk::None;
     s_SortNote  = false;
+    ApplyHeadings();
     LoadBoxes(settings); // the scheduled macros' boxes open last time, now that the library is there
     s_ManualSort = sortSetting.Manual;
     s_SortBackup = static_cast<int>(ESortBackup::None);
@@ -17242,6 +17300,7 @@ void Ui::Shutdown()
     s_BackupRunning = false;
     s_BackupListing = false;
     s_BackupInfoAsked.clear();
+    KeepHeadings(); // one clicked in the last frame; Storage writes the settings after this
     s_Tree  = Tree();
     s_SelectedId = 0;
     CloseImport();
@@ -17402,6 +17461,7 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Library);
         DrawMainWindow();
     }
+    KeepHeadings();
     if (s_CharPickOpen)
     {
         const PerfRec::Scope perf(Perf::Section::Windows);

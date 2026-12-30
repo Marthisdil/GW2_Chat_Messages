@@ -30,7 +30,7 @@ paths:
   windows.h dependency. Tested by `tests/ScheduleChainTests.cpp`. It never sends.
 - `src/ScheduleBoxes.*`: the boxes of scheduled macros (`docs/design.md`, "Scheduled macros", "As built:
   the boxes"): the open boxes (`List`), their runs, turns and states (`Tick`, once a second), what Skip
-  and Cancel do, the events for the send log, `"scheduled_boxes"` (an untrusted input),
+  and Cancel do, the events for the send log, `"scheduled_boxes"` and `"scheduled_box_places"` (where each box was left; both untrusted inputs),
   the texts (`When`) and when a press counts (`PressGuard`). The time (`Now`) and the
   zone's offset come in from outside. **It can't send, and a turn is used up only by
   `SendEnded(sent)`, Skip, or passing.** `Restart` begins an open box again where it is (a pack's update changed its macro) and logs
