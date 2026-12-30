@@ -264,6 +264,7 @@
     "There are no schedule chains yet: right-click Schedule Chains, in Scheduled, to make one.": "Es gibt noch keine Zeitplan-Ketten: Rechtsklick auf Zeitplan-Ketten, unter Geplant, um eine anzulegen.",
     "Move to schedule chain...": "In Zeitplan-Kette verschieben...",
     "Makes it the last stage of a schedule chain. Its minutes and count become the stage's.": "Macht es zur letzten Etappe einer Zeitplan-Kette. Seine Minuten und Anzahl werden die der Etappe.",
+    "Makes it the last stage of a schedule chain, with a timer to send it by. Its schedule is removed.": "Macht es zur letzten Etappe einer Zeitplan-Kette, mit einem Timer zum Senden. Sein Zeitplan wird entfernt.",
     "Makes it the last stage of a schedule chain, with a timer to send it by.\nIts hotkey and cooldown are removed: stages have none.": "Macht es zur letzten Etappe einer Zeitplan-Kette, mit einem Timer.\nSein Tastenkürzel und seine Abklingzeit werden entfernt: Etappen haben keine.",
     "Copy to schedule chain...": "In Zeitplan-Kette kopieren...",
     "Puts a copy at the end of a schedule chain, as its last stage. This macro stays where it is.": "Legt eine Kopie als letzte Etappe ans Ende einer Zeitplan-Kette. Dieses Makro bleibt, wo es ist.",

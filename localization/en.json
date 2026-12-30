@@ -266,6 +266,7 @@
     "There are no schedule chains yet: right-click Schedule Chains, in Scheduled, to make one.": "There are no schedule chains yet: right-click Schedule Chains, in Scheduled, to make one.",
     "Move to schedule chain...": "Move to schedule chain...",
     "Makes it the last stage of a schedule chain. Its minutes and count become the stage's.": "Makes it the last stage of a schedule chain. Its minutes and count become the stage's.",
+    "Makes it the last stage of a schedule chain, with a timer to send it by. Its schedule is removed.": "Makes it the last stage of a schedule chain, with a timer to send it by. Its schedule is removed.",
     "Makes it the last stage of a schedule chain, with a timer to send it by.\nIts hotkey and cooldown are removed: stages have none.": "Makes it the last stage of a schedule chain, with a timer to send it by.\nIts hotkey and cooldown are removed: stages have none.",
     "Copy to schedule chain...": "Copy to schedule chain...",
     "Puts a copy at the end of a schedule chain, as its last stage. This macro stays where it is.": "Puts a copy at the end of a schedule chain, as its last stage. This macro stays where it is.",

@@ -3009,8 +3009,19 @@ namespace
         ImGui::SetKeyboardFocusHere(); // it has it in the next frame
     }
 
-    // What a new stage is called at first: its number, "Stage 3".
-    std::string StageName(size_t aStagesBefore) { return Fmt(T("Stage %zu"), aStagesBefore + 1); }
+    // What a new last stage is called at first: its number, "Stage 3", or the next one that isn't taken
+    // (a stage before it was deleted or moved away).
+    std::string StageName(const Node& aSeries)
+    {
+        const auto taken = [&aSeries](const std::string& aName)
+        {
+            return std::any_of(aSeries.Children.begin(), aSeries.Children.end(),
+                               [&](const auto& c) { return Search::Fold(c->Name) == Search::Fold(aName); });
+        };
+        size_t n = aSeries.Children.size() + 1;
+        while (taken(Fmt(T("Stage %zu"), n)) && n <= 2 * ScheduleChain::kMaxStages) n++; // at most kMaxStages names are taken
+        return Fmt(T("Stage %zu"), n);
+    }
 
     void OpenNamePopup(ENameMode aMode, uint64_t aTargetId)
     {
@@ -3019,7 +3030,7 @@ namespace
         s_NameFocus    = kFocusTries;
         const Node* target = NodeOrRoot(aTargetId);
         const bool  stage  = aMode == ENameMode::NewMacro && target && target->IsSeries();
-        const std::string stageName = stage ? StageName(target->Children.size()) : std::string();
+        const std::string stageName = stage ? StageName(*target) : std::string();
         const char* initial = stage ? stageName.c_str()
                             : aMode == ENameMode::Rename && target ? target->Name.c_str()
                             : aMode == ENameMode::NewFolder        ? T("New folder")
@@ -3289,7 +3300,9 @@ namespace
                 if (ImGui::MenuItem(T("Move to schedule chain..."), nullptr, false, anySeries)) OpenMoveTo(aNode, EMoveTo::ToSeries);
                 if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                     ImGui::SetTooltip("%s", !anySeries ? none
-                                            : scheduled ? T("Makes it the last stage of a schedule chain. Its minutes and count become the stage's.")
+                                            : scheduled && aNode.Schedule.Kind == Schedule::EKind::Every
+                                                ? T("Makes it the last stage of a schedule chain. Its minutes and count become the stage's.")
+                                            : scheduled ? T("Makes it the last stage of a schedule chain, with a timer to send it by. Its schedule is removed.")
                                                         : T("Makes it the last stage of a schedule chain, with a timer to send it by.\n"
                                                             "Its hotkey and cooldown are removed: stages have none."));
             }
@@ -4512,7 +4525,7 @@ namespace
                 if (s_NameMode == ENameMode::NewSeries && r.Target) // it starts with one stage, ready to type in
                 {
                     r.Target->Expanded = true;
-                    if (const Result first = s_Tree.AddMacro(r.Target, StageName(0)); first.Ok && first.Target) first.Target->Lines.emplace_back();
+                    if (const Result first = s_Tree.AddMacro(r.Target, StageName(*r.Target)); first.Ok && first.Target) first.Target->Lines.emplace_back();
                 }
                 if (forFolder)
                 {
@@ -7496,7 +7509,16 @@ namespace
     {
         const Node& from = MessageOf(aStage);
         ImGui::TextWrapped("%s", Fmt(T("These lines come from the stage \"%s\". Change them there."), from.Name.c_str()).c_str());
-        if (ImGui::SmallButton(T("Go to that stage"))) s_SelectedId = from.Id;
+        if (ImGui::SmallButton(T("Go to that stage")))
+        {
+            if (!s_Search.Shows(from.Id)) // a search or the filter that hides it would drop the selection
+            {
+                s_SearchBuf[0] = '\0';
+                if (s_ActiveOnly && !Storage::SaveSetting(kActiveOnlySetting, false)) LogF(LOGL_WARNING, "The \"only active here\" setting couldn't be saved.");
+                s_ActiveOnly = false;
+            }
+            s_SelectedId = from.Id;
+        }
         ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.7f);
         if (from.RandomLine) ImGui::TextUnformatted(T("Each send picks one of these lines."));
         if (from.Lines.empty()) ImGui::TextUnformatted(T("No lines yet."));
@@ -10723,7 +10745,7 @@ namespace
         bool expanded = false;
         for (Node* p = n->Parent; p && p->Parent; p = p->Parent)
             if (!p->Expanded) { p->Expanded = true; expanded = true; }
-        OpenDownTo(n->Parent); // the section too, whose state isn't saved
+        OpenDownTo(n->Parent); // the section too (KeepHeadings saves its state)
         if (expanded) MarkDirty(); // folders' open state is saved
     }
 
@@ -10988,7 +11010,7 @@ namespace
             for (std::string& line : MoveLossLines(aNode, *aDest)) out.push_back({std::move(line), true});
         if (InScheduled(aNode) && copies && toChain)
             out.push_back({T("The copy has no schedule: a chain's macros have none."), true});
-        if (s_MoveToMode == EMoveTo::CopyToSeries && InScheduled(aNode))
+        if (s_MoveToMode == EMoveTo::CopyToSeries && InScheduled(aNode) && aNode.Schedule.Kind == Schedule::EKind::Every)
             out.push_back({T("The copy takes its minutes and count from the schedule. Change them in its Stage section."), false});
         else if (s_MoveToMode == EMoveTo::ToSeries || (s_MoveToMode == EMoveTo::CopyToSeries && !InScheduleChains(aNode)))
             out.push_back({T("Change when it comes in its Stage section."), false});

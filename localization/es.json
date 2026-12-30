@@ -264,6 +264,7 @@
     "There are no schedule chains yet: right-click Schedule Chains, in Scheduled, to make one.": "Aún no hay cadenas programadas: haz clic derecho en Cadenas programadas, en Programadas, para crear una.",
     "Move to schedule chain...": "Mover a una cadena programada...",
     "Makes it the last stage of a schedule chain. Its minutes and count become the stage's.": "La convierte en la última etapa de una cadena programada. Sus minutos y su número de veces pasan a la etapa.",
+    "Makes it the last stage of a schedule chain, with a timer to send it by. Its schedule is removed.": "La convierte en la última etapa de una cadena programada, con un temporizador para enviarla. Su horario se elimina.",
     "Makes it the last stage of a schedule chain, with a timer to send it by.\nIts hotkey and cooldown are removed: stages have none.": "La convierte en la última etapa de una cadena programada, con un temporizador.\nSu atajo y su tiempo de espera se quitan: las etapas no tienen.",
     "Copy to schedule chain...": "Copiar a una cadena programada...",
     "Puts a copy at the end of a schedule chain, as its last stage. This macro stays where it is.": "Pone una copia al final de una cadena programada, como última etapa. Esta macro se queda donde está.",
