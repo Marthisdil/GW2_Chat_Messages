@@ -4000,7 +4000,7 @@ namespace
 
     // --- Scheduled node (docs/design.md, "Scheduled macros") ---------------------------------------
     // As the Chains node: drawn like a folder between Chains and the trash bin, always; it can't be
-    // renamed, moved or deleted, and its open state isn't saved.
+    // renamed, moved or deleted. KeepHeadings saves its open state.
 
     // How many scheduled macros there are, without the schedule chains.
     size_t ScheduledCount()
