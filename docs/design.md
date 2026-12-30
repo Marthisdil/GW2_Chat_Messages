@@ -1770,6 +1770,7 @@ folder, chain, scheduled macro or schedule chain a square stands for.
    button box, and tucks itself away once it's answered.
 5. A player can have several button boxes, each with a name.
 6. The same item can be in more than one button box.
+7. Besides the character picker's symbols, squares get a group of **game symbols** of their own ("Game symbols" below).
 
 Everything below that isn't in this list is Claude's proposal: most of it was shown to the owner in the brainstorm,
 the smaller rules are new in this text.
@@ -1778,7 +1779,7 @@ the smaller rules are new in this text.
 box inside another one.
 
 **Not in this version:** showing a button box only on chosen maps; full-colour pictures or emoji (the addon's fonts
-draw one colour only).
+draw one colour only); a player's own picture files (a new untrusted input, and only if someone asks for it).
 
 ### Approaches (owner, 2026-12-30: A)
 
@@ -1808,16 +1809,40 @@ draw one colour only).
 - **A square** is filled with its colour, with its label in black or white, whichever reads better on it.
   - **Colour:** the eight folder colours, or **Default**: a folder's or chain's own colour, else the first line's
     channel colour (a schedule chain: its first stage's).
-  - **Label:** 1 to 3 characters, or one symbol from the built-in font. **Default** is made from the name: the first
-    letters of its first two words ("WvW Rally": WR), or the first two characters of a single word. It follows a
-    rename. Characters that neither font can draw are left out, and with none left it's a dot. A label too wide for
-    its square is drawn smaller.
+  - **Label:** 1 to 3 characters, or one symbol (a game symbol, or one of the character picker's). **Default** is
+    made from the name: the first letters of its first two words ("WvW Rally": WR), or the first two characters of a
+    single word. It follows a rename. Characters that neither font can draw are left out. With none left, a chosen
+    label falls back to the default one, and the default one to a dot. A label too wide for its square is drawn
+    smaller.
 - **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
   without it sends at once.
 - **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the characters,
-  and a grid of the symbols from the character picker's table that the font can draw (its **Arrows**, **Shapes**,
-  **Symbols** and **Numbers** tabs). Nothing is greyed there: these are only drawn on our window, never sent. Each
-  square has its own look, also when its item is in two button boxes.
+  and a grid of symbols: the **Game** group first, then the character picker's **Arrows**, **Shapes**, **Symbols** and
+  **Numbers** tabs (about 350), as far as the font can draw them. Nothing is greyed there: these are only drawn on our
+  window, never sent. Each square has its own look, also when its item is in two button boxes.
+
+### Game symbols
+
+*(Owner, 2026-12-30.)* The picker's table only has characters seen in the game's chat, and most of those are arrows,
+shapes and numbers. A square's symbol is never sent, so it needn't be one the chat can show.
+
+- **About 30 to 40, one colour,** for what players mark in the game. To start from: crossed swords, shield, flag, bow,
+  target, anchor, crown, key, lightning, fire, snowflake, sun, gear, crossed hammers, scales, potion, hourglass, clock,
+  check mark, cross mark, warning, stop, house, envelope, eye, raised hand, fist, music note. The final list goes to
+  the owner as a picture before it's built in. The picker's symbols that fit (heart, skull, star, rook) are shown in
+  this group too.
+- **Left out, as in the picker:** political and religious symbols. Nothing is copied from the game's own art.
+- **A list of its own** (`src/ButtonBoxes.*`), never in `src/CharTable.cpp`: the character picker offers what's there
+  for chat lines, and these mostly can't be sent. The picker doesn't show them, and a message or name box still treats
+  them as before.
+- **Where they come from:** the fonts `symbols.ttf` is made of, as far as they have them (to be checked at the build),
+  then another font whose licence allows it, credited as "Attribution" in `CLAUDE.md` says. One that no such font has is
+  drawn by us. `tools/build_symbol_font.py` reads this list too, and a test checks that the font has every one.
+- **Up to U+FFFF only:** ImGui's characters are 16 bits here. A symbol above that (the shield, the bow and fire are)
+  gets a place in the font's private range, U+E000 on. Its number is saved in `"label"`, so it's never changed or used
+  again for another symbol.
+- `SymbolFont::Init` gives Nexus these characters as well, or a released Nexus leaves them out of the font.
+- **An older or newer version** that lacks a symbol draws the default label and keeps the saved one.
 
 ### What a click does
 
@@ -1945,8 +1970,9 @@ what a click on **Send** does are unchanged.
 - **Reading it (untrusted input):** anything but a list is ignored. Entries that aren't objects, have no valid id or
   repeat one, or come after the 10th are skipped. Squares are read as strictly, and those past the 50 places are
   skipped. A wrong name becomes "Button box", numbers outside their limits go to the start value, and a broken place
-  is dropped. A label is cut to 3 characters, without control or invisible ones. A colour key this version doesn't
-  know is kept and drawn as **Default**. Nothing read from it can open a box, turn a schedule on or send.
+  is dropped. A label is cut to 3 characters, without control or invisible ones (the game symbols'
+  private numbers are allowed). A colour key this version doesn't know is kept and drawn as **Default**. Nothing read
+  from it can open a box, turn a schedule on or send.
 - **An older version** ignores the key and keeps it. It shows no buttons for items that are only in a button box, and
   open schedule boxes as ordinary ones.
 - `macros.json` doesn't change. Exports, share codes and packs leave button boxes out, as they do buttons.
@@ -1968,8 +1994,9 @@ what a click on **Send** does are unchanged.
   second. The tooltip and the pop-ups' lists are built only while they're open. Saving goes through the writer thread,
   on changes, and for a drag when it ends.
 - **Test at least:** the JSON with every wrong field; each limit; an item in two button boxes; adding one that's
-  there; every way in and out for each kind of item, with the schedule on and off; the default label for one word, two
-  words, no letters and other scripts; the grid's edges and gaps; the side and stacking of windows near every screen
+  there; every game symbol in the font, none of them in the character picker, and a label the font lacks; every way
+  in and out for each kind of item, with the schedule on and off; the default label for one word,
+  two words, no letters and other scripts; the grid's edges and gaps; the side and stacking of windows near every screen
   edge; a due turn with the button box shown, hidden and removed, and in two; tucking a due box away and the next
   turn; a failed send.
 - **In game:** camera drags over a button box, left and right; a drag that ends on its own square; a due box appearing
