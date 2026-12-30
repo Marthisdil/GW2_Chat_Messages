@@ -1811,8 +1811,9 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
     channel colour (a schedule chain: its first stage's).
   - **Label:** 1 to 3 characters, or one symbol (a game symbol, or one of the character picker's). **Default** is
     made from the name: the first letters of its first two words ("WvW Rally": WR), or the first two characters of a
-    single word. It follows a rename. Characters that neither font can draw are left out. With none left, a chosen label falls back to the
-    default one, and the default one to a dot. A label too wide for its square is drawn smaller.
+    single word. It follows a rename. Characters that neither font can draw are left out. With none left, a chosen
+    label falls back to the default one, and the default one to a dot. A label too wide for its square is drawn
+    smaller.
 - **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
   without it sends at once.
 - **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the characters,
