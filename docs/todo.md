@@ -495,40 +495,6 @@ that [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261) built).
 **Advanced option?** Proposed **no**: it only changes what the window shows; with option 2 each
 click still sends one macro the player chose, as the quick menu does.
 
-### g) On-screen icon bar for macros (added 2026-11-20) (was 4d) (moved from section 4 to section 3, 2026-12-22, owner; was 4c; was 3h)
-
-**Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
-version of this; its window code is the base for the bar (one window per button, or one window
-with many).
-
-**Owner to decide (2026-12-30):** button boxes (section 1a, item b) cover much of this; is it still needed?
-
-Explore a small on-screen window that shows macros as icons, so a macro can be sent with one
-click.
-
-- A set of icons to choose from (Claude designs up to 30 full-colour icons, embedded as
-  resources). In the macro editor, the user can assign one to a macro.
-- The user can turn the icon window on. It shows only the icons, nothing else.
-- Hovering over an icon shows the macro's title (and maybe its lines, like the quick menu).
-- Clicking an icon sends the macro, exactly like its hotkey or the quick menu.
-- An icon only shows when the macro's filters say it's active on the current map, so the window
-  changes as you move between maps and game modes.
-
-Points to settle:
-- Layout: a row, a column or a grid; icon size; whether the window can be moved, locked and
-  made click-through when not hovered; its position saved.
-- Order of the icons (tree order, or the user's own order), and what happens when none are
-  active (hide the window, or show an empty frame).
-- Whether it hides during combat, cutscenes or loading screens (like the rest of Nexus UI), and
-  whether a click can ever reach the game behind it (it must not, and it must not steal camera
-  or movement input).
-- Icon style: which 30 icons (callouts, emotes, LFG, guild, trade, waypoint...), how they look
-  next to the GW2 UI, and whether users may add their own images later.
-- Whether the same icon may be used for several macros.
-
-**Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
-user turns the window on anyway.
-
 ## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
@@ -1857,3 +1823,38 @@ part of `{txt}` (a random line) with no file reading: every choice is written in
 - Points to settle: the separator (`|`), how to write a literal `|`, whether empty choices are
   allowed, and a limit on the number of choices. The chosen text is a value, so the SEC-013
   mask applies (it can't start a command), and the length check uses the longest choice.
+
+### g) ~~On-screen icon bar for macros (added 2026-11-20)~~
+
+*Removed 2026-12-30 (owner): button boxes (section 1a, item b) take care of it. Their first version
+has no full-colour icons (`docs/design.md`, "Button boxes"). The text below is kept as the record.*
+
+**Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
+version of this; its window code is the base for the bar (one window per button, or one window
+with many).
+
+Explore a small on-screen window that shows macros as icons, so a macro can be sent with one
+click.
+
+- A set of icons to choose from (Claude designs up to 30 full-colour icons, embedded as
+  resources). In the macro editor, the user can assign one to a macro.
+- The user can turn the icon window on. It shows only the icons, nothing else.
+- Hovering over an icon shows the macro's title (and maybe its lines, like the quick menu).
+- Clicking an icon sends the macro, exactly like its hotkey or the quick menu.
+- An icon only shows when the macro's filters say it's active on the current map, so the window
+  changes as you move between maps and game modes.
+
+Points to settle:
+- Layout: a row, a column or a grid; icon size; whether the window can be moved, locked and
+  made click-through when not hovered; its position saved.
+- Order of the icons (tree order, or the user's own order), and what happens when none are
+  active (hide the window, or show an empty frame).
+- Whether it hides during combat, cutscenes or loading screens (like the rest of Nexus UI), and
+  whether a click can ever reach the game behind it (it must not, and it must not steal camera
+  or movement input).
+- Icon style: which 30 icons (callouts, emotes, LFG, guild, trade, waypoint...), how they look
+  next to the GW2 UI, and whether users may add their own images later.
+- Whether the same icon may be used for several macros.
+
+**Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
+user turns the window on anyway.
