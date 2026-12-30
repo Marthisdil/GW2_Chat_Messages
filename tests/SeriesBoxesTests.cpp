@@ -172,7 +172,6 @@ namespace
         CHECK(std::string(ButtonWord(pc.B(), false)) == "Start");
         pc.Run(4);
         int sends = 0;
-        std::string looks;
         const char* const due[] = {"1 2/6 due 7:48 pm", "1 3/6 due 7:51 pm", "1 4/6 due 7:54 pm", "1 5/6 due 7:57 pm", "1 6/6 due 8:00 pm",
                                    "2 1/6 due 8:10 pm", "2 2/6 due 8:20 pm", "2 3/6 due 8:30 pm", "2 4/6 due 8:40 pm", "2 5/6 due 8:50 pm",
                                    "2 6/6 due 9:00 pm", "3 1/2 due 9:15 pm", "3 2/2 due 9:30 pm"};
@@ -761,7 +760,7 @@ namespace
         CHECK(ready.State() == EState::Before);
 
         // Another time zone: a run keeps its moments, one that hasn't begun follows the local time.
-        const OffsetFn chicago = [](int64_t) { return static_cast<int64_t>(-5 * 3600); };
+        const OffsetFn chicago = [](int64_t) { return int64_t{-5} * 3600; };
         Pc run(kTue, 19, 45);
         run.Open(Evening());
         run.Click();
