@@ -64,6 +64,19 @@ namespace ScheduleBoxes
             return r;
         }
 
+        void WritePlace(json& aObj, const Spot& aPlace)
+        {
+            aObj["x"]        = aPlace.X;
+            aObj["y"]        = aPlace.Y;
+            aObj["screen_w"] = aPlace.ScreenW;
+            aObj["screen_h"] = aPlace.ScreenH;
+        }
+
+        bool SamePlace(const Spot& a, const Spot& b)
+        {
+            return a.Valid == b.Valid && a.X == b.X && a.Y == b.Y && a.ScreenW == b.ScreenW && a.ScreenH == b.ScreenH;
+        }
+
         bool ReadBool(const json& aObj, const char* aKey)
         {
             const auto it = aObj.find(aKey);
@@ -539,6 +552,8 @@ namespace ScheduleBoxes
         b.Id    = aId;
         b.Times = aSetting;
         b.Times.Extra.reset();
+        for (const auto& [id, place] : m_Places)
+            if (id == aId) b.Place = place; // where it was left the last time
         Begin(b, aNow);
         m_Boxes.push_back(std::move(b));
         Changed();
@@ -684,10 +699,31 @@ namespace ScheduleBoxes
 
     void List::SetPlace(uint64_t aId, const Spot& aPlace)
     {
+        if (!Find(aId)) return;
+        SetFirstPlace(aId, aPlace);
+        RememberPlace(aId, aPlace);
+    }
+
+    void List::SetFirstPlace(uint64_t aId, const Spot& aPlace)
+    {
         Box* b = FindMutable(aId);
         if (!b || !aPlace.Valid) return;
         b->Place  = aPlace;
         m_Unsaved = true;
+    }
+
+    void List::RememberPlace(uint64_t aId, const Spot& aPlace)
+    {
+        if (aId == 0 || !aPlace.Valid) return;
+        const auto it = std::find_if(m_Places.begin(), m_Places.end(), [aId](const auto& p) { return p.first == aId; });
+        if (it != m_Places.end())
+        {
+            if (SamePlace(it->second, aPlace)) return;
+            m_Places.erase(it);
+        }
+        else if (m_Places.size() >= kMaxPlaces) m_Places.erase(m_Places.begin());
+        m_Places.emplace_back(aId, aPlace);
+        m_PlacesUnsaved = true;
     }
 
     void List::SetLocked(uint64_t aId, bool aOn)
@@ -714,6 +750,8 @@ namespace ScheduleBoxes
     std::vector<Event> List::TakeEvents() { return std::exchange(m_Events, {}); }
 
     bool List::TakeUnsaved() { return std::exchange(m_Unsaved, false); }
+
+    bool List::TakePlacesUnsaved() { return std::exchange(m_PlacesUnsaved, false); }
 
     // --- Saved ------------------------------------------------------------------------------------
 
@@ -800,19 +838,41 @@ namespace ScheduleBoxes
             char buf[17];
             std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(b.Id));
             json j{{"id", buf}, {"locked", b.Locked}, {"hide_until_due", b.HideUntilDue}};
-            if (b.Place.Valid)
-            {
-                j["x"]        = b.Place.X;
-                j["y"]        = b.Place.Y;
-                j["screen_w"] = b.Place.ScreenW;
-                j["screen_h"] = b.Place.ScreenH;
-            }
+            if (b.Place.Valid) WritePlace(j, b.Place);
             if (b.Times.UsesDays())
             {
                 j["day"] = DateText(b.Day);
                 if (b.Begun) j["turns"] = b.Turns;
             }
             out.push_back(std::move(j));
+        }
+        return out;
+    }
+
+    void List::PlacesFromJson(const json& aJson)
+    {
+        m_Places.clear();
+        m_PlacesUnsaved = false;
+        if (!aJson.is_object()) return;
+        for (const auto& kv : aJson.items())
+        {
+            if (m_Places.size() >= kMaxPlaces) break;
+            uint64_t id = 0;
+            if (!kv.value().is_object() || !ParseId(kv.key(), id)) continue;
+            // "00aa" and "00AA" are one id: the first counts.
+            if (std::any_of(m_Places.begin(), m_Places.end(), [id](const auto& p) { return p.first == id; })) continue;
+            if (const Spot place = ReadPlace(kv.value()); place.Valid) m_Places.emplace_back(id, place);
+        }
+    }
+
+    json List::PlacesToJson() const
+    {
+        json out = json::object();
+        for (const auto& [id, place] : m_Places)
+        {
+            char buf[17];
+            std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(id));
+            WritePlace(out[buf], place);
         }
         return out;
     }

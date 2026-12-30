@@ -63,6 +63,9 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      `ApplyBoxAct` in `Ui.cpp` may use `ESendFrom::Box` and `BoxStart`**, for a click that passed
      `OnScreenButtons::PressStartedIn` and `ScheduleBoxes::PressGuard`: report any path from a timer,
      a restart, a map or library change, an import or a setting to `SendMacro`.
+   - **The boxes' places** (since 2026-12-29, `"scheduled_box_places"` in `settings.json`, `ScheduleBoxes::List::PlacesFromJson`):
+     check that at most `kMaxPlaces` are kept, an id only as 16 hex digits and once, a place only with finite, bounded numbers
+     and a real screen size; and that a place never opens a box. `"library_headings"` (`EditorLayout`) is three bools.
    - **Sounds** (since 2026-12-27, `src/Sound.*`; `"sound"` in a schedule, so in `macros.json`, exports,
      share codes and packs, and `"scheduled_sound_name"` and `"scheduled_sound_volume"` in `settings.json`):
      check that `Sound::ValidName` takes only a short plain id, or `file:` and a plain `.wav` file name (no
