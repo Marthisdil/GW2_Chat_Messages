@@ -157,9 +157,6 @@ namespace Exchange
     // Moves everything at the package's top level into one new folder called aName (cleaned;
     // LibraryFolderFallback() if empty). Returns that folder, or nullptr if the package is empty.
     Node* WrapInFolder(Package& aPkg, const std::string& aName);
-    // Takes a package's schedule chains out, with a warning. Until the library and the import preview show
-    // them, so nothing is imported that the player can't see (SEC-089).
-    void LeaveOutScheduleChains(Package& aPkg);
 
     // --- From Blish HUD (Chat Shorts' macros.db) -------------------------------------------------
     // Read like any import (src/ChatShorts.*, src/LiteDb.*), and the UI puts the macros into one
