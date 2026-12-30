@@ -48,7 +48,8 @@ paths:
   `AddSeries`, `CopyToSeries`, `StripForSeries`, `PlanOf`. **A stage with `SameMessage` has no lines in memory: whatever
   needs a macro's message asks `MessageOf(node)`**, never `node.Lines` (sending, previews, search, exports). A change of the stages' order goes through
   `KeptMessages` (made before, `Restore` after), so no stage's text changes; `SetSameMessage` sets the tick. Tested by
-  `tests/SeriesTests.cpp` (sample `tests/samples/macros_format4.json`).
+  `tests/SeriesTests.cpp` (sample `tests/samples/macros_format4.json`). `Ui.cpp` draws the node (`DrawScheduleChainsNode`), a chain's page
+  (`DrawSeriesDetails`, texts cached in `SeriesPageOf`) and a stage's (`DrawStageSection`, `DrawSameMessageRow`).
   A folder from the macro pack library has a mark (`Node::Pack`, saved as `"pack"`: id, version, name, author; plain
   folders only, an invalid one is dropped without a warning). It stays through moves, the bin and exports; share codes,
   **Duplicate** and chains made from the folder leave it out.

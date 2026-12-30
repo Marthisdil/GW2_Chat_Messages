@@ -45,13 +45,14 @@ namespace EditorLayout
     // The tree's headings that aren't folders of the library (a folder's state is in macros.json).
     struct Headings
     {
-        bool Chains    = true;
-        bool Scheduled = true;
-        bool Trash     = false;
+        bool Chains         = true;
+        bool Scheduled      = true;
+        bool ScheduleChains = true; // inside Scheduled
+        bool Trash          = false;
 
         bool operator==(const Headings& o) const
         {
-            return Chains == o.Chains && Scheduled == o.Scheduled && Trash == o.Trash;
+            return Chains == o.Chains && Scheduled == o.Scheduled && ScheduleChains == o.ScheduleChains && Trash == o.Trash;
         }
         bool operator!=(const Headings& o) const { return !(*this == o); }
     };

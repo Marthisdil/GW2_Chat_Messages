@@ -1406,12 +1406,12 @@ coming, we decide again.
 
 *(Owner, 2026-12-29: with everything collapsed at exit, **Chains** was open again at the next start.)*
 
-- **Chains**, **Scheduled** and the **Trash bin** come back open or closed as they were. A folder's state is in `macros.json`
-  (`expanded`), but these three aren't folders of the library, so theirs is in `settings.json`: `"library_headings"`
-  (`chains`, `scheduled`, `trash`; **additive**). Missing: Chains and Scheduled open, the bin closed, as before. Not in
+- **Chains**, **Scheduled**, **Schedule Chains** and the **Trash bin** come back open or closed as they were. A folder's state is in `macros.json`
+  (`expanded`), but these four aren't folders of the library, so theirs is in `settings.json`: `"library_headings"`
+  (`chains`, `scheduled`, `schedule_chains`, `trash`; **additive**). Missing: Chains, Scheduled and Schedule Chains open, the bin closed, as before. Not in
   `macros.json`: a display choice shouldn't rewrite the library, and it isn't exported.
 - Whatever opened or closed one counts: a click, **Expand all** / **Collapse all**, or the addon showing something new in it.
-  `KeepHeadings` compares the three once a frame and saves a change. A search holds them open without changing them.
+  `KeepHeadings` compares the four once a frame and saves a change. A search holds them open without changing them.
 - A library put in place of the old one (a restore, **Undo import**) gets the current state (`ApplyHeadings`).
 - **Not remembered, on purpose:** the open folders of the quick menu and of the on-screen folder windows (they start closed at
   every opening: owner, 2026-12-16), and whether the library window was open.
@@ -2810,10 +2810,11 @@ so the wiki says "about 100".
 ObsydianX's Interface SFX Pack 1. They look right, but OpenGameArt refuses automated reading, and the pack is "name
 your own price" with nothing said about 0. They're added only if the owner opens the page and confirms it.
 
-## Schedule chains (designed 2026-12-28; the rules and the saved form are built, the screens aren't)
+## Schedule chains (designed 2026-12-28; built up to the library, the box isn't yet)
 
 *(Being built in three pull requests, `docs/superpowers/plans/2026-12-28-schedule-chains.md`: 1. the rules, the tree, the
-saved format, exports; 2. the library; 3. the box. No release between 2 and 3.)*
+saved format, exports (merged 2026-12-29, PR #427); 2. the library (built 2026-12-29); 3. the box, the quick menu, the log, the wiki.
+**No release between 2 and 3:** players could make schedule chains but not run them.)*
 
 *(Brainstormed with the owner 2026-12-28 from the todo list (section 1, item g, "chained, scheduled
 macros").)* A **schedule chain** is one event made of **stages**. Each stage has a message, a timer and
@@ -3039,6 +3040,11 @@ count up in one entry per stage. A click in Recently sent sends that stage's mes
 - **The tick follows the text:** after a move, a delete, a restore or an import, a ticked stage keeps its tick as long as the stage it now follows
   shows the same text (lines and random line). So when the first stage is deleted, the next one gets the text and those after it follow that one.
 - **Ticking a stage** changes what the ticked stages below it show too, as an edit of its text would.
+- **New stages** are called "Stage 2", "Stage 3" and so on; the name box has it filled in.
+- **No question** when a macro moved in loses nothing: only then does it go in at once.
+- **A timer that isn't set** has the button **Use this timer** under the greyed numbers, so nothing is set before the player says so.
+- **A ticked stage's lines** are drawn as plain grey text, with **Go to that stage**, instead of greyed boxes.
+- **The count behind Scheduled** includes the schedule chains.
 - **An export of some stages** gives a ticked stage the text as its own when the stage it came from isn't in the export, and so does an
   import that leaves that stage out.
 - **In the code** a schedule chain is a *series* (`Node::Series`, `ESection::ScheduleChains`), so it can't be mixed up with `Node::Chain`.

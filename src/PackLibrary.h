@@ -198,7 +198,7 @@ namespace PackLibrary
 
     // {"type": "", "language": "", "sort": "downloads", "not_connected": [], "my_ratings": {}}, all optional.
     constexpr const char* kSetting = "packs";
-    struct Settings
+    struct Settings // NOLINT(bugprone-exception-escape): SEC-030, accepted (MSVC map move allocates)
     {
         std::string                Type;     // a known key, or "" for all
         std::optional<std::string> Language; // the same; not set: never chosen

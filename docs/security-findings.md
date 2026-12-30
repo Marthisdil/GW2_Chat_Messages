@@ -105,7 +105,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-086](#sec-086) | 2026-12-25 00:12 | Info | `src/Ui.cpp` (`SectionNode`) | A new struct's fields had no default values (clang-tidy `cppcoreguidelines-pro-type-member-init`) | Fixed | PR #334, commit `381cdc7`, first `main` build `baa8378`; released in 2026.12.26.0130 |
 | [SEC-087](#sec-087) | 2026-12-28 20:58 | Info | `src/SoundPlayer.cpp` (`Shutdown`) | Unloading the addon waits for a sound file or folder that's slow to answer: with `sounds` on a network drive that stopped answering, the game can look frozen until Windows gives up | Fixed | PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303 (accepted for it) |
 | [SEC-088](#sec-088) | 2026-12-28 21:39 | Low | `tools/doc_pictures/main.cpp` (`MakeGameFolder`, `DeleteGameFolder`) | The picture tool makes, fills and deletes a folder under `C:\Users\Public` that other accounts on the PC can swap for a link | Accepted | Owner, 2026-12-28: a local tool, never in the DLL |
-| [SEC-089](#sec-089) | 2026-12-29 03:30 (approx.) | Low | `src/PackLibrary.cpp` (`HasPackShape`), `src/Ui.cpp` (`LoadImport`) | A pack or an import could bring in schedule chains that no window shows yet | Fixed | Schedule chains' first pull request, commit `c10ee3c`, before its merge: never in `main` or a release |
+| [SEC-089](#sec-089) | 2026-12-29 03:30 (approx.) | Low | `src/PackLibrary.cpp` (`HasPackShape`), `src/Ui.cpp` (`LoadImport`) | A pack or an import could bring in schedule chains that no window shows yet | Fixed | PR #427, commit `c10ee3c`, before its merge: never in `main` or a release |
 | [SEC-090](#sec-090) | 2026-12-29 04:35 (approx.) | Low | `src/MacroTree.cpp` (`readTrash`, `Tree::Restore`) | A made-up library file can give a deleted macro thousands of folders to be put back into, and restoring it makes them all | Fixed | Schedule chains' first pull request (#427), commit `492e315`, first `main` build `fa654f5` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
@@ -1623,6 +1623,8 @@ triage stands as first written.
 - **Decision:** fix before the merge. A pack with anything in Schedule Chains is refused. Every import leaves schedule chains out and says so
   (`Exchange::LeaveOutScheduleChains`) until the pull request that shows them in the preview takes that out again.
 - **Status:** Fixed in commit `c10ee3c`, before the merge. Never in `main` or a release.
+- **2026-12-29:** the Import window's preview lists schedule chains now, with their start time, sound, timers and lines, so
+  `LeaveOutScheduleChains` is gone, as decided. Packs with schedule chains are still refused (`HasPackShape`).
 
 ### SEC-090
 

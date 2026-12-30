@@ -880,7 +880,7 @@ namespace MacroTree
             auto n = std::make_unique<Node>();
             n->Id       = aId;
             n->Type     = ENodeType::Folder;
-            n->Expanded = true; // its open state isn't saved (like the trash bin's)
+            n->Expanded = true; // the library file doesn't have it: Ui.cpp keeps it in settings.json (KeepHeadings)
             return n;
         }
     }
