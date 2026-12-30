@@ -222,7 +222,8 @@ reviewing code, read the area's rule file yourself if it isn't loaded.
 - `reports.md`: the error window, the report form (with GitHub's issue forms), Check my setup.
 - `local-tools.md`: frame recorder, test checklists, screenshot mode, character lab (never in a
   release).
-- `resources.md`: icons, the `.rc`, the licences built into the DLL.
+- `resources.md`: icons, where to find new ones (game-icons.net), the `.rc`, the licences built into
+  the DLL.
 - `ci-release.md`: the Build and Release workflows, the VirusTotal scan.
 - `chain-packs.md`: the scripts that make the meta chain packs, and `tools/pack_check/` (the macro
   pack library's check).
