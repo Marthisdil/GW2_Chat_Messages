@@ -10984,7 +10984,7 @@ namespace
             }
             widest = std::max(widest, lineW(Fmt(TR("next in %s"), every >= 60 ? "00:00:00" : "00:00")));
             w.Width  = widest;
-            w.CountW = std::floor(font * 0.75f) + textW(ChainSteps::Counter(static_cast<size_t>(turns - 1), static_cast<size_t>(turns)));
+            w.CountW = std::floor(font * 0.75f) + textW(ChainSteps::Counter(turns - 1, static_cast<size_t>(turns)));
         }
         const float count = w.Count.empty() ? 0.0f : w.CountW;
         w.Width = std::max({w.Width, std::ceil(aTitleX + textW(w.Win.Title) + count), lineW(w.When)});

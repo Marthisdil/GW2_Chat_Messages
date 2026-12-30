@@ -510,7 +510,7 @@ namespace ScheduleBoxes
     {
         if (DaysOf(b) == EDays::Once)
         {
-            if (b.Hours.Start < aEnd) return false;
+            if (b.Hours.Start < aEnd || b.DoneDay >= b.Day) return false;
             b.State = EState::Before; // a try-out: its own start is still to come
             return true;
         }
@@ -821,6 +821,7 @@ namespace ScheduleBoxes
             {
                 b->Begun = true;
                 b->Turns = b->Done = 0;
+                if (Dated(*b)) b->DoneDay = std::max(b->DoneDay, b->Day); // also when it's over in its first second
             }
             open = UseTurn(*b, aNow, b->Clicked.Utc);
         }

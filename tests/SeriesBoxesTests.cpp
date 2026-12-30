@@ -279,6 +279,22 @@ namespace
         last.Open(Evening(EDays::Once));
         last.Click();
         CHECK(last.Boxes.Empty() && last.Events().empty());
+        // One message, started in the very second it begins, or with the clock set back a little: that day is done.
+        one.Stages = {S(7, 60, 1)};
+        for (const int early : {0, 3})
+            for (const EDays days : {EDays::Chosen, EDays::Once})
+            {
+                one.Begin.Days = days;
+                Pc first(kTue, 19, 44, 59);
+                first.Open(one);
+                first.Run(1);
+                CHECK(first.State() == EState::Ready);
+                first.T.Utc -= early;
+                first.Boxes.Tick(first.T);
+                first.Click();
+                first.Run(10);
+                CHECK(days == EDays::Once ? first.Boxes.Empty() : first.Look() == "7 Starts Thu 7:45 pm");
+            }
         // A Start that wasn't sent changes nothing.
         Pc failed(kTue, 19, 45);
         failed.Open(p);
