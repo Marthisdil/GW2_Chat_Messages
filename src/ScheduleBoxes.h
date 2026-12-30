@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
-// The boxes of scheduled macros (docs/design.md, "Scheduled macros"): which are open, when each
+// The boxes of scheduled macros (docs/design.md, "Scheduled macros") and of schedule chains ("Schedule
+// chains": one box follows an event made of stages; a "series" in the code): which are open, when each
 // one's turns are, the state it's in, what its buttons do, what goes into the send log, and how
-// the open ones are saved ("scheduled_boxes" in settings.json, an untrusted input). Also where each
+// the open ones are saved ("scheduled_boxes" and "schedule_chain_boxes" in settings.json, untrusted inputs). Also where each
 // box was last left, for the next time it opens ("scheduled_box_places", untrusted too).
 //
 // NOTHING HERE SENDS. The list only says what a box offers; Ui.cpp sends when the player clicks,
@@ -14,7 +15,10 @@
 //  - turns with hours or a set time are moments (UTC) worked out from the player's local time;
 //  - turns without hours are counted on a steady clock from the click on Start, which the PC's
 //    clock doesn't affect.
-// No Nexus, ImGui or windows.h dependency. Tested by tests/ScheduleBoxesTests.cpp.
+// A schedule chain's run is only its current turn (ScheduleChain::Turn) and the stages as they are now, so an edit,
+// Go to stage and a restart all go on from that turn.
+// No Nexus, ImGui or windows.h dependency. Tested by tests/ScheduleBoxesTests.cpp
+// and tests/SeriesBoxesTests.cpp.
 
 #include <cstddef>
 #include <cstdint>
@@ -27,6 +31,7 @@
 
 #include "QuickWindow.h"
 #include "Schedule.h"
+#include "ScheduleChain.h"
 
 namespace ScheduleBoxes
 {
@@ -34,6 +39,7 @@ namespace ScheduleBoxes
     using QuickWindow::Vec;
 
     constexpr const char* kSetting       = "scheduled_boxes";      // the open boxes
+    constexpr const char* kSeriesSetting = "schedule_chain_boxes"; // the open boxes of schedule chains
     constexpr const char* kPlacesSetting = "scheduled_box_places"; // where boxes were left, open or not
 
     constexpr size_t kMaxBoxes     = 50;      // together with the on-screen buttons (OnScreenButtons::kMaxButtons)
@@ -85,7 +91,8 @@ namespace ScheduleBoxes
 
     struct Box
     {
-        uint64_t Id = 0; // the macro's
+        uint64_t Id = 0; // the macro's, or the schedule chain's
+        bool     Series = false; // a schedule chain's: Plan and At count, Times isn't used
         // Saved.
         Spot     Place;
         bool     Locked       = false;
@@ -95,6 +102,8 @@ namespace ScheduleBoxes
         int      Turns = 0;     // of this run, used up: sent, skipped or missed; Start is the first
         // Not saved.
         Schedule::Setting Times;                // as the box counts them
+        ScheduleChain::Plan Plan;               // Series: the start and the stages as they are now
+        ScheduleChain::Turn At;                 // Series: Waiting, Due: the turn (At.At is Turn); Ready while it's sent: the one Start stands in for
         EState   State        = EState::Before;
         double   Turn         = 0.0;            // Waiting, Due: the turn's time (UTC, or steady without hours)
         bool     Busy         = false;          // its macro is being sent, or waits for the player to finish typing
@@ -113,8 +122,13 @@ namespace ScheduleBoxes
     bool CanSkip(const Box& aBox); // ... and its macro isn't being sent
     // Whether a box that's hidden until due shows now.
     bool ShowsNow(const Box& aBox);
-    // The turn in its title ("3/10"), 0 when the schedule has no "at most N times".
+    // The turn in its title ("3/10"), 0 when the schedule has no "at most N times", and for a schedule chain before Start.
     int  TurnShown(const Box& aBox);
+    int  TurnsOf(const Box& aBox); // the 10 in it: a schedule chain's are its current stage's
+    bool Dated(const Box& aBox);   // its turns are moments: it has hours, a set time or a start time
+    // A schedule chain's: the stage (its macro's id) the main button sends, or while it waits, the coming turn's. 0 for a
+    // scheduled macro. Before its time, the first stage; at Ready, the one a click at aNow stands in for.
+    uint64_t StageNow(const Box& aBox, const Now& aNow);
 
     // --- What happened, for the send log ----------------------------------------------------------
 
@@ -127,12 +141,14 @@ namespace ScheduleBoxes
         ByUser,      // Cancel
         AllByUser,   // Cancel all
         Changed,     // the schedule was edited
-        Gone,        // the macro left Scheduled
+        Gone,        // the macro left Scheduled, or the schedule chain was deleted
     };
 
     struct Event
     {
-        uint64_t Id    = 0;
+        uint64_t Id     = 0;
+        bool     Series = false;
+        uint64_t Stage  = 0; // Series: the turn's stage, 0: the whole run
         EEvent   Kind  = EEvent::Missed;
         EWhy     Why   = EWhy::Turn;
         unsigned Count = 1;  // this many turns in a row (the time is the last one's)
@@ -153,6 +169,9 @@ namespace ScheduleBoxes
         Full,    // no room
     };
 
+    // The schedule chain's start and stages, or null when it isn't one (any more).
+    using PlanFn = std::function<const ScheduleChain::Plan*(uint64_t)>;
+
     class List
     {
     public:
@@ -167,6 +186,11 @@ namespace ScheduleBoxes
         // had begun goes on, turns that passed are left out, a Once whose time passed is closed.
         void FromJson(const nlohmann::json& aJson, const LookupFn& aLookup, const Now& aNow);
         nlohmann::json ToJson() const;
+        // The same for schedule chains' boxes: read after FromJson, neither touches the other's. A run that had begun
+        // goes on at its next turn still to come, if the saved turn can be right: its stage is in the chain, its number
+        // is one of the stage's, and its moment isn't further off than a turn can be.
+        void SeriesFromJson(const nlohmann::json& aJson, const PlanFn& aPlans, const Now& aNow);
+        nlohmann::json SeriesToJson() const;
 
         // The remembered places: an object, a macro's id (16 hex digits) -> its place. A wrong entry
         // is skipped; a place opens nothing.
@@ -179,6 +203,11 @@ namespace ScheduleBoxes
 
         // aOthers: how many of the kMaxBoxes places are taken by on-screen buttons.
         EOpen Open(uint64_t aId, const Schedule::Setting& aSetting, const Now& aNow, size_t aOthers);
+        // A schedule chain's box. NotSet: the chain can't be run (ScheduleChain::Check says why).
+        EOpen OpenSeries(uint64_t aId, const ScheduleChain::Plan& aPlan, const Now& aNow, size_t aOthers);
+        // The first turn of that stage is due now, and the later ones follow from it: for an event that begins late or
+        // early. It never sends. False (and nothing changes) while its message is being sent or for an unknown stage.
+        bool  GoToStage(uint64_t aId, uint64_t aStage, const Now& aNow);
         void  Cancel(uint64_t aId, EWhy aWhy, const Now& aNow);
         void  CancelAll(const Now& aNow);
         void  Skip(uint64_t aId, const Now& aNow); // nothing unless CanSkip
@@ -193,6 +222,9 @@ namespace ScheduleBoxes
         // After a library change: closes the boxes of macros that are gone, and starts a box again
         // whose schedule changed.
         void Sync(const LookupFn& aLookup, const Now& aNow);
+        // The same for schedule chains: the run goes on with the stages as they are now, and is over only when the current
+        // stage's timer or count changed, it's gone, or the start changed.
+        void SyncSeries(const PlanFn& aPlans, const Now& aNow);
         // As just opened, in its place: its macro has other messages now (a pack's update). A send under way
         // doesn't count for the new run. Says nothing in the events. Nothing without a box or a schedule.
         void Restart(uint64_t aId, const Schedule::Setting& aSetting, const Now& aNow);
@@ -214,6 +246,8 @@ namespace ScheduleBoxes
 
         // The local day at a moment.
         int64_t DayAt(int64_t aUtc) const;
+        int     MinuteAt(int64_t aUtc) const; // the local time then, in minutes from midnight
+        int     LastTurnMinute(const Box& aBox) const; // a schedule chain's with a start time: when its last turn comes
         // A box's turn (Waiting, Due) or its start (Before) as local time.
         void LocalTurn(const Box& aBox, const Now& aNow, int64_t& aDay, int& aMinute) const;
 
@@ -221,6 +255,7 @@ namespace ScheduleBoxes
         Box* FindMutable(uint64_t aId);
         void Changed(bool aSaved = true);
         double Clock(const Box& aBox, const Now& aNow) const; // the clock its turns are on
+        Window HoursOf(const Box& aBox, int64_t aDay) const;  // a schedule chain's: from its start to its last turn's end
         bool Allowed(const Box& aBox, int64_t aDay) const;
         bool Over(const Box& aBox, const Window& aWindow, int64_t aUtc) const;
         // The first allowed day after aAfter whose hours or set time aren't over.
@@ -228,12 +263,16 @@ namespace ScheduleBoxes
         void SetDay(Box& aBox, int64_t aDay);
         void Begin(Box& aBox, const Now& aNow); // as just opened
         bool NextTurn(const Box& aBox, double aAfter, double& aOut) const;
-        bool UseTurn(Box& aBox, const Now& aNow);  // false: the box closed
-        bool RunOver(Box& aBox, const Now& aNow);  // false: the box closed
+        // aEnd: when it was answered, skipped or missed (a schedule chain's next start comes after it).
+        bool UseTurn(Box& aBox, const Now& aNow, int64_t aEnd); // false: the box closed
+        bool RunOver(Box& aBox, const Now& aNow, int64_t aEnd); // false: the box closed
+        bool SeriesOver(Box& aBox, const Now& aNow, int64_t aEnd);
+        void SetTurn(Box& aBox, const ScheduleChain::Turn& aTurn);
         bool FollowClock(Box& aBox, const Now& aNow, bool aSetBack); // false: the box closed
         bool Step(Box& aBox, const Now& aNow);     // false: the box closed
         void AddTurnEvent(const Box& aBox, EEvent aKind, const Now& aNow);
         void AddRunEvent(const Box& aBox, EEvent aKind, const Now& aNow);
+        void AddBoxEvent(const Box& aBox, EEvent aKind, EWhy aWhy, const Now& aNow);
         void Add(Event aEvent);
         void Erase(uint64_t aId);
 
@@ -254,6 +293,22 @@ namespace ScheduleBoxes
     // "next in 14:58", "due 7:45 pm", "Done: 10 of 10".
     std::string When(const List& aList, const Box& aBox, const Now& aNow, bool a12Hours);
     std::string Countdown(int64_t aSeconds); // "14:58", "1:04:58"
+    // A schedule chain's stages with their times in this run, for the tooltip.
+    enum class EStageTime
+    {
+        Clock,      // From and To: local time, minutes from midnight
+        AfterStart, // no start time, not begun: minutes after the click on Start
+        Over,       // before the current stage of a run that began: no times
+    };
+    struct StageTime
+    {
+        uint64_t   Id   = 0;
+        bool       Here = false; // the stage StageNow says
+        EStageTime Kind = EStageTime::Clock;
+        int        From = 0;
+        int        To   = 0;
+    };
+    std::vector<StageTime> StageTimes(const List& aList, const Box& aBox, const Now& aNow);
     // The main button's word (a TX text): Start, Send, and with aForce Force Start, Force Send.
     const char* ButtonWord(const Box& aBox, bool aForce);
 
