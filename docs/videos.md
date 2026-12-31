@@ -145,7 +145,7 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | Clip | Wiki page | What it shows | Length |
 |---|---|---|---|
 | `clip-scheduled-macro.gif` | Scheduled macros | One made for a set time, **Open box**, the box when it's time | 26 s |
-| `clip-schedule-chain.gif` | Schedule chains | A schedule chain's box: **Start**, the countdown, a message that's due, the second stage, **Go to stage** with a stage's message | 25 s |
+| `clip-schedule-chain.gif` | Schedule chains | A schedule chain's box: **Start**, the countdown, a message that's due, the second stage, **Go to stage** with a stage's message | 27 s |
 | `clip-get-packs.gif` | Get packs | A pack found, read in the preview, added, **Show in library** | 23 s |
 | `clip-share-codes.gif` | Share codes | A macro copied as a code, a friend's code pasted, read in the preview and added | 25 s |
 | `clip-share-pack.gif` | Share a pack | A chain shared to the pack library: its texts typed in, the button, and the steps left on GitHub's form | 29 s |

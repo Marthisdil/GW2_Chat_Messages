@@ -1,6 +1,6 @@
 # docs/videos.md: the clip on the wiki's Schedule chains page. Takes about four minutes: the box really becomes due.
 # What a send does can't be shown, so the steps after one are reached with Go to stage and Skip, while the clip pauses.
-screen 1440 900
+screen 1920 1200 # wide enough for a stage's message at the right of the menus
 scale 1.5
 setup "6. The quick menu"
 setting advanced_options "false"
@@ -12,7 +12,7 @@ load
 drag "WvW rally" to at 400 250
 move at 700 480
 wait 6000 # the border's pulse
-view 258 160 700
+view 258 160 930
 expect "Stage 1 of 3: Form Up"
 
 record clip-schedule-chain.gif
@@ -68,8 +68,10 @@ rightclick "WvW rally"
 wait 900
 move "Go to stage"
 wait 900
+caption "Point at a stage to see what it sends, or click it"
 move "3. 2nd Hour"
-wait 1000
+wait 2400
+expect "8:53 pm to 9:08 pm"
 click "3. 2nd Hour"
 move at 700 480
 wait 300
