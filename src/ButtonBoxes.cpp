@@ -199,6 +199,9 @@ namespace ButtonBoxes
 
     namespace
     {
+        bool Overlap(const Rect& a, const Rect& b) { return a.Min.X < b.Max.X && a.Max.X > b.Min.X && a.Min.Y < b.Max.Y && a.Max.Y > b.Min.Y; }
+        Rect RectAt(Vec aPos, Vec aSize) { return {aPos, {aPos.X + aSize.X, aPos.Y + aSize.Y}}; }
+
         // The first free place at aX, from aTop down, that's on the screen. False: the column is full,
         // and aNext is where the next one out can begin (past the windows in the way).
         bool FreeInColumn(float aX, float aTop, Vec aSize, const std::vector<Rect>& aOpen, Vec aScreen, float aGap, bool aRight,
@@ -208,9 +211,7 @@ namespace ButtonBoxes
             aNext = aX;
             for (size_t tries = 0; tries <= aOpen.size(); tries++) // each window is passed once at most
             {
-                const auto hit = std::find_if(aOpen.begin(), aOpen.end(), [&](const Rect& r) {
-                    return r.Min.X < aX + aSize.X && r.Max.X > aX && r.Min.Y < aY + aSize.Y && r.Max.Y > aY;
-                });
+                const auto hit = std::find_if(aOpen.begin(), aOpen.end(), [&](const Rect& r) { return Overlap(r, RectAt({aX, aY}, aSize)); });
                 if (hit == aOpen.end()) return true;
                 const float beyond = aRight ? hit->Max.X + aGap : hit->Min.X - aGap - aSize.X;
                 aNext = aRight ? std::max(aNext, beyond) : std::min(aNext, beyond);
@@ -241,6 +242,25 @@ namespace ButtonBoxes
         }
         return QuickWindow::Clamp({first ? right : left, aRowTop}, aTallest, aScreen); // no free place: over something
     }
+
+    Beside KeepBeside(const Rect& aBox, Vec aPos, Vec aSize)
+    {
+        Beside b;
+        b.Placed   = true;
+        b.OnLeft   = aPos.X < aBox.Min.X;
+        b.Over     = Overlap(aBox, RectAt(aPos, aSize));
+        b.Offset.X = b.OnLeft ? aPos.X + aSize.X - aBox.Min.X : aPos.X - aBox.Max.X;
+        b.Offset.Y = aPos.Y - aBox.Min.Y;
+        return b;
+    }
+
+    Vec BesideNow(const Beside& b, const Rect& aBox, Vec aSize, Vec aScreen)
+    {
+        const float x = b.OnLeft ? aBox.Min.X + b.Offset.X - aSize.X : aBox.Max.X + b.Offset.X;
+        return QuickWindow::Clamp({x, aBox.Min.Y + b.Offset.Y}, aSize, aScreen);
+    }
+
+    bool NeedsNewPlace(const Beside& b, const Rect& aBox, Vec aPos, Vec aSize) { return !b.Over && Overlap(aBox, RectAt(aPos, aSize)); }
 
     // --- Dragging -----------------------------------------------------------------------------------
 

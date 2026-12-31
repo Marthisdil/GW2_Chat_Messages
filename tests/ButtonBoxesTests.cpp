@@ -301,6 +301,30 @@ static void TestBeside()
     CHECK(p.X >= 0.0f && p.Y >= 0.0f && p.X + win.X <= screen.X && p.Y + win.Y <= screen.Y);
 }
 
+// An open window keeps its place beside the box.
+static void TestBesideKept()
+{
+    const Vec screen{1000.0f, 800.0f}, win{200.0f, 100.0f};
+    const Rect box{{300.0f, 50.0f}, {500.0f, 250.0f}};
+    const Beside right = KeepBeside(box, {506.0f, 90.0f}, win);
+    CHECK(right.Placed && At(BesideNow(right, box, win, screen), 506.0f, 90.0f));
+    CHECK(At(BesideNow(right, {{320.0f, 80.0f}, {520.0f, 280.0f}}, win, screen), 526.0f, 120.0f)); // moves with the box
+    CHECK(At(BesideNow(right, {{300.0f, 50.0f}, {560.0f, 250.0f}}, win, screen), 566.0f, 90.0f));  // the box got wider
+    CHECK(At(BesideNow(right, box, {200.0f, 750.0f}, screen), 506.0f, 50.0f));                     // it grew: still on the screen
+    // On the left it's the near edge that stays, also when the window gets wider.
+    const Beside left = KeepBeside(box, {94.0f, 90.0f}, win);
+    CHECK(At(BesideNow(left, box, win, screen), 94.0f, 90.0f));
+    CHECK(At(BesideNow(left, box, {250.0f, 100.0f}, screen), 44.0f, 90.0f));
+    // Pushed over the box by the screen's edge: it needs a new place, once the box is let go of.
+    const Rect edge{{790.0f, 50.0f}, {990.0f, 250.0f}};
+    const Vec  pushed = BesideNow(right, edge, win, screen);
+    CHECK(At(pushed, 800.0f, 90.0f));
+    CHECK(NeedsNewPlace(right, edge, pushed, win));
+    CHECK(!NeedsNewPlace(right, box, {506.0f, 90.0f}, win));
+    // One that was put over the box, as there was no other room, stays there.
+    CHECK(!NeedsNewPlace(KeepBeside(edge, pushed, win), edge, pushed, win));
+}
+
 static void TestDrops()
 {
     const WindowAt dragged{0, true}, box{5, false}, other{0, false};
@@ -341,6 +365,7 @@ void RunButtonBoxesTests()
     TestGrids();
     TestGaps();
     TestBeside();
+    TestBesideKept();
     TestDrops();
     TestDrags();
 }

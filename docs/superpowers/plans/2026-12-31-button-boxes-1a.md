@@ -201,13 +201,13 @@ EDrag DragGoesOn(const DragFacts&);                                             
 - `DrawScreenButtonWindow(..., const QuickWindow::Vec* aAt)`: with a place, there's no grip, no title drag, no **Lock** or **Hide**, and nothing is saved.
 - `ButtonWin::PulseUntil`: a gold border until then, for pointing a window out.
 
-- [ ] **Step 1: The folder window** from a square: beside the whole box, level with the square's row. The second click closes it. It closes as today, and when its square or box goes.
-- [ ] **Step 2: Chain windows** from a square: placed once with `BesidePos`, kept as an offset from the box, moved only with it or to stay on the screen. The second click tucks it away. Clicks inside go through the same code
+- [x] **Step 1: The folder window** from a square: beside the whole box, level with the square's row. The second click closes it. It closes as today, and when its square or box goes.
+- [x] **Step 2: Chain windows** from a square: placed once with `BesidePos`, kept as an offset from the box, moved only with it or to stay on the screen. The second click tucks it away. Clicks inside go through the same code
   as a normal chain window's: take the `switch` over `chainAct` out of `DrawScreenButtons` as `ApplyChainAct(const Node&, EChainAct, OnScreenButtons::EState)` and call it from both.
-- [ ] **Step 3: One window per item.** When the item has a shown normal button, or its window is open beside another box, a click only sets `PulseUntil` there. This goes for folders and chains, not macros.
-- [ ] **Step 4: The keybinds.** Open square windows join `s_ChainWinsShown`, and a click on one sets `s_ChainKeyLast`.
-- [ ] **Step 5: Build, run the tests, and look at it:** two chains and a folder open at once, near the left, right and bottom edges; hide the box with a chain open.
-- [ ] **Step 6: Commit** `Open folders and chains beside their button box`.
+- [x] **Step 3: One window per item.** When the item has a shown normal button, or its window is open beside another box, a click only sets `PulseUntil` there. This goes for folders and chains, not macros.
+- [x] **Step 4: The keybinds.** Open square windows join `s_ChainWinsShown`, and a click on one sets `s_ChainKeyLast`.
+- [x] **Step 5: Build, run the tests, and look at it:** two chains and a folder open at once, near the left, right and bottom edges; hide the box with a chain open.
+- [x] **Step 6: Commit** `Open folders and chains beside their button box`.
 
 ### Task 5: Dragging and Add...
 

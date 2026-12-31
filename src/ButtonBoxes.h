@@ -158,6 +158,19 @@ namespace ButtonBoxes
     // Always on the screen. aTallest: the window's size at its tallest.
     Vec BesidePos(const Rect& aBox, float aRowTop, Vec aTallest, const std::vector<Rect>& aOpen, Vec aScreen, float aGap);
 
+    // Where an open window is, from the box: it only moves with the box, or to stay on the screen.
+    struct Beside
+    {
+        bool Placed = false;
+        bool OnLeft = false; // of the box: its right edge is what stays
+        bool Over   = false; // it was put over the box, as there was no other room
+        Vec  Offset;
+    };
+    Beside KeepBeside(const Rect& aBox, Vec aPos, Vec aSize);
+    Vec    BesideNow(const Beside& aBeside, const Rect& aBox, Vec aSize, Vec aScreen);
+    // The screen's edge pushed it over the box, so BesidePos has to find it another place.
+    bool   NeedsNewPlace(const Beside& aBeside, const Rect& aBox, Vec aPos, Vec aSize);
+
     // --- Dragging -----------------------------------------------------------------------------------
 
     // A window under the pointer. Box: 0 when it isn't a button box.

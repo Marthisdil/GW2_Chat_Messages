@@ -9879,6 +9879,7 @@ namespace
         ImVec2           FaceMin, FaceMax; // the button itself, for its folder window's place
         bool             Hovered   = false;
         bool             TitleHeld = false; // a chain's window or a box: its title row is being dragged
+        double           PulseUntil = 0.0;  // its border is gold until then: this is the one a square stands for
         // The label, cut to fit, kept until the name or the text size changes.
         std::string      LabelFor;
         float            LabelFont = 0.0f;
@@ -9920,6 +9921,8 @@ namespace
     {
         bool             Open      = false;
         uint64_t         ButtonId  = 0;
+        uint64_t         BoxId     = 0; // opened from its square in this button box; 0: from its own button
+        ButtonBoxes::Beside Beside;     // its place beside that box
         int              Appearing = 0;
         QuickWindow::Vec Size{0.0f, 0.0f};
         uint32_t         MapId     = 0;
@@ -9932,13 +9935,16 @@ namespace
     {
         s_FolderWin.Open     = false;
         s_FolderWin.ButtonId = 0;
+        s_FolderWin.BoxId    = 0;
     }
 
-    void OpenFolderWindow(uint64_t aId)
+    void OpenFolderWindow(uint64_t aId, uint64_t aBox = 0)
     {
         FolderWin& w = s_FolderWin;
         w.Open      = true;
         w.ButtonId  = aId;
+        w.BoxId     = aBox;
+        w.Beside    = {};
         w.Appearing = OnScreenButtons::kAppearFrames;
         w.Size      = {0.0f, 0.0f};
         w.MapId     = WhereAmI().MapId;
@@ -10106,7 +10112,8 @@ namespace
     // Only records what to do; the list changes after the window is drawn.
     enum class EButtonAct { None, Lock, Unlock, Hide, OpenInLibrary, StartOver };
 
-    EButtonAct DrawScreenButtonContext(const OnScreenButtons::Entry& aEntry, const ButtonRef& aRef)
+    // aFromSquare: a chain's window beside a button box, which can't be locked, hidden or moved.
+    EButtonAct DrawScreenButtonContext(const OnScreenButtons::Entry& aEntry, const ButtonRef& aRef, bool aFromSquare)
     {
         EButtonAct act = EButtonAct::None;
         if (!ImGui::BeginPopup("##btnctx")) return act;
@@ -10117,12 +10124,15 @@ namespace
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("%s", T("Goes back to the chain's first macro. Nothing is sent."));
         }
-        if (ImGui::MenuItem(aEntry.Locked ? T("Unlock") : T("Lock"))) act = aEntry.Locked ? EButtonAct::Unlock : EButtonAct::Lock;
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", aEntry.Locked ? T("Shows the grip again, to move the button.") : T("Hides the grip, so the button can't be moved by mistake."));
-        if (ImGui::MenuItem(T("Hide this button"))) act = EButtonAct::Hide;
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", T("Unticks \"Show a button on the screen\". Tick it again in the library to bring it back."));
+        if (!aFromSquare)
+        {
+            if (ImGui::MenuItem(aEntry.Locked ? T("Unlock") : T("Lock"))) act = aEntry.Locked ? EButtonAct::Unlock : EButtonAct::Lock;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", aEntry.Locked ? T("Shows the grip again, to move the button.") : T("Hides the grip, so the button can't be moved by mistake."));
+            if (ImGui::MenuItem(T("Hide this button"))) act = EButtonAct::Hide;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Unticks \"Show a button on the screen\". Tick it again in the library to bring it back."));
+        }
         if (ImGui::MenuItem(T("Open in the library"), nullptr, false, aRef.Item != nullptr)) act = EButtonAct::OpenInLibrary;
         ImGui::EndPopup();
         return act;
@@ -10170,13 +10180,36 @@ namespace
         return false;
     }
 
+    // The gold of a border that points something out, about once a second brighter and darker.
+    ImU32 PulseColour()
+    {
+        ImVec4 c = ImGui::ColorConvertU32ToFloat4(kTourColor);
+        c.w = 0.6f + 0.4f * static_cast<float>(std::cos(ImGui::GetTime() * 7.0));
+        return ImGui::GetColorU32(c);
+    }
+
+    constexpr double kPulseSec = 2.0; // how long a square, a button or a window is pointed out
+
+    // The gold border of the window being drawn, until then.
+    void DrawWindowPulse(double aUntil)
+    {
+        if (ImGui::GetTime() >= aUntil) return;
+        ImGuiWindow* win = ImGui::GetCurrentWindow();
+        ImGui::PushClipRect(win->Pos, ImVec2(win->Pos.x + win->Size.x, win->Pos.y + win->Size.y), false);
+        win->DrawList->AddRect(win->Pos, ImVec2(win->Pos.x + win->Size.x, win->Pos.y + win->Size.y), PulseColour(), win->WindowRounding,
+                               ImDrawCornerFlags_All, std::max(2.0f, std::floor(Px(3.0f))));
+        ImGui::PopClipRect();
+    }
+
     // The window around a button: placed (its place scaled to this screen, always fully on it),
     // unseen for its first frames while its size settles (taking no clicks), the grip while
     // unlocked, and the right-click menu. aFace draws what's inside after the grip and returns
     // whether it was clicked (a chain draws its rows there: DrawChainFace). True when it was clicked.
+    // aAt: a chain's window opened from a square is there, beside its button box. It has no grip, isn't
+    // dragged and saves nothing (aEntry is made up then, and locked).
     template <typename F>
     bool DrawScreenButtonWindow(const OnScreenButtons::Entry& aEntry, size_t aIndex, ButtonWin& w, const ButtonRef& aRef, F&& aFace,
-                                EButtonAct& aAct)
+                                EButtonAct& aAct, const QuickWindow::Vec* aAt = nullptr)
     {
         const int frame = ImGui::GetFrameCount();
         if (w.LastFrame != frame - 1) w.Appearing = OnScreenButtons::kAppearFrames; // shown again: settle unseen first
@@ -10184,11 +10217,12 @@ namespace
         const QuickWindow::Vec screen = ScreenSize();
         const QuickWindow::Vec guess{Px(120.0f), ImGui::GetFrameHeight() + Px(6.0f)};
         const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : guess;
-        if (!w.Dragging) w.Pos = OnScreenButtons::ButtonPos(aEntry, aIndex, size, screen, Px(30.0f));
+        if (aAt) w.Pos = *aAt;
+        else if (!w.Dragging) w.Pos = OnScreenButtons::ButtonPos(aEntry, aIndex, size, screen, Px(30.0f));
         const bool hidden = w.Appearing > 0;
 
         char name[48];
-        std::snprintf(name, sizeof(name), "###chatmsg_btn_%016llx", static_cast<unsigned long long>(aEntry.Id));
+        std::snprintf(name, sizeof(name), aAt ? "###chatmsg_sqw_%016llx" : "###chatmsg_btn_%016llx", static_cast<unsigned long long>(aEntry.Id));
         ImGui::SetNextWindowPos(ImVec2(w.Pos.X, w.Pos.Y), ImGuiCond_Always);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(Px(3.0f), Px(3.0f)));
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(Px(3.0f), Px(3.0f)));
@@ -10217,7 +10251,8 @@ namespace
             if (DragButtonWindow(w, gripHeld || (!aEntry.Locked && w.TitleHeld), screen) &&
                 s_Buttons.SetPlace(aEntry.Id, QuickWindow::SpotFor(w.Pos, screen)))
                 SaveScreenButtons();
-            aAct = DrawScreenButtonContext(aEntry, aRef);
+            aAct = DrawScreenButtonContext(aEntry, aRef, aAt != nullptr);
+            DrawWindowPulse(w.PulseUntil);
             w.Hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
             w.Size    = {win->Size.x, win->Size.y};
         }
@@ -10505,7 +10540,27 @@ namespace
     }
 
     void DrawFolderWindow(const Here& aHere); // below
-    void DrawButtonBoxes(const Here& aHere);  // below
+    void DrawButtonBoxes(const Here& aHere, bool aMarkTarget); // below
+
+    // A click in a chain's window. Prev, Next and Start over only move the step (they work while the step
+    // can't be sent here); the main button sends the current step and never moves it.
+    void ApplyChainAct(const Node& aChain, EChainAct aAct, OnScreenButtons::EState aState)
+    {
+        switch (aAct)
+        {
+        case EChainAct::None: break;
+        case EChainAct::Prev: SetChainStep(aChain, ChainStep(aChain) - 1); break;
+        case EChainAct::Next: SetChainStep(aChain, ChainStep(aChain) + 1); break;
+        case EChainAct::StartOver: SetChainStep(aChain, 0); break;
+        case EChainAct::Send:
+            if (const Node* cur = ChainCurrent(aChain); cur && OnScreenButtons::Acts(aState))
+            {
+                CloseFolderWindow();
+                SendMacro(*cur, ESendFrom::Button); // every check and refusal as for Send now
+            }
+            break;
+        }
+    }
 
     // Every shown button, the button boxes, then the open folder window. Nothing when every button is hidden or the
     // game isn't in gameplay.
@@ -10560,30 +10615,13 @@ namespace
             {
                 if (w.Appearing == 0) s_ChainWinsShown.push_back(e.Id); // seen: a window still settling isn't moved by the keys
                 if (clicked || w.Dragging || a == EButtonAct::StartOver) s_ChainKeyLast = e.Id; // the chain keybinds move it now
-                // Prev, Next and Start over only move the step (they work while the step can't be
-                // sent here); the main button sends the current step and never moves it.
-                if (!clicked) continue;
-                const int step = ChainStep(*ref.Item);
-                switch (chainAct)
-                {
-                case EChainAct::None: break;
-                case EChainAct::Prev: SetChainStep(*ref.Item, step - 1); break;
-                case EChainAct::Next: SetChainStep(*ref.Item, step + 1); break;
-                case EChainAct::StartOver: SetChainStep(*ref.Item, 0); break;
-                case EChainAct::Send:
-                    if (const Node* cur = ChainCurrent(*ref.Item); cur && OnScreenButtons::Acts(state))
-                    {
-                        CloseFolderWindow();
-                        SendMacro(*cur, ESendFrom::Button); // every check and refusal as for Send now
-                    }
-                    break;
-                }
+                if (clicked) ApplyChainAct(*ref.Item, chainAct, state);
                 continue;
             }
             if (!clicked || !OnScreenButtons::Acts(state) || !ref.Item) continue;
             if (ref.Item->IsFolder())
             {
-                const bool wasOpen = s_FolderWin.Open && s_FolderWin.ButtonId == e.Id;
+                const bool wasOpen = s_FolderWin.Open && s_FolderWin.ButtonId == e.Id && s_FolderWin.BoxId == 0;
                 CloseFolderWindow(); // a second click closes it; another folder button opens its own
                 if (!wasOpen) OpenFolderWindow(e.Id);
             }
@@ -10593,13 +10631,20 @@ namespace
                 SendMacro(*ref.Item, ESendFrom::Button); // every check and refusal as for Send now
             }
         }
-        DrawButtonBoxes(here);
+        DrawButtonBoxes(here, markTarget);
         ApplyChainKey();
         DrawFolderWindow(here);
         ApplyButtonAct(act, what); // now that no button is being drawn
     }
 
-    // A folder button's window: right beside its button, never dragged, at most 60% of the
+    // The item's square in a button box that's drawn this frame, and that box's window. Null: it's gone or hidden.
+    struct BoxView;
+    const BoxView* ShownSquare(uint64_t aBox, uint64_t aItem); // below
+    // Where the folder window goes beside a button box, and whether the pointer is on its own square.
+    QuickWindow::Vec BesideBox(const BoxView& aView, uint64_t aBox, uint64_t aItem, ButtonBoxes::Beside& aBeside, QuickWindow::Vec aSize, bool aSettled); // below
+    bool OnSquare(const BoxView& aView, uint64_t aItem); // below
+
+    // A folder button's window: right beside its button (or its button box), never dragged, at most 60% of the
     // screen's height (then it scrolls), fully on the screen. It lists the folder's contents as the
     // quick menu window does (DrawFolderList: only what's active here, blocked macros greyed with
     // the reason; folders open in place), and closes after a send, on a click outside it (not on
@@ -10610,9 +10655,10 @@ namespace
         if (!w.Open) return;
         const OnScreenButtons::Entry* entry = s_Buttons.Find(w.ButtonId);
         const auto bw = s_ButtonWins.find(w.ButtonId);
+        const BoxView* box = w.BoxId ? ShownSquare(w.BoxId, w.ButtonId) : nullptr;
         const ButtonRef& ref = ButtonRefOf(w.ButtonId);
         OnScreenButtons::CloseFacts before;
-        before.ButtonGone = !entry || !entry->Shown || bw == s_ButtonWins.end() || bw->second.LastFrame != ImGui::GetFrameCount() ||
+        before.ButtonGone = (w.BoxId ? !box : !entry || !entry->Shown || bw == s_ButtonWins.end() || bw->second.LastFrame != ImGui::GetFrameCount()) ||
                             !ref.Item || !ref.Item->IsFolder() || ButtonStateOf(ref, aHere) != OnScreenButtons::EState::Ready;
         before.InGameplay  = InGameplay();
         before.MapChanged  = aHere.MapId != w.MapId;
@@ -10623,12 +10669,12 @@ namespace
             CloseFolderWindow();
             return;
         }
-        const ButtonWin& button = bw->second;
         const QuickWindow::Vec screen = ScreenSize();
         const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(220.0f), Px(200.0f)};
-        const QuickWindow::Vec pos = OnScreenButtons::FolderWindowPos({button.FaceMin.x, button.FaceMin.y}, {button.FaceMax.x, button.FaceMax.y},
-                                                                      size, screen, Px(6.0f));
         const bool hidden = w.Appearing > 0;
+        const QuickWindow::Vec pos = box ? BesideBox(*box, w.BoxId, w.ButtonId, w.Beside, size, !hidden)
+                                         : OnScreenButtons::FolderWindowPos({bw->second.FaceMin.x, bw->second.FaceMin.y},
+                                                                            {bw->second.FaceMax.x, bw->second.FaceMax.y}, size, screen, Px(6.0f));
         ImGui::SetNextWindowPos(ImVec2(pos.X, pos.Y), ImGuiCond_Always);
         ImGui::SetNextWindowSizeConstraints(ImVec2(0.0f, 0.0f), ImVec2(FLT_MAX, OnScreenButtons::FolderMaxHeight(screen.Y)));
         if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
@@ -10679,7 +10725,7 @@ namespace
         bool ourPopup = false;
         for (const ImGuiPopupData& p : GImGui->OpenPopupStack)
             if (!p.Window || (p.Window->ParentWindow && p.Window->ParentWindow->RootWindow == win)) ourPopup = true;
-        after.ClickedOutside = !hidden && clicked && !hovered && !ourPopup && !button.Hovered;
+        after.ClickedOutside = !hidden && clicked && !hovered && !ourPopup && !(box ? OnSquare(*box, w.ButtonId) : bw->second.Hovered);
         if (OnScreenButtons::Decide(after) != OnScreenButtons::EClose::None) CloseFolderWindow();
     }
 
@@ -10717,11 +10763,21 @@ namespace
         ButtonBoxes::Grid   Grid;   // its squares, the first one's corner at GridAt
         QuickWindow::Vec    GridAt;
         ImGuiID             WinId      = 0;
+        uint64_t            OnItem     = 0; // the pointer is on this square
         uint64_t            PulseItem  = 0; // this square's border is gold until PulseUntil
         double              PulseUntil = 0.0;
         std::unordered_map<uint64_t, SquareLook> Looks;
     };
     std::unordered_map<uint64_t, BoxView> s_BoxViews;
+
+    // A chain's window that was opened from its square, beside the button box. Which are open isn't saved.
+    struct SquareWin
+    {
+        uint64_t            Item = 0, Box = 0;
+        ButtonWin           Win;
+        ButtonBoxes::Beside Beside;
+    };
+    std::vector<SquareWin> s_SquareWins;
 
     // The pop-ups of a button box, one at a time.
     struct BoxEdit
@@ -10743,6 +10799,7 @@ namespace
     void ResetButtonBoxWindows()
     {
         s_BoxViews.clear();
+        s_SquareWins.clear();
         s_BoxEdit = BoxEdit{};
         s_NewBox  = NewBoxState{};
     }
@@ -11021,20 +11078,13 @@ namespace
         return held || w.TitleHeld;
     }
 
-    // The gold of a border that points something out, about once a second brighter and darker.
-    ImU32 PulseColour()
-    {
-        ImVec4 c = ImGui::ColorConvertU32ToFloat4(kTourColor);
-        c.w = 0.6f + 0.4f * static_cast<float>(std::cos(ImGui::GetTime() * 7.0));
-        return ImGui::GetColorU32(c);
-    }
-
     // Every square of the box. Returns the one that was clicked (0: none): by a press that began on it
     // (SEC-071; the button's id is the item's, so it's still the same one at the release).
     uint64_t DrawSquares(const ButtonBoxes::Box& aBox, BoxView& aView, const Here& aHere, bool aBusy)
     {
         uint64_t    clicked = 0;
         ImDrawList* dl = ImGui::GetWindowDrawList();
+        aView.OnItem = 0;
         for (size_t i = 0; i < aBox.Squares.size(); i++)
         {
             const ButtonBoxes::Square& q = aBox.Squares[i];
@@ -11048,6 +11098,7 @@ namespace
             const bool released = ImGui::InvisibleButton("##square", ImVec2(aView.Grid.Square, aView.Grid.Square));
             const bool hovered  = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup);
             const bool held     = ImGui::IsItemActive();
+            if (hovered || held) aView.OnItem = q.Id;
             ImGui::PopID();
             ImGui::PopID();
             const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
@@ -11219,11 +11270,116 @@ namespace
         }
     }
 
-    // A square's click: what the item's on-screen button does.
-    void ClickSquare(uint64_t aItem, const Here& aHere)
+    const BoxView* ShownSquare(uint64_t aBox, uint64_t aItem)
+    {
+        const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
+        const auto v = s_BoxViews.find(aBox);
+        if (!b || !b->Shown || v == s_BoxViews.end() || v->second.Win.LastFrame != ImGui::GetFrameCount()) return nullptr;
+        return s_ButtonBoxes.FindSquare(aBox, aItem) ? &v->second : nullptr;
+    }
+
+    bool OnSquare(const BoxView& aView, uint64_t aItem) { return aView.OnItem == aItem; }
+
+    // Beside the button box, level with the item's square and clear of the chain windows that are open. Once it
+    // has settled it only moves with the box, or to stay on the screen.
+    QuickWindow::Vec BesideBox(const BoxView& aView, uint64_t aBox, uint64_t aItem, ButtonBoxes::Beside& aBeside, QuickWindow::Vec aSize, bool aSettled)
+    {
+        const QuickWindow::Vec screen = ScreenSize();
+        if (aBeside.Placed)
+        {
+            const QuickWindow::Vec at = ButtonBoxes::BesideNow(aBeside, aView.Drawn, aSize, screen);
+            if (aView.Win.Dragging || !ButtonBoxes::NeedsNewPlace(aBeside, aView.Drawn, at, aSize)) return at;
+        }
+        std::vector<ButtonBoxes::Rect> open; // only while a window looks for its place
+        for (const SquareWin& o : s_SquareWins)
+            if (o.Item != aItem && o.Win.Size.X > 0.0f && o.Win.Appearing == 0)
+                open.push_back({o.Win.Pos, {o.Win.Pos.X + o.Win.Size.X, o.Win.Pos.Y + o.Win.Size.Y}});
+        const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
+        const float rowTop = b ? SquareTop(*b, aView, aItem) : aView.Drawn.Min.Y;
+        const QuickWindow::Vec at = ButtonBoxes::BesidePos(aView.Drawn, rowTop, aSize, open, screen, Px(6.0f));
+        aBeside = aSettled ? ButtonBoxes::KeepBeside(aView.Drawn, at, aSize) : ButtonBoxes::Beside{};
+        return at;
+    }
+
+    // The chain windows opened from squares, once every button box is drawn. One goes with its square or its button
+    // box, and when the chain gets a button of its own.
+    void DrawSquareWindows(const Here& aHere, bool aBusy, bool aMarkTarget)
+    {
+        if (s_SquareWins.empty()) return;
+        s_SquareWins.erase(std::remove_if(s_SquareWins.begin(), s_SquareWins.end(), [](const SquareWin& w) {
+            const Node* n = ButtonRefOf(w.Item).Item;
+            return !n || !n->IsChain() || !ShownSquare(w.Box, w.Item) || s_Buttons.IsShown(w.Item);
+        }), s_SquareWins.end());
+        uint64_t   act = 0;
+        EButtonAct what = EButtonAct::None;
+        for (SquareWin& s : s_SquareWins)
+        {
+            const BoxView* view = ShownSquare(s.Box, s.Item);
+            if (!view) continue;
+            const ButtonRef& ref = ButtonRefOf(s.Item);
+            const Node& chain = *ref.Item;
+            const OnScreenButtons::EState state = ButtonStateOf(ref, aHere);
+            ButtonWin& w = s.Win;
+            const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(180.0f), Px(80.0f)};
+            const QuickWindow::Vec at = BesideBox(*view, s.Box, s.Item, s.Beside, size, w.Appearing == 0 && w.Size.X > 0.0f);
+            OnScreenButtons::Entry entry;
+            entry.Id     = s.Item;
+            entry.Shown  = true;
+            entry.Locked = true;
+            EButtonAct a = EButtonAct::None;
+            EChainAct  chainAct = EChainAct::None;
+            const bool clicked = DrawScreenButtonWindow(entry, 0, w, ref, [&]() {
+                chainAct = DrawChainFace(w, chain, state, aBusy, true, aMarkTarget && s.Item == s_ChainKeyTarget);
+                return chainAct != EChainAct::None;
+            }, a, &at);
+            if (a != EButtonAct::None)
+            {
+                act  = s.Item;
+                what = a;
+            }
+            if (w.Appearing == 0) s_ChainWinsShown.push_back(s.Item);
+            if (clicked || a == EButtonAct::StartOver) s_ChainKeyLast = s.Item; // the chain keybinds move it now
+            if (clicked) ApplyChainAct(chain, chainAct, state);
+        }
+        ApplyButtonAct(act, what); // now that none is being drawn
+    }
+
+    // A square's click: what the item's on-screen button does. A folder or a chain with a button on the
+    // screen has its window there, so that one is pointed out instead.
+    void ClickSquare(uint64_t aBox, uint64_t aItem, const Here& aHere)
     {
         const ButtonRef& ref = ButtonRefOf(aItem);
-        if (!ref.Item || ref.Item->IsFolder() || !OnScreenButtons::Acts(ButtonStateOf(ref, aHere))) return;
+        if (!ref.Item) return;
+        const double until = ImGui::GetTime() + kPulseSec;
+        const OnScreenButtons::EState state = ButtonStateOf(ref, aHere);
+        if (ref.Item->IsFolder() && s_Buttons.IsShown(aItem)) // a chain is one too
+        {
+            s_ButtonWins[aItem].PulseUntil = until;
+            return;
+        }
+        if (ref.Item->IsChain()) // also while its step can't be sent here: Prev and Next work
+        {
+            const auto open = std::find_if(s_SquareWins.begin(), s_SquareWins.end(), [&](const SquareWin& w) { return w.Item == aItem; });
+            if (open == s_SquareWins.end())
+            {
+                SquareWin w;
+                w.Item = aItem;
+                w.Box  = aBox;
+                s_SquareWins.push_back(std::move(w));
+                s_ChainKeyLast = aItem;
+            }
+            else if (open->Box == aBox) s_SquareWins.erase(open); // the second click tucks it away
+            else open->Win.PulseUntil = until;
+            return;
+        }
+        if (!OnScreenButtons::Acts(state)) return;
+        if (ref.Item->IsFolder())
+        {
+            const bool wasOpen = s_FolderWin.Open && s_FolderWin.ButtonId == aItem && s_FolderWin.BoxId == aBox;
+            CloseFolderWindow(); // one at a time
+            if (!wasOpen) OpenFolderWindow(aItem, aBox);
+            return;
+        }
         CloseFolderWindow();
         SendMacro(*ref.Item, ESendFrom::Button); // every check and refusal as for Send now
     }
@@ -11256,7 +11412,7 @@ namespace
         case EBoxDo::Rename:
         case EBoxDo::Look:
         case EBoxDo::AskRemove: break; // pop-ups, opened while it was drawn
-        case EBoxDo::Click: ClickSquare(aItem, aHere); break;
+        case EBoxDo::Click: ClickSquare(aBox, aItem, aHere); break;
         case EBoxDo::StartOver:
             if (const Node* chain = ButtonRefOf(aItem).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
             break;
@@ -11272,7 +11428,8 @@ namespace
         if (changed) SaveButtonBoxes();
     }
 
-    void DrawButtonBoxes(const Here& aHere)
+    // aMarkTarget: more than one chain window is open, so the keybinds' one is underlined.
+    void DrawButtonBoxes(const Here& aHere, bool aMarkTarget)
     {
         uint64_t box = 0, item = 0;
         EBoxDo   act = EBoxDo::None;
@@ -11289,6 +11446,7 @@ namespace
             act  = a;
         }
         if (act != EBoxDo::None) ApplyBoxDo(box, item, act, aHere);
+        DrawSquareWindows(aHere, busy, aMarkTarget);
     }
 
     // --- Scheduled macros' and schedule chains' boxes (docs/design.md, "Scheduled macros", "Schedule chains") ---
