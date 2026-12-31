@@ -1147,7 +1147,7 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
   - Tested by `tests/LocalizationTests.cpp` (`TestFormats`) with
     `tests/samples/language_format1.json`, every field a format-1 file can have; a breaking
     change adds a sample of the new format.
-- **Built in:** `en`, `de`, `fr`, `es` are embedded in the DLL (resource type `LOCALE`), since the
+- **Built in:** `en`, `de`, `fr`, `es`, `pt-br` are embedded in the DLL (resource type `LOCALE`), since the
   updater ships only the DLL. The tests require every built-in language to translate every text.
 - **Extra languages:** read only after the "Use language files from the localization folder"
   box under the Language dropdown is ticked (`"own_language_files"` in `settings.json`, off
@@ -1201,11 +1201,10 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 - **Fonts:** Nexus' fonts cover Latin with accents. Other scripts need fonts of their own
   (todo).
 
-## Brazilian Portuguese (approved 2026-12-24, not built)
+## Brazilian Portuguese (approved 2026-12-24; built in 2026-12-31, not yet tested in game)
 
 `docs/todo.md`, "Brainstorm: more languages that need no new fonts". The pilot for a fifth language:
-the addon in Brazilian Portuguese, checked by a native speaker before it's built in, and the meta
-chain packs after that. The research behind it: `docs/reference/gw2-languages.md`.
+the addon in Brazilian Portuguese, and the meta chain packs after that. The research behind it: `docs/reference/gw2-languages.md`.
 
 **Why this language:** after English it has the most Steam reviews of the game among the languages we
 have counts for, more than Spanish or German; the game itself will not be translated into it; and
@@ -1216,13 +1215,15 @@ game's chat.
 a way of adding a language that the next one can follow.
 **Not goals:** other languages, European Portuguese, fonts of our own, writing other alphabets in
 Latin letters, translating a player's own macros or chat, any change to the sending code.
-**It has failed if** a translation nobody has checked is built in, or if the fifth language holds up
-releases.
+**It has failed if** the fifth language holds up releases.
 
 ### Decisions (owner, 2026-12-24)
 
 1. Brazilian Portuguese first, for the addon; the chain packs later.
-2. Claude writes the translation. It's built in only after a native speaker has checked it.
+2. Claude writes the translation. ~~It's built in only after a native speaker has checked it.~~
+   **Replaced (owner, 2026-12-31):** it's built in without that check, marked as machine-translated
+   like German, French and Spanish, so that every later text is translated into it too. A native
+   speaker's review is still welcome; players may send corrections. Done before the button boxes.
 3. No fonts of our own for now ("Fonts on hold" below).
 
 ### Approaches (owner, 2026-12-24: A)
@@ -1234,9 +1235,10 @@ releases.
 - **C. A button that rewrites a message in Latin letters** (`привет` to `privet`). Useful for
   Russian, but no help for reading the addon. Kept as an idea.
 
-### Step 1: a draft anyone can try
+### Step 1: a draft anyone can try (not needed since 2026-12-31)
 
-`localization/pt-br.json` goes into the repository but not into the DLL. The addon can already load
+No draft was published: the file was written and built in in one PR. The wording rules below are
+the ones it was written by. The plan was: `localization/pt-br.json` goes into the repository but not into the DLL. The addon can already load
 it: the player ticks **Use language files from the localization folder** and puts the file there
 (wiki, `Languages`). So a reviewer needs only the released addon, not a build from us.
 **Claude's call:** the unchecked draft is public, clearly marked, because that's the easiest way to
@@ -1259,7 +1261,7 @@ find and equip a reviewer. Decision 2 is about what's built in.
 - One word list at the top of the work, so the same English word is always the same Portuguese one.
 - The rules in `CONTRIBUTING.md` (%-codes, line breaks, names) apply as for every language.
 
-### Step 2: the review
+### Step 2: the review (welcome, no longer required)
 
 The owner finds the reviewer; Claude writes the text asking for one, and the owner posts it. The
 reviewer is a native Brazilian Portuguese speaker who plays the game.
@@ -1274,9 +1276,10 @@ reviewer is a native Brazilian Portuguese speaker who plays the game.
 - Corrections come in as a pull request or an issue and are treated as untrusted input (`docs/issues.md`):
   read as a diff, and the file must pass the addon's own checks with nothing skipped.
 - The reviewer is credited by the name they choose, if they want that.
-- **No reviewer found:** it stays a draft file. It's never built in unchecked, and nothing waits for it.
+- **No reviewer found:** the language stays as it is, marked as machine-translated (owner,
+  2026-12-31).
 
-### Step 3: built in
+### Step 3: built in (done 2026-12-31)
 
 - `pt-br.json` becomes the fifth `LOCALE` resource: `src/resource.h`, the `.rc`, the `.vcxproj` and
   `LoadBuiltIn` in `src/Languages.cpp`. The DLL grows by about 240 KB, like for each other language.
@@ -1285,11 +1288,10 @@ reviewer is a native Brazilian Portuguese speaker who plays the game.
   (basic Latin and Latin-1; checked 2026-12-24: it has all of Portuguese).
 - Nothing else in the code changes. The chat commands stay as they are, because no client has
   Portuguese ones, and `{map}` types the English name, because the API has no Portuguese ones.
-- A player who has the draft in their folder keeps using that file, since a file replaces a built-in
-  language. The release notes say to delete it.
+- A file of the player's own with the id `pt-br` still replaces the built-in language (as for the
+  others). No draft of ours was released, so the release notes need no step for it.
 - **Later texts:** a PR that adds or changes a text translates it into all four languages, as now for
-  three. New Portuguese texts since the last check are listed for the reviewer before each release for
-  players, but the release doesn't wait.
+  three. No review is waited for.
 - The documents that list the languages: README, `CONTRIBUTING.md`, the wiki's `Languages` and `Home`,
   `docs/nexus-library-listing.md` with its HTML copy, `CLAUDE.md`, and `CHANGELOG.md`. The rows in
   `docs/screenshots.md` that show the language dropdown change with it.
@@ -5592,6 +5594,6 @@ The options page also links the repository (`kRepositoryUrl`).
     tested in game)*
 12. "Only active here" filter in the library and a search in the quick menu. *(done; not yet
     tested in game)*
-13. Languages: English, German, French and Spanish built in, Nexus' language followed, extra
+13. Languages: English, German, French, Spanish and Brazilian Portuguese built in, Nexus' language followed, extra
     language files from the localization folder. *(done; not yet tested in game; the German,
-    French and Spanish texts need a native speaker's review)*
+    French, Spanish and Portuguese texts need a native speaker's review)*

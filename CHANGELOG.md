@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Brazilian Portuguese (Português Brasileiro).** Pick it in the **Language** dropdown, or leave **Follow Nexus** on. It's a
+  machine translation that no native speaker has checked yet: corrections are very welcome. What the game shows on its own
+  screen (channel names, game modes, the names of its settings) stays in English, and so do map names.
+
 ## [2026.12.31.0551] - 2026-12-31 (Rel)
 
 ### Added

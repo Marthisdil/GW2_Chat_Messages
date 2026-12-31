@@ -212,7 +212,8 @@ reviewing code, read the area's rule file yourself if it isn't loaded.
 
 - `code-basics.md`: `entry.cpp`, version, build stamp, the tests, the writer thread, paths,
   `vendor/`, the project files.
-- `localization.md`: every text the player sees (`T`, `TX`, `TR`) and the language files.
+- `localization.md`: every text the player sees (`T`, `TX`, `TR`) and the language files. A new or changed
+  text is translated into all four built-in languages (`de`, `fr`, `es`, `pt-br`) in the same PR.
 - `sending.md`: hotkeys, typing, placeholders, the send plan, the paste path, the sender, the send
   log.
 - `library.md`: the macro tree and its rules, the saved format, A-Z order, folder colours, search,

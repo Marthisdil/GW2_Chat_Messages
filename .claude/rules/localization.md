@@ -19,7 +19,9 @@ paths:
   use `"Text###stableid"`. Then run
   `tools\localization.ps1 -Write` (updates `localization/en.json`, `template.json` and the
   other languages; `run_tests.ps1` fails if they're stale) and translate the new texts in
-  `de.json`, `fr.json` and `es.json` (the tests require them complete). No Nexus or ImGui
+  `de.json`, `fr.json`, `es.json` and `pt-br.json` (the tests require them complete). Portuguese
+  wording: `docs/design.md`, "Brazilian Portuguese" ("você"; what the game shows stays as the game
+  writes it). No Nexus or ImGui
   dependency. Tested by `tests/LocalizationTests.cpp`.
   `src/Languages.*`: loads the built-in languages (resource type `LOCALE`) and
   `<addon>\localization\*.json`, follows Nexus' language, gives Nexus the keybind names, and

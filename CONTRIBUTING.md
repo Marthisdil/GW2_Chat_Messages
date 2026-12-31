@@ -16,10 +16,10 @@ Each language is one `.json` file in the [`localization/`](localization/) folder
 | --- | --- |
 | `en.json` | Every English text the addon shows. It's written from the code by `tools\localization.ps1`: don't edit it. |
 | `template.json` | An empty language file to start a new language from. |
-| `de.json`, `fr.json`, `es.json` | German, French and Spanish. These are built into the addon. |
+| `de.json`, `fr.json`, `es.json`, `pt-br.json` | German, French, Spanish and Brazilian Portuguese. These are built into the addon. |
 
-**The German, French and Spanish files were translated by Claude, an AI model, and haven't been
-checked by a native speaker yet.** Corrections are very welcome, even for a single text.
+**The German, French, Spanish and Brazilian Portuguese files were translated by Claude, an AI
+model, and haven't been checked by a native speaker yet.** Corrections are very welcome, even for a single text.
 
 ### Fixing a text in an existing language
 
@@ -30,9 +30,9 @@ the right, and send it in (see [Sending it in](#sending-it-in)).
 
 1. Download [`localization/template.json`](localization/template.json) and save it as
    `<code>.json`, where `<code>` is the language's code: 2 or 3 lower-case letters, plus a
-   region if needed (`nl.json`, `pt-br.json`, `it.json`).
+   region if needed (`nl.json`, `pl.json`, `it.json`).
 2. Set `"Identifier"` to the same code, and `"DisplayName"` to the language's name in that
-   language (`"Nederlands"`, `"Português Brasileiro"`). Nexus' own languages use these codes:
+   language (`"Nederlands"`, `"Polski"`). Nexus' own languages use these codes:
    `en`, `de`, `fr`, `es`, `cn`, `kr`, `tw`, `pt-br`, `cz`, `it`, `pl`, `ru`. If you use the
    same code as Nexus, "Follow Nexus" picks your language when Nexus is set to it.
 3. Set `"AddonVersion"` to the addon version you translated (it's at the top of the addon's
