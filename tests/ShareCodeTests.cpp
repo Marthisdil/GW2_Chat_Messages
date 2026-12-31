@@ -395,8 +395,25 @@ namespace
         w->Lines.push_back(Line{}); // not a whisper: what's in its name field isn't sent
         w->Lines.back().WhisperTo = "Old Name.1234";
 
+        // A newer version's channel keeps its name when it's written, so that one counts too (SEC-091).
+        Node* newer = t.AddMacro(inner, "Newer").Target;
+        for (const char* to : {"", "Third Name.1234"})
+        {
+            Line l;
+            l.UnknownChannel = "whisper_group";
+            l.Message = "hi";
+            l.WhisperTo = to;
+            newer->Lines.push_back(l);
+        }
+        CHECK(Exchange::FactsFor(*newer).NamedWhispers == 1);
+        for (const bool file : {false, true})
+        {
+            const json j = file ? json::parse(Exchange::LibraryFileText(*newer, false)) : PayloadOf(Exchange::LibraryCode(*newer, false));
+            CHECK(j["root"]["children"][0]["lines"][1].value("whisper_to", std::string()) == "Third Name.1234");
+        }
+
         const Exchange::ShareFacts facts = Exchange::FactsFor(*f);
-        CHECK(facts.Hotkeys == 1 && facts.Links == 1 && facts.NamedWhispers == 2);
+        CHECK(facts.Hotkeys == 1 && facts.Links == 1 && facts.NamedWhispers == 3);
         CHECK(facts.Notes.size() == 1 && facts.Notes[0].Path == "Raids > Ready check" && facts.Notes[0].Text == m->Note);
         CHECK(!Exchange::HasWrittenName("") && !Exchange::HasWrittenName("  ") && Exchange::HasWrittenName("Some Name.1234"));
 
