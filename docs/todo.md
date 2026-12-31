@@ -882,59 +882,25 @@ On 2026-12-14 (owner) five ideas were removed (see section 8) and five new ones 
 (suggested by Claude from what is built, removed and still open; the owner rates them).
 On 2026-12-31 nine ideas (n to v) were added at the end (suggested by Claude, listed by the owner,
 not rated yet; no player request is behind them, ArenaNet's policy page couldn't be re-read that
-day, and each keeps to one press or click sending one macro).
+day, and each keeps to one press or click sending one macro). The same day the owner had existing
+ideas moved up: items a to h are in a new order.
 
-### a) Lock the library (added 2026-12-02, brainstorm)
+### a) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested) (was 6h)
 
-A padlock button in the toolbar: while locked, the tree and the editor can't be changed (no
-drag, rename, delete, line edits; the grab handles are greyed), but everything can still be
-sent, searched and previewed. With grab handles on every row, a stray drag in the middle of a
-fight is now easy.
-- **Player:** a library set up once stays as it is. **Developer:** small; one flag checked where
-  actions are queued (`s_Pending`), plus greyed controls.
-- Points to settle: saved in `settings.json` or only for the session; whether the quick menu's
-  right-click Favourite still works while locked.
+A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
+shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
+a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
+is only seen on its macro or by searching its key.
+- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
+  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
+  window, like the send log.
 
-**Advanced option?** No: a simple, visible safety switch, off by default.
+(suggested 2026-12-31) It could also show on the screen while you play, with only the keys
+active on this map.
 
-### b) Your own text values (suggested 2026-11-23)
+**Advanced option?** No: it only reads and shows what is already set.
 
-Placeholders you define once on the options page, like
-`{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
-place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
-**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
-
-### c) Undo for edits (suggested 2026-11-23)
-
-Ctrl+Z in the library for the last few changes (rename, move, delete, line
-edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
-Advanced option? No (2026-11-26).
-
-### d) A radial quick menu (added 2026-12-02, brainstorm)
-
-Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
-send. Fast for a few callouts in combat.
-- **Player:** the quickest way to send. **Developer:** bigger, and close to the input path: the
-  hold-and-release reading must never block or swallow game input (Nexus InputBind events only),
-  and a release outside a slice must send nothing.
-
-**Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
-expecting the normal menu.
-
-### e) Select several macros at once (added 2026-12-14, suggested)
-
-Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
-delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
-every action is one node at a time, which is slow for a library of hundreds (after an import,
-say).
-- **Player:** tidying a big or freshly imported library. **Developer:** medium; the tree's
-  selection is a single id today, the `Action` queue works on one node, and the move rules
-  (6 levels, unique names) must be checked for the whole set before any of it is applied.
-- Points to settle: what the details pane shows for a selection, and drag and drop of a set.
-
-**Advanced option?** No: standard list selection, and a single click behaves as before.
-
-### f) Pause all hotkeys with one switch (added 2026-12-14, suggested)
+### b) Pause all hotkeys with one switch (added 2026-12-14, suggested) (was 6f)
 
 A toggle in the toolbar and the quick menu: while paused, no macro hotkey fires (the library, the
 quick menu and Send now still work). For a raid leader on voice, a screen share, or a
@@ -948,7 +914,65 @@ a hotkey is dead.
 
 **Advanced option?** No: a visible safety switch, off by default (like "Lock the library").
 
-### g) Find and replace across the library (added 2026-12-14, suggested)
+### c) Lock the library (added 2026-12-02, brainstorm) (was 6a)
+
+A padlock button in the toolbar: while locked, the tree and the editor can't be changed (no
+drag, rename, delete, line edits; the grab handles are greyed), but everything can still be
+sent, searched and previewed. With grab handles on every row, a stray drag in the middle of a
+fight is now easy.
+- **Player:** a library set up once stays as it is. **Developer:** small; one flag checked where
+  actions are queued (`s_Pending`), plus greyed controls.
+- Points to settle: saved in `settings.json` or only for the session; whether the quick menu's
+  right-click Favourite still works while locked.
+
+**Advanced option?** No: a simple, visible safety switch, off by default.
+
+### d) Select several macros at once (added 2026-12-14, suggested) (was 6e)
+
+Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
+delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
+every action is one node at a time, which is slow for a library of hundreds (after an import,
+say).
+- **Player:** tidying a big or freshly imported library. **Developer:** medium; the tree's
+  selection is a single id today, the `Action` queue works on one node, and the move rules
+  (6 levels, unique names) must be checked for the whole set before any of it is applied.
+- Points to settle: what the details pane shows for a selection, and drag and drop of a set.
+
+**Advanced option?** No: standard list selection, and a single click behaves as before.
+
+### e) Your own text values (suggested 2026-11-23) (was 6b)
+
+Placeholders you define once on the options page, like
+`{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
+place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
+(suggested 2026-12-31) A value could be changed from a small on-screen box (for example
+`{v:boss}`), set before sending. That covers much of the removed "Fill-in values when sending"
+(section 8, item i) without a pop-up during a send. It stays behind **Advanced options**, as the
+owner decided 2026-11-25.
+
+**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
+
+### f) Undo for edits (suggested 2026-11-23) (was 6c)
+
+Ctrl+Z in the library for the last few changes (rename, move, delete, line
+edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
+Advanced option? No (2026-11-26).
+
+### g) A radial quick menu (added 2026-12-02, brainstorm) (was 6d)
+
+Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
+send. Fast for a few callouts in combat.
+- **Player:** the quickest way to send. **Developer:** bigger, and close to the input path: the
+  hold-and-release reading must never block or swallow game input (Nexus InputBind events only),
+  and a release outside a slice must send nothing.
+
+(suggested 2026-12-31) Best left until button boxes (section 1a, item a) and "A quick menu that's
+ready to type" (item r) are out, as they may cover the same need.
+
+**Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
+expecting the normal menu.
+
+### h) Find and replace across the library (added 2026-12-14, suggested) (was 6g)
 
 A window with "find" and "replace with" for line text (and optionally names and notes), a preview
 list of every change, and a button that applies them. For a guild tag, a boss name or a
@@ -961,18 +985,6 @@ wing number that changes in fifty macros. It is the no-placeholder way to get wh
 
 **Advanced option?** Yes (suggested): it can change many macros at once, which surprises
 anyone who didn't expect it; the preview and the safety backup are the guards.
-
-### h) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested)
-
-A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
-shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
-a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
-is only seen on its macro or by searching its key.
-- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
-  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
-  window, like the send log.
-
-**Advanced option?** No: it only reads and shows what is already set.
 
 ### i) Mark newly imported macros until they are seen (added 2026-12-14, suggested)
 
@@ -1106,7 +1118,7 @@ or the quick menu. Only the active set's hotkeys, plus those in no set, work.
   hotkeys fire (input path: Opus, high effort).
 - Points to settle: how the active set is shown on the screen; how the shared-hotkey check treats
   sets; whether the active set is kept after a restart; whether a key may switch sets.
-- Related: item f, "Pause all hotkeys with one switch".
+- Related: item b, "Pause all hotkeys with one switch".
 
 **Advanced option?** Yes (proposed): a rarer need, and a key that does nothing because another set
 is active would surprise anyone who didn't set it up.
