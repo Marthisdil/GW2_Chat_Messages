@@ -107,7 +107,11 @@ chat for you, from a hotkey, a menu or a button.
 
 ![A scheduled macro's box when its message is due](docs/images/scheduled-box-due.png)
 
+![A schedule chain's box when a message of its second stage is due](docs/images/schedule-chain-box-due.png)
+
 ![The Get packs window with a pack selected](docs/images/get-packs.png)
+
+![The Share to the pack library window, filled in](docs/images/pack-share.png)
 
 ![The quick menu](docs/images/quick-menu.png)
 

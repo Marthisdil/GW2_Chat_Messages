@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.31.0551] - 2026-12-31 (Rel)
+
 ### Added
 - **Schedule chains: one event made of stages.** Each stage has a message, a timer and a count: every 3 minutes, 6 times,
   while your guild forms up, say, then every 10 minutes in the first hour. Make one with **New** > **Schedule chain**. They're
