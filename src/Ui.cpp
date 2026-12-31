@@ -2191,33 +2191,34 @@ namespace
         DrawScreenButtonBox(aNode);
     }
 
-    // A folder's colour (docs/design.md, "Folder colours"): Default, then the palette's swatches, in
-    // a row that wraps. The chosen one has a frame. Only the name's colour; macros keep theirs.
-    void DrawFolderColourRow(Node& aFolder)
+    // Default (drawn as aDefault), then the palette's swatches, in a row that wraps. The chosen one has a
+    // frame. True when another one was clicked: aKey is then its key ("" for Default).
+    bool DrawColourSwatches(std::string& aKey, const ImVec4& aDefault)
     {
         const float size = ImGui::GetFrameHeight();
         const ImVec2 swatch(size, size);
         const ImGuiColorEditFlags flags = ImGuiColorEditFlags_NoTooltip | ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoDragDrop;
         const ImU32 frame = ImGui::GetColorU32(ImGuiCol_Text);
+        bool picked = false;
         UiFont::Row row;
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T("Colour:"));
-        const auto pick = [&](const char* aId, const ImVec4& aColour, const char* aTip, const std::string& aKey) {
+        const auto pick = [&](const char* aId, const ImVec4& aColour, const char* aTip, const std::string& aThis) {
             row.Next(size);
-            if (ImGui::ColorButton(aId, aColour, flags, swatch) && aFolder.Colour != aKey)
+            if (ImGui::ColorButton(aId, aColour, flags, swatch) && aKey != aThis)
             {
-                aFolder.Colour = aKey;
-                MarkDirty();
+                aKey   = aThis;
+                picked = true;
             }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", aTip);
-            if (aFolder.Colour == aKey)
+            if (aKey == aThis)
             {
                 const float pad = Px(2.0f);
                 const ImVec2 lo = ImGui::GetItemRectMin(), hi = ImGui::GetItemRectMax();
                 ImGui::GetWindowDrawList()->AddRect(ImVec2(lo.x - pad, lo.y - pad), ImVec2(hi.x + pad, hi.y + pad), frame, 0.0f, 0, pad);
             }
         };
-        pick("##colour_default", kFolderColor, T("Default"), std::string());
+        pick("##colour_default", aDefault, T("Default"), std::string());
         for (size_t i = 0; i < FolderColours::Count(); i++)
         {
             const FolderColours::Entry& e = FolderColours::Palette()[i];
@@ -2225,6 +2226,13 @@ namespace
             pick("##colour", ImVec4(e.R, e.G, e.B, 1.0f), Localization::Lookup(e.Label), e.Key);
             ImGui::PopID();
         }
+        return picked;
+    }
+
+    // A folder's colour (docs/design.md, "Folder colours"). Only the name's colour; macros keep theirs.
+    void DrawFolderColourRow(Node& aFolder)
+    {
+        if (DrawColourSwatches(aFolder.Colour, kFolderColor)) MarkDirty();
         if (!aFolder.Colour.empty() && !FolderColours::Find(aFolder.Colour))
             ImGui::TextDisabled(T("Its colour is from a newer version of this addon, so it's shown in the default colour here."));
     }
@@ -10824,6 +10832,8 @@ namespace
         uint64_t    Item = 0; // the square the right-click menu is for (0: the box itself)
         std::string Name;     // Rename...
         int         Focus = 0;
+        char        Letters[64] = {}; // Change look...
+        SquareLook  Look;             // the square as Change look... shows it
     };
     BoxEdit  s_BoxEdit;
     uint64_t s_PickedBox = 0, s_PickedItem = 0; // picked under a button box's Add..., until the boxes are drawn
@@ -11038,7 +11048,8 @@ namespace
         OpenInLibrary,
         TakeOut,
         RemoveSquare,
-        Add, // Add...
+        ChangeLook, // Change look...: the square's colour and letters
+        Add,        // Add...
         Rename,
         Look,
         Lock,
@@ -11087,6 +11098,8 @@ namespace
                     ImGui::SetTooltip("%s", T("Goes back to the chain's first macro. Nothing is sent."));
             }
             if (ImGui::MenuItem(T("Open in the library"), nullptr, false, item != nullptr)) act = EBoxDo::OpenInLibrary;
+            if (ImGui::MenuItem(T("Change look..."), nullptr, false, item != nullptr)) act = EBoxDo::ChangeLook;
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("The square's colour and letters."));
             if (ImGui::MenuItem(T("Take out of the box"), nullptr, false, item && !aBox.Locked)) act = EBoxDo::TakeOut;
             greyTip(T("Makes it a button of its own again, beside the box."));
             if (ImGui::MenuItem(T("Remove from the box"), nullptr, false, !aBox.Locked)) act = EBoxDo::RemoveSquare;
@@ -11176,6 +11189,80 @@ namespace
             if (ImGui::Button(T("Close"))) ImGui::CloseCurrentPopup();
             ImGui::EndPopup();
         }
+    }
+
+    // The letters box: a label's rules (ButtonBoxes::CleanLabel) while it's typed in.
+    int LettersCallback(ImGuiInputTextCallbackData* aData)
+    {
+        if (aData->EventFlag != ImGuiInputTextFlags_CallbackEdit) return 0;
+        const std::string typed(aData->Buf, static_cast<size_t>(aData->BufTextLen));
+        const std::string clean = ButtonBoxes::CleanLabel(typed);
+        if (clean == typed) return 0;
+        aData->DeleteChars(0, aData->BufTextLen);
+        aData->InsertChars(0, clean.c_str());
+        return 0;
+    }
+
+    // "Change look...": a square's colour and letters, with effect at once. It's about the box and the item,
+    // so it closes when the square goes. Saved on a colour's click, and once the letters box is left
+    // (FlushButtonBoxes).
+    void DrawSquareLook(const ButtonBoxes::Box& aBox)
+    {
+        if (!ImGui::BeginPopup("##square_look")) return;
+        const ButtonBoxes::Square* q = s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item);
+        const Node* item = ButtonRefOf(s_BoxEdit.Item).Item;
+        if (!q || !item)
+        {
+            ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+            return;
+        }
+        std::string label = q->Label, colour = q->Colour;
+        const float  px = std::floor(Px(static_cast<float>(aBox.SquarePx)));
+        const ImVec2 at = ImGui::GetCursorScreenPos();
+        UpdateSquareLook(s_BoxEdit.Look, *q, item->Name, px);
+        SquareState st;
+        st.Mark = item->IsFolder(); // a chain is one too
+        DrawSquare(ImGui::GetWindowDrawList(), at, s_BoxEdit.Look, SquareColour(*q, item), st);
+        // The name beside it, and at least as wide as the colours in one row: the pop-up takes its width from this.
+        const std::string name  = FitName(item->Name);
+        const ImVec2      words = ImGui::CalcTextSize(name.c_str());
+        const float       gap   = ImGui::GetStyle().ItemSpacing.x;
+        const float swatches = static_cast<float>(FolderColours::Count() + 1) * (ImGui::GetFrameHeight() + gap);
+        ImGui::GetWindowDrawList()->AddText(ImVec2(at.x + px + gap, at.y + std::floor((px - words.y) * 0.5f)),
+                                            ImGui::GetColorU32(ImGuiCol_Text), name.c_str());
+        ImGui::Dummy(ImVec2(std::max(px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches), px + Px(2.0f)));
+
+        ButtonBoxes::Square plain;
+        plain.Id = q->Id;
+        bool changed = DrawColourSwatches(colour, SquareColour(plain, item));
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Letters:"));
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(Px(70.0f));
+        if (ImGui::InputTextWithHint("##letters", ButtonBoxes::DefaultLabel(item->Name, SquareCanDraw).c_str(), s_BoxEdit.Letters,
+                                     sizeof(s_BoxEdit.Letters), ImGuiInputTextFlags_CallbackEdit, LettersCallback))
+        {
+            label   = ButtonBoxes::CleanLabel(s_BoxEdit.Letters);
+            changed = true;
+        }
+        if (ImGui::IsItemHovered() && !ImGui::IsItemActive())
+            ImGui::SetTooltip(T("Up to %d letters, digits or signs. Empty: the first letters of its name."), static_cast<int>(ButtonBoxes::kMaxLabel));
+        const bool can = !label.empty() || !colour.empty();
+        if (!can) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
+        if (ImGui::Button(T("Default look")) && can)
+        {
+            label.clear();
+            colour.clear();
+            s_BoxEdit.Letters[0] = 0;
+            changed = true;
+        }
+        if (!can) ImGui::PopStyleVar();
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Its own colour, and the first letters of its name."));
+        ImGui::SameLine();
+        if (ImGui::Button(T("Close"))) ImGui::CloseCurrentPopup();
+        if (changed && s_ButtonBoxes.SetLook(aBox.Id, s_BoxEdit.Item, label, colour)) SaveButtonBoxes(); // q isn't used after this
+        ImGui::EndPopup();
     }
 
     // The grip and the name, or the grip alone at the left of the squares. True while either is dragged.
@@ -11345,6 +11432,11 @@ namespace
             {
             case EBoxDo::None: break;
             case EBoxDo::Add: OpenButtonPicker(aBox.Id); break;
+            case EBoxDo::ChangeLook:
+                if (const ButtonBoxes::Square* q = s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item))
+                    std::snprintf(s_BoxEdit.Letters, sizeof(s_BoxEdit.Letters), "%s", q->Label.c_str());
+                ImGui::OpenPopup("##square_look");
+                break;
             case EBoxDo::Rename:
                 s_BoxEdit.Name  = aBox.Name;
                 s_BoxEdit.Focus = kFocusTries;
@@ -11358,6 +11450,7 @@ namespace
                 break;
             }
             DrawBoxSettings(aBox);
+            DrawSquareLook(aBox);
             DrawButtonPicker(aBox.Id);
             if (const EBoxDo ask = DrawBoxRemoveAsk(aBox); ask != EBoxDo::None) act = ask;
 
@@ -11637,6 +11730,7 @@ namespace
         {
         case EBoxDo::None:
         case EBoxDo::Add:
+        case EBoxDo::ChangeLook:
         case EBoxDo::Rename:
         case EBoxDo::Look:
         case EBoxDo::AskRemove: break; // pop-ups, opened while it was drawn

@@ -229,11 +229,11 @@ EDrag DragGoesOn(const DragFacts&);                                             
 
 **Files:** Modify `src/Ui.cpp`.
 
-- [ ] **Step 1: The pop-up:** **Default** and the eight folder colours as the folder colour picker draws them, a **Letters** box (cut by `CleanLabel` as it's typed), the square as it will be, **Default look** and **Close**. It works on (box id, item id), and closes when either goes. The
+- [x] **Step 1: The pop-up:** **Default** and the eight folder colours as the folder colour picker draws them, a **Letters** box (cut by `CleanLabel` as it's typed), the square as it will be, **Default look** and **Close**. It works on (box id, item id), and closes when either goes. The
   symbols follow in 1b, so nothing here says "symbol" yet.
-- [ ] **Step 2: Default colour:** a folder's or chain's own colour, else the first line's channel colour (`FirstChannel`; a chain: its first macro's).
-- [ ] **Step 3: Saving:** on a colour's click, and for letters when the box is left or the pop-up closes, not at every key.
-- [ ] **Step 4: Build, run the tests, look at it** at two text sizes. **Commit** `Let the player change a square's colour and letters`.
+- [x] **Step 2: Default colour:** a folder's or chain's own colour, else the first line's channel colour (`FirstChannel`; a chain: its first macro's).
+- [x] **Step 3: Saving:** on a colour's click, and for letters when the box is left or the pop-up closes, not at every key.
+- [x] **Step 4: Build, run the tests, look at it** at two text sizes. **Commit** `Let the player change a square's colour and letters`.
 
 ### Task 7: Moves, texts, docs and the checks
 
