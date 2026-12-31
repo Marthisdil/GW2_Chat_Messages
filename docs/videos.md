@@ -114,7 +114,7 @@ each task, and at most two on a page.
 
 | Clip | Wiki page | What it shows | Length | Suggested |
 |---|---|---|---|---|
-| *None now* | | | | |
+| `clip-button-boxes.gif` | Button boxes | On-screen buttons dragged into a button box, a square moved to another place, and a chain's window opened from its square | about 15 s | 2026-12-31; the owner agreed. Made with part 2 of button boxes |
 
 ## What's never faked
 

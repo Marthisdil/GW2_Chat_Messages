@@ -10,6 +10,7 @@
 - [Schedule chains](Schedule-Chains)
 - [Editing macros](Editing-Macros)
 - [Sending macros](Sending-Macros)
+- [Button boxes](Button-Boxes)
 - [Game keys](Game-Keys)
 - [Filters](Filters)
 - [Placeholders](Placeholders)

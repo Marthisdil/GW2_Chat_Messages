@@ -43,6 +43,7 @@ void RunMapCatalogTests();
 void RunCooldownTests();
 void RunQuickWindowTests();
 void RunOnScreenButtonsTests();
+void RunButtonBoxesTests();
 void RunButtonPickerTests();
 void RunRandomLineTests();
 void RunCodePageTests();
@@ -121,6 +122,7 @@ int main()
     RunCooldownTests();
     RunQuickWindowTests();
     RunOnScreenButtonsTests();
+    RunButtonBoxesTests();
     RunButtonPickerTests();
     RunRandomLineTests();
     RunCodePageTests();

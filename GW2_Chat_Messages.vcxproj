@@ -145,6 +145,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\Cooldown.cpp" />
     <ClCompile Include="src\QuickWindow.cpp" />
     <ClCompile Include="src\OnScreenButtons.cpp" />
+    <ClCompile Include="src\ButtonBoxes.cpp" />
     <ClCompile Include="src\ButtonPicker.cpp" />
     <ClCompile Include="src\ChainSteps.cpp" />
     <ClCompile Include="src\Schedule.cpp" />
@@ -234,6 +235,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\Cooldown.h" />
     <ClInclude Include="src\QuickWindow.h" />
     <ClInclude Include="src\OnScreenButtons.h" />
+    <ClInclude Include="src\ButtonBoxes.h" />
+    <ClInclude Include="src\SavedPlace.h" />
     <ClInclude Include="src\ButtonPicker.h" />
     <ClInclude Include="src\ChainSteps.h" />
     <ClInclude Include="src\Schedule.h" />

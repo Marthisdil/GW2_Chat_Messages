@@ -9,6 +9,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Brazilian Portuguese (Português Brasileiro).** Pick it in the **Language** dropdown, or leave **Follow Nexus** on. It's a
   machine translation that no native speaker has checked yet: corrections are very welcome. What the game shows on its own
   screen (channel names, game modes, the names of its settings) stays in English, and so do map names.
+- **Button boxes: many on-screen buttons in one small window**, as coloured squares. Make one with **New** > **Button box...**,
+  then drag your buttons into it, or right-click it > **Add...** to pick macros, folders and chains.
+  - A square does what its button does: a macro's sends it, a folder's opens its list, and a chain's opens its window beside
+    the box. **Nothing is ever sent without your click**, and dragging a square never sends.
+  - Right-click a square > **Change look...** for its colour and up to 3 letters.
+  - Drag a square to another place, onto another box, or off the box to make it a normal button again.
+  - Right-click the box to rename, lock, hide or remove it, and to choose how many squares are next to each other and how big
+    they are. You can have up to 10 boxes.
+  - Scheduled macros and schedule chains can't go in yet: they keep their own boxes on the screen.
+
+### Changed
+- The limit of 50 on-screen buttons and open boxes now counts the squares in button boxes too.
 
 ### Fixed
 - **Ctrl+Z could crash the game** in one of the addon's text or number boxes, after the box had been emptied or its text
