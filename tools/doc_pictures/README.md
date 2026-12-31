@@ -90,7 +90,7 @@ After it:
 | `move PLACE`, `click PLACE`, `rightclick PLACE` | The mouse |
 | `drag PLACE to PLACE` | With the left button. `hold` instead of `drag` keeps it down for a picture, until `drop` |
 | `park` | The mouse goes off the screen |
-| `wheel N`, `type "TEXT"`, `key NAME` | `key ctrl+a`, `enter`, `escape`, `down` ... |
+| `wheel N`, `type "TEXT"`, `key NAME` | `key ctrl+a`, `ctrl+z`, `enter`, `escape`, `down` ... |
 | `clipboard "FILE"` | That file's text is on the clipboard: the addon's own here, never the PC's. **Copy share code** and Ctrl+C use the same one |
 | `typetime SECONDS` | Types the first full minute that's at least that far away, like `7:15 pm`: for a scheduled macro that has to become due |
 | `press F1` | A key pressed in the game, `F1` to `F12`: for the addon's hotkeys, not for its text boxes |

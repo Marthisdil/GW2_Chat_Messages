@@ -10,6 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   machine translation that no native speaker has checked yet: corrections are very welcome. What the game shows on its own
   screen (channel names, game modes, the names of its settings) stays in English, and so do map names.
 
+### Fixed
+- **Ctrl+Z could crash the game** in one of the addon's text or number boxes, after the box had been emptied or its text
+  replaced. For example: type in the library's search box, press Backspace, click its **x**, click the box again and press Ctrl+Z.
+  An old undo step no longer fitted the new text. Ctrl+Z now does nothing there, and still undoes what you typed otherwise.
+
 ## [2026.12.31.0551] - 2026-12-31 (Rel)
 
 ### Added
