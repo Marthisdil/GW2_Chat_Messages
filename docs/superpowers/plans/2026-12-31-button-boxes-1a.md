@@ -240,10 +240,27 @@ EDrag DragGoesOn(const DragFacts&);                                             
 **Files:** `src/Ui.cpp` (`LosesOnMove`, `MoveLossLines`, the `EAction` move), `localization/*.json`, `CHANGELOG.md`, `docs/design.md`, `docs/wiki/` (new `Button-Boxes.md`; `Home.md`, `_Sidebar.md`, `Sending-Macros.md`, `Chained-Macros.md`, `Files-and-Data.md`),
 `docs/in-game-tests.md`, `docs/screenshots.md`, `docs/images/`, `tools/doc_pictures/scripts/`, `docs/security-audit.md`, `docs/security-review.md`.
 
-- [ ] **Step 1: Moves.** A macro with squares moved into a chain, Scheduled or a schedule chain: `LosesOnMove` is true, `MoveLossLines` adds "Its squares in button boxes are removed.", and the move calls `RemoveItem` and saves.
-- [ ] **Step 2: Texts.** `tools\localization.ps1 -Write`, then all four languages.
-- [ ] **Step 3: Docs.** `design.md`: the split into three and the five decisions above, "built" for what is. The changelog, and the wiki page linked from Home and the sidebar in the same order. `ButtonBoxes` goes into area A and the list of untrusted inputs.
-- [ ] **Step 4: In-game session BA:** a click on each kind of square; camera drags over a box, left and right button; a drag that ends on its own square; a loading screen during a drag; two text sizes; a resolution change; Advanced options off and on. The first four are [P1].
-- [ ] **Step 5: Pictures:** a box with its name and one without, **Look...**, **Change look...**, **New** > **Button box...**, a chain open beside a box. Run again every picture that shows the **New** menu.
+- [x] **Step 1: Moves.** A macro with squares moved into a chain, Scheduled or a schedule chain: `LosesOnMove` is true, `MoveLossLines` adds "Its squares in button boxes are removed.", and the move calls `RemoveItem` and saves.
+- [x] **Step 2: Texts.** `tools\localization.ps1 -Write`, then all four languages.
+- [x] **Step 3: Docs.** `design.md`: the split into three and the five decisions above, "built" for what is. The changelog, and the wiki page linked from Home and the sidebar in the same order. `ButtonBoxes` goes into area A and the list of untrusted inputs.
+- [x] **Step 4: In-game session BA:** a click on each kind of square; camera drags over a box, left and right button; a drag that ends on its own square; a loading screen during a drag; two text sizes; a resolution change; Advanced options off and on. The first four are [P1].
+- [x] **Step 5: Pictures:** a box with its name and one without, **Look...**, **Change look...**, **New** > **Button box...**, a chain open beside a box. Run again every picture that shows the **New** menu.
 - [ ] **Step 6: Check everything:** the build, the tests, `tools\run_audit.ps1 -Tests`, and a frame-time comparison with no box and with 10 boxes of 5 squares (`docs/performance.md`). Expected: no difference without a box.
 - [ ] **Step 7: Commit, push and open the PR** after asking the owner about the code review and quick audit. The body has: saved files (additive), the render-thread budget, Wiki, Pictures, Clips (in part 2) and Advanced options (no).
+
+---
+
+## What was built differently
+
+- **`.claude/rules/ui.md`** (task 1) has no entry for `src/ButtonBoxes.*` and `src/SavedPlace.h` yet: the edit was blocked and waits for the owner's OK.
+- **`SavedPlace.h`** holds the saved place's JSON, which `OnScreenButtons` and `ButtonBoxes` share.
+- **`MakeGrid`** also takes the largest height: a box that's too tall for the screen gets more columns, and never more than it has squares.
+- **`List::MoveTo`** moves a square between two boxes. **Add** and **Take** together would refuse when all 50 places are taken.
+- **`Beside`, `KeepBeside` and `NeedsNewPlace`** place the windows beside a box. One that the screen's edge pushes over its box gets a new place once the box is let go of.
+- **A new box** that was never moved starts a little above the place new on-screen buttons get, so the two don't cover each other.
+- **Default letters** leave out signs, so `(WvW) Rally` gives `WR`.
+- **Add...** stays open after a pick, and has **Close** in place of **Cancel**.
+- **A chain window** opened by a click on its square comes to the front once, and its right-click menu keeps **Start over**.
+- **A folder's list** that's open beside another box closes and opens beside this one, instead of pulsing.
+- **A square let go of over a locked button box** goes back where it was. A button let go of there stays where it's dropped.
+- **Translations** were filled in with each task, not all at the end.

@@ -1,0 +1,138 @@
+# docs/screenshots.md #182
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+map 1043
+setting advanced_options "false"
+setting scheduled_boxes "[]"
+load
+open library
+place "Chat Messages" 20 640 700 340
+click "New"
+wait 200
+click "Button box..."
+wait 300
+key ctrl+a
+type "WvW"
+key enter
+wait 300
+click "Close"
+wait 300
+rightclick at 560 256
+wait 200
+click "Add..."
+wait 300
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "Guild ad"
+wait 400
+click "Guild ad" in "##button_picker_rows"
+wait 200
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "Boss pull"
+wait 400
+click "Boss pull" in "##button_picker_rows"
+wait 200
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "Siege"
+wait 400
+click "Siege up" in "##button_picker_rows"
+wait 200
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "Ready"
+wait 400
+click "Ready check" in "##button_picker_rows"
+wait 200
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "Guild"
+wait 400
+click "Guild" in "##button_picker_rows"
+wait 200
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "Battle in Tarir"
+wait 400
+click "Example: Battle in Tarir" in "##button_picker_rows" partly
+wait 200
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "Raids"
+wait 400
+click "Raids" in "##button_picker_rows"
+wait 200
+click "Close"
+wait 200
+rightclick at 840 413
+wait 200
+click "Hide this button"
+wait 300
+rightclick at 594 297
+wait 200
+click "Change look..."
+wait 300
+click "Letters:" partly right by 60 0
+wait 200
+type "GO"
+wait 200
+click "Close"
+wait 200
+rightclick at 700 297
+wait 200
+click "Change look..."
+wait 300
+click "Letters:" partly right by 60 0
+wait 200
+type "RDY"
+wait 200
+click "Close"
+wait 200
+rightclick at 541 350
+wait 200
+click "Change look..."
+wait 300
+wait 100
+click "Colour:" partly right by 176 0
+wait 200
+click "Close"
+wait 200
+rightclick at 594 350
+wait 200
+click "Change look..."
+wait 300
+click "Letters:" partly right by 60 0
+wait 200
+type "BT"
+wait 200
+click "Close"
+wait 200
+rightclick at 840 602
+wait 200
+click "Hide this button"
+wait 300
+rightclick at 840 343
+wait 200
+click "Hide this button"
+wait 300
+click at 594 350
+wait 400
+park
+wait 200
+shot button-box-chain.png at 495 225 470 185

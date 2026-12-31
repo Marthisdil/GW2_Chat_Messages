@@ -202,6 +202,7 @@
     "Its cooldown of %d s is removed.": "A recarga de %d s é removida.",
     "It's no longer a favourite.": "Ela deixa de ser favorita.",
     "Its on-screen button is hidden.": "O botão na tela dela fica oculto.",
+    "Its squares in button boxes are removed.": "Os quadrados dela nas caixas de botões são removidos.",
     "Moving it out of Scheduled later doesn't bring these back.": "Tirá-la de Agendadas depois não traz isso de volta.",
     "Moving it out of the chain later doesn't bring these back.": "Tirá-la da sequência depois não traz isso de volta.",
     "The export couldn't be written. Check the Nexus log.": "Não foi possível gravar a exportação. Veja o registro do Nexus.",

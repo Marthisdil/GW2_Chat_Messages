@@ -73,6 +73,13 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    - **The boxes' places** (since 2026-12-29, `"scheduled_box_places"` in `settings.json`, `ScheduleBoxes::List::PlacesFromJson`):
      check that at most `kMaxPlaces` are kept, an id only as 16 hex digits and once, a place only with finite, bounded numbers
      and a real screen size; and that a place never opens a box. `"library_headings"` (`EditorLayout`) is three bools.
+   - **The button boxes** (since 2026-12-31, `"button_boxes"` in `settings.json`, `ButtonBoxes::List::FromJson`): check that at
+     most 10 boxes and 50 squares in all are read, an id only as 16 hex digits, a box's once in the list and an item's once in its box; that a
+     name, label, colour key, number or place of the wrong kind or size gets its start value, and a label is cut to 3 characters with
+     control and invisible ones left out; that names and labels are drawn as text, never as a format or an ImGui id; and that
+     nothing in it opens a window or sends. **A square sends only through `SendMacro` with `ESendFrom::Button`,** for a click that
+     passed `OnScreenButtons::PressStartedIn` on a square that still stands for the same item: report any path from a drag, a drop,
+     **Add...**, a restart, a map or library change or a setting to `SendMacro`.
    - **Sounds** (since 2026-12-27, `src/Sound.*`; `"sound"` in a schedule, so in `macros.json`, exports,
      share codes and packs, and `"scheduled_sound_name"` and `"scheduled_sound_volume"` in `settings.json`):
      check that `Sound::ValidName` takes only a short plain id, or `file:` and a plain `.wav` file name (no

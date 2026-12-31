@@ -198,6 +198,7 @@
     "Its cooldown of %d s is removed.": "Son temps de recharge de %d s est retiré.",
     "It's no longer a favourite.": "Elle n'est plus en favori.",
     "Its on-screen button is hidden.": "Son bouton à l'écran est masqué.",
+    "Its squares in button boxes are removed.": "Ses carrés dans les boîtes à boutons sont retirés.",
     "Moving it out of Scheduled later doesn't bring these back.": "La sortir plus tard de Programmées ne rétablit rien de tout cela.",
     "Moving it out of the chain later doesn't bring these back.": "Le sortir plus tard de la chaîne ne rétablit rien de tout cela.",
     "The export couldn't be written. Check the Nexus log.": "L'export n'a pas pu être écrit. Consultez le journal de Nexus.",

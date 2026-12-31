@@ -2716,11 +2716,13 @@ namespace
     // macros", "Scheduled macros") ---------
     bool HasScreenButton(uint64_t aId); // with the on-screen buttons, below
     void HideScreenButton(uint64_t aId);
+    bool HasSquares(uint64_t aId); // in any button box, hidden ones too
+    void RemoveSquares(uint64_t aId);
     size_t ChainCount(); // with the Chains node, below
     size_t SeriesCount(); // with the Schedule Chains node, below
 
     // Whether moving this macro to aDest (a folder or a chain) takes something away: into a chain or
-    // Scheduled its hotkey, cooldown, favourite mark (and pin) and on-screen button, into a chain
+    // Scheduled its hotkey, cooldown, favourite mark (and pin), on-screen button and squares, into a chain
     // also "Send one line at random", out of Scheduled its schedule, and out of a schedule chain its
     // timer. A schedule of only minutes and a count, with General's sound, goes into a schedule chain
     // whole (FitSection). Only when something is lost the move asks first.
@@ -2735,7 +2737,7 @@ namespace
         if (from == ESection::ScheduleChains && aNode.Stage.Set) return true;
         if (to == ESection::Chains && MessageOf(aNode).RandomLine) return true;
         return to != ESection::Library && (!aNode.Hotkey.Empty() || aNode.CooldownSec > 0 || aNode.Favourite ||
-                                           s_Tree.IsPinned(aNode.Id) || HasScreenButton(aNode.Id));
+                                           s_Tree.IsPinned(aNode.Id) || HasScreenButton(aNode.Id) || HasSquares(aNode.Id));
     }
 
     // What it loses, one sentence each, for the pop-up and the Move to window (only when
@@ -2784,6 +2786,7 @@ namespace
         if (aNode.CooldownSec > 0) out.push_back(Fmt(T("Its cooldown of %d s is removed."), aNode.CooldownSec));
         if (aNode.Favourite || s_Tree.IsPinned(aNode.Id)) out.push_back(T("It's no longer a favourite."));
         if (HasScreenButton(aNode.Id)) out.push_back(T("Its on-screen button is hidden."));
+        if (HasSquares(aNode.Id)) out.push_back(T("Its squares in button boxes are removed."));
         if (allLines) out.push_back(allLinesText);
         out.push_back(to == ESection::Scheduled ? T("Moving it out of Scheduled later doesn't bring these back.")
                                                 : T("Moving it out of the chain later doesn't bring these back."));
@@ -4288,14 +4291,16 @@ namespace
                 ImGui::OpenPopup(kSectionMovePopup);
                 break;
             }
-            // In a chain, Scheduled or a schedule chain a macro has no on-screen button and no hotkey.
+            // In a chain, Scheduled or a schedule chain a macro has no on-screen button, square or hotkey.
             const bool hadButton = crosses && SectionOf(*dest) != ESection::Library && HasScreenButton(node->Id);
+            const bool hadSquares = crosses && SectionOf(*dest) != ESection::Library && HasSquares(node->Id);
             if (crosses && s_CaptureFor == node->Id) CancelCapture();
             Result r = s_Tree.Move(*node, *target, a.Drop);
             if (r.Ok)
             {
                 s_SelectedId = a.Id;
                 if (hadButton) HideScreenButton(node->Id);
+                if (hadSquares) RemoveSquares(node->Id);
                 if (a.Flag || crosses) // open the folders down to it, so it shows where it went
                     OpenDownTo(node->Parent);
                 MarkDirty();
@@ -9785,6 +9790,13 @@ namespace
     void HideScreenButton(uint64_t aId)
     {
         if (s_Buttons.SetShown(aId, false) == OnScreenButtons::ESet::Changed) SaveScreenButtons();
+    }
+
+    // Its squares go from every button box.
+    bool HasSquares(uint64_t aId) { return s_ButtonBoxes.HasItem(aId); }
+    void RemoveSquares(uint64_t aId)
+    {
+        if (s_ButtonBoxes.RemoveItem(aId)) SaveButtonBoxes();
     }
 
     void SetScreenButtonsShown(bool aOn)
