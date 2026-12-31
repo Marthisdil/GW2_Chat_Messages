@@ -107,6 +107,7 @@ It's the box of [scheduled macros](Scheduled-Macros#the-box-on-the-screen) with 
 - **The stage line** ("Stage 2 of 3: 1st Hour") is the stage of the message that's due or comes next.
 - **The number** at the top right ("1/6") is that message's place in its stage.
 - **Point at the box** to see the text that would be sent, and all stages with their times and "(you are here)".
+- **To see what another stage sends,** right-click the box > **Go to stage** and point at the stage.
 - **No accidental clicks:** as with a scheduled macro, a click only counts when it starts on the button and the
   button has been there, unchanged, for half a second. When the stage changes, that half second starts again, so a
   click can't send the wrong stage's message.
@@ -123,8 +124,9 @@ It's the box of [scheduled macros](Scheduled-Macros#the-box-on-the-screen) with 
 The commander starts at 8:20 instead of 8:00? **Right-click the box** > **Go to stage**, and pick the stage you
 want.
 
-![The box's right-click menu with the stages under Go to stage](../images/schedule-chain-go-to-stage.png)
+![The box's right-click menu with the stages under Go to stage, and the message of the stage the mouse is on](../images/schedule-chain-go-to-stage.png)
 
+- **Point at a stage** to see its times, its note and the message it sends. Nothing changes until you click.
 - **It never sends.** The first message of that stage becomes due at once: click **Send** when you're ready.
 - The later times count from that moment.
 - Any stage can be picked, also an earlier one, or the current one to begin it again.

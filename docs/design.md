@@ -3386,6 +3386,11 @@ count up in one entry per stage. A click in Recently sent sends that stage's mes
 - **"Done: N of N"** counts the turns this run really had, so after Go to stage it can be more or less than the chain's.
 - **The list of stages** is in the tooltips of the main button and of the title, since a waiting box has no main button. Stages before the current one have no
   times there: after Go to stage they'd be made up.
+- **What each stage sends** (owner, 2026-12-30): pointing at a stage in **Go to stage** shows its name, times, note and lines beside the menu
+  (`StagePreview`; right of it, or left when there's no room, so it never covers the stages below). At most 30 lines, as in the other tooltips. It only
+  shows: nothing is sent or changed. Not in the box's own tooltip, which has the current stage's message only: 20 stages of up to 50 lines
+  would cover the screen and hide the message that's about to be sent. The tooltip's last line says where to look. Not behind Advanced options: it's only
+  a preview.
 - **The chain's right-click menu** has **Open box**, which points the box out when it's open, not the tick that scheduled macros have.
 - **The quick menu's list** leaves out schedule chains without stages. Its search finds them, greyed.
 - **The box's width** is that of its widest stage, so it doesn't jump when the stage changes.
