@@ -40,7 +40,7 @@ https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
   and the **Trash bin** stay open or closed as you left them; a damaged or made-up library file can
   no longer freeze or crash the game when a macro is restored from the trash bin.
 
-The overview video is posted and linked (item jj). Next: button boxes (section 1a, item a).
+The overview video is posted and linked (item jj). Next: button boxes (section 1, item f).
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -178,12 +178,28 @@ if what's saved changes).
 **Advanced option?** No (proposed): it sends nothing and only moves a run back, on the player's
 click; scheduled macros already work with the box off.
 
-## 1a. Next, from the owner's list (added 2026-12-23)
+### e) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (moved from section 4 to section 1, 2026-12-31, owner) (was 4e; was 4f; was 4g; was 4k; was 4j)
 
-What the owner listed to be built next after section 1. The chain pack library and the meta
-chain packs that fill it are built (section 7, items gg and kk).
+Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
+letters (Latin with accents), for example which ones GW2 players are likely to want, and what
+each needs (a translator, or AI with a native speaker to check).
 
-### a) Button boxes: one button or container for many things (added 2026-12-28, owner; was item c; was b)
+**Brainstormed and designed (2026-12-24, owner):** Brazilian Portuguese is the approved pilot,
+**not built yet**. The design is in `docs/design.md`, "Brazilian Portuguese"; its four steps:
+
+1. **Draft file:** `localization/pt-br.json`, marked unchecked, in the repository but not the DLL.
+   Waits on nothing.
+2. **Native speaker's review:** waits on step 1 and on the owner finding a reviewer. Without one it
+   stays a draft.
+3. **Built in,** as the fifth language: waits on step 2.
+4. **Chain packs** in Portuguese, in their own PR: waits on step 3. The German, French and Spanish
+   packs it follows are built (section 7, item y).
+
+**Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
+`привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
+sent.
+
+### f) Button boxes: one button or container for many things (added 2026-12-28, owner; was 1a a; was item c; was b) (moved from section 1a to section 1, 2026-12-31, owner)
 
 **The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
 things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
@@ -198,7 +214,12 @@ built.** The design is in `docs/design.md`, "Button boxes".
 - **Model:** Opus.
 - **Advanced option?** **No.**
 
-### b) Broadcast to a subgroup (added 2026-12-31, suggested)
+## 1a. Next, from the owner's list (added 2026-12-23)
+
+What the owner listed to be built next after section 1. The chain pack library and the meta
+chain packs that fill it are built (section 7, items gg and kk).
+
+### a) Broadcast to a subgroup (added 2026-12-31, suggested)
 
 A squad line with **Broadcast** ticked gets a target: the whole squad (as today), my subgroup, or
 subgroup 1 to 15. Search excerpts of the GW2 wiki's Commander page say a commander can type
@@ -210,11 +231,11 @@ broadcast box. The page itself couldn't be read (it refuses automated reading).
   same in German, French and Spanish, and does a macro line that starts with one already work
   today); how it is written in Raw text; what is sent when the player isn't the commander (today a
   normal squad message); the length count; exports and older versions. Test it in the same sitting
-  as item c.
+  as item b.
 
 **Advanced option?** No (proposed): a choice on a line that already broadcasts.
 
-### c) Broadcast as a lieutenant (added 2026-12-31, suggested)
+### b) Broadcast as a lieutenant (added 2026-12-31, suggested)
 
 Search excerpts of the GW2 wiki say lieutenants can broadcast too, but the addon only broadcasts
 when MumbleLink says the player is the commander (`Mumble::Identity.IsCommander`,
@@ -225,9 +246,50 @@ MumbleLink isn't known to say who is a lieutenant.
 - Points to settle: first an in-game test (what the Squad Broadcast key does for a lieutenant and
   for a plain member, and whether the addon can tell from what happens, for example whether a text
   box opened, so it can fall back to a normal squad message safely); otherwise perhaps a setting
-  the player ticks. Test it in the same sitting as item b.
+  the player ticks. Test it in the same sitting as item a.
 
 **Advanced option?** No (proposed), to be settled after the test.
+
+### c) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested) (was 6h) (moved from section 6 to section 1a, 2026-12-31, owner)
+
+A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
+shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
+a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
+is only seen on its macro or by searching its key.
+- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
+  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
+  window, like the send log.
+
+(suggested 2026-12-31) It could also show on the screen while you play, with only the keys
+active on this map.
+
+**Advanced option?** No: it only reads and shows what is already set.
+
+### d) Your own text values (suggested 2026-11-23) (was 6b) (moved from section 6 to section 1a, 2026-12-31, owner)
+
+Placeholders you define once on the options page, like
+`{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
+place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
+(suggested 2026-12-31) A value could be changed from a small on-screen box (for example
+`{v:boss}`), set before sending. That covers much of the removed "Fill-in values when sending"
+(section 8, item i) without a pop-up during a send. It stays behind **Advanced options**, as the
+owner decided 2026-11-25.
+
+**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
+
+### e) Find and replace across the library (added 2026-12-14, suggested) (was 6g) (moved from section 6 to section 1a, 2026-12-31, owner)
+
+A window with "find" and "replace with" for line text (and optionally names and notes), a preview
+list of every change, and a button that applies them. For a guild tag, a boss name or a
+wing number that changes in fifty macros. It is the no-placeholder way to get what "Your own text values" is for: the text is changed once, where it stands.
+- **Player:** one change instead of fifty edits. **Developer:** medium; run through the tree
+  off the frame (a cached walk, a few nodes a frame), build the preview, then apply as one
+  action with the usual line checks (199 units, the code page) and a backup copy first.
+- Points to settle: case and whole-word options, whether it can touch whisper recipients
+  (suggest no), and a warning when a result would fail a line check.
+
+**Advanced option?** Yes (suggested): it can change many macros at once, which surprises
+anyone who didn't expect it; the preview and the safety backup are the guards.
 
 ## 2. Requests from players
 
@@ -452,7 +514,7 @@ translated like the examples.
 - **Player:** useful macros on day one. **Developer:** content work and translations; reuses
   `Examples` (each pack needs its own reserved id, or none and a plain copy).
 
-See also section 6, item s ("What do you play?" in the welcome, added 2026-12-31).
+See also section 6, item p ("What do you play?" in the welcome, added 2026-12-31).
 
 **Brainstorm: a pack library to pick from (owner, 2026-12-02).** How players find and get packs,
 and whether they must be built in. Three ways, which can be combined:
@@ -555,28 +617,7 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### e) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4f; was 4g; was 4k; was 4j)
-
-Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
-letters (Latin with accents), for example which ones GW2 players are likely to want, and what
-each needs (a translator, or AI with a native speaker to check).
-
-**Brainstormed and designed (2026-12-24, owner):** Brazilian Portuguese is the approved pilot,
-**not built yet**. The design is in `docs/design.md`, "Brazilian Portuguese"; its four steps:
-
-1. **Draft file:** `localization/pt-br.json`, marked unchecked, in the repository but not the DLL.
-   Waits on nothing.
-2. **Native speaker's review:** waits on step 1 and on the owner finding a reviewer. Without one it
-   stays a draft.
-3. **Built in,** as the fifth language: waits on step 2.
-4. **Chain packs** in Portuguese, in their own PR: waits on step 3. The German, French and Spanish
-   packs it follows are built (section 7, item y).
-
-**Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
-`привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
-sent.
-
-### f) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4g; was 4h; was 4k)
+### e) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4f; was 4g; was 4h; was 4k)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
@@ -619,7 +660,7 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### g) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4h; was 4i; was 4l)
+### f) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4g; was 4h; was 4i; was 4l)
 
 **The owner's request (2026-12-16, verbatim):**
 
@@ -671,7 +712,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
   with the box off and on; the welcome tour and error window must stay readable in all of them.
 
-### h) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4i; was 4j; was 4q)
+### g) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4h; was 4i; was 4j; was 4q)
 
 The goal: put the library in, for example, a Dropbox folder, so several computers use the same
 macros at the same time, with **only one able to change them**. Designed, but the owner set no
@@ -737,7 +778,7 @@ build date and no release for it.
 **Advanced option?** Yes (owner): a rare need with surprising behaviour. Wiki: yes, when built.
 CHANGELOG: when built.
 
-### i) Brainstorm: translate the special character picker's names (added 2026-12-23, owner) (was 4j)
+### h) Brainstorm: translate the special character picker's names (added 2026-12-23, owner) (was 4i; was 4j)
 
 The picker is built (section 7, "Special character picker"); its names are English only at
 first. That's about 700 short names in German, French and Spanish. The tests require those languages
@@ -880,27 +921,12 @@ check, folder colours and the send log to section 2; the test checklist, sharing
 chat link picker, starter packs, the tabbed editor and translator mode to section 3.
 On 2026-12-14 (owner) five ideas were removed (see section 8) and five new ones added at the end
 (suggested by Claude from what is built, removed and still open; the owner rates them).
-On 2026-12-31 nine ideas (n to v) were added at the end (suggested by Claude, listed by the owner,
+On 2026-12-31 nine ideas (k to s) were added at the end (suggested by Claude, listed by the owner,
 not rated yet; no player request is behind them, ArenaNet's policy page couldn't be re-read that
-day, and each keeps to one press or click sending one macro). The same day the owner had existing
-ideas moved up: items a to h are in a new order.
+day, and each keeps to one press or click sending one macro). The same day the owner reordered the
+older ideas and moved three of them to section 1a.
 
-### a) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested) (was 6h)
-
-A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
-shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
-a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
-is only seen on its macro or by searching its key.
-- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
-  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
-  window, like the send log.
-
-(suggested 2026-12-31) It could also show on the screen while you play, with only the keys
-active on this map.
-
-**Advanced option?** No: it only reads and shows what is already set.
-
-### b) Pause all hotkeys with one switch (added 2026-12-14, suggested) (was 6f)
+### a) Pause all hotkeys with one switch (added 2026-12-14, suggested) (was 6f)
 
 A toggle in the toolbar and the quick menu: while paused, no macro hotkey fires (the library, the
 quick menu and Send now still work). For a raid leader on voice, a screen share, or a
@@ -914,7 +940,7 @@ a hotkey is dead.
 
 **Advanced option?** No: a visible safety switch, off by default (like "Lock the library").
 
-### c) Lock the library (added 2026-12-02, brainstorm) (was 6a)
+### b) Lock the library (added 2026-12-02, brainstorm) (was 6a)
 
 A padlock button in the toolbar: while locked, the tree and the editor can't be changed (no
 drag, rename, delete, line edits; the grab handles are greyed), but everything can still be
@@ -927,7 +953,7 @@ fight is now easy.
 
 **Advanced option?** No: a simple, visible safety switch, off by default.
 
-### d) Select several macros at once (added 2026-12-14, suggested) (was 6e)
+### c) Select several macros at once (added 2026-12-14, suggested) (was 6e)
 
 Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
 delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
@@ -940,25 +966,13 @@ say).
 
 **Advanced option?** No: standard list selection, and a single click behaves as before.
 
-### e) Your own text values (suggested 2026-11-23) (was 6b)
-
-Placeholders you define once on the options page, like
-`{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
-place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
-(suggested 2026-12-31) A value could be changed from a small on-screen box (for example
-`{v:boss}`), set before sending. That covers much of the removed "Fill-in values when sending"
-(section 8, item i) without a pop-up during a send. It stays behind **Advanced options**, as the
-owner decided 2026-11-25.
-
-**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
-
-### f) Undo for edits (suggested 2026-11-23) (was 6c)
+### d) Undo for edits (suggested 2026-11-23) (was 6c)
 
 Ctrl+Z in the library for the last few changes (rename, move, delete, line
 edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
 Advanced option? No (2026-11-26).
 
-### g) A radial quick menu (added 2026-12-02, brainstorm) (was 6d)
+### e) A radial quick menu (added 2026-12-02, brainstorm) (was 6d)
 
 Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
 send. Fast for a few callouts in combat.
@@ -966,27 +980,13 @@ send. Fast for a few callouts in combat.
   hold-and-release reading must never block or swallow game input (Nexus InputBind events only),
   and a release outside a slice must send nothing.
 
-(suggested 2026-12-31) Best left until button boxes (section 1a, item a) and "A quick menu that's
-ready to type" (item r) are out, as they may cover the same need.
+(suggested 2026-12-31) Best left until button boxes (section 1, item f) and "A quick menu that's
+ready to type" (item o) are out, as they may cover the same need.
 
 **Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
 expecting the normal menu.
 
-### h) Find and replace across the library (added 2026-12-14, suggested) (was 6g)
-
-A window with "find" and "replace with" for line text (and optionally names and notes), a preview
-list of every change, and a button that applies them. For a guild tag, a boss name or a
-wing number that changes in fifty macros. It is the no-placeholder way to get what "Your own text values" is for: the text is changed once, where it stands.
-- **Player:** one change instead of fifty edits. **Developer:** medium; run through the tree
-  off the frame (a cached walk, a few nodes a frame), build the preview, then apply as one
-  action with the usual line checks (199 units, the code page) and a backup copy first.
-- Points to settle: case and whole-word options, whether it can touch whisper recipients
-  (suggest no), and a warning when a result would fail a line check.
-
-**Advanced option?** Yes (suggested): it can change many macros at once, which surprises
-anyone who didn't expect it; the preview and the safety backup are the guards.
-
-### i) Mark newly imported macros until they are seen (added 2026-12-14, suggested)
+### f) Mark newly imported macros until they are seen (added 2026-12-14, suggested) (was 6i)
 
 After an import or "Add the example macros", the new macros show a small dot in the tree until
 the player opens them (or clicks **Clear marks**), and a "New" filter in the search box lists
@@ -999,7 +999,7 @@ macros sit among the old ones.
 
 **Advanced option?** No: a marker only, no behaviour change.
 
-### j) Snooze a due box (added 2026-12-23, owner)
+### g) Snooze a due box (added 2026-12-23, owner) (was 6j)
 
 A **Snooze** choice on a scheduled macro's due box ("remind me in 5 minutes"), for a player who's
 in the middle of something and doesn't want to skip the turn. Scheduled macros are built (section 7,
@@ -1009,7 +1009,7 @@ item x).
 **Advanced option?** No (proposed): one more button on the box, and nothing is sent without a
 click.
 
-### k) Schedules in UTC (added 2026-12-23, owner) (was 6o)
+### h) Schedules in UTC (added 2026-12-23, owner) (was 6k; was 6o)
 
 A schedule's times given in UTC, so an event time doesn't shift when the player's clocks change
 (summer time, a change of time zone). Scheduled macros are built (section 7, item x).
@@ -1019,7 +1019,7 @@ A schedule's times given in UTC, so an event time doesn't shift when the player'
 **Advanced option?** Yes (proposed): a rare need, and a time that isn't the player's own clock is
 easy to get wrong.
 
-### l) Event presets for a schedule (added 2026-12-23, owner) (was 6p)
+### i) Event presets for a schedule (added 2026-12-23, owner) (was 6l; was 6p)
 
 Pick a meta event from a list and its times are filled in. Scheduled macros are built (section 7,
 item x).
@@ -1029,7 +1029,7 @@ item x).
 
 **Advanced option?** No (proposed): it only fills in a schedule, which helps new players most.
 
-### m) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6q; was 6m)
+### j) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6m; was 6q; was 6m)
 
 **Lowest priority (owner, 2026-12-23).** The notes below are the automatic sends taken out of
 "Scheduled and repeating macros"; the version that sends only on a click is built (section 7,
@@ -1067,7 +1067,7 @@ ArenaNet's policies page and the README promise that nothing is sent on a timer.
 
 **Advanced option?** Yes, if it's ever built.
 
-### n) A chain moves on after sending (added 2026-12-31, suggested)
+### k) A chain moves on after sending (added 2026-12-31, suggested)
 
 A tick box per chain, off by default: after the current step was really sent, the chain moves to
 the next step. A failed or refused send doesn't move it, and it stops on the last step. A six-step
@@ -1080,10 +1080,10 @@ of 2026-12-04 that only Next moves the chain** (`docs/design.md`, "Chained macro
 
 **Advanced option?** No (proposed): it is off by default, and each click still sends one macro.
 
-### o) A key that sends the current chain step (added 2026-12-31, suggested)
+### l) A key that sends the current chain step (added 2026-12-31, suggested)
 
 One press sends the current step of the chain window used last (the one the Prev and Next keys
-move). With item n, a whole meta event runs without the mouse; one press still sends one macro.
+move). With item k, a whole meta event runs without the mouse; one press still sends one macro.
 **This reopens the owner's decisions "no hotkeys in chains" (`docs/design.md`, "Chained macros",
 decision 7) and the `CLAUDE.md` input safety rule that the chain keys never send, so the owner
 must agree both.**
@@ -1095,7 +1095,7 @@ must agree both.**
 
 **Advanced option?** No (proposed): leading a meta isn't a rare need.
 
-### p) Hide on-screen buttons that aren't active here (added 2026-12-31, suggested)
+### m) Hide on-screen buttons that aren't active here (added 2026-12-31, suggested)
 
 A setting, off by default: buttons and chain windows whose macro, folder or chain isn't active on
 this map or game mode are hidden instead of dimmed, and come back where they are active (the
@@ -1109,7 +1109,7 @@ this map or game mode are hidden instead of dimmed, and come back where they are
 
 **Advanced option?** No: a look setting, off by default.
 
-### q) Hotkey sets (added 2026-12-31, suggested)
+### n) Hotkey sets (added 2026-12-31, suggested)
 
 Mark folders as sets ("Raid", "Fractals", "Meta train") and switch the active set from the toolbar
 or the quick menu. Only the active set's hotkeys, plus those in no set, work.
@@ -1118,12 +1118,12 @@ or the quick menu. Only the active set's hotkeys, plus those in no set, work.
   hotkeys fire (input path: Opus, high effort).
 - Points to settle: how the active set is shown on the screen; how the shared-hotkey check treats
   sets; whether the active set is kept after a restart; whether a key may switch sets.
-- Related: item b, "Pause all hotkeys with one switch".
+- Related: item a, "Pause all hotkeys with one switch".
 
 **Advanced option?** Yes (proposed): a rarer need, and a key that does nothing because another set
 is active would surprise anyone who didn't set it up.
 
-### r) A quick menu that's ready to type (added 2026-12-31, suggested)
+### o) A quick menu that's ready to type (added 2026-12-31, suggested)
 
 A setting, off by default: the quick menu window opened by its key starts with the cursor in its
 search box, so key, a few letters, Enter sends. Today the box must be clicked first. **This reopens
@@ -1139,7 +1139,7 @@ instead of reaching the game, until a macro is sent or Escape.
 
 **Advanced option?** No (proposed): a setting that is off by default.
 
-### s) "What do you play?" in the welcome (added 2026-12-31, suggested)
+### p) "What do you play?" in the welcome (added 2026-12-31, suggested)
 
 The first-run welcome asks what the player does (commander, raids and strikes, fractals, guild and
 social) and suggests matching packs. A new way to do "Starter packs for roles" (section 4, item a):
@@ -1150,7 +1150,7 @@ the packs go in the macro pack library, so a new or fixed pack doesn't need a re
 
 **Advanced option?** No: it is for new players.
 
-### t) Check the Chat key on the first run (added 2026-12-31, suggested)
+### q) Check the Chat key on the first run (added 2026-12-31, suggested)
 
 The welcome warns when Nexus has no Chat key set, and says what to do, before a first send fails.
 Today **Check my setup** only runs on a click (in the settings, or from the error window after a
@@ -1162,7 +1162,7 @@ failed send), or when the report form opens.
 
 **Advanced option?** No: it's for new players.
 
-### u) A Tidy up window (added 2026-12-31, suggested)
+### r) A Tidy up window (added 2026-12-31, suggested)
 
 One list of what may need attention: macros with the same text, empty macros, lines over the
 limit, clashing hotkeys, each with a click that opens it in the library; never-sent macros too once
@@ -1175,7 +1175,7 @@ limit, clashing hotkeys, each with a click that opens it in the library; never-s
 
 **Advanced option?** No: it only reads and shows.
 
-### v) Squad message templates (added 2026-12-31, suggested)
+### s) Squad message templates (added 2026-12-31, suggested)
 
 Keep several squad messages (the text a commander sets for the squad, which players see on
 joining), with a counter for its limit and a **Copy** button; the player pastes it into the game's
@@ -1614,7 +1614,7 @@ In-game checks AI3 to AI7 and N4; screenshots #102 and #103. Advanced options: n
 ### v) ~~Special character picker, with the paste list~~ (added 2026-11-20, owner; decided 2026-12-12 and 2026-12-23, owner; built 2026-12-23, [PR #312](https://github.com/Marthisdil/GW2_Chat_Messages/pull/312); was 3i, and part 2 of 3a)
 
 Details: `docs/design.md`, "Special character picker"; what's in it and what's left out:
-`docs/reference/gw2-chat-characters.md`. Names are English only for now (section 4, "Brainstorm:
+`docs/reference/gw2-chat-characters.md`. Names are English only for now (section 1, "Brainstorm:
 translate the special character picker's names"). In-game session AT; screenshot #104. Advanced
 options: no.
 
@@ -1728,7 +1728,7 @@ What it would be: a chain whose steps come due at set times, so a meta train fol
 example a chain in the Scheduled section where each turn's **Send** sends the chain's next step.
 Chains and scheduled macros are both built (scheduled macros: section 7, item x). Every step is still
 sent only by the player's click (ArenaNet's macro policy). The times are also touched by section 6,
-items k (schedules in UTC) and l (event presets), and item j there covers snoozing a due box.
+items h (schedules in UTC) and i (event presets), and item g there covers snoozing a due box.
 
 **Starting point for the brainstorm** (Claude's suggestion, included at the owner's request; not
 decided): treat them as two features, and design the timed chain first, as it fits meta trains best.
@@ -1951,7 +1951,7 @@ part of `{txt}` (a random line) with no file reading: every choice is written in
 
 ### g) ~~On-screen icon bar for macros (added 2026-11-20)~~
 
-*Removed 2026-12-30 (owner): button boxes (section 1a, item a) take care of it. Their first version
+*Removed 2026-12-30 (owner): button boxes (section 1, item f) take care of it. Their first version
 has no full-colour icons (`docs/design.md`, "Button boxes"). The text below is kept as the record.*
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
