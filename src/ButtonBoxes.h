@@ -192,6 +192,7 @@ namespace ButtonBoxes
         bool Drawn      = true;  // on-screen buttons are drawn this frame
         bool ItemThere  = true;  // the square or button is still there
         bool Locked     = false; // the box it's dragged from
+        bool Pointer    = true;  // where the mouse is: ImGui may not know while another program is in front
     };
 
     enum class EDrag

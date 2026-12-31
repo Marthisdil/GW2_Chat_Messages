@@ -181,7 +181,8 @@ namespace ButtonBoxes
     {
         const size_t columns = static_cast<size_t>(aGrid.Columns);
         const float  step    = aGrid.Square + aGrid.Gap;
-        const Vec    at{static_cast<float>(aIndex % columns) * step, static_cast<float>(aIndex / columns) * step};
+        const size_t row     = aIndex / columns;
+        const Vec    at{static_cast<float>(aIndex % columns) * step, static_cast<float>(row) * step};
         return {at, {at.X + aGrid.Square, at.Y + aGrid.Square}};
     }
 
@@ -273,7 +274,7 @@ namespace ButtonBoxes
 
     EDrag DragGoesOn(const DragFacts& f)
     {
-        if (!f.Drawn || !f.ItemThere || f.Locked) return EDrag::Cancelled;
+        if (!f.Drawn || !f.ItemThere || f.Locked || !f.Pointer) return EDrag::Cancelled;
         return f.ButtonDown ? EDrag::GoesOn : EDrag::LetGo;
     }
 

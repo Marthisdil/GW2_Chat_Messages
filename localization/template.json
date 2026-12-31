@@ -894,6 +894,7 @@
     "Turned a button box's squares into buttons": "",
     "Clicked Take out of the box": "",
     "Dragged a square out of its button box": "",
+    "Dragged a button into a button box": "",
     "Picked an item under Add... in a button box": "",
     "The box of \"%s\" can't be opened: %s": "",
     "\"%s\" has no schedule, so its box can't be opened. Pick one in its Schedule section first.": "",

@@ -9810,11 +9810,12 @@ namespace
     // Ticks or unticks an item's "Show a button on the screen" box: the box's and the New > Button
     // picker's one way to do it (a new button starts at OnScreenButtons::DefaultPos; an entry kept
     // from before keeps its place). aWhat: what the user did, for the error window. False when
-    // every place is taken.
-    bool SetScreenButton(const Node& aNode, bool aOn, const char* aWhat)
+    // every place is taken. aMoved: it was a square, so it only needs that one's place, also with
+    // more than 50 taken (a hand-edited file, or one an older version added buttons to).
+    bool SetScreenButton(const Node& aNode, bool aOn, const char* aWhat, bool aMoved = false)
     {
         // The open boxes and the squares in button boxes take places too.
-        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn, s_Boxes.Boxes().size() + s_ButtonBoxes.CountSquares());
+        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn, aMoved ? 0 : s_Boxes.Boxes().size() + s_ButtonBoxes.CountSquares());
         if (r == OnScreenButtons::ESet::Full)
         {
             ShowPlacesFull(aWhat, aNode.Name);
@@ -10723,7 +10724,7 @@ namespace
         before.MapChanged  = aHere.MapId != w.MapId;
         // MumbleLink's focus flag, only while it's being written (as the quick menu window does).
         before.GameFocused = !s_Mumble || !MumbleMoving(1.0) || s_Mumble->Context.IsGameFocused;
-        if (OnScreenButtons::Decide(before) != OnScreenButtons::EClose::None)
+        if (!ref.Item || OnScreenButtons::Decide(before) != OnScreenButtons::EClose::None)
         {
             CloseFolderWindow();
             return;
@@ -10870,6 +10871,11 @@ namespace
     void BoxesNotDrawn()
     {
         s_BoxDrag = s_BoxDrop = BoxDrag{};
+        // The chain windows of a box that was hidden or removed go with it; behind a loading screen they stay open.
+        s_SquareWins.erase(std::remove_if(s_SquareWins.begin(), s_SquareWins.end(), [](const SquareWin& w) {
+            const ButtonBoxes::Box* b = s_ButtonBoxes.Find(w.Box);
+            return !b || !b->Shown;
+        }), s_SquareWins.end());
         const QuickWindow::Vec screen = ScreenSize();
         for (auto& kv : s_BoxViews)
         {
@@ -10890,6 +10896,9 @@ namespace
             const ImGuiWindow* w = g.Windows[i];
             if (w->Hidden || !(w->Active || w->WasActive) || (w->Flags & (ImGuiWindowFlags_ChildWindow | ImGuiWindowFlags_Tooltip | ImGuiWindowFlags_NoMouseInputs)))
                 continue;
+            // ImGui's own window for what's drawn outside any window: begun every frame, near the top left,
+            // but only drawn when something is in it.
+            if (w->IsFallbackWindow && !w->WasActive && !w->WriteAccessed) continue;
             if (!w->Rect().Contains(g.IO.MousePos)) continue;
             ButtonBoxes::WindowAt a;
             a.Dragged = w->ID == aDraggedWindow;
@@ -10935,7 +10944,7 @@ namespace
     {
         const ButtonBoxes::Box* b = s_BoxDrag.Item ? s_ButtonBoxes.Find(s_BoxDrag.Over) : nullptr;
         const auto it = b ? s_BoxViews.find(b->Id) : s_BoxViews.end();
-        if (it == s_BoxViews.end() || b->Squares.empty()) return;
+        if (!b || it == s_BoxViews.end() || b->Squares.empty()) return;
         const BoxView& v = it->second;
         const size_t count = b->Squares.size(), gap = std::min(s_BoxDrag.Gap, count), columns = static_cast<size_t>(v.Grid.Columns);
         // At the end of a row the line is there, not at the start of the next one.
@@ -11484,13 +11493,22 @@ namespace
     // Makes a button for an item at a place on the screen. False: no place left (it's said).
     bool MakeButtonAt(const Node& aItem, QuickWindow::Vec aPos, const char* aWhat)
     {
-        if (!SetScreenButton(aItem, true, aWhat)) return false;
+        if (!SetScreenButton(aItem, true, aWhat, true)) return false;
         const QuickWindow::Vec screen = ScreenSize();
         const auto w = s_ButtonWins.find(aItem.Id);
         const QuickWindow::Vec size = w != s_ButtonWins.end() && w->second.Size.X > 0.0f
                                           ? w->second.Size : QuickWindow::Vec{Px(120.0f), ImGui::GetFrameHeight() + Px(6.0f)};
         if (s_Buttons.SetPlace(aItem.Id, QuickWindow::SpotFor(QuickWindow::Clamp(aPos, size, screen), screen))) SaveScreenButtons();
         return true;
+    }
+
+    // Squares that become buttons need no place more, but there are never more than 50 buttons. Asked before
+    // a square goes, so none is lost. False: the error window says so.
+    bool RoomForButtons(size_t aCount, const char* aWhat, const Node& aItem)
+    {
+        if (s_Buttons.CountShown() + aCount <= OnScreenButtons::kMaxButtons) return true;
+        ShowPlacesFull(aWhat, aItem.Name);
+        return false;
     }
 
     // Removes a button box. aButtons: its squares become buttons, each a step from the last, from where
@@ -11503,17 +11521,19 @@ namespace
         if (aButtons)
             for (const ButtonBoxes::Square& q : b->Squares)
                 if (const Node* n = ButtonRefOf(q.Id).Item; n && !s_Buttons.IsShown(q.Id)) items.push_back(n);
+        const char* const what = T("Turned a button box's squares into buttons");
+        if (!items.empty() && !RoomForButtons(items.size(), what, *items.front())) return;
         const auto v = s_BoxViews.find(aBox);
         const QuickWindow::Vec screen = ScreenSize();
         QuickWindow::Vec at = v != s_BoxViews.end() && v->second.Win.Size.X > 0.0f
                                   ? v->second.Win.Pos : QuickWindow::AtSpot(b->Place, {}, screen, BoxStartPos(0, {}, screen));
-        s_ButtonBoxes.RemoveBox(aBox); // first: that frees the squares' places
+        s_ButtonBoxes.RemoveBox(aBox);
         SaveButtonBoxes();
         if (v != s_BoxViews.end()) s_BoxViews.erase(v);
         const float step = Px(30.0f);
         for (const Node* n : items)
         {
-            if (!MakeButtonAt(*n, at, T("Turned a button box's squares into buttons"))) break;
+            if (!MakeButtonAt(*n, at, what)) break;
             at = {at.X + step, at.Y + step};
         }
     }
@@ -11642,6 +11662,8 @@ namespace
         if (!b || v == s_BoxViews.end()) return;
         const float rowTop = SquareTop(*b, v->second, aItem);
         const Node* n = ButtonRefOf(aItem).Item;
+        const char* const what = T("Clicked Take out of the box");
+        if (n && !s_Buttons.IsShown(aItem) && !RoomForButtons(1, what, *n)) return;
         if (!s_ButtonBoxes.Take(aBox, aItem)) return;
         SaveButtonBoxes();
         if (!n || s_Buttons.IsShown(aItem)) return;
@@ -11649,7 +11671,7 @@ namespace
         QuickWindow::Vec at = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, size, {}, ScreenSize(), Px(6.0f));
         for (const SquareWin& w : s_SquareWins)
             if (w.Item == aItem && w.Box == aBox && w.Win.Size.X > 0.0f) at = w.Win.Pos; // its window is open: it stays there
-        MakeButtonAt(*n, at, T("Clicked Take out of the box"));
+        MakeButtonAt(*n, at, what);
     }
 
     // A square that's being dragged: drawn at the pointer, and moved once it's let go of. In its own box:
@@ -11666,8 +11688,9 @@ namespace
         f.Drawn      = from && from->Shown;
         f.ItemThere  = q != nullptr;
         f.Locked     = from && from->Locked;
+        f.Pointer    = ImGui::IsMousePosValid();
         const ButtonBoxes::EDrag step = ButtonBoxes::DragGoesOn(f);
-        if (step == ButtonBoxes::EDrag::Cancelled)
+        if (step == ButtonBoxes::EDrag::Cancelled || !from || !q)
         {
             s_BoxDrag = BoxDrag{};
             return;
@@ -11695,10 +11718,14 @@ namespace
             if (r == ButtonBoxes::EAdd::Added) SaveButtonBoxes();
             else if (r == ButtonBoxes::EAdd::AlreadyThere) PulseSquare(d.Over, d.Item);
         }
-        else if (!d.Under && s_ButtonBoxes.Take(d.FromBox, d.Item))
+        else if (!d.Under)
         {
+            const char* const what = T("Dragged a square out of its button box");
+            const bool button = n && !s_Buttons.IsShown(d.Item);
+            if (button && !RoomForButtons(1, what, *n)) return;
+            if (!s_ButtonBoxes.Take(d.FromBox, d.Item)) return;
             SaveButtonBoxes();
-            if (n && !s_Buttons.IsShown(d.Item)) MakeButtonAt(*n, at, T("Dragged a square out of its button box"));
+            if (button) MakeButtonAt(*n, at, what);
         }
     }
 
@@ -11709,9 +11736,9 @@ namespace
         if (!s_BoxDrop.Item) return;
         const BoxDrag d = s_BoxDrop;
         s_BoxDrop = BoxDrag{};
-        const size_t others = PlacesOutside(); // with the button itself, whose place the square takes
-        const ButtonBoxes::EAdd r = s_ButtonBoxes.Add(d.Over, d.Item, d.Gap, others > 0 ? others - 1 : 0);
+        const ButtonBoxes::EAdd r = s_ButtonBoxes.Add(d.Over, d.Item, d.Gap, 0); // it takes the button's place, so only the squares count
         if (r == ButtonBoxes::EAdd::AlreadyThere) PulseSquare(d.Over, d.Item);
+        if (const Node* n = ButtonRefOf(d.Item).Item; n && r == ButtonBoxes::EAdd::Full) ShowPlacesFull(T("Dragged a button into a button box"), n->Name);
         if (r != ButtonBoxes::EAdd::Added) return;
         SaveButtonBoxes();
         HideScreenButton(d.Item);

@@ -456,7 +456,8 @@ nothing is sent, and the camera doesn't turn by itself afterwards.
 
 **BA3. [P1] Dragging never sends.** Drag `Say`'s square a little and back, and let go on the square itself: nothing is sent. Drag it
 to another place in the box (a line shows where it goes), onto `Raids`, and from `Raids` to an empty spot on the screen, where it becomes a
-normal button. Drag that button back into `WvW`. Drag `Test`'s and `Meta`'s squares too: no list or window opens. Nothing is
+normal button. Drag that button back into `WvW`. Then move `WvW` to the top left corner of the screen, change the order of two squares there, and drag a
+button into it: both work as before. Drag `Test`'s and `Meta`'s squares too: no list or window opens. Nothing is
 sent in any of these, and at the end each click works as in BA1.
 
 **BA4. [P1] Everything is hidden during a drag.** Hold `Say`'s square in the air and press your key for **Show/hide on-screen

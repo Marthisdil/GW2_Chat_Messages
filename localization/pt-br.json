@@ -892,6 +892,7 @@
     "Turned a button box's squares into buttons": "Transformou os quadrados de uma caixa de botões em botões",
     "Clicked Take out of the box": "Clicou em \"Tirar da caixa\"",
     "Dragged a square out of its button box": "Arrastou um quadrado para fora da caixa de botões",
+    "Dragged a button into a button box": "Arrastou um botão para uma caixa de botões",
     "Picked an item under Add... in a button box": "Escolheu um item em Adicionar... em uma caixa de botões",
     "The box of \"%s\" can't be opened: %s": "A caixa de \"%s\" não pode ser aberta: %s",
     "\"%s\" has no schedule, so its box can't be opened. Pick one in its Schedule section first.": "\"%s\" não tem agendamento, então a caixa não pode ser aberta. Escolha um na seção Agendamento primeiro.",

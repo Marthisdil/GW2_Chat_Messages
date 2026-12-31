@@ -1793,6 +1793,9 @@ colours and letters only, a schedule's box can't be dragged in, and **Add...** d
 - A folder window that's open beside another box closes on that click, as on any click outside it, and opens beside this one.
 - A square let go of over a locked button box stays where it was.
 - **Add...** stays open after a pick, and has **Close** in place of **Cancel**.
+- Moving works with more than 50 places taken too (a hand-edited file, or an older version that didn't count squares). Only a
+  51st button or a 51st square is refused, and then the square or button stays where it was.
+- A drag ends without moving anything when ImGui no longer knows where the mouse is, as it may with another program in front.
 
 ### Decisions (owner, 2026-12-29 and 2026-12-30)
 

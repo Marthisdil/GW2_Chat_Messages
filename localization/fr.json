@@ -888,6 +888,7 @@
     "Turned a button box's squares into buttons": "Carrés d'une boîte à boutons changés en boutons",
     "Clicked Take out of the box": "Clic sur \"Sortir de la boîte\"",
     "Dragged a square out of its button box": "Carré glissé hors de sa boîte à boutons",
+    "Dragged a button into a button box": "Bouton glissé dans une boîte à boutons",
     "Picked an item under Add... in a button box": "Élément choisi sous Ajouter... dans une boîte à boutons",
     "The box of \"%s\" can't be opened: %s": "Le cadre de \"%s\" ne peut pas être ouvert : %s",
     "\"%s\" has no schedule, so its box can't be opened. Pick one in its Schedule section first.": "\"%s\" n'a pas d'horaire, son cadre ne peut donc pas s'ouvrir. Choisissez-en d'abord un dans sa section Horaire.",

@@ -370,6 +370,7 @@ static void TestDrags()
         CHECK(DragGoesOn({down, false, true, false}) == EDrag::Cancelled); // hidden, or a loading screen
         CHECK(DragGoesOn({down, true, false, false}) == EDrag::Cancelled); // the square is gone
         CHECK(DragGoesOn({down, true, true, true}) == EDrag::Cancelled);   // locked
+        CHECK(DragGoesOn({down, true, true, false, false}) == EDrag::Cancelled); // another program in front: nowhere to let go
     }
 }
 
