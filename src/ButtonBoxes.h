@@ -4,11 +4,12 @@
 // Button boxes (docs/design.md, "Button boxes"): a small window of ours on the screen that holds
 // many on-screen buttons as coloured squares. These are the rules: the saved list of boxes and their
 // squares ("button_boxes" in settings.json, an untrusted input), the limits, adding, moving and
-// taking out. Ui.cpp draws them. A square is only an item's id and its look: nothing here opens,
+// taking out, a square's label, the grid, where a window beside a box goes, and when a drag ends. Ui.cpp draws them. A square is only an item's id and its look: nothing here opens,
 // sends or changes the item. No Nexus or ImGui dependency. Tested by tests/ButtonBoxesTests.cpp.
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -112,4 +113,78 @@ namespace ButtonBoxes
         std::vector<Box> m_Boxes;
         uint64_t         m_Gen = 1;
     };
+
+    // --- A square's look ----------------------------------------------------------------------------
+
+    using CanDraw = std::function<bool(uint32_t)>; // a font has this character
+
+    // Made from the name: the first letters of its first two words ("WvW Rally": "WR"), or the first
+    // two characters of a single word ("Heal": "He"). What can't be drawn is left out; with nothing
+    // left, a dot.
+    std::string DefaultLabel(const std::string& aName, const CanDraw& aCanDraw);
+    // The chosen label's characters that can be drawn, else the default one.
+    std::string LabelOf(const Square& aSquare, const std::string& aName, const CanDraw& aCanDraw);
+    // Black reads better than white on this colour (0..1; WCAG's contrast).
+    bool DarkText(float aR, float aG, float aB);
+
+    // --- The grid -----------------------------------------------------------------------------------
+
+    struct Rect
+    {
+        Vec Min, Max;
+    };
+
+    struct Grid
+    {
+        int   Columns = 1;
+        int   Rows    = 1;
+        float Square  = 0.0f;
+        float Gap     = 0.0f;
+        Vec   Size; // all the squares and the gaps between them; an empty box has one square's room
+    };
+
+    // aColumns, but no more than there are squares or than fit in aMaxWidth, and more when the rows
+    // would be taller than aMaxHeight (as many as fit): the whole box stays on the screen.
+    Grid MakeGrid(size_t aCount, int aColumns, float aSquare, float aGap, float aMaxWidth, float aMaxHeight);
+    // Positions are from the grid's top left.
+    Rect   SquareRect(const Grid& aGrid, size_t aIndex);
+    size_t GapAt(const Grid& aGrid, size_t aCount, Vec aPoint); // the nearest gap, 0..aCount
+
+    // --- Windows beside a box -----------------------------------------------------------------------
+
+    // Where a window opened from a square goes: beside the box (aGap away), on the right when there's
+    // room, else on the left, else on the side with more. Its top is level with the square's row
+    // (aRowTop), or below the windows already open there (aOpen); a full column: the next one out.
+    // Always on the screen. aTallest: the window's size at its tallest.
+    Vec BesidePos(const Rect& aBox, float aRowTop, Vec aTallest, const std::vector<Rect>& aOpen, Vec aScreen, float aGap);
+
+    // --- Dragging -----------------------------------------------------------------------------------
+
+    // A window under the pointer. Box: 0 when it isn't a button box.
+    struct WindowAt
+    {
+        uint64_t Box     = 0;
+        bool     Dragged = false; // the one that's being dragged
+    };
+
+    // The button box a drag is over: the window in front of the others (aWindows: front to back) that
+    // isn't dragged itself. 0: none, or something else is in front of it there.
+    uint64_t DropTarget(const std::vector<WindowAt>& aWindows);
+
+    struct DragFacts
+    {
+        bool ButtonDown = true;
+        bool Drawn      = true;  // on-screen buttons are drawn this frame
+        bool ItemThere  = true;  // the square or button is still there
+        bool Locked     = false; // the box it's dragged from
+    };
+
+    enum class EDrag
+    {
+        GoesOn,
+        LetGo,
+        Cancelled, // nothing is moved
+    };
+
+    EDrag DragGoesOn(const DragFacts& aFacts);
 }

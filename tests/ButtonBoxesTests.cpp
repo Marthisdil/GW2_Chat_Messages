@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
-// Tests for ButtonBoxes (the button boxes: the saved list, the limits, adding and moving squares).
+// Tests for ButtonBoxes (the button boxes: the saved list, the limits, adding and moving squares,
+// labels, the grid, the places beside a box, drags).
 
+#include <cmath>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -8,6 +10,7 @@
 #include <nlohmann/json.hpp>
 
 #include "ButtonBoxes.h"
+#include "FolderColours.h"
 #include "TestCheck.h"
 
 using namespace ButtonBoxes;
@@ -195,6 +198,132 @@ static void TestSettings()
     CHECK(!l.SetPlace(1, Spot{}) && l.SetPlace(1, QuickWindow::SpotFor({10.0f, 20.0f}, {800.0f, 600.0f})) && l.Find(1)->Place.X == 10.0f);
 }
 
+// --- Looks and geometry --------------------------------------------------------------------------
+
+// A font with Latin letters and signs, but no "?", Han characters or private ones.
+static bool Latin(uint32_t aCp) { return aCp != '?' && (aCp < 0x250 || aCp == 0x2022); }
+static bool Nothing(uint32_t) { return false; }
+
+static const char* const kDot = "\u2022";
+
+static void TestDefaultLabels()
+{
+    CHECK(DefaultLabel("WvW Rally", Latin) == "WR" && DefaultLabel("Heal", Latin) == "He");
+    CHECK(DefaultLabel("  two  words here", Latin) == "tw" && DefaultLabel("x", Latin) == "x");
+    CHECK(DefaultLabel("", Latin) == kDot && DefaultLabel("???", Latin) == kDot);
+    CHECK(DefaultLabel("\u00C9t\u00E9 chaud", Latin) == "\u00C9c");
+    CHECK(DefaultLabel("\u96C6\u5408 \u5730\u70B9", Latin) == kDot);
+    CHECK(DefaultLabel("\u96C6\u5408 Rally", Latin) == "Ra"); // what the font lacks is left out
+    CHECK(DefaultLabel("Example: (Tarir)", Latin) == "ET" && DefaultLabel("- Heal -", Latin) == "He"); // letters before signs
+    CHECK(DefaultLabel("++", Latin) == "++");                                                         // but signs before a dot
+    CHECK(DefaultLabel("Heal", Nothing) == "."); // not even the dot
+}
+
+static void TestChosenLabels()
+{
+    Square s;
+    CHECK(LabelOf(s, "WvW Rally", Latin) == "WR");
+    s.Label = "WP";
+    CHECK(LabelOf(s, "Heal", Latin) == "WP");
+    s.Label = "\uE005";
+    CHECK(LabelOf(s, "Heal", Latin) == "He");
+    s.Label = "\u96C6";
+    CHECK(LabelOf(s, "Heal", Latin) == "He");
+    s.Label = "W\uE005";
+    CHECK(LabelOf(s, "Heal", Latin) == "W");
+    s.Label = " ";
+    CHECK(LabelOf(s, "Heal", Latin) == "He"); // nothing to see in it
+}
+
+static void TestTextOnColours()
+{
+    for (size_t i = 0; i < FolderColours::Count(); i++)
+    {
+        const FolderColours::Entry& c = FolderColours::Palette()[i];
+        CHECK(DarkText(c.R, c.G, c.B));
+    }
+    CHECK(DarkText(1.0f, 1.0f, 1.0f) && !DarkText(0.0f, 0.0f, 0.0f) && !DarkText(0.2f, 0.2f, 0.5f));
+}
+
+static void TestGrids()
+{
+    Grid g = MakeGrid(6, 4, 40.0f, 4.0f, 1000.0f, 1000.0f);
+    CHECK(g.Columns == 4 && g.Rows == 2 && g.Size.X == 172.0f && g.Size.Y == 84.0f);
+    CHECK(MakeGrid(50, 10, 56.0f, 4.0f, 300.0f, 9000.0f).Columns == 5); // no more fit on the screen
+    CHECK(MakeGrid(6, 4, 40.0f, 4.0f, 10.0f, 9000.0f).Columns == 1);
+    g = MakeGrid(0, 4, 40.0f, 4.0f, 1000.0f, 1000.0f); // an empty box: one square's room
+    CHECK(g.Columns == 1 && g.Rows == 1 && g.Size.X == 40.0f && g.Size.Y == 40.0f);
+    CHECK(MakeGrid(2, 4, 40.0f, 4.0f, 1000.0f, 1000.0f).Size.X == 84.0f); // no wider than its squares
+    // One column of 50 is taller than the screen: as many columns as it takes, if they fit.
+    g = MakeGrid(50, 1, 40.0f, 4.0f, 1000.0f, 400.0f);
+    CHECK(g.Columns == 6 && g.Rows == 9 && g.Size.Y <= 400.0f);
+    CHECK(MakeGrid(50, 1, 40.0f, 4.0f, 90.0f, 400.0f).Columns == 2);
+
+    g = MakeGrid(6, 4, 40.0f, 4.0f, 1000.0f, 1000.0f);
+    const Rect r = SquareRect(g, 5);
+    CHECK(r.Min.X == 44.0f && r.Min.Y == 44.0f && r.Max.X == 84.0f && r.Max.Y == 84.0f);
+}
+
+static void TestGaps()
+{
+    const Grid g = MakeGrid(6, 4, 40.0f, 4.0f, 1000.0f, 1000.0f);
+    CHECK(GapAt(g, 6, {10.0f, 10.0f}) == 0 && GapAt(g, 6, {30.0f, 10.0f}) == 1);
+    CHECK(GapAt(g, 6, {-50.0f, -50.0f}) == 0 && GapAt(g, 6, {42.0f, 10.0f}) == 1);
+    CHECK(GapAt(g, 6, {500.0f, 10.0f}) == 4);                                  // right of a full row: its end
+    CHECK(GapAt(g, 6, {10.0f, 50.0f}) == 4 && GapAt(g, 6, {500.0f, 50.0f}) == 6); // right of the last square
+    CHECK(GapAt(g, 6, {10.0f, 200.0f}) == 6);                                  // below the last row
+    CHECK(GapAt(MakeGrid(0, 4, 40.0f, 4.0f, 1000.0f, 1000.0f), 0, {30.0f, 30.0f}) == 0);
+}
+
+static bool At(Vec aPos, float aX, float aY) { return std::fabs(aPos.X - aX) < 0.01f && std::fabs(aPos.Y - aY) < 0.01f; }
+
+static void TestBeside()
+{
+    const Vec screen{1000.0f, 800.0f}, win{200.0f, 100.0f};
+    const Rect box{{100.0f, 50.0f}, {300.0f, 250.0f}};
+    CHECK(At(BesidePos(box, 90.0f, win, {}, screen, 6.0f), 306.0f, 90.0f));
+    CHECK(At(BesidePos({{790.0f, 50.0f}, {990.0f, 250.0f}}, 90.0f, win, {}, screen, 6.0f), 584.0f, 90.0f)); // no room: the left
+    CHECK(At(BesidePos(box, 780.0f, win, {}, screen, 6.0f), 306.0f, 700.0f));                              // up from the bottom edge
+    // Below the windows already open there.
+    std::vector<Rect> open{{{306.0f, 90.0f}, {506.0f, 190.0f}}, {{306.0f, 196.0f}, {506.0f, 296.0f}}};
+    CHECK(At(BesidePos(box, 90.0f, win, open, screen, 6.0f), 306.0f, 302.0f));
+    // That column is full: the next one out.
+    open.push_back({{306.0f, 302.0f}, {506.0f, 780.0f}});
+    CHECK(At(BesidePos(box, 90.0f, win, open, screen, 6.0f), 512.0f, 90.0f));
+    // Neither side has the room: the one with more, and always on the screen.
+    Vec p = BesidePos({{300.0f, 0.0f}, {600.0f, 100.0f}}, 0.0f, {600.0f, 100.0f}, {}, screen, 6.0f);
+    CHECK(At(p, 400.0f, 0.0f));
+    p = BesidePos(box, 90.0f, {200.0f, 2000.0f}, {}, screen, 6.0f);
+    CHECK(At(p, 306.0f, 0.0f));
+    // Every column is taken: still on the screen.
+    open = {{{0.0f, 0.0f}, {1000.0f, 800.0f}}};
+    p = BesidePos(box, 90.0f, win, open, screen, 6.0f);
+    CHECK(p.X >= 0.0f && p.Y >= 0.0f && p.X + win.X <= screen.X && p.Y + win.Y <= screen.Y);
+}
+
+static void TestDrops()
+{
+    const WindowAt dragged{0, true}, box{5, false}, other{0, false};
+    CHECK(DropTarget({dragged, box}) == 5);
+    CHECK(DropTarget({dragged, other, box}) == 0); // another window of ours is in front of it
+    CHECK(DropTarget({dragged}) == 0 && DropTarget({}) == 0);
+    CHECK(DropTarget({WindowAt{7, true}, box}) == 5);
+}
+
+static void TestDrags()
+{
+    DragFacts f;
+    CHECK(DragGoesOn(f) == EDrag::GoesOn);
+    f.ButtonDown = false;
+    CHECK(DragGoesOn(f) == EDrag::LetGo);
+    for (const bool down : {true, false})
+    {
+        CHECK(DragGoesOn({down, false, true, false}) == EDrag::Cancelled); // hidden, or a loading screen
+        CHECK(DragGoesOn({down, true, false, false}) == EDrag::Cancelled); // the square is gone
+        CHECK(DragGoesOn({down, true, true, true}) == EDrag::Cancelled);   // locked
+    }
+}
+
 void RunButtonBoxesTests()
 {
     TestRoundTrip();
@@ -206,4 +335,12 @@ void RunButtonBoxesTests()
     TestAddAndMove();
     TestLockedBox();
     TestSettings();
+    TestDefaultLabels();
+    TestChosenLabels();
+    TestTextOnColours();
+    TestGrids();
+    TestGaps();
+    TestBeside();
+    TestDrops();
+    TestDrags();
 }

@@ -2,6 +2,7 @@
 #include "ButtonBoxes.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include <nlohmann/json.hpp>
 
@@ -102,6 +103,158 @@ namespace ButtonBoxes
             out.push_back(cp);
         }
         return Text(out);
+    }
+
+    // --- A square's look ----------------------------------------------------------------------------
+
+    namespace
+    {
+        bool IsSpace(uint32_t cp) { return cp == ' ' || cp == 0xA0 || cp == 0x3000 || IsControl(cp); }
+        // A sign rather than a letter, a digit or a symbol: "(", ":", "-" ...
+        bool IsSign(uint32_t cp)
+        {
+            return cp < 0x80 && !(cp >= '0' && cp <= '9') && !(cp >= 'A' && cp <= 'Z') && !(cp >= 'a' && cp <= 'z');
+        }
+    }
+
+    std::string DefaultLabel(const std::string& aName, const CanDraw& aCanDraw)
+    {
+        std::vector<std::vector<uint32_t>> words(1); // what can be drawn of each word, without its signs
+        std::vector<uint32_t> signs;
+        for (uint32_t cp : Characters(aName))
+        {
+            if (IsSpace(cp))
+            {
+                if (!words.back().empty()) words.emplace_back();
+            }
+            else if (IsInvisible(cp) || !aCanDraw(cp)) continue;
+            else (IsSign(cp) ? signs : words.back()).push_back(cp);
+        }
+        if (words.back().empty()) words.pop_back();
+        std::vector<uint32_t> out;
+        if (words.size() >= 2) out = {words[0][0], words[1][0]};
+        else out = words.empty() ? signs : words[0];
+        if (out.size() > 2) out.resize(2);
+        if (out.empty()) out.push_back(aCanDraw(0x2022) ? 0x2022 : '.');
+        return Text(out);
+    }
+
+    std::string LabelOf(const Square& aSquare, const std::string& aName, const CanDraw& aCanDraw)
+    {
+        std::vector<uint32_t> out;
+        bool seen = false; // more than spaces
+        for (uint32_t cp : Characters(CleanLabel(aSquare.Label)))
+        {
+            if (!IsSpace(cp) && !aCanDraw(cp)) continue;
+            out.push_back(cp);
+            seen = seen || !IsSpace(cp);
+        }
+        return seen ? Text(out) : DefaultLabel(aName, aCanDraw);
+    }
+
+    bool DarkText(float aR, float aG, float aB)
+    {
+        const auto linear = [](float v) { return v <= 0.03928f ? v / 12.92f : std::pow((v + 0.055f) / 1.055f, 2.4f); };
+        const float light = 0.2126f * linear(aR) + 0.7152f * linear(aG) + 0.0722f * linear(aB);
+        return (light + 0.05f) / 0.05f > 1.05f / (light + 0.05f); // the contrast with black, and with white
+    }
+
+    // --- The grid -----------------------------------------------------------------------------------
+
+    Grid MakeGrid(size_t aCount, int aColumns, float aSquare, float aGap, float aMaxWidth, float aMaxHeight)
+    {
+        Grid g;
+        g.Square = aSquare;
+        g.Gap    = aGap;
+        const int   count = std::max(1, static_cast<int>(aCount));
+        const float step  = std::max(1.0f, aSquare + aGap);
+        const auto  fits  = [&](float aRoom) { return std::max(1, static_cast<int>(std::min(1000.0f, (aRoom + aGap) / step))); };
+        const int   rows  = fits(aMaxHeight);
+        const int   tall  = (count + rows - 1) / rows; // the fewest columns that aren't too tall
+        g.Columns = std::max(1, std::min({std::max(aColumns, tall), count, fits(aMaxWidth)}));
+        g.Rows    = (count + g.Columns - 1) / g.Columns;
+        g.Size    = {static_cast<float>(g.Columns) * step - aGap, static_cast<float>(g.Rows) * step - aGap};
+        return g;
+    }
+
+    Rect SquareRect(const Grid& aGrid, size_t aIndex)
+    {
+        const size_t columns = static_cast<size_t>(aGrid.Columns);
+        const float  step    = aGrid.Square + aGrid.Gap;
+        const Vec    at{static_cast<float>(aIndex % columns) * step, static_cast<float>(aIndex / columns) * step};
+        return {at, {at.X + aGrid.Square, at.Y + aGrid.Square}};
+    }
+
+    size_t GapAt(const Grid& aGrid, size_t aCount, Vec aPoint)
+    {
+        if (aPoint.Y >= aGrid.Size.Y) return aCount;
+        const float step = aGrid.Square + aGrid.Gap;
+        const int   row  = std::clamp(static_cast<int>(aPoint.Y / step), 0, aGrid.Rows - 1);
+        int         in   = 0; // the squares of that row whose middle is left of the point
+        while (in < aGrid.Columns && static_cast<float>(in) * step + aGrid.Square * 0.5f < aPoint.X) in++;
+        return std::min(static_cast<size_t>(row * aGrid.Columns + in), aCount);
+    }
+
+    // --- Windows beside a box -----------------------------------------------------------------------
+
+    namespace
+    {
+        // The first free place at aX, from aTop down, that's on the screen. False: the column is full,
+        // and aNext is where the next one out can begin (past the windows in the way).
+        bool FreeInColumn(float aX, float aTop, Vec aSize, const std::vector<Rect>& aOpen, Vec aScreen, float aGap, bool aRight,
+                          float& aY, float& aNext)
+        {
+            aY    = std::max(0.0f, std::min(aTop, aScreen.Y - aSize.Y));
+            aNext = aX;
+            for (size_t tries = 0; tries <= aOpen.size(); tries++) // each window is passed once at most
+            {
+                const auto hit = std::find_if(aOpen.begin(), aOpen.end(), [&](const Rect& r) {
+                    return r.Min.X < aX + aSize.X && r.Max.X > aX && r.Min.Y < aY + aSize.Y && r.Max.Y > aY;
+                });
+                if (hit == aOpen.end()) return true;
+                const float beyond = aRight ? hit->Max.X + aGap : hit->Min.X - aGap - aSize.X;
+                aNext = aRight ? std::max(aNext, beyond) : std::min(aNext, beyond);
+                aY    = hit->Max.Y + aGap;
+                if (aY + aSize.Y > aScreen.Y) return false;
+            }
+            return false;
+        }
+    }
+
+    Vec BesidePos(const Rect& aBox, float aRowTop, Vec aTallest, const std::vector<Rect>& aOpen, Vec aScreen, float aGap)
+    {
+        const float right     = aBox.Max.X + aGap;
+        const float left      = aBox.Min.X - aGap - aTallest.X;
+        const bool  fitsRight = right + aTallest.X <= aScreen.X;
+        const bool  fitsLeft  = left >= 0.0f;
+        const bool  first     = fitsRight || (!fitsLeft && aScreen.X - aBox.Max.X >= aBox.Min.X); // the right side
+        for (const bool onRight : {first, !first})
+        {
+            float x = onRight ? right : left;
+            while (x >= 0.0f && x + aTallest.X <= aScreen.X)
+            {
+                float y = 0.0f, next = x;
+                if (FreeInColumn(x, aRowTop, aTallest, aOpen, aScreen, aGap, onRight, y, next)) return {x, y};
+                if (next == x) break;
+                x = next;
+            }
+        }
+        return QuickWindow::Clamp({first ? right : left, aRowTop}, aTallest, aScreen); // no free place: over something
+    }
+
+    // --- Dragging -----------------------------------------------------------------------------------
+
+    uint64_t DropTarget(const std::vector<WindowAt>& aWindows)
+    {
+        for (const WindowAt& w : aWindows)
+            if (!w.Dragged) return w.Box;
+        return 0;
+    }
+
+    EDrag DragGoesOn(const DragFacts& f)
+    {
+        if (!f.Drawn || !f.ItemThere || f.Locked) return EDrag::Cancelled;
+        return f.ButtonDown ? EDrag::GoesOn : EDrag::LetGo;
     }
 
     // --- The saved list ---------------------------------------------------------------------------
