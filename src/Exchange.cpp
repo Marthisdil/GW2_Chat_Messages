@@ -928,7 +928,11 @@ namespace Exchange
             // A stage with an earlier one's message is counted there, but shared on its own it takes the message along.
             if (aTop || !aNode.SameMessage)
                 for (const Line& l : MacroTree::MessageOf(aNode).Lines)
-                    if (l.UnknownChannel.empty() && l.Channel == EChannel::Whisper && HasWrittenName(l.WhisperTo)) aFacts.NamedWhispers++;
+                {
+                    // A newer version's channel keeps its name in what's written (SEC-091), any other than Whisper doesn't.
+                    const bool written = l.Channel == EChannel::Whisper || !l.UnknownChannel.empty();
+                    if (written && HasWrittenName(l.WhisperTo)) aFacts.NamedWhispers++;
+                }
             for (const auto& c : aNode.Children) AddFacts(*c, aPath + " > " + c->Name, false, aFacts);
         }
     }
