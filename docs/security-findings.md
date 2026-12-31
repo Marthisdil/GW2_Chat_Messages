@@ -109,7 +109,8 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-090](#sec-090) | 2026-12-29 04:35 (approx.) | Low | `src/MacroTree.cpp` (`readTrash`, `Tree::Restore`) | A made-up library file can give a deleted macro thousands of folders to be put back into, and restoring it makes them all | Fixed | Schedule chains' first pull request (#427), commit `492e315`, first `main` build `fa654f5`; released in 2026.12.31.0551 |
 | [SEC-091](#sec-091) | 2026-12-31 04:17 | Info | `src/Exchange.cpp` (`AddFacts`) | The window that shares a pack doesn't count a name on a line whose channel is from a newer version, so the name can go into the pack without the warning | Fixed | PR #451, commit `911cc63`, first `main` build `7ab941f`: in no release before it; released in 2026.12.31.0551 |
 | [SEC-092](#sec-092) | 2026-12-31 20:36 (approx.) | High | `src/Ui.cpp` (`DrawSquareLook`'s letters box, `DrawBoxSettings`, `DrawNewButtonBox`) | Ctrl+Z in a button box's text boxes could crash the game: ImGui's old undo steps no longer fitted the text | Fixed | In the button boxes' first pull request, before its merge: never in `main` or a release |
-| [SEC-093](#sec-093) | 2026-12-31 20:36 (approx.) | High | `src/Ui.cpp` (`InputString` and the other text and number boxes) | The same in the text boxes the addon had before: Ctrl+Z after its text was cleared or replaced can crash the game | Open | |
+| [SEC-093](#sec-093) | 2026-12-31 20:36 (approx.) | High | `src/Ui.cpp` (`InputString` and the other text and number boxes) | The same in the text boxes the addon had before: Ctrl+Z after its text was cleared or replaced can crash the game | Fixed | PR #465, commit `02dfaf8` |
+| [SEC-094](#sec-094) | 2026-12-31 22:30 (approx.) | High | `src/Ui.cpp` (every text and number box) | Undo and redo after very long pastes could crash the game: ImGui's own undo code gets its steps wrong | Fixed | PR #465, commit `ced4698` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1680,7 +1681,24 @@ triage stands as first written.
   `InputString` and `InputStringMultiline`, `##name`, `##search`, `##menusearch`, `##mapsearch` and `##note`, and the number boxes (`InputInt`), whose text is
   the number. Only the picker's box was tried. A line's message box already drops its old undo steps.
 - **Proposed fix:** call `ForgetOldUndo` before each of them (inside `InputString` for most), and give the number boxes no undo or the same check.
-- **Status:** Open. In releases up to 2026.12.31.0551.
+- **Decision:** fixed as proposed: every such text box calls `ForgetOldUndo`, and the number boxes go through `InputNumber`, which does too. The search boxes (not the map search), the
+  name pop-up and a number box were tried before and after with the real DLL. In-game check AK6 tries it.
+- **Status:** Fixed in PR #465. In releases up to 2026.12.31.0551.
+
+### SEC-094
+
+- **Found:** 2026-12-31 22:30 UTC (approx.), by the `/code-review` (first case) and the `/security-review` (the others, a subagent reading the code) of SEC-093's
+  fix.
+- **Severity:** High (writes outside a buffer and can crash the game; it only takes pasting, Ctrl+Z and Ctrl+Y). **Where:** `src/Ui.cpp`, every text and
+  number box; the cause is in ImGui 1.80 (`imstb_textedit.h`), which isn't edited.
+- **Finding:** the steps go wrong while the box is in use, so comparing its text (SEC-093's fix) doesn't see it:
+  - A paste over a selection that's too long for a box of a fixed size deletes the selection, but loses the step for it.
+  - Undoing pastes of about 1000 characters in all keeps a redo step without its text, or with an old place and length. Example, in a macro's message box:
+    paste 600 characters twice, Ctrl+Z twice, Ctrl+Y. It crashed `DocPictures.exe` with the real DLL (0xC0000374, a damaged heap).
+- **Decision:** fixed. `DropBrokenUndo` checks all steps before each text box is drawn (each must fit the text, and its characters must be where the store
+  has them) and clears them when one doesn't. Checked with ImGui itself under AddressSanitizer: the four cases, and 400,000 random actions with no
+  memory error; with short texts no undo step was ever dropped. In-game check AK6 tries it.
+- **Status:** Fixed in PR #465. In releases up to 2026.12.31.0551.
 
 ## Scan log
 

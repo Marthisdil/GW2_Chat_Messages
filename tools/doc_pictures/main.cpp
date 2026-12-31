@@ -529,7 +529,7 @@ namespace
         io.KeyShift = prefix("shift+");
         static const std::map<std::string, int> keys = {{"enter", VK_RETURN}, {"escape", VK_ESCAPE}, {"up", VK_UP}, {"down", VK_DOWN},
                                                         {"left", VK_LEFT}, {"right", VK_RIGHT}, {"home", VK_HOME}, {"end", VK_END},
-                                                        {"backspace", VK_BACK}, {"delete", VK_DELETE}, {"a", 'A'}};
+                                                        {"backspace", VK_BACK}, {"delete", VK_DELETE}, {"a", 'A'}, {"z", 'Z'}};
         const auto it = keys.find(name);
         if (it == keys.end()) Fail("Unknown key " + aName);
         io.KeysDown[it->second] = true;
