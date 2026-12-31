@@ -12,7 +12,7 @@ listed; only approved, public addons with a signature and a release source show 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
 was updated on 2026-12-31 for version 2026.12.31.0551 (sharing and rating packs, and three more pictures),
-which is out: paste it into the page. The short summary below didn't change. The page has had
+which is out: paste it into the page. The overview video's link was added the same day. The short summary below didn't change. The page has had
 the version for 2026.12.26.0130 since 2026-12-26. Raidcore drops text in angle brackets, even written as
 `&lt;...&gt;`, so the page content has none.
 
@@ -68,6 +68,8 @@ that file too.
 
 **GW2 Chat Messages** keeps your chat macros in a library you organise yourself, and types
 them into chat for you, from a hotkey, a menu or a button.
+
+[![Watch the overview video: GW2 Chat Messages, see what it does](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/overview-video.png)](https://youtu.be/K3zqrQsyKfw)
 
 ![The macro library window](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/library-window.png)
 
