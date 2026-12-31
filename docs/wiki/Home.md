@@ -30,6 +30,8 @@ release.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts,
   special characters, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys, the quick menu and on-screen buttons.
+- [Button boxes](Button-Boxes): many on-screen buttons as coloured squares in one small window, in the
+  order, colours and letters you choose.
 - [Game keys](Game-Keys): how the hotkey warnings know your game and Nexus keys, which files
   are read (never changed), and how to keep them up to date.
 - [Filters](Filters): limit a macro, or a whole folder, to game modes and maps.

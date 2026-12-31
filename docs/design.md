@@ -1745,7 +1745,7 @@ blocked while the box is off.
   is, with `DrawChainFace` drawing the title row, the main button and the Prev / Next row. See
   "Chained macros", "Sending".
 
-## Button boxes (designed 2026-12-30, not built)
+## Button boxes (designed 2026-12-30, first part built 2026-12-31)
 
 *(Brainstormed with the owner 2026-12-29 and 2026-12-30 from the todo list (section 1a, "one button or container for
 many things"), after a player said they had six or seven on-screen buttons.)* A **button box** is a small window on
@@ -1760,6 +1760,42 @@ macro. Everything works the same with the Advanced options box off and on.
 **Words used here:** a *button box* is this window; a *box* alone is a scheduled macro's or schedule chain's own
 window, as in "Scheduled macros". A *normal button* is what "On-screen buttons" describes. An *item* is the macro,
 folder, chain, scheduled macro or schedule chain a square stands for.
+
+**Built in three pull requests, released together** (owner, 2026-12-31; the first of the two planned here was split):
+
+| | Holds | State |
+|---|---|---|
+| 1a | Button boxes, squares, dragging, **Add...**, colours and letters, for macros, folders and chains | built 2026-12-31 |
+| 1b | The 298 symbols: the icon font, the symbol list, the credits | not built |
+| 2 | Scheduled macros and schedule chains, and the clip | not built |
+
+So "Game symbols", "The symbol list", "Schedules" and what the rest says about them isn't there yet: **Change look...** has the
+colours and letters only, a schedule's box can't be dragged in, and **Add...** doesn't list schedules.
+
+**Decided for 1a** (owner, 2026-12-31, with its plan):
+
+1. **The 50 places:** only what "Limits" lists counts. A hidden button's saved entry doesn't any more. When all 50 saved
+   entries are in use, the oldest hidden one goes to make room, and only its remembered place is lost.
+2. **Moving is free:** a button dragged into a box, a square dragged to another box and one taken out use the place they
+   had, so they work with every place taken.
+3. **A macro moved into a chain, Scheduled or a schedule chain loses its squares,** and the question before the move says so.
+   Deleting an item asks nothing new: its square stays, greyed, and works again after a restore.
+4. **A drop counts only on a button box the player can see at the pointer.** With another window in front of it there, it
+   doesn't light up or take the drop.
+5. **The symbols' private characters** (U+E000 on) are already read and kept in a label. Until 1b they're drawn as the
+   default label.
+
+**Settled while building 1a:**
+
+- A box that's too tall for the screen gets more columns than chosen (as many as fit), and never more than it has squares.
+- A window beside a box that the screen's edge pushes over it gets a new place once the box is let go of.
+- A chain window comes to the front once, when its square is clicked. The folder window does too, as it always has.
+- A folder window that's open beside another box closes on that click, as on any click outside it, and opens beside this one.
+- A square let go of over a locked button box stays where it was.
+- **Add...** stays open after a pick, and has **Close** in place of **Cancel**.
+- Moving works with more than 50 places taken too (a hand-edited file, or an older version that didn't count squares). Only a
+  51st button or a 51st square is refused, and then the square or button stays where it was.
+- A drag ends without moving anything when ImGui no longer knows where the mouse is, as it may with another program in front.
 
 ### Decisions (owner, 2026-12-29 and 2026-12-30)
 
@@ -1820,7 +1856,7 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
 - **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
   without it sends at once.
 - **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the letters, and
-  the symbols ("The symbol list" below). Each square has its own look, also when its item is in two button boxes.
+  the symbols (1b; "The symbol list" below). Each square has its own look, also when its item is in two button boxes.
 
 ### Game symbols
 
@@ -2054,9 +2090,7 @@ what a click on **Send** does are unchanged.
   turn; a failed send.
 - **In game:** camera drags over a button box, left and right; a drag that ends on its own square; a due box appearing
   under the pointer; at least two text sizes, a resolution change, and Advanced options off and on.
-- **Two pull requests, released together** (owner, 2026-12-30): 1. button boxes with macros, folders and chains; 2.
-  scheduled macros and schedule chains. Until the second, a schedule's box can't be dragged in, and **Add...** doesn't
-  list them. Both on Opus.
+- **Three pull requests, released together** (owner, 2026-12-31): see the table at the top of this section. All on Opus.
 - **When:** after the next release (sharing, ratings and schedule chains), so its audit and checks don't grow.
 - **Security:** `"button_boxes"` is a new untrusted input, so the release with it needs the **full audit**.
   `ButtonBoxes` joins the areas in `docs/security-audit.md` and the inputs in `docs/security-review.md`.

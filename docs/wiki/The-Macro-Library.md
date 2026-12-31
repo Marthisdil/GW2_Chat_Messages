@@ -100,6 +100,8 @@ Examples
 - **New** > **Folder** is refused where the folder would go past level 6.
 - **New** > **Button** puts a button on the screen for a macro or folder you already have: pick it
   from a searchable list (see [On-screen buttons](Sending-Macros#on-screen-buttons)).
+- **New** > **Button box...** makes a small window that holds many buttons as coloured squares, and lists the ones you
+  have (see [Button boxes](Button-Boxes)).
 - **New** > **Chained macro** makes a new chain under **Chains** at the bottom of the tree: it asks
   for a name ("New chain name:"), and puts the chain into the selected folder of chains, or at the
   top of Chains (see [Chained macros](Chained-Macros#making-chains-and-folders)).

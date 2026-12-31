@@ -1,8 +1,8 @@
 ---
 paths:
-  - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker,CharTable}.*"
+  - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,SavedPlace,ButtonPicker,Advanced,CharPicker,CharTable}.*"
   - "src/{SymbolFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,AlertText,CursorSize,GameCursor,PieTheme,PieUi}.*"
-  - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker}Tests.cpp"
+  - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,ButtonPicker,Advanced,CharPicker}Tests.cpp"
   - "tests/{EditorLayout,Welcome,TextSize,AlertText,CursorSize,PieTheme}Tests.cpp"
   - "tools/build_symbol_font.py"
 ---
@@ -32,6 +32,10 @@ paths:
   "Show/hide on-screen buttons" InputBind is in `entry.cpp`. The box (`DrawScreenButtonBox`), the right-click
   menu's item (`DrawScreenButtonItem`) and **New** > **Button** all go through `SetScreenButton`; a scheduled
   macro's item opens or cancels its box instead, and a schedule chain has **Open box**.
+- `src/ButtonBoxes.*`: the button boxes' rules (`docs/design.md`, "Button boxes"): the saved list,
+  the 50 places shared with the buttons, labels, the grid, windows beside a box, and drags. It can't
+  open or send anything. `SavedPlace.h` is shared with `OnScreenButtons.cpp`. Tested by
+  `tests/ButtonBoxesTests.cpp`.
 - `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
   New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
   trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or

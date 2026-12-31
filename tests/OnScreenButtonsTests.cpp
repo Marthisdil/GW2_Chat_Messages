@@ -75,6 +75,11 @@ static void TestListLimit()
     CHECK(l.SetShown(1, false) == ESet::Changed);
     CHECK(l.SetShown(1, true) == ESet::Changed);
     CHECK(l.SetShown(0xffff, false) == ESet::Unchanged); // unticking one with no entry adds nothing
+    // Only what's shown takes a place: with the list full, the oldest hidden entry makes room.
+    CHECK(l.SetShown(7, false) == ESet::Changed && l.SetShown(5, false) == ESet::Changed);
+    CHECK(l.SetShown(0xffff, true) == ESet::Changed && !l.Find(5) && l.Find(7) && l.Entries().size() == kMaxButtons);
+    // One that comes back needs a place too.
+    CHECK(l.SetShown(7, true, 1) == ESet::Full && !l.IsShown(7) && l.SetShown(7, true) == ESet::Changed);
 }
 
 static void TestListChanges()
@@ -88,6 +93,8 @@ static void TestListChanges()
     CHECK(l.SetShown(0, true) == ESet::Unchanged); // no id
     // Open boxes of scheduled macros take places too.
     CHECK(l.SetShown(9, true, kMaxButtons - 1) == ESet::Full && l.SetShown(9, true, kMaxButtons - 2) == ESet::Changed && l.Remove(9));
+    CHECK(l.SetShown(7, false) == ESet::Changed && l.SetShown(7, true, kMaxButtons) == ESet::Full && !l.IsShown(7));
+    CHECK(l.SetShown(7, true) == ESet::Changed);
     // Unticked keeps the entry and its place, for when it's ticked again.
     CHECK(l.SetPlace(7, QuickWindow::SpotFor({10.0f, 20.0f}, {800.0f, 600.0f})));
     CHECK(l.SetShown(7, false) == ESet::Changed);
