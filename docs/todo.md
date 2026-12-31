@@ -21,23 +21,26 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Eight releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Nine releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
 2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
-fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros) and 2026.12.28.2303
-(Get packs and sounds for scheduled macros; the latest, 2026-12-28). The addon has been listed in
-Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed
-2026-12-23, owner).
+fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros), 2026.12.28.2303
+(Get packs and sounds for scheduled macros) and 2026.12.31.0551 (schedule chains, and sharing and
+rating packs). **The current version is 2026.12.31.0551** (published 2026-12-31 UTC). The addon has
+been listed in Raidcore's library since about 2026-12-09:
+https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
 
-**Now (2026-12-30):** scheduled macros (section 7, item x), the Get packs window (item gg there) and the
-scheduled macros' sounds (items z and aa) are released, after a full security audit. Merged since and not
-released: the follow-ups the owner put after that release (items bb to ff), rating and sharing packs from
-the game (item gg) and schedule chains, now complete (item hh). **The next release ships sharing and
-rating packs and schedule chains together** (owner, 2026-12-30 UTC). It waits for the in-game checks in
-`docs/in-game-tests.md`, "What to run next", and then for the full security audit from commit `9ea52a3`.
-Sessions AX (rating and sharing) and AY (schedule chains) haven't been run, AV1 to AV4 and AV16 are due
-again, and of the checks for items bb to ff only N7 is left. Button boxes (section 1a, item b) are
-designed and not built: they come after that release.
+**Now (2026-12-31):** 2026.12.31.0551 is out, after a full security audit. It released:
+- **Schedule chains** (section 7, item hh).
+- **Sharing and rating packs** from the game (item gg).
+- **Get packs:** a toolbar button and **Only packs I don't have** (items bb and cc).
+- **Show a button on the screen** in the library's right-click menu (item dd).
+- **Fixes:** long on-screen alerts are no longer cut off (item ee); unloading no longer waits on a
+  `sounds` folder on a network drive, which isn't used any more (item ff); **Chains**, **Scheduled**
+  and the **Trash bin** stay open or closed as you left them; a damaged or made-up library file can
+  no longer freeze or crash the game when a macro is restored from the trash bin.
+
+The overview video is posted and linked (item jj). Next: button boxes (section 1a, item b).
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -80,92 +83,7 @@ instead: 4 agents that only read, one per group of areas, and the session made e
 took about 4 minutes and 900,000 tokens. It suggested 27 cleanups, of which about 20 were used. The
 same shape would do for pass 2, asked for by name.
 
-### c) Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
-
-**Status (2026-12-30):** made, except that the overview isn't posted yet. `tools/doc_pictures/` draws the
-addon's real windows without the game, way (b) below (trial 2026-12-26, owner: "Start the trial"). All
-nine wiki clips are made and on their wiki pages (section 7, item ii), and two more since:
-`clip-schedule-chain.gif` (PR #436) and `clip-share-pack.gif` (PR #437). The overview is finished and the
-owner uploads it: that waited for the first full release with **Get packs**, 2026.12.28.2303, which is
-out. No address is recorded yet, so the links in the README, the wiki and on Raidcore wait too
-(`docs/videos.md`, "The upload"). No other clip is suggested at the moment.
-
-The brainstorm below is kept as the record; what was decided is in `docs/videos.md`.
-
-**The owner's words:** "add to the todo in section 1 - if possible, create an video (or
-videos), walking through all features/usage - even if it's just generated and not recorded in
-game. brainstorm possibilities"
-
-**Format**
-- **One long overview** (8-12 min). Pro: one thing to make and link. Con: goes stale as soon as
-  one screen changes, and the whole video has to be redone; few people watch to the end. Effort:
-  medium to make, high to keep current.
-- **Short clips per feature** (1-3 min, one per wiki page: The macro library, Editing macros,
-  Sending macros, the quick menu, hotkeys, Filters, Import and Export, Backups, the paste path),
-  plus a 60-second "what is this" first. Pro: a change redoes one clip; each links from its own
-  wiki page. Con: more files to track. Effort: a few hours each at first, minutes to redo.
-- **Where they live:** hosted on YouTube (free, captions, no repo weight; never committed to the
-  repo), linked from the README, the wiki Home page, the matching wiki page and the Help (?)
-  menu. The addon never fetches or plays one itself (it only opens the link, as the other Help
-  links do). Recommended: short clips, with the overview as a playlist of them.
-
-**Ways to make them**
-- **(a) Recorded in game with OBS**, with captions or voice-over. Pro: the real thing, and
-  shows the chat box and the sending. Con: needs the game and a quiet instance, takes retakes,
-  shows other players' names and chat (must be a private instance, names hidden or blurred), and
-  every UI change means re-recording. Effort: high per clip.
-- **(b) Generated without the game**: a mock-up of the addon's windows, animated as a slideshow
-  (pan, zoom, highlight boxes, captions). Sources: the existing screenshots in `docs/images/`
-  (no new work), or screens rendered from the real UI by a small test harness (the ImGui code
-  draws to an image; more work, never out of date). Tools: a scripted HTML/CSS page recorded
-  headless (Playwright or similar; easy to script and re-run), **Manim** (good for diagrams, heavy
-  for screenshots), or **ffmpeg** from stills and a text file of captions (simplest, no extra
-  tools, repeatable from a script in `tools\`). Pro: re-run on a changed screenshot; no game, no
-  other players. Con: it shows pictures, not the game reacting, so the sending itself is shown by
-  a diagram. Effort: a script once (a day), then minutes per clip.
-- **(c) Animated GIFs or WebM loops** embedded in the wiki pages (a 5-10 s loop per action:
-  open the quick menu, drag a macro, pick a hotkey). Pro: no hosting, plays inline, no
-  sound to make. Con: wiki images are linked from `docs/images/` (size limits for the repo; keep
-  each loop small, WebM or an optimised GIF, or host it elsewhere); no narration. Effort: low per
-  loop, from (a) or (b).
-- **(d) Narration:** **captions only** (recommended: no sound to make, works in any language,
-  a clip can ship with captions in English, German, French and Spanish like the addon), or
-  **text-to-speech** (a free local or cloud voice; pro: spoken, cheap to redo; con: sounds
-  synthetic, and one voice per language). Voice-over by the owner: best sound, hard to keep
-  current.
-
-**Keeping them current:** tie each clip to its screenshot rows in `docs/screenshots.md` (a column
-or a list of the screens it uses). When a screen's row goes back to "Needed", every clip using
-it is marked **out of date** in that file, the same way a picture is today, and the clip is
-re-run (for (b) that is just the script on the new screenshot). Add the clips as a short section
-at the bottom of `docs/screenshots.md` (or its own `docs/videos.md`) with the script that builds
-each one and its source rows; the wiki links are changed with the clip.
-
-**Constraints**
-- **ArenaNet's assets:** nothing beyond what their content terms allow for fan videos; check
-  the current terms before using anything from the game (game footage, the logo, the UI art,
-  music). The addon's own screens and the owner's own artwork are fine. Music: none, or music
-  with a licence that allows it (never a track from the game).
-- **No real player names or chat** in the footage; the game's own names only through made-up
-  ones (the example macros' names and the sample library).
-- **Advanced options:** a feature behind the box is shown in a clip of its own or labelled
-  "Advanced options on" in the caption; the clips for everyday features are shot with the box off
-  (the default), then the same screens again with it on where they differ (the project's rule
-  that UI designs work both ways).
-- No account, key or personal path on screen (the screenshots list's usual rule).
-
-**Advanced option?** **No:** it's documentation, not a feature of the addon.
-
-**Suggested first step** (from before the trial; `docs/videos.md` replaced it): 4-6 short captioned clips made with
-approach (b) from the existing screenshots with ffmpeg: *What it is*, *Make a macro*, *Send it
-(hotkey and quick menu)*, *Filters*, *Import and export*, and *Backups*. Captions only, English
-first, YouTube, linked from the README, Home and the wiki pages. It costs no game time and shows
-at once whether the format is worth keeping; in-game recording (a) is a later add-on for the
-paste path and the quick menu, where seeing the game react matters. Open: which screenshot set
-(many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
-and the channel's name and owner.
-
-### d) Split `Ui.cpp` into several files (added 2026-12-24, owner; a reminder, not decided)
+### c) Split `Ui.cpp` into several files (added 2026-12-24, owner; a reminder, not decided)
 
 **Reminder (owner):** decide on this at pass 2 of the cleanup (item b), after the in-game testing.
 
@@ -227,7 +145,7 @@ the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
 
-### e) Brainstorm: a reset button for scheduled macros (added 2026-12-30, owner)
+### d) Brainstorm: a reset button for scheduled macros (added 2026-12-30, owner)
 
 **The owner's words:** "brainstorm a reset button (using the word reset or a small, square, icon
 with the reset symbol (something like attached), that would take a scheduled macro back to the
@@ -332,7 +250,7 @@ it."
 
 **Designed 2026-12-30** ([PR #439](https://github.com/Marthisdil/GW2_Chat_Messages/pull/439)), **not
 built.** The design is in `docs/design.md`, "Button boxes".
-- **When:** after the next release.
+- **When:** next. The release it waited for, 2026.12.31.0551, is out.
 - **How:** two pull requests, released together: 1. button boxes with macros, folders and chains;
   2. scheduled macros and schedule chains.
 - **Model:** Opus.
@@ -1647,30 +1565,30 @@ problems found in review, PR #376 the player's own WAV files. Advanced options: 
 
 ### bb) ~~Get packs: show only the packs you don't have~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1e)
 
-Details: `docs/design.md`, "The Get packs window": the **Only packs I don't have** tick. In-game check AW22, passed with `71e8bd9`.
+Details: `docs/design.md`, "The Get packs window": the **Only packs I don't have** tick. In-game check AW22, passed with `71e8bd9`. Released in 2026.12.31.0551.
 Advanced options: no.
 
 ### cc) ~~A Get packs button in the library's toolbar~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1f)
 
 Details: `docs/design.md`, "The Get packs window". The button sits just before **Import and export**, and the two
-older ways to open the window stay. Advanced options: no.
+older ways to open the window stay. Released in 2026.12.31.0551. Advanced options: no.
 
 ### dd) ~~Show a button on the screen from the library's right-click menu~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1h)
 
 Details: `docs/design.md`, "On-screen buttons". Chains have the item too; for a scheduled macro it takes the place
-of **Open box**. In-game checks AN13, AN14 and AW21, passed with `71e8bd9`. Advanced options: no.
+of **Open box**. In-game checks AN13, AN14 and AW21, passed with `71e8bd9`. Released in 2026.12.31.0551. Advanced options: no.
 
 ### ee) ~~Error alerts get cut off on the right side of the screen~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #424](https://github.com/Marthisdil/GW2_Chat_Messages/pull/424); was 1i)
 
 Details: `docs/design.md`, "Alerts on the screen": Nexus draws an alert on one line, so the addon puts the line
 breaks in. In-game check N6 passed with `71e8bd9`. **Still owed:** check N7. Not done: asking Nexus' author to wrap
-alerts, which the item also suggested. Advanced options: no.
+alerts, which the item also suggested. Released in 2026.12.31.0551. Advanced options: no.
 
 ### ff) ~~Unloading the addon can wait for a slow sound file~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #423](https://github.com/Marthisdil/GW2_Chat_Messages/pull/423); was 1j)
 
 Details: `docs/design.md`, "A sounds folder on a network drive" (SEC-087): the addon no longer uses a `sounds`
-folder on a network drive. In-game checks L5 and AV30 passed with `71e8bd9`. **Still owed:** area A's security scan before the next
-release; a network drive that dies while in use wasn't tried. Advanced options: no.
+folder on a network drive. In-game checks L5 and AV30 passed with `71e8bd9`. Released in 2026.12.31.0551, after the
+full security audit. **Still owed:** a network drive that dies while in use wasn't tried. Advanced options: no.
 
 ### gg) ~~A macro pack library: a separate repository to share chain packs and macro packs, with Get packs, ratings and sharing from the game~~ (added 2026-12-13 as "Chain packs: a separate repository to share chained macros", owner; built 2026-12-25 to 2026-12-29, merged by 2026-12-30 UTC, [PR #345](https://github.com/Marthisdil/GW2_Chat_Messages/pull/345), [PR #346](https://github.com/Marthisdil/GW2_Chat_Messages/pull/346), [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348), [PR #359](https://github.com/Marthisdil/GW2_Chat_Messages/pull/359), [PR #362](https://github.com/Marthisdil/GW2_Chat_Messages/pull/362), [PR #365](https://github.com/Marthisdil/GW2_Chat_Messages/pull/365), [PR #432](https://github.com/Marthisdil/GW2_Chat_Messages/pull/432), [PR #434](https://github.com/Marthisdil/GW2_Chat_Messages/pull/434); was 1a a; was 3h; was 4m; was 1e)
 
@@ -1691,8 +1609,8 @@ https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs. Advanced options: n
    the player pastes and submits it. Ruled out: a server of our own, a GitHub token in the DLL and signing
    in from the addon.
 
-**Still owed:** part 3 isn't released (the next release ships it together with schedule chains, item hh) or
-checked in the game (session AX), and the full security audit comes before that release.
+Part 3 was released in **2026.12.31.0551**; in-game session AX passed. **Still owed:** a vote that counts and
+its `rated:<id>` label haven't been seen (they need another player's rating).
 
 ### hh) ~~Schedule chains: events made of stages, each message sent by your click~~ (added 2026-12-26, owner, as "Brainstorm: chained, scheduled macros"; with "Scheduled chains", added 2026-12-23, owner; moved from sections 3 and 6 to section 1, 2026-12-28, owner; built and merged 2026-12-29 and 2026-12-30 UTC, [PR #427](https://github.com/Marthisdil/GW2_Chat_Messages/pull/427), [PR #433](https://github.com/Marthisdil/GW2_Chat_Messages/pull/433), [PR #436](https://github.com/Marthisdil/GW2_Chat_Messages/pull/436); was 1e; was 3h; was 3j; was 6n; was 1g)
 
@@ -1713,8 +1631,8 @@ boxes are an additive key in `settings.json`. Advanced options: no.
 sharing packs and schedule chains together, instead of going out sooner with schedule chains hidden. The
 full security audit comes before it (two new untrusted inputs).
 
-**Still owed:** not released and not checked in the game: session AY, and AV1 to AV4 and AV16 again (the
-boxes' code changed). The full security audit comes before the release.
+**Released in 2026.12.31.0551**, after the full security audit; session AY's release checks, and AV1 to AV4 and AV16
+again, passed. **Still owed:** checks AY14 and AY17.
 
 **The owner's words:** "brainstorm the idea of chained, scheduled, macros" (2026-12-26), and
 "scheduled macros that can be chained? basically a series of chained macros with different
@@ -1767,10 +1685,92 @@ decided): treat them as two features, and design the timed chain first, as it fi
 **Advanced option?** No (owner, 2026-12-28): nothing is sent without a click, and anyone who runs events
 may need it.
 
-### ii) ~~Walk-through videos: the nine wiki clips~~ (added 2026-12-13, owner; built 2026-12-27, merged 2026-12-27 and 2026-12-28 UTC, [PR #390](https://github.com/Marthisdil/GW2_Chat_Messages/pull/390), [PR #392](https://github.com/Marthisdil/GW2_Chat_Messages/pull/392), [PR #394](https://github.com/Marthisdil/GW2_Chat_Messages/pull/394), [PR #395](https://github.com/Marthisdil/GW2_Chat_Messages/pull/395), [PR #396](https://github.com/Marthisdil/GW2_Chat_Messages/pull/396), [PR #398](https://github.com/Marthisdil/GW2_Chat_Messages/pull/398), [PR #400](https://github.com/Marthisdil/GW2_Chat_Messages/pull/400); part of section 1, item c)
+### ii) ~~Walk-through videos: the nine wiki clips~~ (added 2026-12-13, owner; built 2026-12-27, merged 2026-12-27 and 2026-12-28 UTC, [PR #390](https://github.com/Marthisdil/GW2_Chat_Messages/pull/390), [PR #392](https://github.com/Marthisdil/GW2_Chat_Messages/pull/392), [PR #394](https://github.com/Marthisdil/GW2_Chat_Messages/pull/394), [PR #395](https://github.com/Marthisdil/GW2_Chat_Messages/pull/395), [PR #396](https://github.com/Marthisdil/GW2_Chat_Messages/pull/396), [PR #398](https://github.com/Marthisdil/GW2_Chat_Messages/pull/398), [PR #400](https://github.com/Marthisdil/GW2_Chat_Messages/pull/400); was part of section 1, item c)
 
 Details: `docs/videos.md`. GIFs made by `tools/doc_pictures/`, each on the wiki page it explains. The
-overview video is scripted and finished (PRs #391 and #401) but not posted: section 1, item c.
+overview video (PRs #391 and #401) is item jj.
+
+### jj) ~~Walk-through videos: the overview~~ (added 2026-12-13, owner, as "Walk-through videos of the features"; posted and linked 2026-12-31, [PR #458](https://github.com/Marthisdil/GW2_Chat_Messages/pull/458); was 1c)
+
+Details: `docs/videos.md`. The owner uploaded the overview after release 2026.12.31.0551:
+https://youtu.be/K3zqrQsyKfw, linked from the README, the wiki's Home page and the Raidcore listing. The nine
+wiki clips are item ii; two more followed, `clip-schedule-chain.gif` (PR #436) and `clip-share-pack.gif`
+(PR #437).
+
+The brainstorm below is kept as the record; what was decided is in `docs/videos.md`.
+
+**The owner's words:** "add to the todo in section 1 - if possible, create an video (or
+videos), walking through all features/usage - even if it's just generated and not recorded in
+game. brainstorm possibilities"
+
+**Format**
+- **One long overview** (8-12 min). Pro: one thing to make and link. Con: goes stale as soon as
+  one screen changes, and the whole video has to be redone; few people watch to the end. Effort:
+  medium to make, high to keep current.
+- **Short clips per feature** (1-3 min, one per wiki page: The macro library, Editing macros,
+  Sending macros, the quick menu, hotkeys, Filters, Import and Export, Backups, the paste path),
+  plus a 60-second "what is this" first. Pro: a change redoes one clip; each links from its own
+  wiki page. Con: more files to track. Effort: a few hours each at first, minutes to redo.
+- **Where they live:** hosted on YouTube (free, captions, no repo weight; never committed to the
+  repo), linked from the README, the wiki Home page, the matching wiki page and the Help (?)
+  menu. The addon never fetches or plays one itself (it only opens the link, as the other Help
+  links do). Recommended: short clips, with the overview as a playlist of them.
+
+**Ways to make them**
+- **(a) Recorded in game with OBS**, with captions or voice-over. Pro: the real thing, and
+  shows the chat box and the sending. Con: needs the game and a quiet instance, takes retakes,
+  shows other players' names and chat (must be a private instance, names hidden or blurred), and
+  every UI change means re-recording. Effort: high per clip.
+- **(b) Generated without the game**: a mock-up of the addon's windows, animated as a slideshow
+  (pan, zoom, highlight boxes, captions). Sources: the existing screenshots in `docs/images/`
+  (no new work), or screens rendered from the real UI by a small test harness (the ImGui code
+  draws to an image; more work, never out of date). Tools: a scripted HTML/CSS page recorded
+  headless (Playwright or similar; easy to script and re-run), **Manim** (good for diagrams, heavy
+  for screenshots), or **ffmpeg** from stills and a text file of captions (simplest, no extra
+  tools, repeatable from a script in `tools\`). Pro: re-run on a changed screenshot; no game, no
+  other players. Con: it shows pictures, not the game reacting, so the sending itself is shown by
+  a diagram. Effort: a script once (a day), then minutes per clip.
+- **(c) Animated GIFs or WebM loops** embedded in the wiki pages (a 5-10 s loop per action:
+  open the quick menu, drag a macro, pick a hotkey). Pro: no hosting, plays inline, no
+  sound to make. Con: wiki images are linked from `docs/images/` (size limits for the repo; keep
+  each loop small, WebM or an optimised GIF, or host it elsewhere); no narration. Effort: low per
+  loop, from (a) or (b).
+- **(d) Narration:** **captions only** (recommended: no sound to make, works in any language,
+  a clip can ship with captions in English, German, French and Spanish like the addon), or
+  **text-to-speech** (a free local or cloud voice; pro: spoken, cheap to redo; con: sounds
+  synthetic, and one voice per language). Voice-over by the owner: best sound, hard to keep
+  current.
+
+**Keeping them current:** tie each clip to its screenshot rows in `docs/screenshots.md` (a column
+or a list of the screens it uses). When a screen's row goes back to "Needed", every clip using
+it is marked **out of date** in that file, the same way a picture is today, and the clip is
+re-run (for (b) that is just the script on the new screenshot). Add the clips as a short section
+at the bottom of `docs/screenshots.md` (or its own `docs/videos.md`) with the script that builds
+each one and its source rows; the wiki links are changed with the clip.
+
+**Constraints**
+- **ArenaNet's assets:** nothing beyond what their content terms allow for fan videos; check
+  the current terms before using anything from the game (game footage, the logo, the UI art,
+  music). The addon's own screens and the owner's own artwork are fine. Music: none, or music
+  with a licence that allows it (never a track from the game).
+- **No real player names or chat** in the footage; the game's own names only through made-up
+  ones (the example macros' names and the sample library).
+- **Advanced options:** a feature behind the box is shown in a clip of its own or labelled
+  "Advanced options on" in the caption; the clips for everyday features are shot with the box off
+  (the default), then the same screens again with it on where they differ (the project's rule
+  that UI designs work both ways).
+- No account, key or personal path on screen (the screenshots list's usual rule).
+
+**Advanced option?** **No:** it's documentation, not a feature of the addon.
+
+**Suggested first step** (from before the trial; `docs/videos.md` replaced it): 4-6 short captioned clips made with
+approach (b) from the existing screenshots with ffmpeg: *What it is*, *Make a macro*, *Send it
+(hotkey and quick menu)*, *Filters*, *Import and export*, and *Backups*. Captions only, English
+first, YouTube, linked from the README, Home and the wiki pages. It costs no game time and shows
+at once whether the format is worth keeping; in-game recording (a) is a later add-on for the
+paste path and the quick menu, where seeing the game react matters. Open: which screenshot set
+(many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
+and the channel's name and owner.
 
 ## 8. Removed
 
