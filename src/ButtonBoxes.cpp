@@ -426,6 +426,20 @@ namespace ButtonBoxes
         return true;
     }
 
+    EAdd List::MoveTo(uint64_t aBox, uint64_t aItem, uint64_t aToBox, size_t aAt)
+    {
+        Box* from = FindMutable(aBox);
+        Box* to   = FindMutable(aToBox);
+        const Square* s = from ? FindIn(*from, aItem) : nullptr;
+        if (!s || !to) return EAdd::NoBox;
+        if (from->Locked || to->Locked) return EAdd::Locked;
+        if (FindIn(*to, aItem)) return EAdd::AlreadyThere;
+        to->Squares.insert(to->Squares.begin() + static_cast<std::ptrdiff_t>(std::min(aAt, to->Squares.size())), *s);
+        from->Squares.erase(from->Squares.begin() + (s - from->Squares.data()));
+        m_Gen++;
+        return EAdd::Added;
+    }
+
     bool List::RemoveItem(uint64_t aItem)
     {
         bool changed = false;

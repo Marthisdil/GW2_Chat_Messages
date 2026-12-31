@@ -216,14 +216,14 @@ EDrag DragGoesOn(const DragFacts&);                                             
 **Interfaces (produces):** `struct BoxDrag { uint64_t Item, FromBox; bool Moved; ... } s_BoxDrag` (`FromBox` 0: a normal button); `uint64_t BoxUnderPointer(ImGuiID aDraggedWindow)`, which fills
 `DropTarget`'s list from ImGui's windows, front to back, only while something is dragged; `ButtonPickerState::Box` (0: the library's own picker).
 
-- [ ] **Step 1: A button into a box:** while a normal button's or chain window's grip or title is dragged, the box from `BoxUnderPointer` lights up and a line shows the gap from `GapAt`. Letting go calls `Add` with `PlacesOutside() - 1`, then `HideScreenButton`; the button's
+- [x] **Step 1: A button into a box:** while a normal button's or chain window's grip or title is dragged, the box from `BoxUnderPointer` lights up and a line shows the gap from `GapAt`. Letting go calls `Add` with `PlacesOutside() - 1`, then `HideScreenButton`; the button's
   saved place is the one from before the drag. `AlreadyThere`: the square pulses and the button goes back. A locked box doesn't light up.
-- [ ] **Step 2: A square within its box, or to another one:** a press past ImGui's drag threshold starts it, and the square follows the pointer. In its own box: `Move`. In another: `Add` with the look kept, then `Take`; `AlreadyThere` leaves both as they are.
-- [ ] **Step 3: A square out of its box:** let go elsewhere, it becomes a normal button there: `Take`, then `SetScreenButton` and `SetPlace`. With a shown button already, or an item that's gone, only the square goes. **Take out of the box** does the same beside the box.
-- [ ] **Step 4: Ends of a drag:** `DragGoesOn` decides each frame, and `ButtonsNotDrawn` cancels a drag. After any drag the release never clicks, also back on its own square.
-- [ ] **Step 5: Add...:** the picker opens from the box with `Box` set. It has no Scheduled part, "is in this box" in place of "has a button", and a pick calls `Add` at the end. It leaves normal buttons and the library's selection alone.
-- [ ] **Step 6: Build, run the tests, and look at it** with scripts: button in, reorder, square out, box to box, a drop over the library window in front of a box, a locked box, 50 of 50 places.
-- [ ] **Step 7: Commit** `Drag buttons into and out of button boxes`.
+- [x] **Step 2: A square within its box, or to another one:** a press past ImGui's drag threshold starts it, and the square follows the pointer. In its own box: `Move`. In another: `Add` with the look kept, then `Take`; `AlreadyThere` leaves both as they are.
+- [x] **Step 3: A square out of its box:** let go elsewhere, it becomes a normal button there: `Take`, then `SetScreenButton` and `SetPlace`. With a shown button already, or an item that's gone, only the square goes. **Take out of the box** does the same beside the box.
+- [x] **Step 4: Ends of a drag:** `DragGoesOn` decides each frame, and `ButtonsNotDrawn` cancels a drag. After any drag the release never clicks, also back on its own square.
+- [x] **Step 5: Add...:** the picker opens from the box with `Box` set. It has no Scheduled part, "is in this box" in place of "has a button", and a pick calls `Add` at the end. It leaves normal buttons and the library's selection alone.
+- [x] **Step 6: Build, run the tests, and look at it** with scripts: button in, reorder, square out, box to box, a drop over the library window in front of a box, a locked box, 50 of 50 places.
+- [x] **Step 7: Commit** `Drag buttons into and out of button boxes`.
 
 ### Task 6: Change look...
 

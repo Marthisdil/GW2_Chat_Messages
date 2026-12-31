@@ -9880,6 +9880,7 @@ namespace
         bool             Hovered   = false;
         bool             TitleHeld = false; // a chain's window or a box: its title row is being dragged
         double           PulseUntil = 0.0;  // its border is gold until then: this is the one a square stands for
+        bool             ToFront    = false; // just opened with a click on a square: once in front of the others
         // The label, cut to fit, kept until the name or the text size changes.
         std::string      LabelFor;
         float            LabelFont = 0.0f;
@@ -10201,6 +10202,32 @@ namespace
         ImGui::PopClipRect();
     }
 
+    // What's being dragged to or from a button box (docs/design.md, "Button boxes"): a normal button by its
+    // grip, a chain's window also by its title, or a square. Nothing here can send.
+    struct BoxDrag
+    {
+        uint64_t         Item    = 0; // 0: nothing is dragged
+        uint64_t         FromBox = 0; // the box its square is in; 0: it's a normal button
+        int              Frame   = 0; // a normal button: when its window was last drawn
+        uint64_t         Under   = 0; // the button box under the pointer, also a locked one
+        uint64_t         Over    = 0; // the one that would take it
+        size_t           Gap     = 0; // and between which of its squares
+        QuickWindow::Vec Grab;        // a square: where on it the pointer took it
+    };
+    BoxDrag s_BoxDrag;
+    BoxDrag s_BoxDrop;              // a normal button that was let go of over a box, until the boxes are drawn
+    double  s_SquareDragPress = -1.0; // the press (io.MouseClickedTime) that dragged a square: its release never clicks
+    void AimBoxDrag(ImGuiID aDraggedWindow); // below
+
+    // A normal button is dragged past the threshold: the button box under the pointer would take it.
+    void DragOverBoxes(uint64_t aItem, ImGuiID aWindow)
+    {
+        s_BoxDrag       = BoxDrag{};
+        s_BoxDrag.Item  = aItem;
+        s_BoxDrag.Frame = ImGui::GetFrameCount();
+        AimBoxDrag(aWindow);
+    }
+
     // The window around a button: placed (its place scaled to this screen, always fully on it),
     // unseen for its first frames while its size settles (taking no clicks), the grip while
     // unlocked, and the right-click menu. aFace draws what's inside after the grip and returns
@@ -10233,7 +10260,9 @@ namespace
         bool clicked = false;
         if (ImGui::Begin(name, nullptr, flags))
         {
-            const ImGuiWindow* win = ImGui::GetCurrentWindow();
+            ImGuiWindow* win = ImGui::GetCurrentWindow();
+            if (w.ToFront) ImGui::BringWindowToDisplayFront(win); // without taking focus, as the folder window
+            w.ToFront = false;
             bool gripHeld = false;
             if (!aEntry.Locked)
             {
@@ -10248,9 +10277,16 @@ namespace
             if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
             // A chain's title row drags it too (owner, 2026-12-17), only while unlocked and only by a
             // press that began on it (an ImGui item is only active then: SEC-071).
-            if (DragButtonWindow(w, gripHeld || (!aEntry.Locked && w.TitleHeld), screen) &&
-                s_Buttons.SetPlace(aEntry.Id, QuickWindow::SpotFor(w.Pos, screen)))
-                SaveScreenButtons();
+            // Let go of over a button box it goes in there, and its own place stays the one from before.
+            const bool held = gripHeld || (!aEntry.Locked && w.TitleHeld);
+            const bool aims = (held || w.Dragging) && aRef.Item && ImGui::IsMouseDragPastThreshold(ImGuiMouseButton_Left) && ButtonBoxesShown();
+            if (aims) DragOverBoxes(aEntry.Id, win->ID);
+            if (DragButtonWindow(w, held, screen))
+            {
+                if (aims && s_BoxDrag.Over) s_BoxDrop = s_BoxDrag;
+                else if (s_Buttons.SetPlace(aEntry.Id, QuickWindow::SpotFor(w.Pos, screen))) SaveScreenButtons();
+                s_BoxDrag = BoxDrag{};
+            }
             aAct = DrawScreenButtonContext(aEntry, aRef, aAt != nullptr);
             DrawWindowPulse(w.PulseUntil);
             w.Hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
@@ -10477,8 +10513,10 @@ namespace
         return act;
     }
 
+    void BoxesNotDrawn(); // with the button boxes, below
+
     // No on-screen button is drawn this frame: the folder window closes, a chain key is dropped, and a
-    // drag ends where the window was.
+    // drag ends where the window was (a square's or a button's into a box: nothing is moved).
     void ButtonsNotDrawn()
     {
         if (s_FolderWin.Open) CloseFolderWindow();
@@ -10494,6 +10532,7 @@ namespace
             moved = s_Buttons.SetPlace(kv.first, QuickWindow::SpotFor(kv.second.Pos, screen)) || moved;
         }
         if (moved) SaveScreenButtons();
+        BoxesNotDrawn();
     }
 
     // The chain keybinds: Prev or Next of the chain window last used, or of the only one shown
@@ -10786,7 +10825,8 @@ namespace
         std::string Name;     // Rename...
         int         Focus = 0;
     };
-    BoxEdit s_BoxEdit;
+    BoxEdit  s_BoxEdit;
+    uint64_t s_PickedBox = 0, s_PickedItem = 0; // picked under a button box's Add..., until the boxes are drawn
 
     // New > Button box...
     struct NewBoxState
@@ -10802,6 +10842,87 @@ namespace
         s_SquareWins.clear();
         s_BoxEdit = BoxEdit{};
         s_NewBox  = NewBoxState{};
+        s_BoxDrag = s_BoxDrop = BoxDrag{};
+    }
+
+    void BoxesNotDrawn()
+    {
+        s_BoxDrag = s_BoxDrop = BoxDrag{};
+        const QuickWindow::Vec screen = ScreenSize();
+        for (auto& kv : s_BoxViews)
+        {
+            if (!kv.second.Win.Dragging) continue;
+            kv.second.Win.Dragging = false;
+            if (s_ButtonBoxes.SetPlace(kv.first, QuickWindow::SpotFor(kv.second.Win.Pos, screen))) SaveButtonBoxes();
+        }
+    }
+
+    // The button box whose window is in front under the pointer, not counting the window that's dragged; 0:
+    // none, or another window (ours or another addon's) is in front of it there. Only while something is dragged.
+    uint64_t BoxUnderPointer(ImGuiID aDraggedWindow)
+    {
+        std::vector<ButtonBoxes::WindowAt> at; // front to back
+        const ImGuiContext& g = *GImGui;
+        for (int i = g.Windows.Size - 1; i >= 0; i--)
+        {
+            const ImGuiWindow* w = g.Windows[i];
+            if (w->Hidden || !(w->Active || w->WasActive) || (w->Flags & (ImGuiWindowFlags_ChildWindow | ImGuiWindowFlags_Tooltip | ImGuiWindowFlags_NoMouseInputs)))
+                continue;
+            if (!w->Rect().Contains(g.IO.MousePos)) continue;
+            ButtonBoxes::WindowAt a;
+            a.Dragged = w->ID == aDraggedWindow;
+            for (const auto& kv : s_BoxViews)
+                if (kv.second.WinId == w->ID) a.Box = kv.first;
+            at.push_back(a);
+        }
+        return ButtonBoxes::DropTarget(at);
+    }
+
+    void AimBoxDrag(ImGuiID aDraggedWindow)
+    {
+        s_BoxDrag.Under = BoxUnderPointer(aDraggedWindow);
+        s_BoxDrag.Over  = 0;
+        const ButtonBoxes::Box* b = s_ButtonBoxes.Find(s_BoxDrag.Under);
+        const auto v = s_BoxViews.find(s_BoxDrag.Under);
+        if (!b || b->Locked || v == s_BoxViews.end()) return;
+        const ImVec2 mouse = ImGui::GetIO().MousePos;
+        s_BoxDrag.Over = b->Id;
+        s_BoxDrag.Gap  = ButtonBoxes::GapAt(v->second.Grid, b->Squares.size(), {mouse.x - v->second.GridAt.X, mouse.y - v->second.GridAt.Y});
+    }
+
+    // This square is what was meant: gold for a moment.
+    void PulseSquare(uint64_t aBox, uint64_t aItem)
+    {
+        BoxView& v = s_BoxViews[aBox];
+        v.PulseItem  = aItem;
+        v.PulseUntil = ImGui::GetTime() + kPulseSec;
+    }
+
+    // The button box a drag is over is lit up...
+    void DrawBoxDrop()
+    {
+        const ImGuiWindow* win = ImGui::GetCurrentWindow();
+        const ImVec2 max(win->Pos.x + win->Size.x, win->Pos.y + win->Size.y);
+        ImGui::PushClipRect(win->Pos, max, false);
+        DrawDropInto(win->Pos, max);
+        ImGui::PopClipRect();
+    }
+
+    // ...with a line where the square goes, over what's being dragged.
+    void DrawDropGap()
+    {
+        const ButtonBoxes::Box* b = s_BoxDrag.Item ? s_ButtonBoxes.Find(s_BoxDrag.Over) : nullptr;
+        const auto it = b ? s_BoxViews.find(b->Id) : s_BoxViews.end();
+        if (it == s_BoxViews.end() || b->Squares.empty()) return;
+        const BoxView& v = it->second;
+        const size_t count = b->Squares.size(), gap = std::min(s_BoxDrag.Gap, count), columns = static_cast<size_t>(v.Grid.Columns);
+        // At the end of a row the line is there, not at the start of the next one.
+        const bool after = gap > 0 && gap % columns == 0 && (gap == count || ImGui::GetIO().MousePos.x > v.GridAt.X + v.Grid.Size.X * 0.5f);
+        const ButtonBoxes::Rect r = ButtonBoxes::SquareRect(v.Grid, after ? gap - 1 : gap);
+        const float x = std::floor(v.GridAt.X + (after ? r.Max.X + v.Grid.Gap * 0.5f : r.Min.X - v.Grid.Gap * 0.5f));
+        const float over = std::floor(v.Grid.Gap * 0.5f);
+        ImGui::GetForegroundDrawList()->AddLine(ImVec2(x, v.GridAt.Y + r.Min.Y - over), ImVec2(x, v.GridAt.Y + r.Max.Y + over),
+                                                ImGui::GetColorU32(ImGuiCol_DragDropTarget), std::max(3.0f, std::floor(Px(4.0f))));
     }
 
     bool TextFontHas(uint32_t aCp)
@@ -10917,6 +11038,7 @@ namespace
         OpenInLibrary,
         TakeOut,
         RemoveSquare,
+        Add, // Add...
         Rename,
         Look,
         Lock,
@@ -10971,6 +11093,8 @@ namespace
             greyTip(T("Only the square goes. What it's for stays in your library."));
             ImGui::Separator();
         }
+        if (ImGui::MenuItem(T("Add..."), nullptr, false, !aBox.Locked)) act = EBoxDo::Add;
+        greyTip(T("Pick a macro, a folder or a chain. It gets a square here."));
         if (ImGui::MenuItem(T("Rename..."))) act = EBoxDo::Rename;
         if (ImGui::MenuItem(T("Look..."))) act = EBoxDo::Look;
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Its columns, how big the squares are, and its name."));
@@ -11101,9 +11225,22 @@ namespace
             if (hovered || held) aView.OnItem = q.Id;
             ImGui::PopID();
             ImGui::PopID();
-            const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
-            if (released && OnScreenButtons::PressStartedIn({press.x, press.y}, {at.x, at.y}, {at.x + aView.Grid.Square, at.y + aView.Grid.Square}))
+            const ImGuiIO& io = ImGui::GetIO();
+            const ImVec2 press = io.MouseClickedPos[ImGuiMouseButton_Left];
+            const double pressed = io.MouseClickedTime[ImGuiMouseButton_Left];
+            // Past the drag threshold it's a drag until it's let go of, also back on its own square: never a click.
+            const bool moved = !aBox.Locked && ImGui::IsMouseDragPastThreshold(ImGuiMouseButton_Left);
+            if (released && !moved && pressed != s_SquareDragPress &&
+                OnScreenButtons::PressStartedIn({press.x, press.y}, {at.x, at.y}, {at.x + aView.Grid.Square, at.y + aView.Grid.Square}))
                 clicked = q.Id;
+            if (held && moved && pressed != s_SquareDragPress && io.MouseDown[ImGuiMouseButton_Left])
+            {
+                s_SquareDragPress = pressed;
+                s_BoxDrag         = BoxDrag{};
+                s_BoxDrag.Item    = q.Id;
+                s_BoxDrag.FromBox = aBox.Id;
+                s_BoxDrag.Grab    = {press.x - at.x, press.y - at.y};
+            }
 
             static const std::string kNoName;
             SquareLook& look = aView.Looks[q.Id];
@@ -11111,7 +11248,7 @@ namespace
             SquareState st;
             st.Mark    = ref.Item && ref.Item->IsFolder(); // a chain is one too
             st.Greyed  = OnScreenButtons::Greyed(state);
-            st.Dimmed  = OnScreenButtons::Dimmed(state) || (aBusy && !st.Mark);
+            st.Dimmed  = OnScreenButtons::Dimmed(state) || (aBusy && !st.Mark) || (s_BoxDrag.Item == q.Id && s_BoxDrag.FromBox == aBox.Id);
             st.Hovered = hovered;
             st.Held    = held;
             DrawSquare(dl, at, look, SquareColour(q, ref.Item), st);
@@ -11129,6 +11266,9 @@ namespace
         }
         return clicked;
     }
+
+    void OpenButtonPicker(uint64_t aBox); // New > Button's list, below
+    void DrawButtonPicker(uint64_t aBox);
 
     // Where a button box that was never moved goes: near the middle, above where new buttons appear.
     QuickWindow::Vec BoxStartPos(size_t aIndex, QuickWindow::Vec aSize, QuickWindow::Vec aScreen)
@@ -11188,6 +11328,7 @@ namespace
                 ImGui::Dummy(ImVec2(v.Grid.Size.X, v.Grid.Size.Y));
             }
             ImGui::PopStyleVar();
+            if (s_BoxDrag.Item && s_BoxDrag.Over == aBox.Id) DrawBoxDrop();
 
             // The menu, anywhere on the window, for a right-click that also began on it (and on the same square).
             const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Right];
@@ -11203,6 +11344,7 @@ namespace
             switch (menu)
             {
             case EBoxDo::None: break;
+            case EBoxDo::Add: OpenButtonPicker(aBox.Id); break;
             case EBoxDo::Rename:
                 s_BoxEdit.Name  = aBox.Name;
                 s_BoxEdit.Focus = kFocusTries;
@@ -11216,6 +11358,7 @@ namespace
                 break;
             }
             DrawBoxSettings(aBox);
+            DrawButtonPicker(aBox.Id);
             if (const EBoxDo ask = DrawBoxRemoveAsk(aBox); ask != EBoxDo::None) act = ask;
 
             if (DragButtonWindow(w, held, screen) && s_ButtonBoxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen))) SaveButtonBoxes();
@@ -11365,6 +11508,7 @@ namespace
                 SquareWin w;
                 w.Item = aItem;
                 w.Box  = aBox;
+                w.Win.ToFront = true;
                 s_SquareWins.push_back(std::move(w));
                 s_ChainKeyLast = aItem;
             }
@@ -11397,7 +11541,90 @@ namespace
         SaveButtonBoxes();
         if (!n || s_Buttons.IsShown(aItem)) return;
         const QuickWindow::Vec size{Px(200.0f), ImGui::GetFrameHeight() + Px(6.0f)}; // about a button's
-        MakeButtonAt(*n, ButtonBoxes::BesidePos(v->second.Drawn, rowTop, size, {}, ScreenSize(), Px(6.0f)), T("Clicked Take out of the box"));
+        QuickWindow::Vec at = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, size, {}, ScreenSize(), Px(6.0f));
+        for (const SquareWin& w : s_SquareWins)
+            if (w.Item == aItem && w.Box == aBox && w.Win.Size.X > 0.0f) at = w.Win.Pos; // its window is open: it stays there
+        MakeButtonAt(*n, at, T("Clicked Take out of the box"));
+    }
+
+    // A square that's being dragged: drawn at the pointer, and moved once it's let go of. In its own box:
+    // another place in the row. On another one: over there, with its look. On a locked one: nothing. Anywhere
+    // else: a normal button there, or only gone from the box when it has one, or its item is gone.
+    void StepSquareDrag()
+    {
+        if (!s_BoxDrag.Item || !s_BoxDrag.FromBox) return;
+        const ImGuiIO& io = ImGui::GetIO();
+        const ButtonBoxes::Box*    from = s_ButtonBoxes.Find(s_BoxDrag.FromBox);
+        const ButtonBoxes::Square* q    = s_ButtonBoxes.FindSquare(s_BoxDrag.FromBox, s_BoxDrag.Item);
+        ButtonBoxes::DragFacts f;
+        f.ButtonDown = io.MouseDown[ImGuiMouseButton_Left];
+        f.Drawn      = from && from->Shown;
+        f.ItemThere  = q != nullptr;
+        f.Locked     = from && from->Locked;
+        const ButtonBoxes::EDrag step = ButtonBoxes::DragGoesOn(f);
+        if (step == ButtonBoxes::EDrag::Cancelled)
+        {
+            s_BoxDrag = BoxDrag{};
+            return;
+        }
+        AimBoxDrag(0);
+        const QuickWindow::Vec at{io.MousePos.x - s_BoxDrag.Grab.X, io.MousePos.y - s_BoxDrag.Grab.Y};
+        const Node* n = ButtonRefOf(s_BoxDrag.Item).Item;
+        if (step == ButtonBoxes::EDrag::GoesOn)
+        {
+            SquareState st;
+            st.Mark   = n && n->IsFolder();
+            st.Greyed = !n;
+            DrawSquare(ImGui::GetForegroundDrawList(), ImVec2(std::floor(at.X), std::floor(at.Y)), s_BoxViews[from->Id].Looks[q->Id], SquareColour(*q, n), st);
+            return;
+        }
+        const BoxDrag d = s_BoxDrag;
+        s_BoxDrag = BoxDrag{};
+        if (d.Over == d.FromBox)
+        {
+            if (s_ButtonBoxes.Move(d.FromBox, d.Item, d.Gap)) SaveButtonBoxes();
+        }
+        else if (d.Over)
+        {
+            const ButtonBoxes::EAdd r = s_ButtonBoxes.MoveTo(d.FromBox, d.Item, d.Over, d.Gap);
+            if (r == ButtonBoxes::EAdd::Added) SaveButtonBoxes();
+            else if (r == ButtonBoxes::EAdd::AlreadyThere) PulseSquare(d.Over, d.Item);
+        }
+        else if (!d.Under && s_ButtonBoxes.Take(d.FromBox, d.Item))
+        {
+            SaveButtonBoxes();
+            if (n && !s_Buttons.IsShown(d.Item)) MakeButtonAt(*n, at, T("Dragged a square out of its button box"));
+        }
+    }
+
+    // A normal button that was let go of over a button box: its square goes there and the button goes, its
+    // place kept as when its box is unticked. With a square there already, that one is pointed out.
+    void ApplyBoxDrop()
+    {
+        if (!s_BoxDrop.Item) return;
+        const BoxDrag d = s_BoxDrop;
+        s_BoxDrop = BoxDrag{};
+        const size_t others = PlacesOutside(); // with the button itself, whose place the square takes
+        const ButtonBoxes::EAdd r = s_ButtonBoxes.Add(d.Over, d.Item, d.Gap, others > 0 ? others - 1 : 0);
+        if (r == ButtonBoxes::EAdd::AlreadyThere) PulseSquare(d.Over, d.Item);
+        if (r != ButtonBoxes::EAdd::Added) return;
+        SaveButtonBoxes();
+        HideScreenButton(d.Item);
+    }
+
+    // A pick under Add...: a square at the end. The item's normal button, if it has one, stays.
+    void AddPickedSquare(uint64_t aBox, uint64_t aItem)
+    {
+        const Node* n = s_Tree.Find(aItem);
+        if (!n) return;
+        switch (s_ButtonBoxes.Add(aBox, aItem, SIZE_MAX, PlacesOutside()))
+        {
+        case ButtonBoxes::EAdd::Added:        SaveButtonBoxes(); break;
+        case ButtonBoxes::EAdd::AlreadyThere: PulseSquare(aBox, aItem); break;
+        case ButtonBoxes::EAdd::Full:         ShowPlacesFull(T("Picked an item under Add... in a button box"), n->Name); break;
+        case ButtonBoxes::EAdd::Locked:
+        case ButtonBoxes::EAdd::NoBox:        break;
+        }
     }
 
     // What was clicked, once no button box is being drawn.
@@ -11409,6 +11636,7 @@ namespace
         switch (aDo)
         {
         case EBoxDo::None:
+        case EBoxDo::Add:
         case EBoxDo::Rename:
         case EBoxDo::Look:
         case EBoxDo::AskRemove: break; // pop-ups, opened while it was drawn
@@ -11431,6 +11659,8 @@ namespace
     // aMarkTarget: more than one chain window is open, so the keybinds' one is underlined.
     void DrawButtonBoxes(const Here& aHere, bool aMarkTarget)
     {
+        ApplyBoxDrop();
+        if (s_BoxDrag.Item && !s_BoxDrag.FromBox && s_BoxDrag.Frame != ImGui::GetFrameCount()) s_BoxDrag = BoxDrag{}; // that button isn't drawn any more
         uint64_t box = 0, item = 0;
         EBoxDo   act = EBoxDo::None;
         const bool busy = Sender::IsBusy();
@@ -11445,6 +11675,10 @@ namespace
             item = on;
             act  = a;
         }
+        StepSquareDrag();
+        DrawDropGap();
+        if (s_PickedItem) AddPickedSquare(s_PickedBox, s_PickedItem);
+        s_PickedBox = s_PickedItem = 0;
         if (act != EBoxDo::None) ApplyBoxDo(box, item, act, aHere);
         DrawSquareWindows(aHere, busy, aMarkTarget);
     }
@@ -15016,9 +15250,12 @@ namespace
     // text, the library or the language changes, and every kCacheRefreshSec: never a walk of the
     // library per frame. A pick does what its "Show a button on the screen" box does
     // (SetScreenButton), or shows the buttons again if it already has one, then selects it.
+    // A button box's Add... opens the same list in that box's window: without Scheduled, and a pick adds a
+    // square (AddPickedSquare) and leaves the list open.
     constexpr const char* kButtonPickerPopup = "##button_picker";
     struct ButtonPickerState
     {
+        uint64_t                       Box   = 0; // the button box whose Add... opened it; 0: New > Button
         int                            Focus = 0; // above 0: the search box gets the keyboard (FocusNextBox)
         std::string                    Query;
         bool                           Valid = false; // the rows below are for these:
@@ -15031,9 +15268,10 @@ namespace
     };
     ButtonPickerState s_Picker;
 
-    void OpenButtonPicker()
+    void OpenButtonPicker(uint64_t aBox)
     {
         s_Picker       = ButtonPickerState{};
+        s_Picker.Box   = aBox;
         s_Picker.Focus = kFocusTries;
         ImGui::OpenPopup(kButtonPickerPopup);
     }
@@ -15053,7 +15291,7 @@ namespace
         RunSearch(p.Query, Search::Where{}, p.Found, true); // the chains too
         ButtonPicker::Build(s_Tree.Root(), p.Found, p.Rows);
         ButtonPicker::AddChains(s_Tree.Chains(), p.Found, p.Rows);
-        ButtonPicker::AddScheduled(s_Tree.Scheduled(), s_Tree.ScheduleChains(), p.Found, p.Rows);
+        if (!p.Box) ButtonPicker::AddScheduled(s_Tree.Scheduled(), s_Tree.ScheduleChains(), p.Found, p.Rows);
     }
 
     // A pick in the picker (after the list is drawn: never while drawing it).
@@ -15076,18 +15314,20 @@ namespace
         s_OpenInLibraryId = aId; // selected before the library draws next, its folders opened
     }
 
-    void DrawButtonPicker()
+    // aBox: where it's drawn, as ButtonPickerState::Box.
+    void DrawButtonPicker(uint64_t aBox)
     {
+        if (s_Picker.Box != aBox) return;
         if (!ImGui::BeginPopup(kButtonPickerPopup))
         {
-            if (s_Picker.Valid) s_Picker = ButtonPickerState{}; // closed: let the list go
+            if (s_Picker.Valid || s_Picker.Box) s_Picker = ButtonPickerState{}; // closed: let the list go
             return;
         }
         const ImGuiStyle& st = ImGui::GetStyle();
         const float width = Px(320.0f);
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
-        ImGui::TextUnformatted(T("Put a button on the screen for:"));
-        if (!s_ButtonsAllShown)
+        ImGui::TextUnformatted(aBox ? T("Add a square to this button box for:") : T("Put a button on the screen for:"));
+        if (!aBox && !s_ButtonsAllShown)
             ImGui::TextDisabled("%s", T("On-screen buttons are hidden now. Picking one shows them again."));
         FocusNextBox("##button_picker_search", s_Picker.Focus);
         ImGui::SetNextItemWidth(width);
@@ -15114,7 +15354,7 @@ namespace
         if (rows.empty())
             ImGui::TextDisabled("%s", Search::Trim(s_Picker.Query).empty() ? T("Your library is empty. Make a macro or a folder first.")
                                                                            : T("Nothing matches."));
-        const char* hasButton = T("has a button");
+        const char* hasButton = aBox ? T("is in this box") : T("has a button");
         ImGuiListClipper clip;
         clip.Begin(static_cast<int>(rows.size()));
         while (clip.Step())
@@ -15136,7 +15376,8 @@ namespace
                     if (in > 0.0f) ImGui::Unindent(in);
                     continue;
                 }
-                const bool has = r.Scheduled ? s_Boxes.Find(r.Id) != nullptr : s_Buttons.IsShown(r.Id);
+                const bool has = aBox ? s_ButtonBoxes.FindSquare(aBox, r.Id) != nullptr
+                                      : r.Scheduled ? s_Boxes.Find(r.Id) != nullptr : s_Buttons.IsShown(r.Id);
                 ImGui::PushID(i);
                 const float indent = Px(16.0f) * static_cast<float>(r.Depth);
                 if (indent > 0.0f) ImGui::Indent(indent);
@@ -15144,7 +15385,9 @@ namespace
                 const ImVec2 at = ImGui::GetCursorPos();
                 if (ImGui::Selectable("##row", false)) picked = r.Id;
                 if (ImGui::IsItemHovered())
-                    ImGui::SetTooltip("%s", r.Series    ? (has ? T("Its box is open. Picking it points the box out and selects the schedule chain.")
+                    ImGui::SetTooltip("%s", aBox        ? (has ? T("It has a square in this button box. Picking it points the square out.")
+                                                               : T("Puts a square for it at the end of this button box. Nothing is sent."))
+                                                : r.Series ? (has ? T("Its box is open. Picking it points the box out and selects the schedule chain.")
                                                                : T("Opens this schedule chain's box on the screen, as its Open box button\n"
                                                                    "does, and selects it. Nothing is sent."))
                                                 : r.Scheduled ? (has ? T("Its box is open. Picking it points the box out and selects the macro.")
@@ -15187,13 +15430,18 @@ namespace
             }
         ImGui::PopTextWrapPos();
         ImGui::EndChild();
-        if (ImGui::Button(T("Cancel"))) ImGui::CloseCurrentPopup();
+        if (ImGui::Button(aBox ? T("Close") : T("Cancel"))) ImGui::CloseCurrentPopup();
         if (escape && !cleared && ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows))
             ImGui::CloseCurrentPopup();
-        if (picked) ImGui::CloseCurrentPopup();
+        if (picked && !aBox) ImGui::CloseCurrentPopup();
         ImGui::PopTextWrapPos();
         ImGui::EndPopup();
-        if (picked) PickForButton(picked);
+        if (picked && aBox)
+        {
+            s_PickedBox  = aBox;
+            s_PickedItem = picked;
+        }
+        else if (picked) PickForButton(picked);
     }
 
     // New > Button box...: a name with Create, and below it the button boxes there are, to show, hide or
@@ -15319,7 +15567,7 @@ namespace
             else ShowError(Fmt(T("Clicked New > Folder with \"%s\" selected"), into.Name.c_str()),
                            Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
             break;
-        case ENew::Button: OpenButtonPicker(); break;
+        case ENew::Button: OpenButtonPicker(0); break;
         case ENew::ButtonBox: OpenNewButtonBox(); break;
         case ENew::Chain:
         {
@@ -15348,7 +15596,7 @@ namespace
         }
         case ENew::None:   break;
         }
-        DrawButtonPicker();
+        DrawButtonPicker(0);
         DrawNewButtonBox();
         // A wider gap starts the next group (making, the view, sharing, settings), unless it wraps.
         const auto nextGroup = [&row](float aWidth)

@@ -90,6 +90,8 @@ namespace ButtonBoxes
         EAdd Add(uint64_t aBox, uint64_t aItem, size_t aAt, size_t aOthers);
         bool Move(uint64_t aBox, uint64_t aItem, size_t aGap); // false when locked or nothing changes
         bool Take(uint64_t aBox, uint64_t aItem);              // false when locked or not there
+        // To another box, with its look; it needs no place more. Nothing changes unless it's Added.
+        EAdd MoveTo(uint64_t aBox, uint64_t aItem, uint64_t aToBox, size_t aAt);
         bool RemoveItem(uint64_t aItem);                       // from every box, locked or not
 
         // Each is false when nothing changed.

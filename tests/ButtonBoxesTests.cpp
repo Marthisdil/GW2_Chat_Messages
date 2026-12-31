@@ -11,6 +11,7 @@
 
 #include "ButtonBoxes.h"
 #include "FolderColours.h"
+#include "OnScreenButtons.h"
 #include "TestCheck.h"
 
 using namespace ButtonBoxes;
@@ -177,6 +178,30 @@ static void TestAddAndMove()
     CHECK(l.Move(1, 0xC, 99) && Ids(l, 1) == (IdList{0xA, 0xB, 0xC})); // past the end: the end
 
     CHECK(l.RemoveItem(0xB) && !l.RemoveItem(0xB) && Ids(l, 1) == (IdList{0xA, 0xC}));
+}
+
+// A square dragged from one box onto another.
+static void TestMoveToAnotherBox()
+{
+    List l = Abc();
+    l.AddBox(2, "Raids");
+    CHECK(l.Add(2, 0xF, 0, 0) == EAdd::Added && l.SetLook(1, 0xB, "WP", "blue"));
+    CHECK(l.MoveTo(1, 0xB, 2, 0) == EAdd::Added && Ids(l, 1) == (IdList{0xA, 0xC}) && Ids(l, 2) == (IdList{0xB, 0xF}));
+    CHECK(l.Find(2)->Squares[0].Label == "WP" && l.Find(2)->Squares[0].Colour == "blue"); // it keeps its look
+    CHECK(l.MoveTo(1, 0xA, 2, 99) == EAdd::Added && Ids(l, 2) == (IdList{0xB, 0xF, 0xA}));
+    // It's there already, a box is locked, or something isn't there: both stay as they are.
+    CHECK(l.Add(1, 0xA, 0, 0) == EAdd::Added);
+    const uint64_t gen = l.Gen();
+    CHECK(l.MoveTo(1, 0xA, 2, 0) == EAdd::AlreadyThere && l.MoveTo(1, 0xE, 2, 0) == EAdd::NoBox && l.MoveTo(1, 0xC, 9, 0) == EAdd::NoBox);
+    CHECK(l.MoveTo(1, 0xA, 1, 0) == EAdd::AlreadyThere && l.Gen() == gen);
+    CHECK(l.SetLocked(2, true) && l.MoveTo(1, 0xC, 2, 0) == EAdd::Locked && l.MoveTo(2, 0xF, 1, 0) == EAdd::Locked);
+    CHECK(Ids(l, 1) == (IdList{0xA, 0xC}) && Ids(l, 2) == (IdList{0xB, 0xF, 0xA}));
+    // Every place is taken: a move takes none, so it always works.
+    List full;
+    full.AddBox(1, "A");
+    full.AddBox(2, "B");
+    for (uint64_t i = 1; i <= OnScreenButtons::kMaxButtons; i++) CHECK(full.Add(1, i, 99, 0) == EAdd::Added);
+    CHECK(full.Add(2, 99, 0, 0) == EAdd::Full && full.MoveTo(1, 7, 2, 0) == EAdd::Added && Ids(full, 2) == (IdList{7}));
 }
 
 static void TestLockedBox()
@@ -357,6 +382,7 @@ void RunButtonBoxesTests()
     TestNames();
     TestLimits();
     TestAddAndMove();
+    TestMoveToAnotherBox();
     TestLockedBox();
     TestSettings();
     TestDefaultLabels();
