@@ -2,62 +2,15 @@
 #include "OnScreenButtons.h"
 
 #include <algorithm>
-#include <cmath>
-#include <cstdio>
 
 #include <nlohmann/json.hpp>
+
+#include "SavedPlace.h"
 
 namespace OnScreenButtons
 {
     namespace
     {
-        constexpr double kMaxCoord = 1.0e6; // a saved number beyond this is no screen position
-
-        bool ParseId(const std::string& s, uint64_t& aOut)
-        {
-            if (s.size() != 16) return false;
-            uint64_t v = 0;
-            for (char c : s)
-            {
-                int d;
-                if (c >= '0' && c <= '9') d = c - '0';
-                else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
-                else if (c >= 'A' && c <= 'F') d = c - 'A' + 10;
-                else return false;
-                v = (v << 4) | static_cast<uint64_t>(d);
-            }
-            if (v == 0) return false;
-            aOut = v;
-            return true;
-        }
-
-        bool ReadNumber(const nlohmann::json& aObj, const char* aKey, float& aOut)
-        {
-            const auto it = aObj.find(aKey);
-            if (it == aObj.end() || !it->is_number()) return false;
-            const double v = it->get<double>();
-            if (!std::isfinite(v) || std::fabs(v) > kMaxCoord) return false;
-            aOut = static_cast<float>(v);
-            return true;
-        }
-
-        bool ReadBool(const nlohmann::json& aObj, const char* aKey, bool aDefault)
-        {
-            const auto it = aObj.find(aKey);
-            return it != aObj.end() && it->is_boolean() ? it->get<bool>() : aDefault;
-        }
-
-        Spot ReadPlace(const nlohmann::json& aObj)
-        {
-            Spot r;
-            if (!ReadNumber(aObj, "x", r.X) || !ReadNumber(aObj, "y", r.Y) || !ReadNumber(aObj, "screen_w", r.ScreenW) ||
-                !ReadNumber(aObj, "screen_h", r.ScreenH))
-                return Spot{};
-            if (r.ScreenW <= 0.0f || r.ScreenH <= 0.0f) return Spot{};
-            r.Valid = true;
-            return r;
-        }
-
         bool IsContinuation(unsigned char c) { return (c & 0xC0) == 0x80; }
     }
 
@@ -72,13 +25,12 @@ namespace OnScreenButtons
         {
             if (m_Entries.size() >= kMaxButtons) break;
             if (!j.is_object()) continue;
-            const auto id = j.find("id");
             Entry e;
-            if (id == j.end() || !id->is_string() || !ParseId(id->get<std::string>(), e.Id)) continue;
+            if (!SavedPlace::ReadId(j, e.Id)) continue;
             if (Find(e.Id)) continue;
-            e.Place  = ReadPlace(j);
-            e.Locked = ReadBool(j, "locked", false);
-            e.Shown  = ReadBool(j, "shown", true);
+            e.Place  = SavedPlace::ReadPlace(j);
+            e.Locked = SavedPlace::ReadBool(j, "locked", false);
+            e.Shown  = SavedPlace::ReadBool(j, "shown", true);
             m_Entries.push_back(e);
         }
     }
@@ -88,16 +40,8 @@ namespace OnScreenButtons
         nlohmann::json out = nlohmann::json::array();
         for (const Entry& e : m_Entries)
         {
-            char buf[17];
-            std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(e.Id));
-            nlohmann::json j{{"id", buf}, {"locked", e.Locked}, {"shown", e.Shown}};
-            if (e.Place.Valid)
-            {
-                j["x"]        = e.Place.X;
-                j["y"]        = e.Place.Y;
-                j["screen_w"] = e.Place.ScreenW;
-                j["screen_h"] = e.Place.ScreenH;
-            }
+            nlohmann::json j{{"id", SavedPlace::IdText(e.Id)}, {"locked", e.Locked}, {"shown", e.Shown}};
+            SavedPlace::WritePlace(j, e.Place);
             out.push_back(std::move(j));
         }
         return out;
@@ -131,18 +75,19 @@ namespace OnScreenButtons
     ESet List::SetShown(uint64_t aId, bool aOn, size_t aOthers)
     {
         if (aId == 0) return ESet::Unchanged;
-        if (Entry* e = FindMutable(aId))
+        Entry* e = FindMutable(aId);
+        if (e ? e->Shown == aOn : !aOn) return ESet::Unchanged;
+        if (aOn && CountShown() + aOthers >= kMaxButtons) return ESet::Full;
+        if (e) e->Shown = aOn;
+        else
         {
-            if (e->Shown == aOn) return ESet::Unchanged;
-            e->Shown = aOn;
-            m_Gen++;
-            return ESet::Changed;
+            // Every entry is kept, but one is hidden: the oldest of those makes room (its place is lost).
+            if (m_Entries.size() >= kMaxButtons)
+                m_Entries.erase(std::find_if(m_Entries.begin(), m_Entries.end(), [](const Entry& x) { return !x.Shown; }));
+            Entry added;
+            added.Id = aId;
+            m_Entries.push_back(added);
         }
-        if (!aOn) return ESet::Unchanged;
-        if (m_Entries.size() + aOthers >= kMaxButtons) return ESet::Full;
-        Entry e;
-        e.Id = aId;
-        m_Entries.push_back(e);
         m_Gen++;
         return ESet::Changed;
     }

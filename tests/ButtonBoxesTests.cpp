@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+// Tests for ButtonBoxes (the button boxes: the saved list, the limits, adding and moving squares).
+
+#include <cstdio>
+#include <string>
+#include <vector>
+
+#include <nlohmann/json.hpp>
+
+#include "ButtonBoxes.h"
+#include "TestCheck.h"
+
+using namespace ButtonBoxes;
+using nlohmann::json;
+
+namespace
+{
+    std::string Hex(uint64_t aId)
+    {
+        char buf[17];
+        std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(aId));
+        return buf;
+    }
+
+    // One box (id 1) read from aFields, an object's text without its braces.
+    Box ReadOne(const std::string& aFields)
+    {
+        List l;
+        l.FromJson(json::parse(R"([{"id": "0000000000000001", )" + aFields + "}]"));
+        return l.Boxes().empty() ? Box{} : l.Boxes()[0];
+    }
+
+    // The ids of box aBox's squares, in order.
+    std::vector<uint64_t> Ids(const List& aList, uint64_t aBox)
+    {
+        std::vector<uint64_t> out;
+        if (const Box* b = aList.Find(aBox))
+            for (const Square& s : b->Squares) out.push_back(s.Id);
+        return out;
+    }
+
+    using IdList = std::vector<uint64_t>;
+
+    // Box 1 with squares 0xA, 0xB and 0xC.
+    List Abc()
+    {
+        List l;
+        l.AddBox(1, "WvW");
+        for (uint64_t id : {0xAull, 0xBull, 0xCull}) l.Add(1, id, 99, 0);
+        return l;
+    }
+}
+
+static void TestRoundTrip()
+{
+    const json saved = json::parse(R"([
+        {"id": "00000000000000b1", "name": "WvW", "shown": true, "locked": false, "show_name": true,
+         "columns": 4, "square": 40, "x": 1200.0, "y": 300.0, "screen_w": 2560.0, "screen_h": 1440.0,
+         "squares": [{"id": "00000000000000a1", "label": "WP", "colour": "blue"}, {"id": "00000000000000a2"}]},
+        {"id": "00000000000000b2", "name": "Raids", "shown": false, "locked": true, "show_name": false,
+         "columns": 10, "square": 56, "squares": []}
+    ])");
+    List l;
+    l.FromJson(saved);
+    CHECK(l.ToJson() == saved);
+    CHECK(l.Boxes().size() == 2 && l.CountSquares() == 2 && l.HasItem(0xa2) && !l.HasItem(0xa3));
+    const Box* b = l.Find(0xb1);
+    CHECK(b && b->Place.Valid && b->Place.X == 1200.0f && b->Squares[0].Label == "WP" && b->Squares[1].Colour.empty());
+}
+
+static void TestWrongJson()
+{
+    for (const char* text : {"null", "{}", "\"x\"", "5"})
+    {
+        List l;
+        l.AddBox(1, "Old");
+        l.FromJson(json::parse(text));
+        CHECK(l.Boxes().empty()); // and what was there is gone
+    }
+    json many = json::parse(R"([7, {}, {"id": "zz"}, {"id": "0000000000000000"}, {"id": 5}])");
+    for (uint64_t i = 1; i <= 12; i++) many.push_back(json{{"id", Hex(i)}});
+    many.insert(many.begin() + 6, json{{"id", Hex(1)}, {"name", "Again"}});
+    List l;
+    l.FromJson(many);
+    CHECK(l.Boxes().size() == kMaxBoxes && l.Find(1) && l.Find(10) && !l.Find(11));
+    CHECK(l.Boxes()[0].Name == "Button box"); // the first one with the id, without a name
+
+    CHECK(ReadOne(R"("name": 5)").Name == "Button box");
+    CHECK(ReadOne(R"("name": " \n ")").Name == "Button box");
+    CHECK(ReadOne(R"("name": " WvW ")").Name == "WvW");
+    for (const char* v : {"0", "11", "4.5", "\"4\"", "-1", "1e300", "18446744073709551615", "null"})
+        CHECK(ReadOne(std::string("\"columns\": ") + v).Columns == kDefaultColumns);
+    CHECK(ReadOne("\"columns\": 1").Columns == 1 && ReadOne("\"columns\": 10").Columns == 10);
+    for (const char* v : {"27", "57", "null"}) CHECK(ReadOne(std::string("\"square\": ") + v).SquarePx == kDefaultSquare);
+    CHECK(ReadOne("\"square\": 28").SquarePx == 28 && ReadOne("\"square\": 56").SquarePx == 56);
+    const Box b = ReadOne(R"("shown": 1, "locked": "yes", "show_name": 0, "x": 1e300, "y": 1, "screen_w": 1, "screen_h": 1)");
+    CHECK(b.Shown && !b.Locked && b.ShowName && !b.Place.Valid);
+}
+
+static void TestWrongSquares()
+{
+    CHECK(ReadOne(R"("squares": {})").Squares.empty());
+    CHECK(ReadOne(R"("squares": "x")").Squares.empty());
+    const Box b = ReadOne(R"("squares": [5, {}, {"id": "zz"}, {"id": "00000000000000a1", "label": 7, "colour": []},
+                             {"id": "00000000000000a1", "label": "X"}, {"id": "00000000000000a2", "colour": "NOT A KEY"}])");
+    CHECK(b.Squares.size() == 2 && b.Squares[0].Label.empty() && b.Squares[0].Colour.empty() && b.Squares[1].Colour.empty());
+
+    json boxes = json::array();
+    for (uint64_t box = 1; box <= 2; box++)
+    {
+        json squares = json::array();
+        for (uint64_t i = 1; i <= 30; i++) squares.push_back(json{{"id", Hex(box * 100 + i)}});
+        boxes.push_back(json{{"id", Hex(box)}, {"squares", squares}});
+    }
+    List l;
+    l.FromJson(boxes);
+    CHECK(l.CountSquares() == 50 && l.Boxes()[0].Squares.size() == 30 && l.Boxes()[1].Squares.size() == 20);
+}
+
+static void TestLabels()
+{
+    CHECK(CleanLabel("WP") == "WP" && CleanLabel("").empty());
+    CHECK(CleanLabel("ABCDE") == "ABC");
+    CHECK(CleanLabel("A\nB\x7F") == "AB");
+    CHECK(CleanLabel("\u200BA\u200D\u202EB\uFEFF\uFE0F") == "AB"); // zero-width, direction and variation marks
+    CHECK(CleanLabel("\uE005") == "\uE005");                         // a game symbol's number (part 1b)
+    CHECK(CleanLabel("\u00E9\u00E8\u00EA\u00EB") == "\u00E9\u00E8\u00EA");
+    CHECK(CleanLabel("\xC3") == "" && CleanLabel("A\xFF\xE2\x82") == "A"); // broken UTF-8
+    // A colour this version doesn't know is kept.
+    List l;
+    l.FromJson(json::parse(R"([{"id": "0000000000000001", "squares": [{"id": "00000000000000a1", "label": "ABCDE", "colour": "mauve"}]}])"));
+    CHECK(l.Boxes()[0].Squares[0].Label == "ABC" && l.ToJson()[0]["squares"][0]["colour"] == "mauve");
+}
+
+static void TestNames()
+{
+    CHECK(CleanName("  WvW\n") == "WvW" && CleanName(" \t ").empty());
+    CHECK(CleanName("A\nB") == "A B");
+    std::string longName;
+    for (int i = 0; i < 45; i++) longName += "\u00E9"; // 2 bytes each: 40 characters are 80 bytes
+    CHECK(CleanName(longName).size() == 80);
+    CHECK(CleanName("A\xFF") == "A");
+}
+
+static void TestLimits()
+{
+    List l;
+    CHECK(!l.AddBox(0, "No id") && !l.AddBox(1, "  "));
+    for (uint64_t i = 1; i <= kMaxBoxes; i++) CHECK(l.AddBox(i, "Box"));
+    CHECK(!l.AddBox(99, "One more"));
+    CHECK(l.RemoveBox(10) && !l.RemoveBox(10) && !l.AddBox(1, "Taken") && l.AddBox(10, "Again"));
+    for (uint64_t i = 1; i <= 10; i++) CHECK(l.Add(1, 100 + i, 99, 0) == EAdd::Added);
+    CHECK(l.Add(2, 200, 0, 40) == EAdd::Full && l.CountSquares() == 10);
+    CHECK(l.Add(2, 200, 0, 39) == EAdd::Added);
+    CHECK(l.Add(77, 200, 0, 0) == EAdd::NoBox && l.Add(2, 0, 0, 0) == EAdd::NoBox);
+}
+
+static void TestAddAndMove()
+{
+    List l = Abc();
+    l.AddBox(2, "Raids");
+    CHECK(l.Add(1, 0xA, 0, 0) == EAdd::AlreadyThere && Ids(l, 1) == (IdList{0xA, 0xB, 0xC}));
+    CHECK(l.Add(2, 0xA, 0, 0) == EAdd::Added && l.SetLook(2, 0xA, "WPxx", "blue"));
+    CHECK(l.Find(1)->Squares[0].Label.empty() && l.Find(2)->Squares[0].Label == "WPx");
+    CHECK(!l.SetLook(2, 0xA, "WPx", "blue") && !l.SetLook(2, 0xF, "", "")); // nothing changed, no such square
+    CHECK(l.Add(1, 0xD, 1, 0) == EAdd::Added && Ids(l, 1) == (IdList{0xA, 0xD, 0xB, 0xC}));
+    CHECK(l.Take(1, 0xD) && !l.Take(1, 0xD));
+
+    CHECK(l.Move(1, 0xA, 3) && Ids(l, 1) == (IdList{0xB, 0xC, 0xA}));
+    l = Abc();
+    const uint64_t gen = l.Gen();
+    CHECK(!l.Move(1, 0xB, 1) && !l.Move(1, 0xB, 2) && !l.Move(1, 0xF, 0) && l.Gen() == gen);
+    CHECK(l.Move(1, 0xC, 0) && Ids(l, 1) == (IdList{0xC, 0xA, 0xB}) && l.Gen() != gen);
+    CHECK(l.Move(1, 0xC, 99) && Ids(l, 1) == (IdList{0xA, 0xB, 0xC})); // past the end: the end
+
+    CHECK(l.RemoveItem(0xB) && !l.RemoveItem(0xB) && Ids(l, 1) == (IdList{0xA, 0xC}));
+}
+
+static void TestLockedBox()
+{
+    List l = Abc();
+    CHECK(l.SetLocked(1, true) && !l.SetLocked(1, true));
+    CHECK(l.Add(1, 0xD, 0, 0) == EAdd::Locked && !l.Move(1, 0xA, 3) && !l.Take(1, 0xA));
+    CHECK(l.RemoveItem(0xA) && Ids(l, 1) == (IdList{0xB, 0xC}));
+}
+
+static void TestSettings()
+{
+    List l;
+    l.AddBox(1, "WvW");
+    CHECK(l.Rename(1, " Raids ") && l.Find(1)->Name == "Raids" && !l.Rename(1, "Raids") && !l.Rename(1, " ") && !l.Rename(2, "X"));
+    CHECK(l.SetShown(1, false) && !l.SetShown(1, false) && l.SetShowName(1, false) && !l.SetShowName(1, false));
+    CHECK(l.SetColumns(1, 99) && l.Find(1)->Columns == kMaxColumns && l.SetColumns(1, 0) && l.Find(1)->Columns == kMinColumns);
+    CHECK(l.SetSquarePx(1, 99) && l.Find(1)->SquarePx == kMaxSquare && l.SetSquarePx(1, 1) && l.Find(1)->SquarePx == kMinSquare);
+    CHECK(!l.SetPlace(1, Spot{}) && l.SetPlace(1, QuickWindow::SpotFor({10.0f, 20.0f}, {800.0f, 600.0f})) && l.Find(1)->Place.X == 10.0f);
+}
+
+void RunButtonBoxesTests()
+{
+    TestRoundTrip();
+    TestWrongJson();
+    TestWrongSquares();
+    TestLabels();
+    TestNames();
+    TestLimits();
+    TestAddAndMove();
+    TestLockedBox();
+    TestSettings();
+}
