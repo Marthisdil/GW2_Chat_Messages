@@ -42,8 +42,8 @@ release.
 - [Share a pack](Share-a-Pack): put your own macros or a chain into the pack library, starting in the game.
 - [Meta chain packs](Chain-Packs): ready-made chains for meta events and world bosses, and which
   pack to get.
-- [Languages](Languages): show the addon in English, German, French, Spanish, or a language
-  file of your own.
+- [Languages](Languages): show the addon in English, German, French, Spanish, Brazilian
+  Portuguese, or a language file of your own.
 - [Files and data](Files-and-Data): where your macros are saved.
 - [Backups and restore](Backups-and-Restore): backups on a schedule you choose, and putting
   one back.

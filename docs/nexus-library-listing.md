@@ -196,7 +196,7 @@ them into chat for you, from a hotkey, a menu or a button.
   off).
 - **Getting going:** an Examples folder, a short tour, and **What's new** after updates.
 - **Looks and language:** text size, Pie UI's colours if you use it, and English, German,
-  French and Spanish (or your own language file).
+  French, Spanish and Brazilian Portuguese (or your own language file).
 
 ### Advanced options
 

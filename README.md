@@ -99,7 +99,7 @@ chat for you, from a hotkey, a menu or a button.
   Restore tab puts one back (with undo).
 - **Text size:** make the addon's text bigger (or smaller) with the fonts Nexus provides; the
   windows resize to match.
-- **Languages:** English, German, French and Spanish, following Nexus' language or your own
+- **Languages:** English, German, French, Spanish and Brazilian Portuguese, following Nexus' language or your own
   choice. Every message and key name is translated, and map names come in your language where
   the GW2 API has them. More languages can be added with a file (see [Contributing](#contributing)).
 
@@ -195,8 +195,8 @@ builds with the same version can be told apart.
 
 Translations, bug reports, ideas and code are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md)
 explains how, including how to translate the addon into your language with the files in
-[localization/](localization/). The German, French and Spanish translations were made by AI, so
-corrections from native speakers would help a lot.
+[localization/](localization/). The German, French, Spanish and Brazilian Portuguese
+translations were made by AI, so corrections from native speakers would help a lot.
 
 ## Frame rate
 

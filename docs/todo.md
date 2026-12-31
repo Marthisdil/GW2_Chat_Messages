@@ -184,16 +184,15 @@ Brainstorm a list of languages we could add easily because Nexus' fonts already 
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
 each needs (a translator, or AI with a native speaker to check).
 
-**Brainstormed and designed (2026-12-24, owner):** Brazilian Portuguese is the approved pilot,
-**not built yet**. The design is in `docs/design.md`, "Brazilian Portuguese"; its four steps:
+**Brainstormed and designed (2026-12-24, owner):** Brazilian Portuguese is the pilot. The design is
+in `docs/design.md`, "Brazilian Portuguese".
 
-1. **Draft file:** `localization/pt-br.json`, marked unchecked, in the repository but not the DLL.
-   Waits on nothing.
-2. **Native speaker's review:** waits on step 1 and on the owner finding a reviewer. Without one it
-   stays a draft.
-3. **Built in,** as the fifth language: waits on step 2.
-4. **Chain packs** in Portuguese, in their own PR: waits on step 3. The German, French and Spanish
-   packs it follows are built (section 7, item y).
+- **Built in (2026-12-31):** `localization/pt-br.json`, the fifth built-in language, marked as
+  machine-translated. The owner dropped the rule that a native speaker checks it first. No draft
+  file was published.
+- **Left:** the chain packs in Portuguese, in their own PR (the design's step 4; the German, French
+  and Spanish packs it follows are built, section 7, item y), and a native speaker's corrections,
+  when someone sends them.
 
 **Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
 `привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
@@ -213,6 +212,19 @@ built.** The design is in `docs/design.md`, "Button boxes".
   2. scheduled macros and schedule chains.
 - **Model:** Opus.
 - **Advanced option?** **No.**
+
+### g) Translator mode (added 2026-12-02, brainstorm) (moved from section 4 to section 5, 2026-12-19, owner; was 4c) (moved from section 5 to section 1, 2026-12-31, owner; was 5f)
+
+**Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
+
+With **Use language files from the localization folder** on, a second box shows untranslated
+texts in a marked colour and each text's English key on hover, so a translator sees in game what
+is missing and where. `CONTRIBUTING.md` points to it.
+- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
+
+**Advanced option?** No: it sits under the language files' own opt-in.
+
+To be brainstormed with the owner later; nothing decided.
 
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
@@ -843,18 +855,7 @@ owner 2026-11-23, documented in the README and the wiki's Sending Macros page). 
 - Depends on in-game check F2: whether mouse buttons reach our hook at all while the pointer is
   over the addon window.
 
-### f) Translator mode (added 2026-12-02, brainstorm) (moved from section 4 to section 5, 2026-12-19, owner; was 4c)
-
-**Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
-
-With **Use language files from the localization folder** on, a second box shows untranslated
-texts in a marked colour and each text's English key on hover, so a translator sees in game what
-is missing and where. `CONTRIBUTING.md` points to it.
-- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
-
-**Advanced option?** No: it sits under the language files' own opt-in.
-
-### g) Emote list, and which emotes the player has (added 2026-11-21) (moved from section 4 to section 5, 2026-12-23, owner; was 4c; was 4f; was 4e)
+### f) Emote list, and which emotes the player has (added 2026-11-21) (moved from section 4 to section 5, 2026-12-23, owner; was 4c; was 4f; was 4e) (was 5g)
 
 **Decided (owner, 2026-12-23):** not now. Which emotes an account has can't be reliably detected
 through the API. Look again if the API's list becomes complete.

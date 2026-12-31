@@ -16,6 +16,7 @@ IDR_LANG_EN     LOCALE "..\\localization\\en.json"
 IDR_LANG_DE     LOCALE "..\\localization\\de.json"
 IDR_LANG_FR     LOCALE "..\\localization\\fr.json"
 IDR_LANG_ES     LOCALE "..\\localization\\es.json"
+IDR_LANG_PT_BR  LOCALE "..\\localization\\pt-br.json"
 
 // The changelog, for "What's new" after an update (docs/design.md, "Update notes").
 IDR_CHANGELOG   NOTES  "..\\CHANGELOG.md"

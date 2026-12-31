@@ -290,6 +290,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <None Include="localization\de.json" />
     <None Include="localization\fr.json" />
     <None Include="localization\es.json" />
+    <None Include="localization\pt-br.json" />
   </ItemGroup>
   <ItemGroup Label="ImGui v1.80">
     <ClCompile Include="vendor\imgui\imgui.cpp" />
