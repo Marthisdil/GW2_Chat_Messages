@@ -1648,7 +1648,7 @@ same one. Untick **Advanced options**:
 ### AS. Meta chain packs (Heart of Thorns, world bosses)
 
 *AS2 is done (see [Done](#done-passed-checks)).* The chain packs are made from the GW2
-wiki's facts (`docs/todo.md`, section 1a, item b). They aren't built into the addon: they're files you import.
+wiki's facts (`docs/todo.md`, section 7, item kk). They aren't built into the addon: they're files you import.
 Download them from the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) (**Download** on the pack's page).
 Advanced options off (nothing in them needs the box).
 
