@@ -103,11 +103,14 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-084](#sec-084) | 2026-12-24 17:38 | Info | `tests/ScheduledTests.cpp` (`TestCopies`) | A test uses a pointer after a null check that may have failed (clang-analyzer `core.NullDereference`) | Fixed | PR #331, commit `51227f2`, first `main` build `063a4a8`; released in 2026.12.26.0130 |
 | [SEC-085](#sec-085) | 2026-12-24 19:10 | Info | `tests/ScheduleBoxesTests.cpp` | Two casts to `int64_t` after an `int` calculation (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #333, commit `535fb93`, first `main` build `929090f`; released in 2026.12.26.0130 |
 | [SEC-086](#sec-086) | 2026-12-25 00:12 | Info | `src/Ui.cpp` (`SectionNode`) | A new struct's fields had no default values (clang-tidy `cppcoreguidelines-pro-type-member-init`) | Fixed | PR #334, commit `381cdc7`, first `main` build `baa8378`; released in 2026.12.26.0130 |
-| [SEC-087](#sec-087) | 2026-12-28 20:58 | Info | `src/SoundPlayer.cpp` (`Shutdown`) | Unloading the addon waits for a sound file or folder that's slow to answer: with `sounds` on a network drive that stopped answering, the game can look frozen until Windows gives up | Fixed | PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303 (accepted for it) |
+| [SEC-087](#sec-087) | 2026-12-28 20:58 | Info | `src/SoundPlayer.cpp` (`Shutdown`) | Unloading the addon waits for a sound file or folder that's slow to answer: with `sounds` on a network drive that stopped answering, the game can look frozen until Windows gives up | Fixed | PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303 (accepted for it); released in 2026.12.31.0551 |
 | [SEC-088](#sec-088) | 2026-12-28 21:39 | Low | `tools/doc_pictures/main.cpp` (`MakeGameFolder`, `DeleteGameFolder`) | The picture tool makes, fills and deletes a folder under `C:\Users\Public` that other accounts on the PC can swap for a link | Accepted | Owner, 2026-12-28: a local tool, never in the DLL |
 | [SEC-089](#sec-089) | 2026-12-29 03:30 (approx.) | Low | `src/PackLibrary.cpp` (`HasPackShape`), `src/Ui.cpp` (`LoadImport`) | A pack or an import could bring in schedule chains that no window shows yet | Fixed | PR #427, commit `c10ee3c`, before its merge: never in `main` or a release |
-| [SEC-090](#sec-090) | 2026-12-29 04:35 (approx.) | Low | `src/MacroTree.cpp` (`readTrash`, `Tree::Restore`) | A made-up library file can give a deleted macro thousands of folders to be put back into, and restoring it makes them all | Fixed | Schedule chains' first pull request (#427), commit `492e315`, first `main` build `fa654f5` |
-| [SEC-091](#sec-091) | 2026-12-31 04:17 | Info | `src/Exchange.cpp` (`AddFacts`) | The window that shares a pack doesn't count a name on a line whose channel is from a newer version, so the name can go into the pack without the warning | Fixed | PR #451, commit `911cc63`, first `main` build `7ab941f`: in no release before it |
+| [SEC-090](#sec-090) | 2026-12-29 04:35 (approx.) | Low | `src/MacroTree.cpp` (`readTrash`, `Tree::Restore`) | A made-up library file can give a deleted macro thousands of folders to be put back into, and restoring it makes them all | Fixed | Schedule chains' first pull request (#427), commit `492e315`, first `main` build `fa654f5`; released in 2026.12.31.0551 |
+| [SEC-091](#sec-091) | 2026-12-31 04:17 | Info | `src/Exchange.cpp` (`AddFacts`) | The window that shares a pack doesn't count a name on a line whose channel is from a newer version, so the name can go into the pack without the warning | Fixed | PR #451, commit `911cc63`, first `main` build `7ab941f`: in no release before it; released in 2026.12.31.0551 |
+| [SEC-092](#sec-092) | 2026-12-31 20:36 (approx.) | High | `src/Ui.cpp` (`DrawSquareLook`'s letters box, `DrawBoxSettings`, `DrawNewButtonBox`) | Ctrl+Z in a button box's text boxes could crash the game: ImGui's old undo steps no longer fitted the text | Fixed | In the button boxes' first pull request, before its merge: never in `main` or a release |
+| [SEC-093](#sec-093) | 2026-12-31 20:36 (approx.) | High | `src/Ui.cpp` (`InputString` and the other text and number boxes) | The same in the text boxes the addon had before: Ctrl+Z after its text was cleared or replaced can crash the game | Fixed | PR #465, commit `02dfaf8` |
+| [SEC-094](#sec-094) | 2026-12-31 22:30 (approx.) | High | `src/Ui.cpp` (every text and number box) | Undo and redo after very long pastes could crash the game: ImGui's own undo code gets its steps wrong | Fixed | PR #465, commit `ced4698` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1597,7 +1600,7 @@ triage stands as first written.
   network, also through links; Windows' default sound goes through it too. The stop flag is looked at between the folder's entries and files.
 - **Not proven:** a real NAS that dies while it's in use; and a USB drive that's slow to answer can still hold up the unload for the call it's in. If the
   whole game is on a drive that died, saving the macros can wait the same way: not part of this finding.
-- **Status:** Fixed in PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303, accepted for it. The change is in area A
+- **Status:** Fixed in PR #423, commit `c3aaf10`, first `main` build `c89febd`. In the DLL of release 2026.12.28.2303, accepted for it; released in 2026.12.31.0551. The change is in area A
   (`Sound`, `SoundPlayer`), so that area needs a changes-only scan from `9ea52a3` before the next release.
 
 ### SEC-088
@@ -1638,7 +1641,7 @@ triage stands as first written.
 - **Decision:** fix it now (owner, 2026-12-28), in PR #427. A list of more than 64 folders (as deep as a file's folders are read) is left out with a
   warning, and the item stays in the bin. Putting folders back so that more than 6 would be nested is refused for macros too; the top level still
   takes them. Tested by `tests/TrashTests.cpp` (`TestLongPath`).
-- **Status:** Fixed in PR #427, commit `492e315`, first `main` build `fa654f5`. Releases up to 2026.12.28.2303 have it.
+- **Status:** Fixed in PR #427, commit `492e315`, first `main` build `fa654f5`. Releases up to 2026.12.28.2303 have it; the fix was released in 2026.12.31.0551.
 
 ### SEC-091
 
@@ -1653,7 +1656,49 @@ triage stands as first written.
 - **Proposed fix:** in `AddFacts`, count the name also when the channel is unknown: `(l.Channel == EChannel::Whisper || !l.UnknownChannel.empty()) &&
   HasWrittenName(l.WhisperTo)`, with a test in `tests/ShareCodeTests.cpp`. An empty recipient isn't a name, so nothing else changes.
 - **Decision:** fix it before the release (owner, 2026-12-31), as proposed. Tested by `TestShareFacts` in `tests/ShareCodeTests.cpp`.
-- **Status:** Fixed in PR #451, commit `911cc63`, first `main` build `7ab941f`. In no release before it.
+- **Status:** Fixed in PR #451, commit `911cc63`, first `main` build `7ab941f`. In no release before it; released in 2026.12.31.0551.
+
+### SEC-092
+
+- **Found:** 2026-12-31 20:36 UTC (approx.), by the `/security-review` of the button boxes' first part (a subagent reading the code). Reproduced the
+  same day in `DocPictures.exe` with the real DLL: three of the four step lists tried on the new text boxes crashed it.
+- **Severity:** High (writes outside a text buffer and can crash the game with normal typing; no made-up file needed). **Where:** `src/Ui.cpp`: the letters
+  box in **Change look...**, the name in **Rename...** and in **New** > **Button box...**, and, by reading, the two sliders in **Look...** (Ctrl+click
+  makes a text box of a slider).
+- **Finding:** ImGui 1.80 keeps the undo steps of the last text box used, by its id, and never checks them against its text. When the text is changed from
+  outside (**Default look**, a pop-up opened again, `LettersCallback` cutting it to three characters), Ctrl+Z runs an old step at a place the shorter
+  text doesn't have. Its only check is an `IM_ASSERT`, which a Release build leaves out. Example: type `abc`, Backspace, **Default look**, click the box, Ctrl+Z.
+- **Decision:** fixed on the branch, before the merge. The letters box has no undo (`ImGuiInputTextFlags_NoUndoRedo`), the sliders take no typing
+  (`ImGuiSliderFlags_NoInput`), and `ForgetOldUndo` drops ImGui's memory of a name box when its text isn't the one remembered. The same step lists
+  pass with the fix. In-game check BA6 tries it.
+- **Status:** Fixed before the merge. Never in `main` or a release.
+
+### SEC-093
+
+- **Found:** with [SEC-092](#sec-092), which has the cause. Reproduced the same day in the search box of the on-screen button picker (**Add...** on a button box, and
+  **New** > **Button**): type a few letters, Backspace, **Close**, open it again, click the box, Ctrl+Z. It crashed `DocPictures.exe`.
+- **Severity:** High (as SEC-092). **Where:** `src/Ui.cpp`, every text box whose text the addon can clear or replace while it isn't used: those drawn by
+  `InputString` and `InputStringMultiline`, `##name`, `##search`, `##menusearch`, `##mapsearch` and `##note`, and the number boxes (`InputInt`), whose text is
+  the number. Only the picker's box was tried. A line's message box already drops its old undo steps.
+- **Proposed fix:** call `ForgetOldUndo` before each of them (inside `InputString` for most), and give the number boxes no undo or the same check.
+- **Decision:** fixed as proposed: every such text box calls `ForgetOldUndo`, and the number boxes go through `InputNumber`, which does too. The search boxes (not the map search), the
+  name pop-up and a number box were tried before and after with the real DLL. In-game check AK6 tries it.
+- **Status:** Fixed in PR #465. In releases up to 2026.12.31.0551.
+
+### SEC-094
+
+- **Found:** 2026-12-31 22:30 UTC (approx.), by the `/code-review` (first case) and the `/security-review` (the others, a subagent reading the code) of SEC-093's
+  fix.
+- **Severity:** High (writes outside a buffer and can crash the game; it only takes pasting, Ctrl+Z and Ctrl+Y). **Where:** `src/Ui.cpp`, every text and
+  number box; the cause is in ImGui 1.80 (`imstb_textedit.h`), which isn't edited.
+- **Finding:** the steps go wrong while the box is in use, so comparing its text (SEC-093's fix) doesn't see it:
+  - A paste over a selection that's too long for a box of a fixed size deletes the selection, but loses the step for it.
+  - Undoing pastes of about 1000 characters in all keeps a redo step without its text, or with an old place and length. Example, in a macro's message box:
+    paste 600 characters twice, Ctrl+Z twice, Ctrl+Y. It crashed `DocPictures.exe` with the real DLL (0xC0000374, a damaged heap).
+- **Decision:** fixed. `DropBrokenUndo` checks all steps before each text box is drawn (each must fit the text, and its characters must be where the store
+  has them) and clears them when one doesn't. Checked with ImGui itself under AddressSanitizer: the four cases, and 400,000 random actions with no
+  memory error; with short texts no undo step was ever dropped. In-game check AK6 tries it.
+- **Status:** Fixed in PR #465. In releases up to 2026.12.31.0551.
 
 ## Scan log
 
@@ -1746,7 +1791,7 @@ and C, skipped by the owner for that one comment line.
 
 **The release after 2026.12.26.0130** (Get packs): the macro pack library's list, ratings, pack files and the `"pack"` mark are new untrusted inputs, so by the table in [security-audit.md](security-audit.md) it's a major release and needs the full audit since `cc37d73`, area C included. The quick audit of the window's pull request (`feature/get-packs-window`, 2026-12-26 22:00 UTC approx., `ac3bd75`..`3b1ebac`; clang on the changed files, and `/security-review` with this project's rules, by the session that wrote the code, without other agents; usage not noted) found nothing to fix. clang-tidy's one line, the padding of `PacksWindow`, is accepted with a `NOLINT`: there's one such object. **Owner's decision (2026-12-27):** the scheduled macros' sounds (todo 3h and 3i, two pull requests) ship in this same release, so its full audit waits until both are merged and covers them too: area A (`Sound`: the names in macros, exports, share codes, packs and settings, and the WAV reader; `SoundPlayer`: the player's `sounds` folder and its files, moved here from area D on 2026-12-27, owner; `Schedule`, `MacroTree`, `PackUpdate`, `tools/pack_check/`) and area D (`Ui`, `entry`). The names and the WAV files are new untrusted inputs. **Owner's decision (2026-12-28):** the audit starts once the 14 in-game checks this release waits for have been run (`docs/in-game-tests.md`, "What to run next"), and until the release only fixes go in. Areas A, C and D need a changes-only scan; area B has no change since `cc37d73`. **The scans (2026-12-28, all `cc37d73`..`9ea52a3`, each in a session of its own):** area A (high) and area C (medium) found nothing, and area D (medium) found SEC-088, in the local picture tool. Area A's session also looked at two places the notes named in `SoundPlayer`: the `sounds` folder may itself be a link, which is not a bug (only the player, or a program already running as them, can make it one; `docs/design.md` says so), and the wait at unload is SEC-087. **Owner's decisions (2026-12-28):** area D at medium effort, as for the last releases; both findings accepted. Area C's range starts at `cc37d73`, not at its last logged scan (`a5730ea`): between the two its files changed only by PR #186's SPDX comment line, skipped by the owner before. So A, C and D are covered at `9ea52a3`, B is covered at `cc37d73` and unchanged since, no finding is open, and the full audit for this release is complete. The changed data files (`tests/samples/`, `localization/`, `tools/meta_pack/`'s texts, the picture tool's scripts and sample files) weren't scanned. Released as 2026.12.28.2303 (2026-12-28, commit `69dc3d9`): the only addon code changed after the scans is `Version.h`. **VirusTotal:** 0 of 69 engines flagged the DLL. The next release's scans start from `9ea52a3`.
 
-**The release after 2026.12.28.2303** (sharing and rating packs, schedule chains): it has new untrusted inputs, `"schedule_chain_boxes"` in `settings.json` among them, so by the table in [security-audit.md](security-audit.md) it's a major release and needs the full audit since `9ea52a3`. **Owner's decision (2026-12-30):** changes-only scans, all from `9ea52a3`, one session each in this order: area A (high), area C (medium) and area D (medium, though the area's table says low). Area B isn't scanned, because none of its files changed since `cc37d73`. Only fixes go into `main` until the release. **The scans:** area A's (2026-12-31, at `1d6beb7`) found nothing; its session found SEC-091 by its own reading. The owner chose to fix it before the release (2026-12-31), in PR #451, and a scan of that fix (medium, `1d6beb7`..`7ab941f`) found nothing. So A is covered at `7ab941f`. Area C's (2026-12-31, at `c9ff301`) found nothing, and neither did its session's own reading of the changed pack library code, so C is covered at `c9ff301`. Area D's (2026-12-31, at `ffadf83`) found nothing, and neither did its session's own reading of the changed code (the open boxes, the open boxes of schedule chains, the boxes' places, **Go to stage** and the window to share a pack above all), so D is covered at `ffadf83`. **The audit is complete:** every area is covered for the release and no finding is open, as long as no code changes before it; a fix that does needs a scan of that change. The changed data files (`tests/samples/`, and the picture tool's scripts and sample files) weren't scanned. The quick audit of schedule chains' third pull request (`feature/schedule-chains-box`, 2026-12-30 05:35 UTC approx., `974e50f`..`05858e1`; clang on the changed files, and `/security-review` with this project's rules by one agent that hadn't written the code, reading only; usage about 234,000 tokens) found nothing to fix. It read `src/`, `en.json` and the picture tool's code, not the new tests, the other languages' texts or the picture scripts.
+**The release after 2026.12.28.2303** (sharing and rating packs, schedule chains): it has new untrusted inputs, `"schedule_chain_boxes"` in `settings.json` among them, so by the table in [security-audit.md](security-audit.md) it's a major release and needs the full audit since `9ea52a3`. **Owner's decision (2026-12-30):** changes-only scans, all from `9ea52a3`, one session each in this order: area A (high), area C (medium) and area D (medium, though the area's table says low). Area B isn't scanned, because none of its files changed since `cc37d73`. Only fixes go into `main` until the release. **The scans:** area A's (2026-12-31, at `1d6beb7`) found nothing; its session found SEC-091 by its own reading. The owner chose to fix it before the release (2026-12-31), in PR #451, and a scan of that fix (medium, `1d6beb7`..`7ab941f`) found nothing. So A is covered at `7ab941f`. Area C's (2026-12-31, at `c9ff301`) found nothing, and neither did its session's own reading of the changed pack library code, so C is covered at `c9ff301`. Area D's (2026-12-31, at `ffadf83`) found nothing, and neither did its session's own reading of the changed code (the open boxes, the open boxes of schedule chains, the boxes' places, **Go to stage** and the window to share a pack above all), so D is covered at `ffadf83`. **The audit is complete:** every area is covered for the release and no finding is open, as long as no code changes before it; a fix that does needs a scan of that change. The changed data files (`tests/samples/`, and the picture tool's scripts and sample files) weren't scanned. The quick audit of schedule chains' third pull request (`feature/schedule-chains-box`, 2026-12-30 05:35 UTC approx., `974e50f`..`05858e1`; clang on the changed files, and `/security-review` with this project's rules by one agent that hadn't written the code, reading only; usage about 234,000 tokens) found nothing to fix. It read `src/`, `en.json` and the picture tool's code, not the new tests, the other languages' texts or the picture scripts. Released as 2026.12.31.0551 (2026-12-31, commit `535b846`): the only addon code changed after the scans is `Version.h`. **VirusTotal:** 0 of 70 engines flagged the DLL. The next release's scans start from `ffadf83`.
 
 ## Tuning decisions (checks turned off)
 
