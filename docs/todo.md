@@ -40,7 +40,7 @@ https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
   and the **Trash bin** stay open or closed as you left them; a damaged or made-up library file can
   no longer freeze or crash the game when a macro is restored from the trash bin.
 
-The overview video is posted and linked (item jj). Next: button boxes (section 1a, item b).
+The overview video is posted and linked (item jj). Next: button boxes (section 1a, item a).
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -180,68 +180,10 @@ click; scheduled macros already work with the box off.
 
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
-What the owner listed to be built next after section 1: the chain pack library and the meta
-chain packs that fill it. The library is built (section 7, item gg).
+What the owner listed to be built next after section 1. The chain pack library and the meta
+chain packs that fill it are built (section 7, items gg and kk).
 
-### a) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner; was item b) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
-
-Claude generates importable chain packs for GW2 meta events and world bosses; first a **pilot with
-Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), measured with
-`/usage`, before the rest. The goal is section 7, item gg's pack library; the pilot is an importable export file.
-- **Findings (2026-12-19):** the wiki's Meta_event page has 134 entries on 61 maps (about 90
-  separate trains); world bosses are on the separate "World boss" page. Waypoint chat codes are
-  computed from the wiki's waypoint ids (`id=2013` -> `[&BN0HAAA=]`, matches `src/Examples.cpp`).
-  Wiki text is GNU FDL 1.3 and game content is ArenaNet's, so messages are written from scratch
-  using facts only, crediting the wiki as a source. ArenaNet's fan content terms are still to be
-  read before publishing.
-- **Method:** a script pulls the facts (wikitext through the wiki's `api.php`, events, waypoint ids
-  to chat codes, page revision). Sonnet writes the messages in batches by expansion, one subagent
-  per meta; Opus designs the message template and reviews a sample. **The script is kept in the
-  repo and updated as things change, never rewritten from scratch.** The wiki refuses plain
-  fetches: the owner allows the script's API reads (permission rule), or the built-in browser is used.
-- **Usage estimate:** whole pack (about 90 chains) 3-6M tokens in batches; the agreed scope (about
-  50 chains) 1.5-3M; Sonnet is about 40-50% of Opus in limit terms. One big session is the worst choice.
-- **Owner's decisions (2026-12-19):**
-  1. Scope: world bosses + HoT and later; HoT is the pilot.
-  2. English first. After a successful pilot each other language (de, fr, es) becomes its own todo item, one per language.
-     (Replaced 2026-12-24, owner: all three at once, without waiting for the review of the English
-     packs. Built: section 7, item y. A later English fix is made in all four languages.)
-  3. Map chat for the formup step, squad for the calls, no broadcast by default.
-  4. Short lines written from scratch; more or longer messages per step are fine when needed; no `{time}` countdowns; the UTC schedule goes in the chain's note.
-  5. Waypoint chat links in the messages.
-  6. One file per expansion: a chain folder named for the expansion at the top, one chain per meta.
-  7. A script validates the format, the owner reviews each expansion's file, and each pack gets one import check and one real meta run before release.
-  8. Record the wiki page revision each chain was built from; re-run the script after game updates to flag changed pages; the chain's note carries the date/time it was last updated.
-  9. Shipped as a download, not in the addon (only the Tarir example stays built in).
-  10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
-- **The packs have moved (2026-12-25,** [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348)**):**
-  they're now in the macro pack library (section 7, item gg) and no longer in `packs/` here, so the
-  `packs/en/...` paths below are where they used to be.
-- **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
-  and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
-  The HoT pack is `packs/en/heart-of-thorns.json` (messages in
-  `tools/meta_pack/src/en/heart-of-thorns.json`, facts in
-  `private/meta_pack_facts/heart-of-thorns.facts.json`, local only, not in git), checked by
-  `tests/PackTests.cpp`. In-game check: session AS.
-- **World bosses built (2026-12-22):** `packs/en/world-bosses.json` (13 chains, the bosses on the
-  wiki's main timer; Drakkar, Dragonstorm and the like belong to their expansions' packs). Pack
-  notes are now the chain's own note.
-- **Other expansions and releases built (2026-12-23):** 10 packs, 100 chains, in `packs/en/`
-  (core Tyria, Living World Seasons 2 to 4, Path of Fire, The Icebrood Saga, End of Dragons,
-  Secrets of the Obscure, Janthir Wilds, Visions of Eternity). Metas run as one train are one chain
-  (Silverwastes, Dry Top, Dragonfall, Drizzlewood north and south, the Jade Sea preparations, the
-  Invasions of Orr with the Temple of Balthazar). Left out: the core metas that only lead up to a
-  world boss already in the world boss pack, and special/festival, dungeon and public-instance
-  events. Aspenwood (on the wiki's event timer, not its meta list) is in. **Left:** the owner's
-  review of each file and the in-game checks (AS).
-- **ArenaNet's Content Terms of Use** (read 2026-12-22, updated 2025-10-28,
-  https://www.arena.net/en/legal/content-terms-of-use): the owner decides on publishing. Free,
-  non-commercial fan projects with some originality are typically allowed; they need the ArenaNet
-  notice and must look unofficial; ArenaNet can withdraw permission. Translations of their content
-  are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
-  Agreement.
-
-### b) Button boxes: one button or container for many things (added 2026-12-28, owner; was item c)
+### a) Button boxes: one button or container for many things (added 2026-12-28, owner; was item c; was b)
 
 **The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
 things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
@@ -539,15 +481,14 @@ sending.
 
 ### c) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm) (was 4d; was 4h; was 4g)
 
-**Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
+**Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (the location placeholders, section 8, item j, would have needed the same data).
 
 Waypoint and item links are typed as text today (`[&BDAEAAA=]`), which means finding the code
 somewhere else first. A **Link...** button next to the message box: search the GW2 API's items,
 skills or waypoints by name (in the player's language), and it inserts the chat code at the
 cursor. Cached like `maps.json`, fetched on a worker thread.
 - **Player:** trading, LFG and guild missions ("meet at [waypoint]") in seconds. **Developer:**
-  medium; reuses `Http` and the map cache pattern. Waypoint codes need the map data (shared with
-  the location placeholders below).
+  medium; reuses `Http` and the map cache pattern. Waypoint codes need the map data.
 - Points to settle: how big the item list is (download on demand by search, not all of it), and
   that only the API's own codes are inserted (no free-form decoding).
 
@@ -905,63 +846,20 @@ fight is now easy.
 
 **Advanced option?** No: a simple, visible safety switch, off by default.
 
-### b) Keyboard shortcuts in the library (added 2026-12-02, brainstorm)
-
-While the library window has focus (never while a text box is open, never reaching the game):
-up/down to move the selection, left/right to fold folders, F2 to rename, Delete to delete (or to
-the trash bin), Ctrl+D to duplicate, Ctrl+F to the search box. Not Enter to send.
-- **Player:** big libraries without the mouse. **Developer:** small; the actions exist, only
-  the keys are new. ImGui's own focus rules keep them out of the game.
-
-**Advanced option?** No: standard list keys, only in our window.
-
-### c) Your own text values (suggested 2026-11-23)
+### b) Your own text values (suggested 2026-11-23)
 
 Placeholders you define once on the options page, like
 `{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
 place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
 **Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
 
-### d) Fill-in values when sending: `{ask:Boss}` (added 2026-12-02, brainstorm)
-
-A placeholder that asks for its value at send time: a small box over the game ("Boss:") with
-the last value filled in; Enter sends, Escape cancels. For LFG and callouts that change each
-time ("LFM {ask:Fractal level} T4").
-- **Player:** one macro instead of ten. **Developer:** touches the input path (the prompt is on
-  the render thread before the plan is built; the value gets the SEC-013 mask), so an Opus task
-  with a high review.
-- Points to settle: what a hotkey does (open the box, which takes the keyboard from the game
-  until it's closed), and never more than one box.
-
-**Advanced option?** Yes: it opens a text box from a hotkey, which surprises anyone who doesn't
-expect it, and few players need it.
-
-### e) Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)
-
-Chat Shorts (Blish HUD) has these three: the nearest waypoint's and point of interest's chat
-link, and the name of the area you're in (check exactly what each sends in bhm-chat-macros'
-source). Here they're sent as typed, and the Blish HUD import warns about them. This reopens
-the "no `{wp}`, `{poi}` or `{area}`" decision of 2026-11-20 (`docs/design.md`, "Placeholders").
-
-- Points to settle: where the positions come from (the GW2 API's continent and floor data, much
-  bigger than the map list; fetched how, cached in `maps.json` or a file of its own, refreshed
-  when), how the player's MumbleLink position maps onto those coordinates, what "nearest"
-  means (straight line, same map only), and what to send while the data isn't there yet (an
-  error, like an unknown map). Underwater and instanced maps, and areas the API has no name for.
-- **If/when they're built:** update the Blish HUD import (`src/ChatShorts.cpp`,
-  `FixPlaceholders` and its `kMissing` list) so they come through without the warning, and the
-  tests, `docs/design.md` ("From Blish HUD") and the wiki's Import-and-Export page with it.
-
-**Advanced option?** Suggested no (2026-11-28, owner to confirm): like `{map}`, it fills in text
-from MumbleLink and the GW2 API, and a waypoint link is ordinary chat text.
-
-### f) Undo for edits (suggested 2026-11-23)
+### c) Undo for edits (suggested 2026-11-23)
 
 Ctrl+Z in the library for the last few changes (rename, move, delete, line
 edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
 Advanced option? No (2026-11-26).
 
-### g) A radial quick menu (added 2026-12-02, brainstorm)
+### d) A radial quick menu (added 2026-12-02, brainstorm)
 
 Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
 send. Fast for a few callouts in combat.
@@ -972,7 +870,7 @@ send. Fast for a few callouts in combat.
 **Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
 expecting the normal menu.
 
-### h) Select several macros at once (added 2026-12-14, suggested)
+### e) Select several macros at once (added 2026-12-14, suggested)
 
 Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
 delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
@@ -985,7 +883,7 @@ say).
 
 **Advanced option?** No: standard list selection, and a single click behaves as before.
 
-### i) Pause all hotkeys with one switch (added 2026-12-14, suggested)
+### f) Pause all hotkeys with one switch (added 2026-12-14, suggested)
 
 A toggle in the toolbar and the quick menu: while paused, no macro hotkey fires (the library, the
 quick menu and Send now still work). For a raid leader on voice, a screen share, or a
@@ -999,7 +897,7 @@ a hotkey is dead.
 
 **Advanced option?** No: a visible safety switch, off by default (like "Lock the library").
 
-### j) Find and replace across the library (added 2026-12-14, suggested)
+### g) Find and replace across the library (added 2026-12-14, suggested)
 
 A window with "find" and "replace with" for line text (and optionally names and notes), a preview
 list of every change, and a button that applies them. For a guild tag, a boss name or a
@@ -1013,7 +911,7 @@ wing number that changes in fifty macros. It is the no-placeholder way to get wh
 **Advanced option?** Yes (suggested): it can change many macros at once, which surprises
 anyone who didn't expect it; the preview and the safety backup are the guards.
 
-### k) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested)
+### h) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested)
 
 A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
 shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
@@ -1025,7 +923,7 @@ is only seen on its macro or by searching its key.
 
 **Advanced option?** No: it only reads and shows what is already set.
 
-### l) Mark newly imported macros until they are seen (added 2026-12-14, suggested)
+### i) Mark newly imported macros until they are seen (added 2026-12-14, suggested)
 
 After an import or "Add the example macros", the new macros show a small dot in the tree until
 the player opens them (or clicks **Clear marks**), and a "New" filter in the search box lists
@@ -1038,7 +936,7 @@ macros sit among the old ones.
 
 **Advanced option?** No: a marker only, no behaviour change.
 
-### m) Snooze a due box (added 2026-12-23, owner)
+### j) Snooze a due box (added 2026-12-23, owner)
 
 A **Snooze** choice on a scheduled macro's due box ("remind me in 5 minutes"), for a player who's
 in the middle of something and doesn't want to skip the turn. Scheduled macros are built (section 7,
@@ -1048,7 +946,7 @@ item x).
 **Advanced option?** No (proposed): one more button on the box, and nothing is sent without a
 click.
 
-### n) Schedules in UTC (added 2026-12-23, owner) (was 6o)
+### k) Schedules in UTC (added 2026-12-23, owner) (was 6o)
 
 A schedule's times given in UTC, so an event time doesn't shift when the player's clocks change
 (summer time, a change of time zone). Scheduled macros are built (section 7, item x).
@@ -1058,7 +956,7 @@ A schedule's times given in UTC, so an event time doesn't shift when the player'
 **Advanced option?** Yes (proposed): a rare need, and a time that isn't the player's own clock is
 easy to get wrong.
 
-### o) Event presets for a schedule (added 2026-12-23, owner) (was 6p)
+### l) Event presets for a schedule (added 2026-12-23, owner) (was 6p)
 
 Pick a meta event from a list and its times are filled in. Scheduled macros are built (section 7,
 item x).
@@ -1068,7 +966,7 @@ item x).
 
 **Advanced option?** No (proposed): it only fills in a schedule, which helps new players most.
 
-### p) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6q; was 6m)
+### m) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6q; was 6m)
 
 **Lowest priority (owner, 2026-12-23).** The notes below are the automatic sends taken out of
 "Scheduled and repeating macros"; the version that sends only on a click is built (section 7,
@@ -1645,7 +1543,7 @@ What it would be: a chain whose steps come due at set times, so a meta train fol
 example a chain in the Scheduled section where each turn's **Send** sends the chain's next step.
 Chains and scheduled macros are both built (scheduled macros: section 7, item x). Every step is still
 sent only by the player's click (ArenaNet's macro policy). The times are also touched by section 6,
-items n (schedules in UTC) and o (event presets), and item m there covers snoozing a due box.
+items k (schedules in UTC) and l (event presets), and item j there covers snoozing a due box.
 
 **Starting point for the brainstorm** (Claude's suggestion, included at the owner's request; not
 decided): treat them as two features, and design the timed chain first, as it fits meta trains best.
@@ -1772,6 +1670,15 @@ paste path and the quick menu, where seeing the game react matters. Open: which 
 (many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
 and the channel's name and owner.
 
+### kk) ~~Meta chain packs from the GW2 wiki~~ (added 2026-12-19, owner; pilot built 2026-12-19, the rest by 2026-12-23, moved to the pack library 2026-12-25, [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348); released with Get packs in 2026.12.28.2303; was 1a a)
+
+Details: `docs/design.md`, "Chain packs in four languages", and `tools/meta_pack/README.md` (the scripts,
+which are kept and updated, never rewritten). The packs are in the macro pack library (item gg). Advanced
+options: no.
+
+**Still owed:** the in-game checks left in session AS. **Upkeep:** after a game update, run the script
+again to flag changed wiki pages.
+
 ## 8. Removed
 
 Items the owner decided **not** to implement (first batch 2026-12-14). The title is struck through; the text stays as the record, so the idea is not suggested again by accident. Removed items are never deleted outright. Built items go to section 7, Completed, not here.
@@ -1859,7 +1766,7 @@ part of `{txt}` (a random line) with no file reading: every choice is written in
 
 ### g) ~~On-screen icon bar for macros (added 2026-11-20)~~
 
-*Removed 2026-12-30 (owner): button boxes (section 1a, item b) take care of it. Their first version
+*Removed 2026-12-30 (owner): button boxes (section 1a, item a) take care of it. Their first version
 has no full-colour icons (`docs/design.md`, "Button boxes"). The text below is kept as the record.*
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
@@ -1891,3 +1798,52 @@ Points to settle:
 
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
+
+### h) ~~Keyboard shortcuts in the library (added 2026-12-02, brainstorm)~~
+
+*Removed 2026-12-31 (owner). The text below is kept as the record.*
+
+While the library window has focus (never while a text box is open, never reaching the game):
+up/down to move the selection, left/right to fold folders, F2 to rename, Delete to delete (or to
+the trash bin), Ctrl+D to duplicate, Ctrl+F to the search box. Not Enter to send.
+- **Player:** big libraries without the mouse. **Developer:** small; the actions exist, only
+  the keys are new. ImGui's own focus rules keep them out of the game.
+
+**Advanced option?** No: standard list keys, only in our window.
+
+### i) ~~Fill-in values when sending: `{ask:Boss}` (added 2026-12-02, brainstorm)~~
+
+*Removed 2026-12-31 (owner). The text below is kept as the record.*
+
+A placeholder that asks for its value at send time: a small box over the game ("Boss:") with
+the last value filled in; Enter sends, Escape cancels. For LFG and callouts that change each
+time ("LFM {ask:Fractal level} T4").
+- **Player:** one macro instead of ten. **Developer:** touches the input path (the prompt is on
+  the render thread before the plan is built; the value gets the SEC-013 mask), so an Opus task
+  with a high review.
+- Points to settle: what a hotkey does (open the box, which takes the keyboard from the game
+  until it's closed), and never more than one box.
+
+**Advanced option?** Yes: it opens a text box from a hotkey, which surprises anyone who doesn't
+expect it, and few players need it.
+
+### j) ~~Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)~~
+
+*Removed 2026-12-31 (owner). The text below is kept as the record.*
+
+Chat Shorts (Blish HUD) has these three: the nearest waypoint's and point of interest's chat
+link, and the name of the area you're in (check exactly what each sends in bhm-chat-macros'
+source). Here they're sent as typed, and the Blish HUD import warns about them. This reopens
+the "no `{wp}`, `{poi}` or `{area}`" decision of 2026-11-20 (`docs/design.md`, "Placeholders").
+
+- Points to settle: where the positions come from (the GW2 API's continent and floor data, much
+  bigger than the map list; fetched how, cached in `maps.json` or a file of its own, refreshed
+  when), how the player's MumbleLink position maps onto those coordinates, what "nearest"
+  means (straight line, same map only), and what to send while the data isn't there yet (an
+  error, like an unknown map). Underwater and instanced maps, and areas the API has no name for.
+- **If/when they're built:** update the Blish HUD import (`src/ChatShorts.cpp`,
+  `FixPlaceholders` and its `kMissing` list) so they come through without the warning, and the
+  tests, `docs/design.md` ("From Blish HUD") and the wiki's Import-and-Export page with it.
+
+**Advanced option?** Suggested no (2026-11-28, owner to confirm): like `{map}`, it fills in text
+from MumbleLink and the GW2 API, and a waypoint link is ordinary chat text.

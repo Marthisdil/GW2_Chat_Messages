@@ -4337,7 +4337,7 @@ and `packs/` is gone from this repository. Where this section says `packs/`, it'
 
 **Goals:** a folder per language that holds only files a player imports; game names that are the
 game's own; the same steps, channels and waypoints in every language.
-**Not goals:** choosing a pack from inside the addon (todo 1a, item a), more languages, any change
+**Not goals:** choosing a pack from inside the addon (todo section 7, item gg), more languages, any change
 to the sending code, waiting for the review of the English packs.
 
 ### Decisions (owner, 2026-12-24)
@@ -4440,7 +4440,7 @@ The packs are downloads, so players get them at the merge, without a new release
 
 ## Macro pack library (designed 2026-12-25; built, with ratings and sharing from the game since 2026-12-29)
 
-`docs/todo.md`, section 1a, item a. Players share chain packs and macro packs with each other: a
+`docs/todo.md`, section 7, item gg. Players share chain packs and macro packs with each other: a
 separate public repository holds them, each one checked and approved before it's published, and the
 addon's **Get packs** window finds, imports, updates and rates them. No server of our own: GitHub
 does all of it.
