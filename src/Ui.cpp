@@ -4876,12 +4876,63 @@ namespace
         return n == st.CurLenW && st.TextW.Size > n && std::equal(w.begin(), w.begin() + n, st.TextW.Data);
     }
 
+    // Whether every undo and redo step ImGui has kept stays inside the text it's used on, and its characters
+    // are where ImGui's store of them says: one after the other, undo from the start, redo up to the end.
+    bool UndoStepsFit(const ImGuiInputTextState& aState)
+    {
+        const auto& steps = aState.Stb.undostate;
+        if (steps.undo_point < 0 || steps.redo_point > STB_TEXTEDIT_UNDOSTATECOUNT || steps.undo_point > steps.redo_point ||
+            steps.undo_char_point < 0 || steps.redo_char_point > STB_TEXTEDIT_UNDOCHARCOUNT || steps.undo_char_point > steps.redo_char_point)
+            return false;
+        int len = aState.CurLenW;
+        const auto fits = [&len](const auto& aStep) // both kinds take delete_length out, then put insert_length in
+        {
+            if (aStep.where < 0 || aStep.delete_length < 0 || aStep.insert_length < 0 || aStep.where > len - aStep.delete_length) return false;
+            len += aStep.insert_length - aStep.delete_length;
+            return true;
+        };
+        int at = steps.undo_char_point;
+        for (int i = steps.undo_point - 1; i >= 0; i--)
+        {
+            const auto& step = steps.undo_rec[i];
+            if (!fits(step)) return false;
+            at -= step.insert_length;
+            if (step.insert_length > 0 && step.char_storage != at) return false;
+        }
+        if (at != 0) return false;
+        len = aState.CurLenW;
+        at  = steps.redo_char_point;
+        for (int i = steps.redo_point; i < STB_TEXTEDIT_UNDOSTATECOUNT; i++)
+        {
+            const auto& step = steps.undo_rec[i];
+            if (!fits(step) || (step.insert_length > 0 && step.char_storage != at)) return false;
+            at += step.insert_length;
+        }
+        return at == STB_TEXTEDIT_UNDOCHARCOUNT;
+    }
+
+    // Right before every text box, also while it's being typed in: ImGui 1.80 itself gets its steps wrong after a paste over a
+    // selection that's too long for a box of a fixed size, and after undoing long pastes. Using such a step writes outside
+    // the text or the store, so all steps go (SEC-094). One frame uses one step at most.
+    void DropBrokenUndo(ImGuiID aBoxId)
+    {
+        ImGuiInputTextState& st = GImGui->InputTextState;
+        if (st.ID != aBoxId || UndoStepsFit(st)) return;
+        auto& steps = st.Stb.undostate;
+        steps.undo_point      = 0;
+        steps.undo_char_point = 0;
+        steps.redo_point      = STB_TEXTEDIT_UNDOSTATECOUNT;
+        steps.redo_char_point = STB_TEXTEDIT_UNDOCHARCOUNT;
+    }
+
     // Right before a text box whose text can be set from outside: ImGui keeps the box's undo steps by
     // its id and never checks them, and an old step on a shorter text writes outside it (SEC-093).
     void ForgetOldUndo(const char* aLabel, const std::string& aText)
     {
         ImGuiInputTextState& st = GImGui->InputTextState;
-        if (st.ID == ImGui::GetID(aLabel) && GImGui->ActiveId != st.ID && !BoxMemoryIs(aText)) st.ID = 0;
+        const ImGuiID        id = ImGui::GetID(aLabel);
+        if (st.ID == id && GImGui->ActiveId != id && !BoxMemoryIs(aText)) st.ID = 0;
+        DropBrokenUndo(id);
     }
 
     // ImGui::InputInt, whose text is the number: it changes with the - and + buttons, and when it's put into its limits.
@@ -5916,6 +5967,7 @@ namespace
         // go when it isn't this message any more, or Ctrl+Z here would bring in another macro's text.
         if (GImGui->InputTextState.ID == id && GImGui->ActiveId != id && !s_Caret.IsFor(aMacro, aIndex, aLine.Message))
             GImGui->InputTextState.ID = 0;
+        DropBrokenUndo(id);
         if (here)
         {
             s_CharPick.BoxId = id;

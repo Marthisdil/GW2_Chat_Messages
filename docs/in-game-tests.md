@@ -541,7 +541,9 @@ and nothing goes missing in the game afterwards. Use your home instance. A typin
 
 **AK6. [P1] Ctrl+Z after a box was emptied.** In the library's search box type `stack`, press Backspace, click the **x**, click the
 box again and press Ctrl+Z: the box stays empty and the game goes on (it crashed before). Then type `abc` and press Ctrl+Z: a letter goes, as
-usual. In **New** > **Folder** type `Fractals`, press Backspace, click **Cancel**, open it again and press Ctrl+Z: it still says `New folder`. In
+usual. Copy a text of more than 200 characters, type `abc` in the search box, press Ctrl+A, Ctrl+V and then Ctrl+Z a few times: the box stays
+empty, and what you type next shows as usual. In a macro's message box paste a text of about 600 characters twice, press Ctrl+Z twice and Ctrl+Y
+twice: the game goes on (the text may not come back). In **New** > **Folder** type `Fractals`, press Backspace, click **Cancel**, open it again and press Ctrl+Z: it still says `New folder`. In
 the settings, tick **Wait until I've finished typing in chat**, type `12345` in the box for the seconds, click next to it, click the box again and press
 Ctrl+Z: the number stays.
 
