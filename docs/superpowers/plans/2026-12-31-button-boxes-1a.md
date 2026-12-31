@@ -108,7 +108,7 @@ public:
 
 `Move`'s and `Add`'s position is a gap: 0 is before the first square, `size()` after the last. A gap beside the square itself changes nothing.
 
-- [ ] **Step 1: Write the failing tests** in `tests/ButtonBoxesTests.cpp` (`RunButtonBoxesTests`):
+- [x] **Step 1: Write the failing tests** in `tests/ButtonBoxesTests.cpp` (`RunButtonBoxesTests`):
   - `RoundTrip`: the design's JSON example is read and written back equal; a **Default** look writes no `"label"` or `"colour"`; a box never moved writes no `"x"`.
   - `WrongJson`: `null`, `{}`, `"x"` and `5` give no boxes. Entries `7`, `{}`, `{"id":"zz"}`, id 0, a repeated id and the 11th are skipped. Wrong name → `"Button box"`.
     `"columns"` 0, 11, 4.5 and `"4"` → 4; `"square"` 27, 57 and `null` → 40; `"shown": 1` → true; `"locked": "yes"` → false. `"x": 1e300` → no place.
@@ -117,13 +117,13 @@ public:
   - `Limits`: the 11th `AddBox` is false. With 10 squares: `Add(..., 39)` → `Added`, `Add(..., 40)` → `Full`.
   - `AddAndMove`: the same item twice in one box → `AlreadyThere`, in two boxes → `Added` with separate looks. Squares A B C: `Move(A, 3)` → B C A; `Move(B, 1)` and `Move(B, 2)` on A B C → false.
   - `LockedBox`: `Add` → `Locked`; `Move` and `Take` → false; `RemoveItem` → true.
-- [ ] **Step 2: Change the test for the places** in `tests/OnScreenButtonsTests.cpp`: with 50 entries of which one is hidden, `SetShown(0xffff, true)` is `Changed`, the hidden entry is gone and
+- [x] **Step 2: Change the test for the places** in `tests/OnScreenButtonsTests.cpp`: with 50 entries of which one is hidden, `SetShown(0xffff, true)` is `Changed`, the hidden entry is gone and
   `Entries().size()` is 50. With 50 shown it's still `Full`. A hidden entry shown again with `aOthers = 50` is `Full` and stays hidden.
-- [ ] **Step 3: Run the tests.** Expected: the test build fails, `ButtonBoxes.h` isn't there.
-- [ ] **Step 4: Implement.** `List::SetShown` compares `CountShown() + aOthers` with `kMaxButtons`, for an entry that comes back too. Read ids and places as
+- [x] **Step 3: Run the tests.** Expected: the test build fails, `ButtonBoxes.h` isn't there.
+- [x] **Step 4: Implement.** `List::SetShown` compares `CountShown() + aOthers` with `kMaxButtons`, for an entry that comes back too. Read ids and places as
   `OnScreenButtons.cpp` does. That code is in its anonymous namespace: move `ParseId`, `ReadNumber`, `ReadBool` and `ReadPlace` to `src/SavedPlace.h` as inline functions and use them from both.
-- [ ] **Step 5: Run the tests.** Expected: exit code 0.
-- [ ] **Step 6: Commit** `Add the button boxes' list and its saved form`.
+- [x] **Step 5: Run the tests.** Expected: exit code 0.
+- [x] **Step 6: Commit** `Add the button boxes' list and its saved form`.
 
 ### Task 2: Looks and geometry
 
@@ -153,7 +153,7 @@ enum class EDrag { GoesOn, LetGo, Cancelled };
 EDrag DragGoesOn(const DragFacts&);                                                 // Cancelled wins over LetGo
 ```
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `DefaultLabels`: `"WvW Rally"` → `"WR"`; `"Heal"` → `"He"`; `"  two  words here"` → `"tw"`; `"x"` → `"x"`; `""` and `"???"` with a font that lacks `?` → `"•"`; `"Été chaud"` → `"Éc"`; `"集合 地点"` with a font that lacks it → `"•"`.
   - `ChosenLabels`: `"WP"` stays; `"\uE005"` and a label the font lacks give the default; `"W\uE005"` gives `"W"`.
   - `TextOnColours`: `DarkText` is true for every colour in `FolderColours::Palette()` and for white, false for black and `(0.2, 0.2, 0.5)`.
@@ -162,10 +162,10 @@ EDrag DragGoesOn(const DragFacts&);                                             
   - `Beside`: room on the right → `Max.X + gap`, top at `aRowTop`; at the right edge → left; two open windows → below them; that column full → the next one out; always inside the screen, also for a window taller than it.
   - `Drops`: `{dragged, box 5}` → 5; `{dragged, 0, box 5}` → 0; `{dragged}` → 0.
   - `Drags`: `Drawn`, `ItemThere` false or `Locked` true → `Cancelled`, also with the button up; the button up alone → `LetGo`.
-- [ ] **Step 2: Run the tests.** Expected: the test build fails.
-- [ ] **Step 3: Implement.** The dot is `•`; when the font lacks it too, `.`.
-- [ ] **Step 4: Run the tests.** Expected: exit code 0.
-- [ ] **Step 5: Commit** `Add the button boxes' labels, grid and placing rules`.
+- [x] **Step 2: Run the tests.** Expected: the test build fails.
+- [x] **Step 3: Implement.** The dot is `•`; when the font lacks it too, `.`.
+- [x] **Step 4: Run the tests.** Expected: exit code 0.
+- [x] **Step 5: Commit** `Add the button boxes' labels, grid and placing rules`.
 
 ### Task 3: A box on the screen, with macros
 
@@ -176,20 +176,20 @@ EDrag DragGoesOn(const DragFacts&);                                             
 - Produces: `ButtonBoxes::List s_ButtonBoxes`; `void SaveButtonBoxes()`; `size_t PlacesOutside()` (shown buttons and open schedule boxes); `bool ButtonBoxesShown()`;
   `struct BoxView { ButtonWin Win; ButtonBoxes::Rect Drawn; ... }` by box id, with each square's label cache; `void DrawButtonBoxes(const Here&)`, called from `DrawScreenButtons` before `ApplyChainKey`.
 
-- [ ] **Step 1: Places.** `SetScreenButton` passes open boxes plus `CountSquares()`; `OpenBox` passes `CountShown()` plus `CountSquares()`. Both "full" texts become one: "You can have up to
+- [x] **Step 1: Places.** `SetScreenButton` passes open boxes plus `CountSquares()`; `OpenBox` passes `CountShown()` plus `CountSquares()`. Both "full" texts become one: "You can have up to
   %d things on the screen: on-screen buttons, squares in button boxes and scheduled macros' open boxes. Take one away first, then add \"%s\"."
-- [ ] **Step 2: Early exits.** `DrawScreenButtons` returns early, and the Quick Access menu leaves out **Hide on-screen buttons**, only when there's no shown button and no shown button box either.
+- [x] **Step 2: Early exits.** `DrawScreenButtons` returns early, and the Quick Access menu leaves out **Hide on-screen buttons**, only when there's no shown button and no shown button box either.
   `ButtonRefOf`'s map also holds the squares' ids, and is rebuilt when `s_ButtonBoxes.Gen()` changes.
-- [ ] **Step 3: Draw a box:** window `###chatmsg_btnbox_<id>`, `kButtonWinFlags`, unseen for `kAppearFrames`. The grip and the name, or the grip alone at the left of the squares. Each square: colour, label (made smaller when too wide), corner mark
+- [x] **Step 3: Draw a box:** window `###chatmsg_btnbox_<id>`, `kButtonWinFlags`, unseen for `kAppearFrames`. The grip and the name, or the grip alone at the left of the squares. Each square: colour, label (made smaller when too wide), corner mark
   for folders and chains, `StateOf`'s dimmed and greyed. A label is drawn in the text font when it has every character, else in `SymbolFont`. An empty box says "Drag a button here, or right-click > Add...".
-- [ ] **Step 4: A macro's click.** Note the item's id at the press. At the release, send only when `PressStartedIn` holds, the id is the same, no drag began in this press and `Acts(state)`: `CloseFolderWindow(); SendMacro(*item, ESendFrom::Button);`
-- [ ] **Step 5: Tooltip and menus.** A square's tooltip: `ScreenButtonTooltip` with its last line replaced ("Click to send it." or "Click to open it.", and "Drag it to move it." while unlocked). Right-click a square: **Open in the
+- [x] **Step 4: A macro's click.** Note the item's id at the press. At the release, send only when `PressStartedIn` holds, the id is the same, no drag began in this press and `Acts(state)`: `CloseFolderWindow(); SendMacro(*item, ESendFrom::Button);`
+- [x] **Step 5: Tooltip and menus.** A square's tooltip: `ScreenButtonTooltip` with its last line replaced ("Click to send it." or "Click to open it.", and "Drag it to move it." while unlocked). Right-click a square: **Open in the
   library**, **Change look...** (task 6), **Take out of the box**, **Remove from the box**, then the box's own menu: **Add...** (task 5), **Rename...**, **Look...**, **Lock** / **Unlock**, **Hide this button box**, **Remove this button box...**. Acts are applied after drawing.
-- [ ] **Step 6: The pop-ups.** **Rename...** (**Rename** is greyed while the name is empty), **Look...** (columns, square size, **Show the name**, with live effect), and **Remove this button box...** with **Turn them into buttons**, **Take them off the screen** and **Cancel**. Turning them
+- [x] **Step 6: The pop-ups.** **Rename...** (**Rename** is greyed while the name is empty), **Look...** (columns, square size, **Show the name**, with live effect), and **Remove this button box...** with **Turn them into buttons**, **Take them off the screen** and **Cancel**. Turning them
   into buttons takes the squares out one by one, each a step of `Px(30)` from the last, starting where the box was. An item that's gone, or has a shown button, gets none.
-- [ ] **Step 7: New > Button box...:** a name and **Create**, and below it the list of boxes with **Shown** and **Remove...**. **Create** shows all buttons again when they were hidden. At 10 boxes it's greyed, with the reason on hover.
-- [ ] **Step 8: Build, run the tests, and look at it** with a `tools/doc_pictures` script: make a box, hide and show it, rename it, change its columns, remove it.
-- [ ] **Step 9: Commit** `Draw button boxes and send from a macro's square`.
+- [x] **Step 7: New > Button box...:** a name and **Create**, and below it the list of boxes with **Shown** and **Remove...**. **Create** shows all buttons again when they were hidden. At 10 boxes it's greyed, with the reason on hover.
+- [x] **Step 8: Build, run the tests, and look at it** with a `tools/doc_pictures` script: make a box, hide and show it, rename it, change its columns, remove it.
+- [x] **Step 9: Commit** `Draw button boxes and send from a macro's square`.
 
 ### Task 4: Folders and chains open beside a box
 

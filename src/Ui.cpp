@@ -38,6 +38,7 @@
 #include "Advanced.h"
 #include "AlertText.h"
 #include "Backups.h"
+#include "ButtonBoxes.h"
 #include "ButtonPicker.h"
 #include "ChainSteps.h"
 #include "CharPicker.h"
@@ -9629,6 +9630,10 @@ namespace
     bool InGameplay(); // below: not a loading screen, character select or cutscene
 
     OnScreenButtons::List s_Buttons;
+    // Button boxes (docs/design.md, "Button boxes"): small windows with many of these buttons as coloured
+    // squares. Rules in ButtonBoxes.*; drawn by DrawButtonBoxes.
+    ButtonBoxes::List     s_ButtonBoxes;
+    bool                  s_ButtonBoxesUnsaved = false; // FlushButtonBoxes saves them, once a drag or a slider is let go of
     bool                  s_ButtonsAllShown      = true;  // "Show/hide on-screen buttons" (settings.json "screen_buttons_shown")
     bool                  s_ButtonsToggleRequest = false; // its keybind was pressed (entry.cpp)
     // The "Chained macros: previous/next step" keybinds (entry.cpp): they move the chain window last
@@ -9659,15 +9664,19 @@ namespace
     std::unordered_map<uint64_t, ButtonRef> s_ButtonRefs;
     uint64_t                                s_ButtonRefsTree = ~0ull;
     uint64_t                                s_ButtonRefsList = 0;
+    uint64_t                                s_ButtonRefsBoxes = 0;
 
     const ButtonRef& ButtonRefOf(uint64_t aId)
     {
-        if (s_ButtonRefsTree != s_TreeGen || s_ButtonRefsList != s_Buttons.Gen())
+        if (s_ButtonRefsTree != s_TreeGen || s_ButtonRefsList != s_Buttons.Gen() || s_ButtonRefsBoxes != s_ButtonBoxes.Gen())
         {
-            s_ButtonRefsTree = s_TreeGen;
-            s_ButtonRefsList = s_Buttons.Gen();
+            s_ButtonRefsTree  = s_TreeGen;
+            s_ButtonRefsList  = s_Buttons.Gen();
+            s_ButtonRefsBoxes = s_ButtonBoxes.Gen();
             s_ButtonRefs.clear();
             for (const OnScreenButtons::Entry& e : s_Buttons.Entries()) s_ButtonRefs[e.Id] = {};
+            for (const ButtonBoxes::Box& b : s_ButtonBoxes.Boxes())
+                for (const ButtonBoxes::Square& q : b.Squares) s_ButtonRefs[q.Id] = {};
             if (!s_ButtonRefs.empty())
             {
                 std::vector<const Node*> todo{&s_Tree.Root(), &s_Tree.Chains()}; // a chain's window is found under Chains
@@ -9733,6 +9742,35 @@ namespace
             LogF(LOGL_WARNING, "The on-screen buttons couldn't be saved.");
     }
 
+    void SaveButtonBoxes() { s_ButtonBoxesUnsaved = true; }
+
+    // Saves a change of the button boxes, but not at every step of a slider or key in a text box: when
+    // nothing is held or typed in any more, or at once (aNow: nothing is drawn, or the addon unloads).
+    void FlushButtonBoxes(bool aNow)
+    {
+        if (!s_ButtonBoxesUnsaved || (!aNow && ImGui::IsAnyItemActive())) return;
+        s_ButtonBoxesUnsaved = false;
+        if (!Storage::SaveSetting(ButtonBoxes::kSetting, s_ButtonBoxes.ToJson())) LogF(LOGL_WARNING, "The button boxes couldn't be saved.");
+    }
+
+    // A button box is on the screen while the on-screen buttons are.
+    bool ButtonBoxesShown()
+    {
+        const auto& boxes = s_ButtonBoxes.Boxes();
+        return std::any_of(boxes.begin(), boxes.end(), [](const ButtonBoxes::Box& b) { return b.Shown; });
+    }
+
+    // The places (OnScreenButtons::kMaxButtons) taken by anything but squares: shown buttons and
+    // scheduled macros' open boxes.
+    size_t PlacesOutside() { return s_Buttons.CountShown() + s_Boxes.Boxes().size(); }
+
+    void ShowPlacesFull(const char* aWhat, const std::string& aName)
+    {
+        ShowError(aWhat, Localization::Fmt(TR("You can have up to %d things on the screen: on-screen buttons, squares in button boxes and "
+                                              "scheduled macros' open boxes. Take one away first, then add \"%s\"."),
+                                           static_cast<int>(OnScreenButtons::kMaxButtons), aName.c_str()));
+    }
+
     // A macro moved into a chain or Scheduled loses its on-screen button (it's only sent from its
     // chain or its box): the entry is hidden, never removed, like unticking the box.
     bool HasScreenButton(uint64_t aId) { return s_Buttons.IsShown(aId); }
@@ -9755,14 +9793,11 @@ namespace
     // every place is taken.
     bool SetScreenButton(const Node& aNode, bool aOn, const char* aWhat)
     {
-        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn, s_Boxes.Boxes().size()); // the open boxes take places too
+        // The open boxes and the squares in button boxes take places too.
+        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn, s_Boxes.Boxes().size() + s_ButtonBoxes.CountSquares());
         if (r == OnScreenButtons::ESet::Full)
         {
-            ShowError(aWhat, Localization::Fmt(s_Boxes.Empty()
-                                                   ? TR("You can have up to %d on-screen buttons. Untick one first, then tick \"%s\".")
-                                                   : TR("You can have up to %d on-screen buttons, scheduled macros' open boxes included. "
-                                                        "Untick one or cancel a box first, then tick \"%s\"."),
-                                               static_cast<int>(OnScreenButtons::kMaxButtons), aNode.Name.c_str()));
+            ShowPlacesFull(aWhat, aNode.Name);
             return false;
         }
         if (r == OnScreenButtons::ESet::Changed)
@@ -9957,7 +9992,8 @@ namespace
     // The hover text: why it can't be used (when it can't), the macro's note and every line it
     // could send (a random-line macro: every line with text, "one of these, at random"), or what a
     // folder button does. Built only while hovered.
-    void ScreenButtonTooltip(const ButtonRef& aRef, OnScreenButtons::EState aState, bool aLocked)
+    // aSquare: for its square in a button box, which has no grip and says what a click does.
+    void ScreenButtonTooltip(const ButtonRef& aRef, OnScreenButtons::EState aState, bool aLocked, bool aSquare = false)
     {
         using OnScreenButtons::EState;
         ImGui::BeginTooltip();
@@ -9965,13 +10001,18 @@ namespace
         const Node* n = aRef.Item;
         if (n) ImGui::TextUnformatted(n->Name.c_str());
         else if (aRef.InTrash) ImGui::TextUnformatted(aRef.TrashName.c_str());
-        ButtonStateLine(aState);
+        if (aSquare && aState == EState::Missing)
+            ImGui::TextColored(kWarnColor, "%s", T("What this square is for is gone. Right-click to remove the square."));
+        else ButtonStateLine(aState);
         if (n && n->IsFolder())
         {
-            if (aState == EState::Ready) ImGui::TextDisabled("%s", T("Click to see what's in it."));
+            if (aState == EState::Ready && !aSquare) ImGui::TextDisabled("%s", T("Click to see what's in it."));
         }
         else if (n) ButtonTipLines(*n);
-        if (!aLocked) ImGui::TextDisabled("%s", T("Drag the grip on its left to move it. Right-click for more."));
+        if (aSquare && aState == EState::Ready)
+            ImGui::TextDisabled("%s", n && n->IsFolder() ? T("Click to open it.") : T("Click to send it."));
+        if (aSquare && !aLocked) ImGui::TextDisabled("%s", T("Drag it to move it. Right-click for more."));
+        else if (!aLocked) ImGui::TextDisabled("%s", T("Drag the grip on its left to move it. Right-click for more."));
         else ImGui::TextDisabled("%s", T("Right-click for more."));
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
@@ -10464,8 +10505,9 @@ namespace
     }
 
     void DrawFolderWindow(const Here& aHere); // below
+    void DrawButtonBoxes(const Here& aHere);  // below
 
-    // Every shown button, then the open folder window. Nothing when every button is hidden or the
+    // Every shown button, the button boxes, then the open folder window. Nothing when every button is hidden or the
     // game isn't in gameplay.
     void DrawScreenButtons()
     {
@@ -10475,7 +10517,9 @@ namespace
             SetScreenButtonsShown(!s_ButtonsAllShown);
         }
         const bool gameplay = InGameplay();
-        if (!s_ButtonsAllShown || !gameplay || s_Buttons.CountShown() == 0)
+        const bool drawn = s_ButtonsAllShown && gameplay && (s_Buttons.CountShown() > 0 || ButtonBoxesShown());
+        FlushButtonBoxes(!drawn);
+        if (!drawn)
         {
             ButtonsNotDrawn();
             return;
@@ -10549,6 +10593,7 @@ namespace
                 SendMacro(*ref.Item, ESendFrom::Button); // every check and refusal as for Send now
             }
         }
+        DrawButtonBoxes(here);
         ApplyChainKey();
         DrawFolderWindow(here);
         ApplyButtonAct(act, what); // now that no button is being drawn
@@ -10636,6 +10681,614 @@ namespace
             if (!p.Window || (p.Window->ParentWindow && p.Window->ParentWindow->RootWindow == win)) ourPopup = true;
         after.ClickedOutside = !hidden && clicked && !hovered && !ourPopup && !button.Hovered;
         if (OnScreenButtons::Decide(after) != OnScreenButtons::EClose::None) CloseFolderWindow();
+    }
+
+    // --- Button boxes (docs/design.md, "Button boxes") -----------------------------------------------
+    // One small window per shown button box: a grip and its name, then its squares in rows. A square does
+    // what its item's on-screen button does: a macro's sends it through SendMacro (every check
+    // unchanged). Rules in ButtonBoxes.*. SEC-071: a square only acts when the press also began on it.
+    // Drawn, hidden and kept behind our other windows as the on-screen buttons are; no message is
+    // stopped. The only text boxes are in its pop-ups, which open on a click.
+
+    // A square's label as it's drawn, worked out again when its name, letters or sizes change (and every
+    // kCacheRefreshSec: another text font can lack a character).
+    struct SquareLook
+    {
+        struct Glyph
+        {
+            std::string Text;           // one character
+            bool        Symbol = false; // drawn in SymbolFont: the text font lacks it
+            float       Width  = 0.0f;
+        };
+        std::string        Name, Chosen;
+        float              Square  = 0.0f;
+        float              Font    = 0.0f;
+        unsigned           FontGen = 0;
+        double             At      = -1.0;
+        std::vector<Glyph> Glyphs;
+        float              TextPx = 0.0f;
+        float              Width  = 0.0f;
+    };
+
+    struct BoxView
+    {
+        ButtonWin           Win;    // where it is, dragging, its name cut to fit
+        ButtonBoxes::Rect   Drawn;  // the window as it was drawn last
+        ButtonBoxes::Grid   Grid;   // its squares, the first one's corner at GridAt
+        QuickWindow::Vec    GridAt;
+        ImGuiID             WinId      = 0;
+        uint64_t            PulseItem  = 0; // this square's border is gold until PulseUntil
+        double              PulseUntil = 0.0;
+        std::unordered_map<uint64_t, SquareLook> Looks;
+    };
+    std::unordered_map<uint64_t, BoxView> s_BoxViews;
+
+    // The pop-ups of a button box, one at a time.
+    struct BoxEdit
+    {
+        uint64_t    Item = 0; // the square the right-click menu is for (0: the box itself)
+        std::string Name;     // Rename...
+        int         Focus = 0;
+    };
+    BoxEdit s_BoxEdit;
+
+    // New > Button box...
+    struct NewBoxState
+    {
+        std::string Name;
+        int         Focus = 0;
+    };
+    NewBoxState s_NewBox;
+
+    void ResetButtonBoxWindows()
+    {
+        s_BoxViews.clear();
+        s_BoxEdit = BoxEdit{};
+        s_NewBox  = NewBoxState{};
+    }
+
+    bool TextFontHas(uint32_t aCp)
+    {
+        return aCp <= 0xFFFF && ImGui::GetFont()->FindGlyphNoFallback(static_cast<ImWchar>(aCp)) != nullptr;
+    }
+    // Private characters (U+E000 on) are the game symbols of a later version: drawn as the default label.
+    bool SquareCanDraw(uint32_t aCp) { return !(aCp >= 0xE000 && aCp <= 0xF8FF) && (TextFontHas(aCp) || SymbolFont::Has(aCp)); }
+
+    void UpdateSquareLook(SquareLook& aLook, const ButtonBoxes::Square& aSquare, const std::string& aName, float aSquarePx)
+    {
+        const float  font = ImGui::GetFontSize();
+        const double now  = ImGui::GetTime();
+        if (aLook.Name == aName && aLook.Chosen == aSquare.Label && aLook.Square == aSquarePx && aLook.Font == font &&
+            aLook.FontGen == SymbolFont::Gen() && now >= aLook.At && now - aLook.At < kCacheRefreshSec)
+            return;
+        aLook = SquareLook{};
+        aLook.Name    = aName;
+        aLook.Chosen  = aSquare.Label;
+        aLook.Square  = aSquarePx;
+        aLook.Font    = font;
+        aLook.FontGen = SymbolFont::Gen();
+        aLook.At      = now;
+        const std::string label = ButtonBoxes::LabelOf(aSquare, aName, SquareCanDraw);
+        const auto measure = [&aLook](float aPx) {
+            aLook.TextPx = aPx;
+            aLook.Width  = 0.0f;
+            for (SquareLook::Glyph& g : aLook.Glyphs)
+            {
+                g.Width = g.Symbol ? SymbolFont::Measure(aPx, g.Text.c_str()).x
+                                   : ImGui::GetFont()->CalcTextSizeA(aPx, FLT_MAX, 0.0f, g.Text.c_str()).x;
+                aLook.Width += g.Width;
+            }
+        };
+        for (const char* p = label.c_str(); *p;)
+        {
+            unsigned int cp = 0;
+            const int bytes = std::max(1, ImTextCharFromUtf8(&cp, p, nullptr));
+            aLook.Glyphs.push_back({std::string(p, static_cast<size_t>(bytes)), !TextFontHas(cp), 0.0f});
+            p += bytes;
+        }
+        // The text size, or what a small square has room for; smaller again when the label is too wide.
+        measure(std::min(font, std::floor(aSquarePx * 0.7f)));
+        const float room = aSquarePx - Px(4.0f);
+        if (aLook.Width > room && aLook.Width > 0.0f) measure(std::max(1.0f, std::floor(aLook.TextPx * room / aLook.Width)));
+    }
+
+    // A square's colour: the chosen one, else its item's: a folder's or chain's own, else the channel
+    // colour of the first line (a chain: of its first macro).
+    ImVec4 SquareColour(const ButtonBoxes::Square& aSquare, const Node* aItem)
+    {
+        if (const FolderColours::Entry* e = FolderColours::Find(aSquare.Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
+        if (!aItem) return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+        if (aItem->IsChain())
+        {
+            if (const FolderColours::Entry* e = FolderColours::Find(aItem->Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
+            return ChannelColorVec(aItem->Children.empty() ? EChannel::Current : FirstChannel(*aItem->Children.front()));
+        }
+        return aItem->IsFolder() ? FolderColourVec(*aItem) : ChannelColorVec(FirstChannel(*aItem));
+    }
+
+    struct SquareState
+    {
+        bool Mark    = false; // the corner mark: a click opens something
+        bool Greyed  = false;
+        bool Dimmed  = false;
+        bool Hovered = false;
+        bool Held    = false;
+    };
+
+    void DrawSquare(ImDrawList* aList, const ImVec2& aPos, const SquareLook& aLook, ImVec4 aColour, const SquareState& aState)
+    {
+        const float px = aLook.Square;
+        const float round = std::floor(px * 0.12f);
+        if (aState.Greyed) aColour = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+        if (aState.Held && !aState.Greyed)
+        {
+            aColour.x *= 0.8f;
+            aColour.y *= 0.8f;
+            aColour.z *= 0.8f;
+        }
+        const bool  dark  = ButtonBoxes::DarkText(aColour.x, aColour.y, aColour.z);
+        const float alpha = aState.Greyed || aState.Dimmed ? kDimAlpha : 1.0f;
+        aColour.w = alpha;
+        const ImVec4 textVec = dark ? ImVec4(0.0f, 0.0f, 0.0f, alpha) : ImVec4(1.0f, 1.0f, 1.0f, alpha);
+        const ImU32  text = ImGui::GetColorU32(textVec);
+        const ImVec2 max(aPos.x + px, aPos.y + px);
+        aList->AddRectFilled(aPos, max, ImGui::GetColorU32(aColour), round);
+        if (aState.Mark)
+        {
+            const float side = std::floor(px * 0.26f), in = std::max(1.0f, std::floor(px * 0.06f));
+            const ImVec2 corner(max.x - in, max.y - in);
+            aList->AddTriangleFilled(ImVec2(corner.x, corner.y - side), corner, ImVec2(corner.x - side, corner.y), text);
+        }
+        float x = std::floor(aPos.x + (px - aLook.Width) * 0.5f);
+        const float y = std::floor(aPos.y + (px - aLook.TextPx) * 0.5f);
+        for (const SquareLook::Glyph& g : aLook.Glyphs)
+        {
+            if (g.Symbol) SymbolFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
+            else aList->AddText(ImGui::GetFont(), aLook.TextPx, ImVec2(x, y), text, g.Text.c_str());
+            x += g.Width;
+        }
+        if (aState.Hovered && !aState.Greyed)
+            aList->AddRect(aPos, max, ImGui::GetColorU32(ImGuiCol_Text), round, ImDrawCornerFlags_All, std::max(1.0f, std::floor(Px(1.5f))));
+    }
+
+    // What was clicked in a button box or its menus. Only recorded while it's drawn (ApplyBoxDo).
+    enum class EBoxDo
+    {
+        None,
+        Click, // the square itself
+        StartOver,
+        OpenInLibrary,
+        TakeOut,
+        RemoveSquare,
+        Rename,
+        Look,
+        Lock,
+        Unlock,
+        Hide,
+        AskRemove,
+        RemoveToButtons, // the button box goes, and its squares become buttons
+        RemoveAll,       // the button box goes with its squares
+    };
+
+    // Which square a point of the screen is on; 0: none.
+    uint64_t SquareAt(const ButtonBoxes::Box& aBox, const BoxView& aView, ImVec2 aPoint)
+    {
+        for (size_t i = 0; i < aBox.Squares.size(); i++)
+        {
+            const ButtonBoxes::Rect r = ButtonBoxes::SquareRect(aView.Grid, i);
+            if (OnScreenButtons::PressStartedIn({aPoint.x - aView.GridAt.X, aPoint.y - aView.GridAt.Y}, r.Min, r.Max)) return aBox.Squares[i].Id;
+        }
+        return 0;
+    }
+
+    // The top of an item's square on the screen (the box's own top when it has none).
+    float SquareTop(const ButtonBoxes::Box& aBox, const BoxView& aView, uint64_t aItem)
+    {
+        for (size_t i = 0; i < aBox.Squares.size(); i++)
+            if (aBox.Squares[i].Id == aItem) return aView.GridAt.Y + ButtonBoxes::SquareRect(aView.Grid, i).Min.Y;
+        return aView.Drawn.Min.Y;
+    }
+
+    // The right-click menu: the square's part when it's on one, then the button box's.
+    EBoxDo DrawBoxMenu(const ButtonBoxes::Box& aBox)
+    {
+        EBoxDo act = EBoxDo::None;
+        if (!ImGui::BeginPopup("##bbctx")) return act;
+        const char* lockedTip = T("This button box is locked: unlock it first.");
+        const auto greyTip = [&](const char* aTip) {
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", aBox.Locked ? lockedTip : aTip);
+        };
+        if (s_BoxEdit.Item && s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item))
+        {
+            const Node* item = ButtonRefOf(s_BoxEdit.Item).Item;
+            if (item && item->IsChain())
+            {
+                if (ImGui::MenuItem(T("Start over"), nullptr, false, ChainStep(*item) > 0)) act = EBoxDo::StartOver;
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                    ImGui::SetTooltip("%s", T("Goes back to the chain's first macro. Nothing is sent."));
+            }
+            if (ImGui::MenuItem(T("Open in the library"), nullptr, false, item != nullptr)) act = EBoxDo::OpenInLibrary;
+            if (ImGui::MenuItem(T("Take out of the box"), nullptr, false, item && !aBox.Locked)) act = EBoxDo::TakeOut;
+            greyTip(T("Makes it a button of its own again, beside the box."));
+            if (ImGui::MenuItem(T("Remove from the box"), nullptr, false, !aBox.Locked)) act = EBoxDo::RemoveSquare;
+            greyTip(T("Only the square goes. What it's for stays in your library."));
+            ImGui::Separator();
+        }
+        if (ImGui::MenuItem(T("Rename..."))) act = EBoxDo::Rename;
+        if (ImGui::MenuItem(T("Look..."))) act = EBoxDo::Look;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Its columns, how big the squares are, and its name."));
+        if (ImGui::MenuItem(aBox.Locked ? T("Unlock") : T("Lock"))) act = aBox.Locked ? EBoxDo::Unlock : EBoxDo::Lock;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", aBox.Locked ? T("Shows the grip again, to move the box and its squares.")
+                                                : T("Hides the grip, so the box and its squares can't be moved by mistake."));
+        if (ImGui::MenuItem(T("Hide this button box"))) act = EBoxDo::Hide;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Bring it back in the library, under New > Button box..."));
+        if (ImGui::MenuItem(T("Remove this button box..."))) act = EBoxDo::AskRemove;
+        ImGui::EndPopup();
+        return act;
+    }
+
+    // "Remove this button box...": what happens to its squares. Opened as "##box_remove" at the same level.
+    EBoxDo DrawBoxRemoveAsk(const ButtonBoxes::Box& aBox)
+    {
+        EBoxDo act = EBoxDo::None;
+        if (!ImGui::BeginPopup("##box_remove")) return act;
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + Px(340.0f));
+        ImGui::TextUnformatted(Fmt(T("Remove the button box \"%s\"?"), aBox.Name.c_str()).c_str());
+        if (aBox.Squares.empty())
+        {
+            if (ImGui::Button(T("Remove"))) act = EBoxDo::RemoveAll;
+        }
+        else
+        {
+            ImGui::TextDisabled("%s", T("What happens to its squares? What they're for stays in your library either way."));
+            if (ImGui::Button(T("Turn them into buttons"))) act = EBoxDo::RemoveToButtons;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Each gets a button of its own, near where the box is.\nOne that has a button already keeps that one."));
+            ImGui::SameLine();
+            if (ImGui::Button(T("Take them off the screen"))) act = EBoxDo::RemoveAll;
+        }
+        ImGui::SameLine();
+        if (ImGui::Button(T("Cancel")) || act != EBoxDo::None) ImGui::CloseCurrentPopup();
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
+        return act;
+    }
+
+    // "Rename..." and "Look...", with effect at once for Look.
+    void DrawBoxSettings(const ButtonBoxes::Box& aBox)
+    {
+        if (ImGui::BeginPopup("##box_rename"))
+        {
+            ImGui::TextUnformatted(T("The button box's name:"));
+            FocusNextBox("##box_name", s_BoxEdit.Focus);
+            ImGui::SetNextItemWidth(Px(220.0f));
+            const bool enter = InputString("##box_name", "", s_BoxEdit.Name, ImGuiInputTextFlags_EnterReturnsTrue);
+            const bool can   = !ButtonBoxes::CleanName(s_BoxEdit.Name).empty();
+            if (!can) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
+            const bool ok = ImGui::Button(T("Rename"));
+            if (!can) ImGui::PopStyleVar();
+            ImGui::SameLine();
+            if (ImGui::Button(T("Cancel"))) ImGui::CloseCurrentPopup();
+            if (can && (ok || enter))
+            {
+                if (s_ButtonBoxes.Rename(aBox.Id, s_BoxEdit.Name)) SaveButtonBoxes();
+                ImGui::CloseCurrentPopup();
+            }
+            ImGui::EndPopup();
+        }
+        if (ImGui::BeginPopup("##box_look"))
+        {
+            bool changed = false;
+            int  columns = aBox.Columns, square = aBox.SquarePx;
+            bool name    = aBox.ShowName;
+            ImGui::SetNextItemWidth(Px(180.0f));
+            if (ImGui::SliderInt(T("Columns"), &columns, ButtonBoxes::kMinColumns, ButtonBoxes::kMaxColumns))
+                changed = s_ButtonBoxes.SetColumns(aBox.Id, columns);
+            if (ImGui::IsItemHovered() && !ImGui::IsItemActive())
+                ImGui::SetTooltip("%s", T("How many squares are next to each other. What doesn't fit on the screen goes to the next row."));
+            ImGui::SetNextItemWidth(Px(180.0f));
+            if (ImGui::SliderInt(T("Square size"), &square, ButtonBoxes::kMinSquare, ButtonBoxes::kMaxSquare))
+                changed = s_ButtonBoxes.SetSquarePx(aBox.Id, square) || changed;
+            if (ImGui::Checkbox(T("Show the name"), &name)) changed = s_ButtonBoxes.SetShowName(aBox.Id, name) || changed;
+            if (changed) SaveButtonBoxes();
+            if (ImGui::Button(T("Close"))) ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+        }
+    }
+
+    // The grip and the name, or the grip alone at the left of the squares. True while either is dragged.
+    bool DrawBoxTitle(const ButtonBoxes::Box& aBox, BoxView& aView, float aSquarePx)
+    {
+        ButtonWin& w = aView.Win;
+        bool held = false;
+        if (!aBox.Locked)
+        {
+            GripHandle("##grip", aBox.ShowName ? ImGui::GetFrameHeight() : aSquarePx, true);
+            held = ImGui::IsItemActive();
+            if (ImGui::IsItemHovered() && !held) ImGui::SetTooltip("%s", T("Drag to move the button box."));
+            if (aBox.ShowName) ImGui::SameLine();
+        }
+        if (!aBox.ShowName) return held;
+        FitTitle(w, aBox.Name);
+        const ImVec2 at   = ImGui::GetCursorScreenPos();
+        const ImVec2 size = ImGui::CalcTextSize(w.Title.c_str());
+        ImGui::InvisibleButton("##title", ImVec2(std::max(1.0f, size.x), ImGui::GetFrameHeight()));
+        // It drags only once the pointer moves, as a chain's title does.
+        w.TitleHeld = !aBox.Locked && ImGui::IsItemActive() && (w.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
+        ImGui::GetWindowDrawList()->AddText(ImVec2(at.x, at.y + std::floor((ImGui::GetFrameHeight() - size.y) * 0.5f)),
+                                            ImGui::GetColorU32(ImGuiCol_Text), w.Title.c_str());
+        return held || w.TitleHeld;
+    }
+
+    // The gold of a border that points something out, about once a second brighter and darker.
+    ImU32 PulseColour()
+    {
+        ImVec4 c = ImGui::ColorConvertU32ToFloat4(kTourColor);
+        c.w = 0.6f + 0.4f * static_cast<float>(std::cos(ImGui::GetTime() * 7.0));
+        return ImGui::GetColorU32(c);
+    }
+
+    // Every square of the box. Returns the one that was clicked (0: none): by a press that began on it
+    // (SEC-071; the button's id is the item's, so it's still the same one at the release).
+    uint64_t DrawSquares(const ButtonBoxes::Box& aBox, BoxView& aView, const Here& aHere, bool aBusy)
+    {
+        uint64_t    clicked = 0;
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        for (size_t i = 0; i < aBox.Squares.size(); i++)
+        {
+            const ButtonBoxes::Square& q = aBox.Squares[i];
+            const ButtonRef& ref = ButtonRefOf(q.Id);
+            const OnScreenButtons::EState state = ButtonStateOf(ref, aHere);
+            const ButtonBoxes::Rect r = ButtonBoxes::SquareRect(aView.Grid, i);
+            const ImVec2 at(aView.GridAt.X + r.Min.X, aView.GridAt.Y + r.Min.Y);
+            ImGui::SetCursorScreenPos(at);
+            ImGui::PushID(static_cast<int>(q.Id));
+            ImGui::PushID(static_cast<int>(q.Id >> 32));
+            const bool released = ImGui::InvisibleButton("##square", ImVec2(aView.Grid.Square, aView.Grid.Square));
+            const bool hovered  = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup);
+            const bool held     = ImGui::IsItemActive();
+            ImGui::PopID();
+            ImGui::PopID();
+            const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
+            if (released && OnScreenButtons::PressStartedIn({press.x, press.y}, {at.x, at.y}, {at.x + aView.Grid.Square, at.y + aView.Grid.Square}))
+                clicked = q.Id;
+
+            static const std::string kNoName;
+            SquareLook& look = aView.Looks[q.Id];
+            UpdateSquareLook(look, q, ref.Item ? ref.Item->Name : ref.InTrash ? ref.TrashName : kNoName, aView.Grid.Square);
+            SquareState st;
+            st.Mark    = ref.Item && ref.Item->IsFolder(); // a chain is one too
+            st.Greyed  = OnScreenButtons::Greyed(state);
+            st.Dimmed  = OnScreenButtons::Dimmed(state) || (aBusy && !st.Mark);
+            st.Hovered = hovered;
+            st.Held    = held;
+            DrawSquare(dl, at, look, SquareColour(q, ref.Item), st);
+            if (aView.PulseItem == q.Id && ImGui::GetTime() < aView.PulseUntil)
+                dl->AddRect(at, ImVec2(at.x + look.Square, at.y + look.Square), PulseColour(), std::floor(look.Square * 0.12f),
+                            ImDrawCornerFlags_All, std::max(2.0f, std::floor(Px(3.0f))));
+            if (!hovered || held) continue;
+            if (ref.Item && ref.Item->IsChain())
+            {
+                const int step = ChainStep(*ref.Item);
+                ChainTooltip(*ref.Item, step, step, state, T("Click to open it."),
+                             aBox.Locked ? T("Right-click for more.") : T("Drag it to move it. Right-click for more."));
+            }
+            else ScreenButtonTooltip(ref, state, aBox.Locked, true);
+        }
+        return clicked;
+    }
+
+    // Where a button box that was never moved goes: near the middle, above where new buttons appear.
+    QuickWindow::Vec BoxStartPos(size_t aIndex, QuickWindow::Vec aSize, QuickWindow::Vec aScreen)
+    {
+        const QuickWindow::Vec p = OnScreenButtons::DefaultPos(aIndex, aSize, aScreen, Px(30.0f));
+        return QuickWindow::Clamp({p.X, p.Y - Px(90.0f)}, aSize, aScreen);
+    }
+
+    // One button box's window, placed, moved and settled unseen as an on-screen button's is. aItem: the
+    // square it's about, for what's returned.
+    EBoxDo DrawButtonBox(const ButtonBoxes::Box& aBox, size_t aIndex, BoxView& v, const Here& aHere, bool aBusy, uint64_t& aItem)
+    {
+        ButtonWin& w = v.Win;
+        const int frame = ImGui::GetFrameCount();
+        if (w.LastFrame != frame - 1) w.Appearing = OnScreenButtons::kAppearFrames;
+        w.LastFrame = frame;
+        const bool hidden = w.Appearing > 0;
+        const QuickWindow::Vec screen = ScreenSize();
+        const QuickWindow::Vec size   = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(180.0f), Px(80.0f)};
+        const QuickWindow::Vec first  = BoxStartPos(aIndex, size, screen);
+        if (!w.Dragging) w.Pos = aBox.Place.Valid ? QuickWindow::AtSpot(aBox.Place, size, screen, first) : first;
+
+        char name[48];
+        std::snprintf(name, sizeof(name), "###chatmsg_btnbox_%016llx", static_cast<unsigned long long>(aBox.Id));
+        const float pad = std::floor(Px(4.0f));
+        ImGui::SetNextWindowPos(ImVec2(w.Pos.X, w.Pos.Y), ImGuiCond_Always);
+        if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(pad, pad));
+        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(pad, pad));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(Px(1.0f), Px(1.0f)));
+        EBoxDo act = EBoxDo::None;
+        const bool open = ImGui::Begin(name, nullptr, kButtonWinFlags | (hidden ? ImGuiWindowFlags_NoInputs : 0));
+        ImGui::PopStyleVar(3); // its tooltips and pop-ups keep the usual look
+        if (open)
+        {
+            const ImGuiWindow* win = ImGui::GetCurrentWindow();
+            ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(pad, pad));
+            const float square = std::floor(Px(static_cast<float>(aBox.SquarePx)));
+            const bool  held   = DrawBoxTitle(aBox, v, square);
+            if (!aBox.ShowName && !aBox.Locked) ImGui::SameLine();
+
+            const ImVec2 at = ImGui::GetCursorScreenPos();
+            const float  left = at.x - win->Pos.x, top = at.y - win->Pos.y; // what the title or the grip takes
+            v.GridAt = {at.x, at.y};
+            v.Grid   = ButtonBoxes::MakeGrid(aBox.Squares.size(), aBox.Columns, square, pad, screen.X - left - pad, screen.Y - top - pad);
+            if (aBox.Squares.empty())
+            {
+                ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + Px(170.0f));
+                ImGui::TextDisabled("%s", T("Drag a button here, or right-click > Add..."));
+                ImGui::PopTextWrapPos();
+            }
+            else
+            {
+                aItem = DrawSquares(aBox, v, aHere, aBusy);
+                if (aItem) act = EBoxDo::Click;
+                ImGui::SetCursorScreenPos(at);
+                ImGui::Dummy(ImVec2(v.Grid.Size.X, v.Grid.Size.Y));
+            }
+            ImGui::PopStyleVar();
+
+            // The menu, anywhere on the window, for a right-click that also began on it (and on the same square).
+            const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Right];
+            if (ImGui::IsMouseReleased(ImGuiMouseButton_Right) && ImGui::IsWindowHovered() &&
+                OnScreenButtons::PressStartedIn({press.x, press.y}, {win->Pos.x, win->Pos.y}, {win->Pos.x + win->Size.x, win->Pos.y + win->Size.y}))
+            {
+                const uint64_t on = SquareAt(aBox, v, press);
+                s_BoxEdit      = BoxEdit{};
+                s_BoxEdit.Item = on == SquareAt(aBox, v, ImGui::GetIO().MousePos) ? on : 0;
+                ImGui::OpenPopup("##bbctx");
+            }
+            const EBoxDo menu = DrawBoxMenu(aBox);
+            switch (menu)
+            {
+            case EBoxDo::None: break;
+            case EBoxDo::Rename:
+                s_BoxEdit.Name  = aBox.Name;
+                s_BoxEdit.Focus = kFocusTries;
+                ImGui::OpenPopup("##box_rename");
+                break;
+            case EBoxDo::Look:      ImGui::OpenPopup("##box_look"); break;
+            case EBoxDo::AskRemove: ImGui::OpenPopup("##box_remove"); break;
+            default:
+                act   = menu;
+                aItem = s_BoxEdit.Item;
+                break;
+            }
+            DrawBoxSettings(aBox);
+            if (const EBoxDo ask = DrawBoxRemoveAsk(aBox); ask != EBoxDo::None) act = ask;
+
+            if (DragButtonWindow(w, held, screen) && s_ButtonBoxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen))) SaveButtonBoxes();
+            w.Size  = {win->Size.x, win->Size.y};
+            v.WinId = win->ID;
+            v.Drawn = {{win->Pos.x, win->Pos.y}, {win->Pos.x + win->Size.x, win->Pos.y + win->Size.y}};
+        }
+        ImGui::End();
+        if (hidden)
+        {
+            ImGui::PopStyleVar();
+            w.Appearing--;
+            act = EBoxDo::None;
+        }
+        return act;
+    }
+
+    // Makes a button for an item at a place on the screen. False: no place left (it's said).
+    bool MakeButtonAt(const Node& aItem, QuickWindow::Vec aPos, const char* aWhat)
+    {
+        if (!SetScreenButton(aItem, true, aWhat)) return false;
+        const QuickWindow::Vec screen = ScreenSize();
+        const auto w = s_ButtonWins.find(aItem.Id);
+        const QuickWindow::Vec size = w != s_ButtonWins.end() && w->second.Size.X > 0.0f
+                                          ? w->second.Size : QuickWindow::Vec{Px(120.0f), ImGui::GetFrameHeight() + Px(6.0f)};
+        if (s_Buttons.SetPlace(aItem.Id, QuickWindow::SpotFor(QuickWindow::Clamp(aPos, size, screen), screen))) SaveScreenButtons();
+        return true;
+    }
+
+    // Removes a button box. aButtons: its squares become buttons, each a step from the last, from where
+    // the box was; an item that's gone, or has a button on the screen, gets none.
+    void RemoveButtonBox(uint64_t aBox, bool aButtons)
+    {
+        const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
+        if (!b) return;
+        std::vector<const Node*> items;
+        if (aButtons)
+            for (const ButtonBoxes::Square& q : b->Squares)
+                if (const Node* n = ButtonRefOf(q.Id).Item; n && !s_Buttons.IsShown(q.Id)) items.push_back(n);
+        const auto v = s_BoxViews.find(aBox);
+        const QuickWindow::Vec screen = ScreenSize();
+        QuickWindow::Vec at = v != s_BoxViews.end() && v->second.Win.Size.X > 0.0f
+                                  ? v->second.Win.Pos : QuickWindow::AtSpot(b->Place, {}, screen, BoxStartPos(0, {}, screen));
+        s_ButtonBoxes.RemoveBox(aBox); // first: that frees the squares' places
+        SaveButtonBoxes();
+        if (v != s_BoxViews.end()) s_BoxViews.erase(v);
+        const float step = Px(30.0f);
+        for (const Node* n : items)
+        {
+            if (!MakeButtonAt(*n, at, T("Turned a button box's squares into buttons"))) break;
+            at = {at.X + step, at.Y + step};
+        }
+    }
+
+    // A square's click: what the item's on-screen button does.
+    void ClickSquare(uint64_t aItem, const Here& aHere)
+    {
+        const ButtonRef& ref = ButtonRefOf(aItem);
+        if (!ref.Item || ref.Item->IsFolder() || !OnScreenButtons::Acts(ButtonStateOf(ref, aHere))) return;
+        CloseFolderWindow();
+        SendMacro(*ref.Item, ESendFrom::Button); // every check and refusal as for Send now
+    }
+
+    // "Take out of the box": a button of its own again, beside the box and level with the square. One that
+    // has a button already keeps it, and only the square goes.
+    void TakeSquareOut(uint64_t aBox, uint64_t aItem)
+    {
+        const auto v = s_BoxViews.find(aBox);
+        const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
+        if (!b || v == s_BoxViews.end()) return;
+        const float rowTop = SquareTop(*b, v->second, aItem);
+        const Node* n = ButtonRefOf(aItem).Item;
+        if (!s_ButtonBoxes.Take(aBox, aItem)) return;
+        SaveButtonBoxes();
+        if (!n || s_Buttons.IsShown(aItem)) return;
+        const QuickWindow::Vec size{Px(200.0f), ImGui::GetFrameHeight() + Px(6.0f)}; // about a button's
+        MakeButtonAt(*n, ButtonBoxes::BesidePos(v->second.Drawn, rowTop, size, {}, ScreenSize(), Px(6.0f)), T("Clicked Take out of the box"));
+    }
+
+    // What was clicked, once no button box is being drawn.
+    void ApplyBoxDo(uint64_t aBox, uint64_t aItem, EBoxDo aDo, const Here& aHere)
+    {
+        const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
+        if (!b) return;
+        bool changed = false;
+        switch (aDo)
+        {
+        case EBoxDo::None:
+        case EBoxDo::Rename:
+        case EBoxDo::Look:
+        case EBoxDo::AskRemove: break; // pop-ups, opened while it was drawn
+        case EBoxDo::Click: ClickSquare(aItem, aHere); break;
+        case EBoxDo::StartOver:
+            if (const Node* chain = ButtonRefOf(aItem).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
+            break;
+        case EBoxDo::OpenInLibrary: OpenInLibraryInFront(aItem); break;
+        case EBoxDo::TakeOut: TakeSquareOut(aBox, aItem); break;
+        case EBoxDo::RemoveSquare: changed = s_ButtonBoxes.Take(aBox, aItem); break;
+        case EBoxDo::Lock:
+        case EBoxDo::Unlock: changed = s_ButtonBoxes.SetLocked(aBox, aDo == EBoxDo::Lock); break;
+        case EBoxDo::Hide: changed = s_ButtonBoxes.SetShown(aBox, false); break;
+        case EBoxDo::RemoveToButtons: RemoveButtonBox(aBox, true); break;
+        case EBoxDo::RemoveAll: RemoveButtonBox(aBox, false); break;
+        }
+        if (changed) SaveButtonBoxes();
+    }
+
+    void DrawButtonBoxes(const Here& aHere)
+    {
+        uint64_t box = 0, item = 0;
+        EBoxDo   act = EBoxDo::None;
+        const bool busy = Sender::IsBusy();
+        const std::vector<ButtonBoxes::Box>& boxes = s_ButtonBoxes.Boxes();
+        for (size_t i = 0; i < boxes.size(); i++)
+        {
+            if (!boxes[i].Shown) continue;
+            uint64_t on = 0;
+            const EBoxDo a = DrawButtonBox(boxes[i], i, s_BoxViews[boxes[i].Id], aHere, busy, on);
+            if (a == EBoxDo::None) continue;
+            box  = boxes[i].Id;
+            item = on;
+            act  = a;
+        }
+        if (act != EBoxDo::None) ApplyBoxDo(box, item, act, aHere);
     }
 
     // --- Scheduled macros' and schedule chains' boxes (docs/design.md, "Scheduled macros", "Schedule chains") ---
@@ -10863,14 +11516,15 @@ namespace
 
     void OpenBox(const Node& aItem, const char* aWhat)
     {
+        const size_t others = s_Buttons.CountShown() + s_ButtonBoxes.CountSquares();
         ScheduleChain::Plan plan;
         ScheduleBoxes::EOpen opened;
         if (aItem.IsSeries())
         {
             plan   = MacroTree::PlanOf(aItem);
-            opened = s_Boxes.OpenSeries(aItem.Id, plan, BoxNow(), s_Buttons.CountShown());
+            opened = s_Boxes.OpenSeries(aItem.Id, plan, BoxNow(), others);
         }
-        else opened = s_Boxes.Open(aItem.Id, aItem.Schedule, BoxNow(), s_Buttons.CountShown());
+        else opened = s_Boxes.Open(aItem.Id, aItem.Schedule, BoxNow(), others);
         switch (opened)
         {
         case ScheduleBoxes::EOpen::Opened: break;
@@ -10893,8 +11547,7 @@ namespace
                                      aItem.Name.c_str()));
             return;
         case ScheduleBoxes::EOpen::Full:
-            ShowError(aWhat, Fmt(T("You can have up to %d on-screen buttons and boxes together. Untick a button or cancel a box "
-                                   "first, then open \"%s\"."), static_cast<int>(ScheduleBoxes::kMaxBoxes), aItem.Name.c_str()));
+            ShowPlacesFull(aWhat, aItem.Name);
             return;
         }
         SetScreenButtonsShown(true); // hidden with the keybind: opening one shows them all again
@@ -14385,6 +15038,76 @@ namespace
         if (picked) PickForButton(picked);
     }
 
+    // New > Button box...: a name with Create, and below it the button boxes there are, to show, hide or
+    // remove one.
+    constexpr const char* kNewBoxPopup = "##new_button_box";
+
+    void OpenNewButtonBox()
+    {
+        s_NewBox       = NewBoxState{};
+        s_NewBox.Name  = T("Button box");
+        s_NewBox.Focus = kFocusTries;
+        ImGui::OpenPopup(kNewBoxPopup);
+    }
+
+    void DrawNewButtonBox()
+    {
+        if (!ImGui::BeginPopup(kNewBoxPopup)) return;
+        const float width = Px(340.0f);
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
+        ImGui::TextUnformatted(T("A new button box, called:"));
+        FocusNextBox("##new_box_name", s_NewBox.Focus);
+        ImGui::SetNextItemWidth(width - UiFont::ButtonWidth(T("Create")) - ImGui::GetStyle().ItemSpacing.x);
+        const bool enter = InputString("##new_box_name", "", s_NewBox.Name, ImGuiInputTextFlags_EnterReturnsTrue);
+        ImGui::SameLine();
+        const bool full = s_ButtonBoxes.Boxes().size() >= ButtonBoxes::kMaxBoxes;
+        const bool can  = !full && !ButtonBoxes::CleanName(s_NewBox.Name).empty();
+        if (!can) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
+        const bool create = ImGui::Button(T("Create"));
+        if (!can) ImGui::PopStyleVar();
+        if (full && ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", Fmt(T("You can have up to %d button boxes. Remove one first."), static_cast<int>(ButtonBoxes::kMaxBoxes)).c_str());
+        if (can && (create || enter))
+        {
+            static std::mt19937_64 rng{std::random_device{}()};
+            for (int tries = 0; tries < 8 && !s_ButtonBoxes.AddBox(rng(), s_NewBox.Name); tries++) {} // an id that's free
+            SaveButtonBoxes();
+            SetScreenButtonsShown(true); // hidden with the keybind: a new one shows them all again
+        }
+        ImGui::TextDisabled("%s", T("It appears near the middle of the screen. Drag on-screen buttons into it, or right-click it and pick Add..."));
+
+        uint64_t remove = 0;
+        EBoxDo   how    = EBoxDo::None;
+        if (!s_ButtonBoxes.Boxes().empty()) ImGui::Separator();
+        for (const ButtonBoxes::Box& b : s_ButtonBoxes.Boxes())
+        {
+            ImGui::PushID(static_cast<int>(b.Id));
+            ImGui::PushID(static_cast<int>(b.Id >> 32));
+            bool shown = b.Shown;
+            if (ImGui::Checkbox(T("Shown"), &shown) && s_ButtonBoxes.SetShown(b.Id, shown))
+            {
+                SaveButtonBoxes();
+                if (shown) SetScreenButtonsShown(true);
+            }
+            ImGui::SameLine();
+            if (ImGui::Button(T("Remove..."))) ImGui::OpenPopup("##box_remove");
+            if (const EBoxDo a = DrawBoxRemoveAsk(b); a != EBoxDo::None)
+            {
+                remove = b.Id;
+                how    = a;
+            }
+            ImGui::SameLine();
+            ImGui::AlignTextToFramePadding();
+            ImGui::Text("%s", b.Name.c_str());
+            ImGui::PopID();
+            ImGui::PopID();
+        }
+        if (ImGui::Button(T("Close"))) ImGui::CloseCurrentPopup();
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
+        if (remove) RemoveButtonBox(remove, how == EBoxDo::RemoveToButtons);
+    }
+
     void DrawToolbar()
     {
         Node& into = InsertParent(false);   // where New > Folder goes
@@ -14397,7 +15120,7 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", T("Make a macro or a folder (it goes into the folder that's selected),\n"
                                       "or put a button on the screen for one you have."));
-        enum class ENew { None, Macro, Folder, Button, Chain, Scheduled, Series };
+        enum class ENew { None, Macro, Folder, Button, ButtonBox, Chain, Scheduled, Series };
         ENew pick = ENew::None;
         if (ImGui::BeginPopup("##new_menu"))
         {
@@ -14412,6 +15135,10 @@ namespace
             if (ImGui::MenuItem(T("Button"))) pick = ENew::Button;
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("Puts a button on the screen for one of your macros or folders."));
+            if (ImGui::MenuItem(T("Button box..."))) pick = ENew::ButtonBox;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("A small window on the screen that holds many buttons as coloured squares.\n"
+                                          "Your button boxes are listed here too, to show, hide or remove one."));
             if (ImGui::MenuItem(T("Chained macro"))) pick = ENew::Chain;
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("A new chain: macros sent one at a time, in order, from one button.\n"
@@ -14435,6 +15162,7 @@ namespace
                            Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
             break;
         case ENew::Button: OpenButtonPicker(); break;
+        case ENew::ButtonBox: OpenNewButtonBox(); break;
         case ENew::Chain:
         {
             // The selected folder of chains (or the one holding the selected chain or its macro), else Chains' top.
@@ -14463,6 +15191,7 @@ namespace
         case ENew::None:   break;
         }
         DrawButtonPicker();
+        DrawNewButtonBox();
         // A wider gap starts the next group (making, the view, sharing, settings), unless it wraps.
         const auto nextGroup = [&row](float aWidth)
         {
@@ -17924,6 +18653,9 @@ namespace
         s_MenuSpot       = QuickWindow::SpotFromSettings(aSettings);
         s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(aSettings); // on by default
         if (const auto b = aSettings.find(OnScreenButtons::kSetting); b != aSettings.end()) s_Buttons.FromJson(*b);
+        const auto buttonBoxes = aSettings.find(ButtonBoxes::kSetting);
+        s_ButtonBoxes.FromJson(buttonBoxes != aSettings.end() ? *buttonBoxes : nlohmann::json());
+        s_ButtonBoxesUnsaved = false;
         s_Sound           = Sound::FromSettings(aSettings); // off by default; the open boxes: LoadBoxes
         s_ChainPos = ChainSteps::Positions{};
         if (const auto c = aSettings.find(ChainSteps::kSetting); c != aSettings.end()) s_ChainPos.FromJson(*c);
@@ -18085,6 +18817,7 @@ namespace
         s_ButtonRefs.clear();
         s_ButtonRefsTree = ~0ull;
         s_ButtonWins.clear();
+        ResetButtonBoxWindows();
         s_ChainStepIds.clear();
         s_ChainStepIdsGen = ~0ull;
         s_ChainKeyLast = 0;
@@ -18479,6 +19212,9 @@ void Ui::Shutdown()
     s_UndoIsRestore = false;
     s_MenuWin = MenuWindow{};
     s_Buttons = OnScreenButtons::List{};
+    FlushButtonBoxes(true); // Storage writes the settings after this
+    s_ButtonBoxes = ButtonBoxes::List{};
+    ResetButtonBoxWindows();
     s_ButtonsAllShown = true;
     s_ButtonsToggleRequest = false;
     s_ChainKeyRequest = 0;
@@ -18672,7 +19408,7 @@ void Ui::RenderQuickAccessMenu()
     ImGui::Separator();
     if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
     if (ImGui::MenuItem(T("Send log"))) OpenSendLog();
-    if ((s_Buttons.CountShown() > 0 || !s_Boxes.Empty()) && ImGui::MenuItem(s_ButtonsAllShown ? T("Hide on-screen buttons") : T("Show on-screen buttons")))
+    if ((s_Buttons.CountShown() > 0 || !s_Boxes.Empty() || ButtonBoxesShown()) && ImGui::MenuItem(s_ButtonsAllShown ? T("Hide on-screen buttons") : T("Show on-screen buttons")))
         s_ButtonsToggleRequest = true; // the same as its keybind, on the next frame
 #ifdef CHATMSG_PERF_RECORDER
     if (s_AdvancedOn) // the test checklists: local builds only, behind Advanced options
