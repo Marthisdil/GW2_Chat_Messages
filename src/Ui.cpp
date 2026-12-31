@@ -11109,12 +11109,16 @@ namespace
     {
         static ImVec2 s_Size; // as last drawn: this one's isn't known before it's drawn
         const ImVec2 menu = ImGui::GetWindowPos(), screen = ImGui::GetIO().DisplaySize;
+        const float menuW = ImGui::GetWindowSize().x, gap = Px(4.0f);
         const QuickWindow::Vec pos = OnScreenButtons::FolderWindowPos(
-            {menu.x, ImGui::GetItemRectMin().y}, {menu.x + ImGui::GetWindowSize().x, ImGui::GetItemRectMax().y},
-            {s_Size.x, s_Size.y}, {screen.x, screen.y}, Px(4.0f));
+            {menu.x, ImGui::GetItemRectMin().y}, {menu.x + menuW, ImGui::GetItemRectMax().y},
+            {s_Size.x, s_Size.y}, {screen.x, screen.y}, gap);
         ImGui::SetNextWindowPos(ImVec2(std::floor(pos.X), std::floor(pos.Y)), ImGuiCond_Always);
         ImGui::BeginTooltip();
-        UiFont::PushTooltipWrap();
+        // As wide as other tooltips (UiFont::PushTooltipWrap), but never wider than the room at the wider side:
+        // long lines at a big text size fitted on neither, and covered the stages.
+        const float room = std::max(menu.x, screen.x - menu.x - menuW) - gap - ImGui::GetStyle().WindowPadding.x - 1.0f;
+        ImGui::PushTextWrapPos(std::min(ImGui::GetFontSize() * 35.0f, std::max(room, ImGui::GetFontSize() * 8.0f)));
         ImGui::TextUnformatted(aStage.Name.c_str());
         for (const ScheduleBoxes::StageTime& t : ScheduleBoxes::StageTimes(s_Boxes, aBox, BoxNow()))
             if (t.Id == aStage.Id) ImGui::TextDisabled("%s", StageWhen(t).c_str());

@@ -3387,7 +3387,7 @@ count up in one entry per stage. A click in Recently sent sends that stage's mes
 - **The list of stages** is in the tooltips of the main button and of the title, since a waiting box has no main button. Stages before the current one have no
   times there: after Go to stage they'd be made up.
 - **What each stage sends** (owner, 2026-12-30): pointing at a stage in **Go to stage** shows its name, times, note and lines beside the menu
-  (`StagePreview`; right of it, or left when there's no room, so it never covers the stages below). At most 30 lines, as in the other tooltips. It only
+  (`StagePreview`; right of it, or left when there's no room, and wrapped to fit the wider side, so it never covers the stages). At most 30 lines, as in the other tooltips. It only
   shows: nothing is sent or changed. Not in the box's own tooltip, which has the current stage's message only: 20 stages of up to 50 lines
   would cover the screen and hide the message that's about to be sent. The tooltip's last line says where to look. Not behind Advanced options: it's only
   a preview.
