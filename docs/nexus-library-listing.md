@@ -11,8 +11,8 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-was updated on 2026-12-28 for version 2026.12.28.2303 (**Get packs**, its picture, and the scheduled macros'
-sounds), which is out: paste it into the page. The short summary below didn't change. The page has had
+was updated on 2026-12-31 for version 2026.12.31.0551 (sharing and rating packs, and two more pictures):
+paste it into the page once that release is out. The short summary below didn't change. The page has had
 the version for 2026.12.26.0130 since 2026-12-26. Raidcore drops text in angle brackets, even written as
 `&lt;...&gt;`, so the page content has none.
 
@@ -82,13 +82,20 @@ them into chat for you, from a hotkey, a menu or a button.
   chains for the game's meta events and world bosses, from core Tyria to Visions of Eternity,
   with callouts and waypoint links, in English, German, French and Spanish. You see every line
   before anything is added. When a pack has a newer version, you choose what to take, and your
-  own changes stay. You can share your own chains and macros in the
-  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) too.
+  own changes stay.
   [How Get packs works](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Get-Packs)
+- **Share your own:** right-click a folder, chain or macro to share it with every player in the
+  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/). The addon copies the pack and
+  opens a form on GitHub with your texts filled in, for you to check and submit (you need a free GitHub account).
+  [How to share a pack](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Share-a-Pack)
+- **Ratings:** **Get packs** shows what players rated each pack and can sort by **Best rated**. Give a pack you
+  have 1 to 5 stars and send them from GitHub's form, and read what others wrote.
 
 ![The window of a chain, on its second step](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/chain-window.png)
 
 ![The Get packs window with a pack selected](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/get-packs.png)
+
+![The Share to the pack library window, filled in](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/pack-share.png)
 
 ### Scheduled macros
 
@@ -104,6 +111,8 @@ them into chat for you, from a hotkey, a menu or a button.
   [How schedule chains work](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Schedule-Chains)
 
 ![A scheduled macro's box when its message is due](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/scheduled-box-due.png)
+
+![A schedule chain's box when a message of its second stage is due](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/schedule-chain-box-due.png)
 
 ### Organise
 
