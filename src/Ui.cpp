@@ -4877,6 +4877,23 @@ namespace
         return 0;
     }
 
+    // Whether the text box ImGui remembers (the last one used) still has this text.
+    bool BoxMemoryIs(const std::string& aText)
+    {
+        const ImGuiInputTextState& st = GImGui->InputTextState;
+        std::vector<ImWchar> w(aText.size() + 1);
+        const int n = ImTextStrFromUtf8(w.data(), static_cast<int>(w.size()), aText.c_str(), nullptr);
+        return n == st.CurLenW && st.TextW.Size > n && std::equal(w.begin(), w.begin() + n, st.TextW.Data);
+    }
+
+    // Right before a text box whose text can be set from outside: ImGui keeps the box's undo steps by
+    // its id and never checks them, and an old step on a shorter text writes outside it (SEC-092).
+    void ForgetOldUndo(const char* aLabel, const std::string& aText)
+    {
+        ImGuiInputTextState& st = GImGui->InputTextState;
+        if (st.ID == ImGui::GetID(aLabel) && GImGui->ActiveId != st.ID && !BoxMemoryIs(aText)) st.ID = 0;
+    }
+
     bool InputString(const char* aLabel, const char* aHint, std::string& aStr, ImGuiInputTextFlags aFlags = 0)
     {
         aFlags |= ImGuiInputTextFlags_CallbackResize;
@@ -5983,12 +6000,7 @@ namespace
     {
         ImGuiInputTextState& st = GImGui->InputTextState;
         if (aBoxId == 0 || st.ID != aBoxId) return;
-        auto textIs = [&st](const std::string& aText) {
-            std::vector<ImWchar> w(aText.size() + 1);
-            const int n = ImTextStrFromUtf8(w.data(), static_cast<int>(w.size()), aText.c_str(), nullptr);
-            return n == st.CurLenW && st.TextW.Size > n && std::equal(w.begin(), w.begin() + n, st.TextW.Data);
-        };
-        if (textIs(aBefore))
+        if (BoxMemoryIs(aBefore))
         {
             const char* s = aBefore.c_str();
             st.Stb.select_start = ImTextCountCharsFromUtf8(s, s + aAt.Start);
@@ -5999,7 +6011,7 @@ namespace
             st.OnKeyPressed(static_cast<int>(aCp));
             st.UserFlags = flags;
         }
-        if (!textIs(aAfter)) st.ID = 0;
+        if (!BoxMemoryIs(aAfter)) st.ID = 0;
     }
 
     void PickCharacter(const CharPicker::Cell& aCell, bool aFromRecent)
@@ -11178,6 +11190,7 @@ namespace
             ImGui::TextUnformatted(T("The button box's name:"));
             FocusNextBox("##box_name", s_BoxEdit.Focus);
             ImGui::SetNextItemWidth(Px(220.0f));
+            ForgetOldUndo("##box_name", s_BoxEdit.Name);
             const bool enter = InputString("##box_name", "", s_BoxEdit.Name, ImGuiInputTextFlags_EnterReturnsTrue);
             const bool can   = !ButtonBoxes::CleanName(s_BoxEdit.Name).empty();
             if (!can) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
@@ -11197,13 +11210,15 @@ namespace
             bool changed = false;
             int  columns = aBox.Columns, square = aBox.SquarePx;
             bool name    = aBox.ShowName;
+            // NoInput: Ctrl+click would make a text box of it, with old undo steps (SEC-092).
+            const ImGuiSliderFlags drag = ImGuiSliderFlags_AlwaysClamp | ImGuiSliderFlags_NoInput;
             ImGui::SetNextItemWidth(Px(180.0f));
-            if (ImGui::SliderInt(T("Columns"), &columns, ButtonBoxes::kMinColumns, ButtonBoxes::kMaxColumns))
+            if (ImGui::SliderInt(T("Columns"), &columns, ButtonBoxes::kMinColumns, ButtonBoxes::kMaxColumns, "%d", drag))
                 changed = s_ButtonBoxes.SetColumns(aBox.Id, columns);
             if (ImGui::IsItemHovered() && !ImGui::IsItemActive())
                 ImGui::SetTooltip("%s", T("How many squares are next to each other. What doesn't fit on the screen goes to the next row."));
             ImGui::SetNextItemWidth(Px(180.0f));
-            if (ImGui::SliderInt(T("Square size"), &square, ButtonBoxes::kMinSquare, ButtonBoxes::kMaxSquare))
+            if (ImGui::SliderInt(T("Square size"), &square, ButtonBoxes::kMinSquare, ButtonBoxes::kMaxSquare, "%d", drag))
                 changed = s_ButtonBoxes.SetSquarePx(aBox.Id, square) || changed;
             if (ImGui::Checkbox(T("Show the name"), &name)) changed = s_ButtonBoxes.SetShowName(aBox.Id, name) || changed;
             if (changed) SaveButtonBoxes();
@@ -11261,8 +11276,9 @@ namespace
         ImGui::TextUnformatted(T("Letters:"));
         ImGui::SameLine();
         ImGui::SetNextItemWidth(Px(70.0f));
+        // No undo: ImGui's undo steps don't know what LettersCallback and "Default look" change (SEC-092).
         if (ImGui::InputTextWithHint("##letters", ButtonBoxes::DefaultLabel(item->Name, SquareCanDraw).c_str(), s_BoxEdit.Letters,
-                                     sizeof(s_BoxEdit.Letters), ImGuiInputTextFlags_CallbackEdit, LettersCallback))
+                                     sizeof(s_BoxEdit.Letters), ImGuiInputTextFlags_CallbackEdit | ImGuiInputTextFlags_NoUndoRedo, LettersCallback))
         {
             label   = ButtonBoxes::CleanLabel(s_BoxEdit.Letters);
             changed = true;
@@ -15597,6 +15613,7 @@ namespace
         ImGui::TextUnformatted(T("A new button box, called:"));
         FocusNextBox("##new_box_name", s_NewBox.Focus);
         ImGui::SetNextItemWidth(width - UiFont::ButtonWidth(T("Create")) - ImGui::GetStyle().ItemSpacing.x);
+        ForgetOldUndo("##new_box_name", s_NewBox.Name);
         const bool enter = InputString("##new_box_name", "", s_NewBox.Name, ImGuiInputTextFlags_EnterReturnsTrue);
         ImGui::SameLine();
         const bool full = s_ButtonBoxes.Boxes().size() >= ButtonBoxes::kMaxBoxes;

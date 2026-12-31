@@ -473,8 +473,9 @@ shines. Open `Test`'s list and use a waypoint to another map: the list is closed
 
 **BA6. [P3] Look, names and locks.** Right-click a square > **Change look...**: pick a colour, type three letters, then
 **Default look**. Each shows on the square at once. In the letters box, your movement keys type letters and don't move your
-character. Right-click the box > **Look...**: change the number next to each other, the size, and untick the name. **Lock** it: the
-grip goes, squares can't be dragged, and clicks still work. **Rename...** it.
+character. Type `abc` there, press Backspace, click **Default look**, click the letters box again and press Ctrl+Z: nothing happens (this
+crashed the game before a fix). Right-click the box > **Look...**: change the number next to each other, the size, and untick the name. **Lock** it: the
+grip goes, squares can't be dragged, and clicks still work. **Rename...** it, open **Rename...** again and press Ctrl+Z in the name: no crash.
 
 **BA7. [P3] Moving, deleting and removing.** In the library, move `Two` into a chain: the question says its squares in
 button boxes are removed, and after **Move** the square is gone. Delete a macro that has a square: the square turns grey, says why, and a click

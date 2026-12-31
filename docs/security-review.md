@@ -80,6 +80,8 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      nothing in it opens a window or sends. **A square sends only through `SendMacro` with `ESendFrom::Button`,** for a click that
      passed `OnScreenButtons::PressStartedIn` on a square that still stands for the same item: report any path from a drag, a drop,
      **Add...**, a restart, a map or library change or a setting to `SendMacro`.
+   - **Text boxes and undo** (SEC-092): ImGui keeps the last text box's undo steps and never checks them. A text box whose text
+     the addon changes itself must call `ForgetOldUndo` right before it, or have no undo when its callback changes the text.
    - **Sounds** (since 2026-12-27, `src/Sound.*`; `"sound"` in a schedule, so in `macros.json`, exports,
      share codes and packs, and `"scheduled_sound_name"` and `"scheduled_sound_volume"` in `settings.json`):
      check that `Sound::ValidName` takes only a short plain id, or `file:` and a plain `.wav` file name (no

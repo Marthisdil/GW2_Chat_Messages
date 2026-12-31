@@ -246,13 +246,13 @@ EDrag DragGoesOn(const DragFacts&);                                             
 - [x] **Step 4: In-game session BA:** a click on each kind of square; camera drags over a box, left and right button; a drag that ends on its own square; a loading screen during a drag; two text sizes; a resolution change; Advanced options off and on. The first four are [P1].
 - [x] **Step 5: Pictures:** a box with its name and one without, **Look...**, **Change look...**, **New** > **Button box...**, a chain open beside a box. Run again every picture that shows the **New** menu.
 - [x] **Step 6: Check everything:** the build, the tests, `tools\run_audit.ps1 -Tests`, and a frame-time comparison with no box and with 10 boxes of 5 squares (`docs/performance.md`). Expected: no difference without a box.
-- [ ] **Step 7: Commit, push and open the PR** after asking the owner about the code review and quick audit. The body has: saved files (additive), the render-thread budget, Wiki, Pictures, Clips (in part 2) and Advanced options (no).
+- [x] **Step 7: Commit, push and open the PR** after asking the owner about the code review and quick audit. The body has: saved files (additive), the render-thread budget, Wiki, Pictures, Clips (in part 2) and Advanced options (no).
 
 ---
 
 ## What was built differently
 
-- **`.claude/rules/ui.md`** (task 1) has no entry for `src/ButtonBoxes.*` and `src/SavedPlace.h` yet: the edit was blocked and waits for the owner's OK.
+- **`.claude/rules/ui.md`** (task 1) got its entry for `src/ButtonBoxes.*` and `src/SavedPlace.h` at the end, on the owner's OK.
 - **`SavedPlace.h`** holds the saved place's JSON, which `OnScreenButtons` and `ButtonBoxes` share.
 - **`MakeGrid`** also takes the largest height: a box that's too tall for the screen gets more columns, and never more than it has squares.
 - **`List::MoveTo`** moves a square between two boxes. **Add** and **Take** together would refuse when all 50 places are taken.
