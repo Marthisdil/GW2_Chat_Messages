@@ -198,6 +198,37 @@ built.** The design is in `docs/design.md`, "Button boxes".
 - **Model:** Opus.
 - **Advanced option?** **No.**
 
+### b) Broadcast to a subgroup (added 2026-12-31, suggested)
+
+A squad line with **Broadcast** ticked gets a target: the whole squad (as today), my subgroup, or
+subgroup 1 to 15. Search excerpts of the GW2 wiki's Commander page say a commander can type
+`/squad` or `/d` (whole squad), `/subgroup` or `/sg` (own subgroup) and `/1` to `/15` in the
+broadcast box. The page itself couldn't be read (it refuses automated reading).
+- **Player:** an on-screen message for one subgroup. **Developer:** small to medium; a new saved
+  line field (additive) and the input path (Opus, high effort).
+- Points to settle: first a quick in-game test (do these work in the broadcast box, are they the
+  same in German, French and Spanish, and does a macro line that starts with one already work
+  today); how it is written in Raw text; what is sent when the player isn't the commander (today a
+  normal squad message); the length count; exports and older versions. Test it in the same sitting
+  as item c.
+
+**Advanced option?** No (proposed): a choice on a line that already broadcasts.
+
+### c) Broadcast as a lieutenant (added 2026-12-31, suggested)
+
+Search excerpts of the GW2 wiki say lieutenants can broadcast too, but the addon only broadcasts
+when MumbleLink says the player is the commander (`Mumble::Identity.IsCommander`,
+`src/Sender.cpp`), so a lieutenant's Broadcast line goes out as a normal squad message.
+MumbleLink isn't known to say who is a lieutenant.
+- **Player:** lieutenants get their broadcasts on screen. **Developer:** medium; the input path
+  (Opus, high effort).
+- Points to settle: first an in-game test (what the Squad Broadcast key does for a lieutenant and
+  for a plain member, and whether the addon can tell from what happens, for example whether a text
+  box opened, so it can fall back to a normal squad message safely); otherwise perhaps a setting
+  the player ticks. Test it in the same sitting as item b.
+
+**Advanced option?** No (proposed), to be settled after the test.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
@@ -388,6 +419,21 @@ that [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261) built).
 **Advanced option?** Proposed **no**: it only changes what the window shows; with option 2 each
 click still sends one macro the player chose, as the quick menu does.
 
+### g) Paste a list, get macros (added 2026-12-31, suggested)
+
+Paste a list of messages (from Notepad or Discord) into the Import window or a **New** menu item,
+and each row becomes a macro of its own, named from its first words, with a channel command such
+as `/d` at the start understood as in Raw text, and a preview before anything is added. Today a
+.txt file or pasted text becomes one macro with many lines.
+- **Player:** a new player who already keeps callouts in a text file has them as macros at once.
+  **Developer:** small to medium; pasted text is an untrusted input, with the same checks as any
+  import.
+- Points to settle: where it lives; how the choice "one macro" or "one per row" is shown; names
+  that clash or are too long; blank rows; numbering or bullets at the start of a row; limits; undo
+  through **Undo import**.
+
+**Advanced option?** No: it's an ordinary import with a preview.
+
 ## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
@@ -405,6 +451,8 @@ lines with filters set (squad broadcasts for commanders, map-filtered callouts).
 translated like the examples.
 - **Player:** useful macros on day one. **Developer:** content work and translations; reuses
   `Examples` (each pack needs its own reserved id, or none and a plain copy).
+
+See also section 6, item s ("What do you play?" in the welcome, added 2026-12-31).
 
 **Brainstorm: a pack library to pick from (owner, 2026-12-02).** How players find and get packs,
 and whether they must be built in. Three ways, which can be combined:
@@ -832,6 +880,9 @@ check, folder colours and the send log to section 2; the test checklist, sharing
 chat link picker, starter packs, the tabbed editor and translator mode to section 3.
 On 2026-12-14 (owner) five ideas were removed (see section 8) and five new ones added at the end
 (suggested by Claude from what is built, removed and still open; the owner rates them).
+On 2026-12-31 nine ideas (n to v) were added at the end (suggested by Claude, listed by the owner,
+not rated yet; no player request is behind them, ArenaNet's policy page couldn't be re-read that
+day, and each keeps to one press or click sending one macro).
 
 ### a) Lock the library (added 2026-12-02, brainstorm)
 
@@ -1003,6 +1054,128 @@ ArenaNet's policies page and the README promise that nothing is sent on a timer.
     send".
 
 **Advanced option?** Yes, if it's ever built.
+
+### n) A chain moves on after sending (added 2026-12-31, suggested)
+
+A tick box per chain, off by default: after the current step was really sent, the chain moves to
+the next step. A failed or refused send doesn't move it, and it stops on the last step. A six-step
+chain takes 6 clicks instead of 11 (6 sends and 5 **Next**). **This reopens the owner's decision
+of 2026-12-04 that only Next moves the chain** (`docs/design.md`, "Chained macros", decision 7).
+- **Player:** about half the clicks during a meta. **Developer:** small; a saved setting.
+- Points to settle: whether it also applies to a send from the quick menu, which never moves the
+  chain today; the 1-second guard against a double click sending two steps; where the setting is
+  saved and whether exports carry it.
+
+**Advanced option?** No (proposed): it is off by default, and each click still sends one macro.
+
+### o) A key that sends the current chain step (added 2026-12-31, suggested)
+
+One press sends the current step of the chain window used last (the one the Prev and Next keys
+move). With item n, a whole meta event runs without the mouse; one press still sends one macro.
+**This reopens the owner's decisions "no hotkeys in chains" (`docs/design.md`, "Chained macros",
+decision 7) and the `CLAUDE.md` input safety rule that the chain keys never send, so the owner
+must agree both.**
+- **Player:** lead a meta from the keyboard. **Developer:** medium; a built-in hotkey
+  (`src/Hotkeys.*`: it only listens, never blocks a key, ignored while a text box is focused), not
+  a Nexus InputBind. It touches the input path: Opus, high effort, and the full security audit
+  before its release.
+- Points to settle: what happens with several chain windows or a hidden one; clash warnings.
+
+**Advanced option?** No (proposed): leading a meta isn't a rare need.
+
+### p) Hide on-screen buttons that aren't active here (added 2026-12-31, suggested)
+
+A setting, off by default: buttons and chain windows whose macro, folder or chain isn't active on
+this map or game mode are hidden instead of dimmed, and come back where they are active (the
+**Example: Battle in Tarir** window appears in Auric Basin). **This reopens the owner's decision of
+2026-12-16, "dimmed, no option to hide it instead"** (`docs/design.md`, "On-screen buttons").
+- **Player:** less clutter on the screen. **Developer:** small.
+- Points to settle: one setting for all or per button; how to reach a hidden button to unlock or
+  untick it; a button appearing under the pointer (the half-second guard the schedule boxes use);
+  scheduled boxes (suggest never hidden by this, so a due turn isn't lost); and how it fits with
+  button boxes, whose first version leaves out showing only on chosen maps.
+
+**Advanced option?** No: a look setting, off by default.
+
+### q) Hotkey sets (added 2026-12-31, suggested)
+
+Mark folders as sets ("Raid", "Fractals", "Meta train") and switch the active set from the toolbar
+or the quick menu. Only the active set's hotkeys, plus those in no set, work.
+- **Player:** the same few keys do different jobs, also where map and game mode filters can't tell
+  activities apart. **Developer:** medium to large; additive saved data, and it changes which
+  hotkeys fire (input path: Opus, high effort).
+- Points to settle: how the active set is shown on the screen; how the shared-hotkey check treats
+  sets; whether the active set is kept after a restart; whether a key may switch sets.
+- Related: item f, "Pause all hotkeys with one switch".
+
+**Advanced option?** Yes (proposed): a rarer need, and a key that does nothing because another set
+is active would surprise anyone who didn't set it up.
+
+### r) A quick menu that's ready to type (added 2026-12-31, suggested)
+
+A setting, off by default: the quick menu window opened by its key starts with the cursor in its
+search box, so key, a few letters, Enter sends. Today the box must be clicked first. **This reopens
+the owner's decision of 2026-12-16 that the box isn't focused on opening, because a menu that stays
+open mustn't keep the game's keys** (`docs/design.md`, "Quick menu window"). The catch, to be said
+in the setting's tooltip: while the box has the keyboard, movement and skill keys type into it
+instead of reaching the game, until a macro is sent or Escape.
+- **Player:** sending by name without the mouse. **Developer:** small, with input path care
+  (`src/TextInput.*`).
+- Points to settle: closing on Escape (today it needs a click in the window first); letting go of
+  the keyboard on a click in the game; a movement key held down when the menu opens (it must not
+  get stuck); the key that opened the menu not landing in the box.
+
+**Advanced option?** No (proposed): a setting that is off by default.
+
+### s) "What do you play?" in the welcome (added 2026-12-31, suggested)
+
+The first-run welcome asks what the player does (commander, raids and strikes, fractals, guild and
+social) and suggests matching packs. A new way to do "Starter packs for roles" (section 4, item a):
+the packs go in the macro pack library, so a new or fixed pack doesn't need a release.
+- **Player:** useful macros on day one. **Developer:** medium, mostly content.
+- Points to settle: who writes and translates the packs; how a pack is marked for a role; nothing
+  downloaded until the player clicks; what shows without internet; the tour.
+
+**Advanced option?** No: it is for new players.
+
+### t) Check the Chat key on the first run (added 2026-12-31, suggested)
+
+The welcome warns when Nexus has no Chat key set, and says what to do, before a first send fails.
+Today **Check my setup** only runs on a click (in the settings, or from the error window after a
+failed send), or when the report form opens.
+- **Player:** a new player fixes it before it matters. **Developer:** small; it reuses the check
+  (`GameBinds_IsBound(GB_UiChatFocus)`, `src/SetupCheck.*`), which only reads and presses nothing.
+- Points to settle: only the Chat key or the other lines too; whether it shows again until it's
+  fixed; whether players who updated see it (the welcome shows only on a first run).
+
+**Advanced option?** No: it's for new players.
+
+### u) A Tidy up window (added 2026-12-31, suggested)
+
+One list of what may need attention: macros with the same text, empty macros, lines over the
+limit, clashing hotkeys, each with a click that opens it in the library; never-sent macros too once
+"How often each macro is used" (section 3, item d) is built. It changes nothing by itself.
+- **Player:** keeping a library of hundreds of macros in order. **Developer:** medium; the checks
+  mostly exist. The list is built when the window opens and cached, never walking the library
+  every frame.
+- Points to settle: which checks; whether chains and scheduled macros count; deleting from the
+  list (to the trash bin).
+
+**Advanced option?** No: it only reads and shows.
+
+### v) Squad message templates (added 2026-12-31, suggested)
+
+Keep several squad messages (the text a commander sets for the squad, which players see on
+joining), with a counter for its limit and a **Copy** button; the player pastes it into the game's
+squad window. A search excerpt of the GW2 wiki puts the limit at 250 characters; to check in game,
+with line breaks and symbols. Old WvW forum posts recommend having one ready and refreshing it
+often. A new angle on "Copy to clipboard as a fallback" (section 8, item e, removed 2026-12-14):
+this text can't be sent through chat, so copying is the only way.
+- **Player:** the squad message is ready when a squad forms. **Developer:** medium.
+- Points to settle: where they live in the library; never sendable as a macro; exports and packs;
+  the clipboard is only written on the player's click.
+
+**Advanced option?** No (proposed): it only copies text on a click.
 
 ## 7. Completed
 
