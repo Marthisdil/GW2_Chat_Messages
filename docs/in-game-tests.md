@@ -69,27 +69,16 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 179 checks that are left, across the sessions: the 24 the next release waits for, then rounds, the
+order to run the 151 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 24 checks
+### Before the next release: nothing left
 
-| Checks | Why the release waits for them | Setup |
-|---|---|---|
-| AX1, AX2, AX5, AX3, AX4, AX6, AX7 | New on 2026-12-29: **Share to the pack library...** hands what you typed to your web browser, and a pack's notes can be private. The stars in **Get packs** open a form too. Only the real browser shows whether GitHub's forms come up filled in. | A GitHub account, a folder with notes and a hotkey, and one pack from **Get packs**. About 30 minutes. Nothing is submitted. |
-| AY8, AY9, AY10, AY11, AY12, AY3, AY1, AY6 | New on 2026-12-29: **schedule chains** and their box, which the next release ships (owner, 2026-12-29). The box decides which message a click sends, moving a macro into a chain takes its hotkey away, and the library is saved in a new format (4). | A party or squad (or your own guild chat), and a backup of the addon's folder first: AY1's first step, before anything else in the session. About 75 minutes, most of it with short events of 1 minute turns. AY6 needs release 2026.12.28.2303's DLL. |
-| AV1 to AV4, AV16 | To run with this build: the code of the scheduled macros' boxes, the quick menu's list and **New** > **Button** now does both kinds of box. | Right after the ones above: AU3's `Advert` and `Rally`. About 20 minutes. |
-| AY2, AY4, AY5, AY7 | The library side of schedule chains: their pages, **Same message as the stage before**, the bin, exports and share codes. | The chain AY2 makes is the one AY4 to AY7 use. About 35 minutes. |
+All 24 checks the next release (sharing, ratings and schedule chains) waited for passed with `2802f3b` on 2026-12-30: AX1
+to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15,
+AY16 and AX8 passed too. A change merged after that build may add a check here, or make one due again.
 
-The other 7 checks it waited for passed with `71e8bd9` on 2026-12-29: AN14, AN13, AW22, AW21, L5, AV30
-and N6. A change merged after that build may add a check here, or make one due again.
-
-All 14 checks release 2026.12.28.2303 waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
-`233e5e4`, and L2, AW8, AW9, AW13 to AW16 and AW19 with `cd8f408`. The release has **Get packs**, the scheduled macros'
-sounds, the name box fix and the **Discord Post** link. It was published on 2026-12-28 as 2026.12.28.2303, after the full
-security audit.
-
-### After the release: 155 checks
+### After the release: 151 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -101,10 +90,10 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
-| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY13 to AY15 | The same for scheduled macros, and a schedule chain on a real evening. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY13: a WvW evening with your guild. |
+| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14 | The same for scheduled macros, and a schedule chain's edits and menus. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14: the `Short` chain from session AY. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
-| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AY16, AR10, AI7, AX8, AC4, AC5, N7, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
+| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
 Outside the rounds:
 
@@ -171,7 +160,8 @@ alerts, and whether Nexus draws the lines can only be seen in the game. It passe
 
 **AY** (schedule chains, new 2026-12-29) is **Before** for the release that ships them, which is the next one (owner, 2026-12-29):
 they change how the library is saved, and their box must never send without a click. Only AY13 to AY16 can wait: a real evening, edits, two boxes at once and
-looks. The scheduled macros' boxes share that code, so AV1 to AV4 and AV16 are **Before** too.
+looks. The scheduled macros' boxes share that code, so AV1 to AV4 and AV16 are **Before** too. All of them passed with
+`2802f3b` (2026-12-30), and so did AX1 to AX8.
 
 **The owner's decision (2026-12-28):** a shorter round is enough before that release: A8, L2, AV12, AV26, AV27, AW1,
 AW5, AW8, AW9, AW13 to AW16 and AW19. The other 17 (AV22 to AV25, AV28, AV29, AW2 to AW4, AW6, AW7, AW10 to AW12,
@@ -199,8 +189,8 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28), AV30 (`71e8bd9`, 2026-12-29), all in Done. The rest not run yet | Before (AV1 to AV4, AV16) |
-| 2 | AY. Schedule chains | 1 | A backup of the addon's folder first (AY1). A3's `Test` folder with `Two`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, AP2's chain `Meta`, AU3's `Advert`, the trash bin on, **Advanced options** off. AY1: a text editor for `macros.json` with the game closed. AY5: J's import window. AY6: release 2026.12.28.2303's DLL. AY7: session H's filters, Advanced options on and session K's text file link (or skip that part). AY8 to AY12: a party or squad (or your own guild chat), and AB's setting for AY10. AY12: the game restarted twice. AY13: a WvW map, a guild. AY15: `Advert` and Windows' sounds. AY16: session M's text sizes, Pie UI if you have it. All new (2026-12-29). | Not run yet | Before (AY1 to AY12) |
+| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV1 to AV4 and AV16 passed (`2802f3b`, 2026-12-30), AV12, AV26 and AV27 (`233e5e4`), AV30 (`71e8bd9`), all in Done. The rest not run yet | Can wait |
+| 2 | AY. Schedule chains | 1 | AY14: a party or squad (or your own guild chat), the `Short` chain from the session's setup, `Advert` and the trash bin on. | AY1 to AY13, AY15 and AY16 passed (`2802f3b`, 2026-12-30, in Done). AY14 skipped, not run yet | Can wait |
 | 3 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
 | 4 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
 | 5 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
@@ -228,9 +218,9 @@ current build.
 | 27 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). AM4 passed (`8f37fc8`, 2026-12-19, in Done; the first report's failure was a note box left focused). AM14 not run yet. | Can wait |
 | 28 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
 | 29 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. AW23: a pack in the library. All new (2026-12-26); AW23 new (2026-12-28). | AW23 not run yet. AW1 to AW7 and AW10 to AW12 passed (`233e5e4`), AW8, AW9 and AW13 to AW20 (`cd8f408`), all 2026-12-28, AW21 and AW22 (`71e8bd9`, 2026-12-29), all in Done. Two parts of AW17 can't be run yet (no pack has them). | Can wait |
-| 30 | AX. Rating and sharing packs | 2 | A GitHub account and a web browser. AX1: a folder with macros that have notes, a hotkey and, for one part, a macro you imported with **Note where it came from**. AX3: a very big folder. AX5 to AX7: a pack from **Get packs**. AX8: German and the biggest Text size. No check submits a form. All new (2026-12-29). | Not run yet | Before (AX1 to AX7) |
-| 31 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 32 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 30 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
+| 31 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 32 | AX. Rating and sharing packs | 2 | A GitHub account and a web browser. AX1: a folder with macros that have notes, a hotkey and, for one part, a macro you imported with **Note where it came from**. AX3: a very big folder. AX5 to AX7: a pack from **Get packs**. AX8: German and the biggest Text size. No check submits a form. All new (2026-12-29). | Done: AX1 to AX8 passed (`2802f3b`, 2026-12-30). | Done |
 | 33 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`), AI8 (`cd8f408`, 2026-12-28), all in Done. AI3 to AI7 to run (the forms in the game). | Can wait |
 | 34 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on, and administrator rights (it edits the Windows `hosts` file for a while). | Not run yet | Can wait |
 | 35 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). AR11: a chain, a scheduled macro, something in the trash bin, and the game restarted twice. All new (2026-12-17); AR11 new (2026-12-29). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
@@ -291,7 +281,7 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 what you didn't ask for. The sessions with something left to run come first, then the ones that are
 done.
 
-### AV. Scheduled macros: the boxes (before release: AV1 to AV4, AV16)
+### AV. Scheduled macros: the boxes
 
 All new (2026-12-24). The boxes on the screen (`docs/design.md`, "Scheduled macros"; the wiki's
 Scheduled macros page). The rule to watch in every check: **nothing is ever sent without your click on
@@ -304,30 +294,6 @@ over midnight or a clock change isn't needed in game: the unit tests cover them.
 
 **Setup:** in **Scheduled**, `Advert`: one line to `/party` (or `/squad`), **Repeating**, **Every** 1
 minute, nothing else ticked. `Rally`: a line to `/party` and a note, **At a set time**.
-
-**AV1. [P1] Opening a box.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* Select `Advert`: its editor's header has **Open box** (its
-right-click menu has **Show a button on the screen** instead: AN14). Click it: a small box appears near the middle of the screen, a plain border, `Advert`,
-"Every 1 min", **Start** and **Cancel**. **Nothing was sent.** Click **Open box** again: no second box, its border
-pulses. A macro whose schedule is "not set" (copy one in from the library) has **Open box** greyed, with the reason in its
-tooltip. Drag the box by its grip and by its title: it moves, and can't leave the screen.
-
-**AV2. [P1] Start, the countdown and Send.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* Click **Start**: the line is in chat once, and the box is
-small and says "next in 0:5x", counting down each second. At 0:00: its border pulses gold for about 5 seconds
-and stays gold, and there's a big gold **Send**. **Wait 10 seconds: nothing is sent.** Click **Send**: the line goes out
-once, and the box counts down to the next minute as counted from **Start**, not from your click.
-
-**AV3. [P1] Clicks that must not send.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* With `Advert` due:
-- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over
-  **Send**, and let go: nothing is sent;
-- press on **Send**, move off it, let go: nothing is sent;
-- put the pointer where the button will be while the box is still counting down, and click fast and
-  without stopping as it turns due: a click in the first half second does nothing;
-- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets
-  every key as usual, and the box does nothing.
-
-**AV4. [P1] Skip.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* While it counts down, **Skip**: the countdown jumps to the next turn after, and
-nothing is sent. When it's due, **Skip**: nothing is sent and it counts down. On `Rally` (**Every
-day**, a time an hour away) open the box: **Skip** moves it to "tomorrow". Set it to **Once**: no **Skip** before its time.
 
 **AV5. [P1] A turn you don't answer.** Leave `Advert` due for 3 minutes: it stays due with the newest time,
 nothing is sent, and the send log has one entry `Advert`, "Missed x2" or so, counting up. Set `Rally` to a
@@ -357,12 +323,6 @@ or waiting without hours. Close the game and start it again: the three boxes are
 `Advert` goes on counting (no **Start** needed), the one without hours is back at **Start**, and **nothing is
 sent** at the start, on the character select or after a map change. A **Once** whose time passed while the game was closed is
 gone, with one **Missed** entry.
-
-**AV16. [P1] The quick menu and New > Button.** *(re-test, 2026-12-29: the boxes' code changed, for schedule chains)* The quick menu (its key, and the icon's right-click menu) has a green **Scheduled**
-row after **Chains**, with folders and each macro's schedule; an open one shows a tick and "next in ...". **A click opens
-its box and sends nothing**; on an open one the border pulses. Type `Adv` in the
-search box: it's under **Scheduled**; press Enter and the arrow keys: nothing is sent, opened or picked there. **New** > **Button** lists them:
-a pick opens the box and selects the macro.
 
 **AV18. [P1] On-screen buttons and chains as before.** A button and a chain window still drag by the grip, lock,
 send on a click and don't send after a camera drag that ends over them (AN and AQ in short: their
@@ -429,111 +389,21 @@ and button fits, **Send** is easy to read on gold, and the box doesn't jump side
 scrolling it costs no stutter, it ends with "Only the first 200 files are listed.", and with one from the middle picked it opens at that one. Click
 **Play** right after opening it: no wait you can notice. Then disable the addon in Nexus while the list is open: the game doesn't hang. Delete the copies.
 
-### AY. Schedule chains (before release: AY1 to AY12)
+### AY. Schedule chains
 
 All new (2026-12-29). Schedule chains (`docs/design.md`, "Schedule chains"): one event made of stages, each with a message, a
 timer and a count. They're in a **Schedule Chains** folder inside **Scheduled**, and one box on the screen follows the whole event (the
 wiki's Schedule chains page).
 **Nothing is ever sent without your click on Start or Send**: if anything is, that's a fail of the worst kind.
-Start with **Advanced options** off; AY7 runs it on. Run the first part of AY1 (the backup) before anything else.
+Start with **Advanced options** off.
 
 **Setup for the box:** in **Schedule Chains**, `Short`: no start time (**When I click Start**), stages `One`, `Two` and `Three`, each every 1 minute, 2 times,
 each with a line to `/party` (or `/squad`) that says its own name. The whole event takes 5 minutes.
-
-**AY1. [P2] A backup, and the saved file.** With the game closed, copy the whole `<GW2>\addons\GW2_Chat_Messages` folder
-somewhere safe. Start the game: as long as **Schedule Chains** is empty, `macros.json` keeps its old `"format"` (1, 2 or 3).
-Make a schedule chain (**New** > **Schedule chain**), close the game: `macros.json` says `"format": 4` and has a
-`"schedule_chains"` section. Start again: it's still there, as you left it. **At the very end of this session**, after AY6: delete
-everything in **Schedule Chains** and empty the trash bin: the file has its old `"format"` again and no `"schedule_chains"`.
-
-**AY8. [P1] A whole short event.** *(new, 2026-12-29)* On `Short`'s page click **Open box**: a box with "Stage 1 of 3: One", **Start** and **Cancel**; nothing
-was sent. **Start**: `One` is in chat once, and the box counts down with "2/2". At 0:00: a gold border and a gold **Send**. **Wait 10 seconds: nothing is
-sent.** Click **Send**: `One` again, and the box says "Stage 2 of 3: Two", "1/2". Go on to the end, a click for each: `Two` twice, `Three` twice, six posts
-in all, each once and with the text of the stage the box showed. Then "Done: 6 of 6" and **Start** again. Point at the box in between: the list of stages with
-their times and "(you are here)" at the right one, and the text that will be sent.
-
-**AY9. [P1] Clicks that must not send.** *(new, 2026-12-29)* With `Short` started:
-- leave the last message of `One` unanswered with the pointer on **Send**, and click fast and without stopping as the time of `Two`'s first one comes: what's sent is
-  never `One`'s text once the box says `Two`, and a click in the first half second after the change does nothing;
-- right-click the box > **Go to stage** > `Three`: nothing is sent. Keep clicking where **Send** appears: a click in the first half second does nothing;
-- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over **Send**, and let go: nothing. The same
-  over an open **Go to stage** menu: nothing is picked;
-- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets every key, and the box does nothing.
-
-**AY10. [P1] Go to stage.** *(new, 2026-12-29)* While `Short` counts down: **Go to stage** > `Three`: the box is due with "Stage 3 of 3: Three", "1/2", and **nothing was sent**. **Send**:
-`Three`, and the next one is due a minute after you picked the stage. Back to `One`, then the one that says "(now)": each begins at "1/2". Do it before **Start** too: the box offers
-**Send**, not **Start**. A message that was due when you picked is **Skipped** in the send log. With **Wait until I've finished typing in chat** ticked and
-chat open, click **Send**: the waiting box shows and **Go to stage** is greyed. Close chat: that stage's message goes out, once. Again, and **Cancel** in the waiting
-box: nothing is sent, the box is still due, and **Go to stage** works again.
-
-**AY11. [P1] A start time.** *(new, 2026-12-29)* Give `Short` a start time 2 minutes from now, **Every day**. The box: "Starts ..." with a greyed **Start**. At the time it pulses and **Start** can be
-clicked; nothing is sent. Wait until the second minute of the event, then **Start**: it joins there and doesn't begin at the first message (the box named the stage before your click), and the times on the
-chain's page stay true. Leave one message unanswered until the next comes: one **Missed** entry "Short: ..." and nothing sent. **Skip** once: nothing is sent, and it counts down to the one
-after. After the last one: "Starts tomorrow ...". Set the start to an hour from now: **Skip** before Start moves it to tomorrow. **Once** instead of every day: no **Skip**
-before its time, and the box closes at the end.
-
-**AY12. [P1] A restart in the middle.** *(new, 2026-12-29)* Make the stages of `Short` every 2 minutes, 5 times, with a start time 2 minutes from now, every day. **Start**, then
-**Go to stage** > `Two` and **Send**. Close the game and start it again: the box is where it was and still at `Two`, with the number that fits the
-time that passed. **Nothing is sent** at the start, on the character select or after a map change. Click **Send** when it's due: `Two`, once. Then take the start time
-away (**When I click Start**), **Start**, and restart the game: the box is back at **Start**.
-
-**AY3. [P1] Moving macros in and out.** Drag `Say` (hotkey, favourite, on-screen button) onto a schedule chain: a pop-up "Move it
-into the schedule chain?" lists what it loses. **Cancel**: nothing changes. Drag it again, **Move**: it's the last stage, with a
-timer, no hotkey, no `*`, its on-screen button is gone, and **Ctrl+F1 in the game sends nothing**. Drag it back to `Test`: a
-pop-up says its timer is removed. **Move**: its text is as before, and it has no hotkey (give it Ctrl+F1, Favourite and its button
-again). **Copy to schedule chain...** on `Advert` (every 15 minutes): the copy has its minutes, and `Advert` stays where it is with
-its schedule. **Move to schedule chain...** opens a window that lists only schedule chains and their folders. Drag `Meta` (a chain), a folder of
-the library and a folder of **Scheduled** onto **Schedule Chains**: each is refused with a reason, and nothing moves.
-**Send now** on a stage sends its lines once, and only on that click.
-
-**AY2. [P2] Making one, and its pages.** Under **Scheduled**, first in it: **Schedule Chains (0)**. **New** > **Schedule chain**, name
-it `WvW Rally`: it has one stage, `Stage 1`. On the chain's page set the start to **At a set time**, `7:45 pm`, Tue and Thu. Make
-the stages of an evening: `Form Up` every 3 minutes, 6 times; **Add a stage** `1st Hour` every 10 minutes, 6 times; **Add a stage**
-`2nd Hour` every 15 minutes, 2 times. The chain's page says 7:45 to 8:00, 8:10 to 9:00 and 9:15 to 9:30, "14 message(s) in all. The last
-one: 9:30 pm.", and which stages have no text yet. Give each a line to `/party`. Pick **When I click Start**: the
-times read "0:00 to 0:15 after Start" and so on. Type `7:75 pm`: red, and it says which time stays. Drag `2nd Hour` above `1st Hour`: the
-numbers and the times follow. Put it back. A second `WvW Rally` beside it is refused. In another
-schedule chain with `Stage 1` to `Stage 3`, delete `Stage 2`: **Add a stage** suggests a name that's free, not `Stage 3`.
-
-**AY4. [P2] Same message as the stage before.** On `2nd Hour` tick **Same message as the stage before**: a question names both
-stages (its own text goes); **Cancel** keeps it. Tick it again, **Replace**: its lines are grey and those of `1st Hour`,
-and its row says "(same message)". `Form Up` has no such tick. Change the text of `1st Hour`: `2nd Hour` shows the change.
-**Go to that stage** selects `1st Hour`, also while a search for `2nd` hides it (the search is cleared). Untick: the text stays, and can be changed. Tick it again, then drag `2nd Hour` right
-below `Form Up`: **it still has the text it had**, and the tick is gone. Put it back, tick it, and delete `1st Hour`: `2nd Hour` keeps the text.
-Restore `1st Hour` from the bin.
-
-**AY5. [P2] The trash bin, export, import and a share code.** Delete `WvW Rally`: the bin shows `WvW Rally (schedule chain, 3 inside)`.
-**Restore**: it's back, with its start time and ticks. **Export some...**: a **Schedule Chains** heading; tick only `WvW Rally`,
-save it, and import the file: the preview lists it under **Schedule Chains** with the start time, "your local time" and each stage's
-timer, and it comes in as `WvW Rally (2)`. **Undo import**. Right-click `WvW Rally` > **Export** > **Copy share code**, then
-**Import...** > **Paste from clipboard**: the same. **Copy share code** on `2nd Hour` with its tick on: the import has an ordinary macro
-with the text. Nothing opens or is sent.
-
-**AY6. [P2] The release before.** With `WvW Rally` in the library, close the game and put release 2026.12.28.2303's DLL in place: the
-library window says the macros are **read-only** (saved by a newer version), they still send, and an edit isn't saved:
-`macros.json` still has its `"schedule_chains"` section after closing the game. Put this build back: everything is there and editable.
-
-**AY7. [P3] Search, order, filters and Advanced options.** Type `Hour` in the library's search box: **Schedule Chains** and `WvW Rally`
-open with both stages marked; a word from `1st Hour`'s line also finds `2nd Hour` while its tick is on. Clear it. Sorted A-Z,
-folders come first in **Schedule Chains**, then schedule chains; the stages keep their order. Give `WvW Rally` a filter (WvW only): in PvE
-it and its stages are dimmed. Clear it. Tick **Advanced options**, link `1st Hour` to a text file (session K) and edit the file: both stages show
-the change. Untick **Advanced options**: both are dimmed with "(advanced option)". Tick it again and unlink it.
-
-**AY13. [P3] A real evening.** *(new, 2026-12-29)* The wiki's example with your guild, or any event of an hour or more in WvW: each message when the chain's page says, the texts you
-wanted, and the box out of the way. Give one stage a filter (PvE only) for a while: in WvW, at that stage, the box says **Not set for this map** and the button reads **Force
-Send**: it sends here, once. At the other stages it says **Send**.
 
 **AY14. [P3] Edits, the log and the menus.** *(new, 2026-12-29)* With `Short` started, at stage `One`: change `Two`'s text and timer, add a stage and delete `Three`: the box goes on, and the
 new text is what `Two` sends. Change `One`'s timer: the box is back at **Start**, and the log says **Cancelled**. Delete the chain: the box closes; **Restore**: no box. The send log
 names the stages ("Short: One") with **Scheduled box, Start** and **Scheduled box**. **Send now** on a stage changes nothing in the box. The quick menu's **Scheduled** has a **Schedule Chains** folder: a click opens the
 box and sends nothing. Its search finds `Short`, and Enter does nothing there. **New** > **Button** lists it: a pick opens the box. **Cancel all...** on **Scheduled** closes it with the others.
-
-**AY15. [P3] Two boxes at once.** *(new, 2026-12-29)* `Short` and `Advert` open and started: each keeps its own time, and a **Send** in one never changes the other. Give `Short` a sound of its own on its
-page: it plays at every stage, once. Both due in the same minute: one sound. No stutter each second, and the frame rate is the same as with the boxes
-closed.
-
-**AY16. [P4] Looks.** *(new, 2026-12-29)* The box in all states, with a long stage name, at the smallest and the biggest text size, in German and French, with a 24-hour clock, and with Pie UI's
-colours if you have it: every text and button fits, and the box doesn't change its width when the stage changes. **Go to stage** with 20 stages fits on the screen.
 
 ### AN. On-screen buttons
 
@@ -1178,53 +1048,6 @@ new order in a pack's chain, and an updated scheduled macro whose box is open.
 **Import selected** it leaves the list, and its details on the right have **Added** and **Show in library**. **Undo
 import**: it's back in the list. Get it again and delete its folder (to the trash bin): it's back in the list too.
 
-### AX. Rating and sharing packs (before release)
-
-New (2026-12-29). **Don't submit GitHub's form in any of these checks:** look at it and close the page, unless you want to share a
-real pack. **Advanced options** off, and once more on for AX1's window.
-
-**AX1. [P2] What goes along.** *(new, 2026-12-29)* Take a folder with a hotkey on one macro, notes on two, and a macro you
-imported with **Note where it came from** ticked. Right-click it > **Export** > **Share to the pack library...**: **Include the
-notes** is off, and the grey line counts the hotkey. Click **Show the notes**: every note is there with its macro's path,
-and none has the line about where it was imported from. Click **Copy the pack and open GitHub's form**, close the page, and
-in the library **Import and export** > **Import...** > **Paste from clipboard** > **Import selected**: the new folder has no notes and no
-hotkeys. Now tick **Include the notes**, click **Copy the pack again** and import that: the notes are there, still without the line about
-the import. Delete both folders.
-
-**AX2. [P2] GitHub's form comes up filled in.** *(new, 2026-12-29)* Type a name, a description, two tags and a name to credit, one of them with
-`&`, `#`, `%` and an accent (`Räid & "fun" #1 100%`), and click the button. Your browser opens the pack library's form with exactly
-those texts, and the window in the game says what's left to do. Click into **Share code** and press Ctrl+V: the code is there, from
-`CHATMSG1:` on. Close the page without submitting. Do it once more signed out of GitHub (a private window as your default browser, or
-sign out): after signing in the form is filled in too. Take the picture `pack-share-form.png` here (`docs/screenshots.md`). Restart the game and open the window for another macro: the name to credit is
-still there, the other fields are its own.
-
-**AX5. [P3] A new version, and somebody else's pack.** *(new, 2026-12-29)* Open the window for a folder from **Get packs**: there's a tick
-**This is a new version of "..."**, off, and a grey line about naming the author. Click the button: **New version of a pack** is empty on
-the form. Tick it and click again: the pack's id is in that field, like `end-of-dragons`. A folder you made yourself has neither the tick
-nor the line.
-
-**AX3. [P3] Too big to paste.** *(new, 2026-12-29)* Get two or three big packs (Core Tyria) and put their chains' folders into one folder, or duplicate one in
-itself, until the window says it's too long to paste. The button is now **Save the file and open GitHub's form**. Click it: the exports folder
-and the form open, and the window names the file. Drag the file into **The pack's file**: GitHub takes it. Close the page without
-submitting. Import the file: without the tick it has no notes. Delete it and the folder.
-
-**AX4. [P3] What the library wouldn't take.** *(new, 2026-12-29)* Type a name of two letters: a red line, and the button is grey. The same with a
-description over 300 characters and with 16 tags. Correct them: the button works. Then paste a long Chinese text (about 250 characters)
-into **What is it for?** and one into **Tags**, and click the button: what didn't fit is named, with a button that copies it, and it pastes into its field. Last, share
-a macro that whispers to a name you typed: a yellow line counts it. One whose whisper has no name yet isn't counted.
-
-**AX6. [P3] Your stars.** *(new, 2026-12-29)* In **Get packs**, select a pack that's in your library. Move the mouse over the stars at **Your
-rating**: they fill up to the mouse, and the tooltip says how many. Click the fourth: GitHub's form opens with the pack's id and `4` filled
-in. Close the page without sending. The window shows four stars. Click the second: the form has `2`. Restart the game: two stars are still there.
-
-**AX7. [P3] Ratings in the list.** *(new, 2026-12-29)* Select a pack that isn't in your library: no **Your rating**. A pack nobody has rated says
-**Not rated yet** and has no star in the list. Choose **Best rated** in **Sort**: rated packs come first, the others A-Z, and it's still chosen after a
-restart. If a pack has comments, click **Read comments**: GitHub shows only that pack's ratings (skip this while no pack has any).
-
-**AX8. [P4] Looks.** *(new, 2026-12-29)* In German and at the biggest Text size, look at the **Get packs** details and the **Share to the pack
-library** window, also made narrow: nothing is cut off, and the stars stay in one row. With [Pie UI](https://github.com/PieOrCake/pie_ui)'s colours (or skip it)
-the texts are still easy to read.
-
 ### T. Saved files: older and newer versions
 
 Every T check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
@@ -1240,6 +1063,10 @@ Every O check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 Turn on (if you turned it off) Nexus > Options > Addons > Chat Messages > Library > **Use a trash bin for
 deleted folders and macros**, and read its description. Make a scratch folder `Bin test` with a
 sub-folder `Sub` and a macro `Junk` (one line) inside `Sub`.
+
+### AX. Rating and sharing packs
+
+Every AX check passed (`2802f3b`): their text is in [Done](#done-passed-checks).
 
 ## Priority 3: everyday features
 
@@ -2037,8 +1864,8 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
-AY1  AY8 (was anything sent without a click, or the wrong stage's text?):  AY9 (which click or key did something it shouldn't?):  AY10  AY11  AY12 (was anything sent after the restart?):  AY3 (did Ctrl+F1 send anything after the move?):  AY2  AY4 (did a stage ever change its text by itself?):  AY5  AY6 (read-only, and nothing lost?):  AY7  AY13  AY14  AY15  AY16 (language and text size of what doesn't fit):
+AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
+AY14
 AN11
 AQ20 (did a step key send anything?):  AQ12
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
@@ -2051,7 +1878,7 @@ G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AO5
 AW23
-AX1 (any note or hotkey that shouldn't be there?):  AX2 (which field wasn't filled in?):  AX5  AX3  AX4  AX6 (4, then 2, on the form?):  AX7  AX8
+
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI7  AI6
 H3  H1  H2  H5  H6  H9  H10  H4 (map: mode, map id):  H7  H8
 AR5  AR6  AR8  AR2 (did a macro row take a drop?):  AR3  AR4  AR9  AR11 (what was open or closed wrongly?):  AR7  AR10 (the Sort A-Z? window's text):
@@ -2439,6 +2266,34 @@ under their old names, and start again: your own library, no examples added.
 | AW22 | Passed | `71e8bd9` | The toolbar's Get packs button. |
 | AW21 | Passed | `71e8bd9` | Only packs I don't have. |
 | N6 | Passed | `71e8bd9` | A long alert fits the screen. |
+| AV1 | Passed | `2802f3b` | Opening a box. |
+| AV2 | Passed | `2802f3b` | Start, countdown and Send; nothing before the click. |
+| AV3 | Passed | `2802f3b` | No stray click or key sent anything. |
+| AV4 | Passed | `2802f3b` | Skip sends nothing. |
+| AV16 | Passed | `2802f3b` | The quick menu and New > Button open boxes and send nothing. |
+| AY1 | Passed | `2802f3b` | Backup, format 4 and back again. |
+| AY8 | Passed | `2802f3b` | A whole short event. |
+| AY9 | Passed | `2802f3b` | Clicks that must not send. |
+| AY10 | Passed | `2802f3b` | Go to stage. |
+| AY11 | Passed | `2802f3b` | A start time. |
+| AY12 | Passed | `2802f3b` | A restart in the middle. |
+| AY3 | Passed | `2802f3b` | Moving macros in and out. |
+| AY2 | Passed | `2802f3b` | Making a chain, and its pages. |
+| AY4 | Passed | `2802f3b` | Same message as the stage before. |
+| AY5 | Passed | `2802f3b` | Trash bin, export, import, share code. |
+| AY6 | Passed | `2802f3b` | Release 2026.12.28.2303 opens it read-only; nothing lost. |
+| AY7 | Passed | `2802f3b` | Search, order, filters, Advanced options. |
+| AY13 | Passed | `2802f3b` | A real evening. |
+| AY15 | Passed | `2802f3b` | Two boxes at once. |
+| AY16 | Passed | `2802f3b` | Looks. |
+| AX1 | Passed | `2802f3b` | What goes along. |
+| AX2 | Passed | `2802f3b` | GitHub's form comes up filled in. |
+| AX5 | Passed | `2802f3b` | A new version, and somebody else's pack. |
+| AX3 | Passed | `2802f3b` | Too big to paste. |
+| AX4 | Passed | `2802f3b` | What the library wouldn't take. |
+| AX6 | Passed | `2802f3b` | Your stars. |
+| AX7 | Passed | `2802f3b` | Ratings in the list. |
+| AX8 | Passed | `2802f3b` | Looks. |
 
 **A4. The line editor.** On `Two`:
 - *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
@@ -4210,3 +4065,165 @@ something) and press the hotkey: nothing is sent. Look at the yellow alert near 
 
 Then a short one: press a hotkey that's set on two active macros. That alert takes one or two
 lines, and doesn't mention the error window. Note your game window's size and the game's Interface Size.
+
+**AV1. Opening a box.** Select `Advert`: its editor's header has **Open box** (its
+right-click menu has **Show a button on the screen** instead: AN14). Click it: a small box appears near the middle of the screen, a plain border, `Advert`,
+"Every 1 min", **Start** and **Cancel**. **Nothing was sent.** Click **Open box** again: no second box, its border
+pulses. A macro whose schedule is "not set" (copy one in from the library) has **Open box** greyed, with the reason in its
+tooltip. Drag the box by its grip and by its title: it moves, and can't leave the screen.
+
+**AV2. Start, the countdown and Send.** Click **Start**: the line is in chat once, and the box is
+small and says "next in 0:5x", counting down each second. At 0:00: its border pulses gold for about 5 seconds
+and stays gold, and there's a big gold **Send**. **Wait 10 seconds: nothing is sent.** Click **Send**: the line goes out
+once, and the box counts down to the next minute as counted from **Start**, not from your click.
+
+**AV3. Clicks that must not send.** With `Advert` due:
+- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over
+  **Send**, and let go: nothing is sent;
+- press on **Send**, move off it, let go: nothing is sent;
+- put the pointer where the button will be while the box is still counting down, and click fast and
+  without stopping as it turns due: a click in the first half second does nothing;
+- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets
+  every key as usual, and the box does nothing.
+
+**AV4. Skip.** While it counts down, **Skip**: the countdown jumps to the next turn after, and
+nothing is sent. When it's due, **Skip**: nothing is sent and it counts down. On `Rally` (**Every
+day**, a time an hour away) open the box: **Skip** moves it to "tomorrow". Set it to **Once**: no **Skip** before its time.
+
+**AV16. The quick menu and New > Button.** The quick menu (its key, and the icon's right-click menu) has a green **Scheduled**
+row after **Chains**, with folders and each macro's schedule; an open one shows a tick and "next in ...". **A click opens
+its box and sends nothing**; on an open one the border pulses. Type `Adv` in the
+search box: it's under **Scheduled**; press Enter and the arrow keys: nothing is sent, opened or picked there. **New** > **Button** lists them:
+a pick opens the box and selects the macro.
+
+**AY1. A backup, and the saved file.** With the game closed, copy the whole `<GW2>\addons\GW2_Chat_Messages` folder
+somewhere safe. Start the game: as long as **Schedule Chains** is empty, `macros.json` keeps its old `"format"` (1, 2 or 3).
+Make a schedule chain (**New** > **Schedule chain**), close the game: `macros.json` says `"format": 4` and has a
+`"schedule_chains"` section. Start again: it's still there, as you left it. **At the very end of this session**, after AY6: delete
+everything in **Schedule Chains** and empty the trash bin: the file has its old `"format"` again and no `"schedule_chains"`.
+
+**AY8. A whole short event.** *(new, 2026-12-29)* On `Short`'s page click **Open box**: a box with "Stage 1 of 3: One", **Start** and **Cancel**; nothing
+was sent. **Start**: `One` is in chat once, and the box counts down with "2/2". At 0:00: a gold border and a gold **Send**. **Wait 10 seconds: nothing is
+sent.** Click **Send**: `One` again, and the box says "Stage 2 of 3: Two", "1/2". Go on to the end, a click for each: `Two` twice, `Three` twice, six posts
+in all, each once and with the text of the stage the box showed. Then "Done: 6 of 6" and **Start** again. Point at the box in between: the list of stages with
+their times and "(you are here)" at the right one, and the text that will be sent.
+
+**AY9. Clicks that must not send.** *(new, 2026-12-29)* With `Short` started:
+- leave the last message of `One` unanswered with the pointer on **Send**, and click fast and without stopping as the time of `Two`'s first one comes: what's sent is
+  never `One`'s text once the box says `Two`, and a click in the first half second after the change does nothing;
+- right-click the box > **Go to stage** > `Three`: nothing is sent. Keep clicking where **Send** appears: a click in the first half second does nothing;
+- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over **Send**, and let go: nothing. The same
+  over an open **Go to stage** menu: nothing is picked;
+- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets every key, and the box does nothing.
+
+**AY10. Go to stage.** *(new, 2026-12-29)* While `Short` counts down: **Go to stage** > `Three`: the box is due with "Stage 3 of 3: Three", "1/2", and **nothing was sent**. **Send**:
+`Three`, and the next one is due a minute after you picked the stage. Back to `One`, then the one that says "(now)": each begins at "1/2". Do it before **Start** too: the box offers
+**Send**, not **Start**. A message that was due when you picked is **Skipped** in the send log. With **Wait until I've finished typing in chat** ticked and
+chat open, click **Send**: the waiting box shows and **Go to stage** is greyed. Close chat: that stage's message goes out, once. Again, and **Cancel** in the waiting
+box: nothing is sent, the box is still due, and **Go to stage** works again.
+
+**AY11. A start time.** *(new, 2026-12-29)* Give `Short` a start time 2 minutes from now, **Every day**. The box: "Starts ..." with a greyed **Start**. At the time it pulses and **Start** can be
+clicked; nothing is sent. Wait until the second minute of the event, then **Start**: it joins there and doesn't begin at the first message (the box named the stage before your click), and the times on the
+chain's page stay true. Leave one message unanswered until the next comes: one **Missed** entry "Short: ..." and nothing sent. **Skip** once: nothing is sent, and it counts down to the one
+after. After the last one: "Starts tomorrow ...". Set the start to an hour from now: **Skip** before Start moves it to tomorrow. **Once** instead of every day: no **Skip**
+before its time, and the box closes at the end.
+
+**AY12. A restart in the middle.** *(new, 2026-12-29)* Make the stages of `Short` every 2 minutes, 5 times, with a start time 2 minutes from now, every day. **Start**, then
+**Go to stage** > `Two` and **Send**. Close the game and start it again: the box is where it was and still at `Two`, with the number that fits the
+time that passed. **Nothing is sent** at the start, on the character select or after a map change. Click **Send** when it's due: `Two`, once. Then take the start time
+away (**When I click Start**), **Start**, and restart the game: the box is back at **Start**.
+
+**AY3. Moving macros in and out.** Drag `Say` (hotkey, favourite, on-screen button) onto a schedule chain: a pop-up "Move it
+into the schedule chain?" lists what it loses. **Cancel**: nothing changes. Drag it again, **Move**: it's the last stage, with a
+timer, no hotkey, no `*`, its on-screen button is gone, and **Ctrl+F1 in the game sends nothing**. Drag it back to `Test`: a
+pop-up says its timer is removed. **Move**: its text is as before, and it has no hotkey (give it Ctrl+F1, Favourite and its button
+again). **Copy to schedule chain...** on `Advert` (every 15 minutes): the copy has its minutes, and `Advert` stays where it is with
+its schedule. **Move to schedule chain...** opens a window that lists only schedule chains and their folders. Drag `Meta` (a chain), a folder of
+the library and a folder of **Scheduled** onto **Schedule Chains**: each is refused with a reason, and nothing moves.
+**Send now** on a stage sends its lines once, and only on that click.
+
+**AY2. Making one, and its pages.** Under **Scheduled**, first in it: **Schedule Chains (0)**. **New** > **Schedule chain**, name
+it `WvW Rally`: it has one stage, `Stage 1`. On the chain's page set the start to **At a set time**, `7:45 pm`, Tue and Thu. Make
+the stages of an evening: `Form Up` every 3 minutes, 6 times; **Add a stage** `1st Hour` every 10 minutes, 6 times; **Add a stage**
+`2nd Hour` every 15 minutes, 2 times. The chain's page says 7:45 to 8:00, 8:10 to 9:00 and 9:15 to 9:30, "14 message(s) in all. The last
+one: 9:30 pm.", and which stages have no text yet. Give each a line to `/party`. Pick **When I click Start**: the
+times read "0:00 to 0:15 after Start" and so on. Type `7:75 pm`: red, and it says which time stays. Drag `2nd Hour` above `1st Hour`: the
+numbers and the times follow. Put it back. A second `WvW Rally` beside it is refused. In another
+schedule chain with `Stage 1` to `Stage 3`, delete `Stage 2`: **Add a stage** suggests a name that's free, not `Stage 3`.
+
+**AY4. Same message as the stage before.** On `2nd Hour` tick **Same message as the stage before**: a question names both
+stages (its own text goes); **Cancel** keeps it. Tick it again, **Replace**: its lines are grey and those of `1st Hour`,
+and its row says "(same message)". `Form Up` has no such tick. Change the text of `1st Hour`: `2nd Hour` shows the change.
+**Go to that stage** selects `1st Hour`, also while a search for `2nd` hides it (the search is cleared). Untick: the text stays, and can be changed. Tick it again, then drag `2nd Hour` right
+below `Form Up`: **it still has the text it had**, and the tick is gone. Put it back, tick it, and delete `1st Hour`: `2nd Hour` keeps the text.
+Restore `1st Hour` from the bin.
+
+**AY5. The trash bin, export, import and a share code.** Delete `WvW Rally`: the bin shows `WvW Rally (schedule chain, 3 inside)`.
+**Restore**: it's back, with its start time and ticks. **Export some...**: a **Schedule Chains** heading; tick only `WvW Rally`,
+save it, and import the file: the preview lists it under **Schedule Chains** with the start time, "your local time" and each stage's
+timer, and it comes in as `WvW Rally (2)`. **Undo import**. Right-click `WvW Rally` > **Export** > **Copy share code**, then
+**Import...** > **Paste from clipboard**: the same. **Copy share code** on `2nd Hour` with its tick on: the import has an ordinary macro
+with the text. Nothing opens or is sent.
+
+**AY6. The release before.** With `WvW Rally` in the library, close the game and put release 2026.12.28.2303's DLL in place: the
+library window says the macros are **read-only** (saved by a newer version), they still send, and an edit isn't saved:
+`macros.json` still has its `"schedule_chains"` section after closing the game. Put this build back: everything is there and editable.
+
+**AY7. Search, order, filters and Advanced options.** Type `Hour` in the library's search box: **Schedule Chains** and `WvW Rally`
+open with both stages marked; a word from `1st Hour`'s line also finds `2nd Hour` while its tick is on. Clear it. Sorted A-Z,
+folders come first in **Schedule Chains**, then schedule chains; the stages keep their order. Give `WvW Rally` a filter (WvW only): in PvE
+it and its stages are dimmed. Clear it. Tick **Advanced options**, link `1st Hour` to a text file (session K) and edit the file: both stages show
+the change. Untick **Advanced options**: both are dimmed with "(advanced option)". Tick it again and unlink it.
+
+**AY13. A real evening.** *(new, 2026-12-29)* The wiki's example with your guild, or any event of an hour or more in WvW: each message when the chain's page says, the texts you
+wanted, and the box out of the way. Give one stage a filter (PvE only) for a while: in WvW, at that stage, the box says **Not set for this map** and the button reads **Force
+Send**: it sends here, once. At the other stages it says **Send**.
+
+**AY15. Two boxes at once.** *(new, 2026-12-29)* `Short` and `Advert` open and started: each keeps its own time, and a **Send** in one never changes the other. Give `Short` a sound of its own on its
+page: it plays at every stage, once. Both due in the same minute: one sound. No stutter each second, and the frame rate is the same as with the boxes
+closed.
+
+**AY16. Looks.** *(new, 2026-12-29)* The box in all states, with a long stage name, at the smallest and the biggest text size, in German and French, with a 24-hour clock, and with Pie UI's
+colours if you have it: every text and button fits, and the box doesn't change its width when the stage changes. **Go to stage** with 20 stages fits on the screen.
+
+**AX1. What goes along.** *(new, 2026-12-29)* Take a folder with a hotkey on one macro, notes on two, and a macro you
+imported with **Note where it came from** ticked. Right-click it > **Export** > **Share to the pack library...**: **Include the
+notes** is off, and the grey line counts the hotkey. Click **Show the notes**: every note is there with its macro's path,
+and none has the line about where it was imported from. Click **Copy the pack and open GitHub's form**, close the page, and
+in the library **Import and export** > **Import...** > **Paste from clipboard** > **Import selected**: the new folder has no notes and no
+hotkeys. Now tick **Include the notes**, click **Copy the pack again** and import that: the notes are there, still without the line about
+the import. Delete both folders.
+
+**AX2. GitHub's form comes up filled in.** *(new, 2026-12-29)* Type a name, a description, two tags and a name to credit, one of them with
+`&`, `#`, `%` and an accent (`Räid & "fun" #1 100%`), and click the button. Your browser opens the pack library's form with exactly
+those texts, and the window in the game says what's left to do. Click into **Share code** and press Ctrl+V: the code is there, from
+`CHATMSG1:` on. Close the page without submitting. Do it once more signed out of GitHub (a private window as your default browser, or
+sign out): after signing in the form is filled in too. Take the picture `pack-share-form.png` here (`docs/screenshots.md`). Restart the game and open the window for another macro: the name to credit is
+still there, the other fields are its own.
+
+**AX5. A new version, and somebody else's pack.** *(new, 2026-12-29)* Open the window for a folder from **Get packs**: there's a tick
+**This is a new version of "..."**, off, and a grey line about naming the author. Click the button: **New version of a pack** is empty on
+the form. Tick it and click again: the pack's id is in that field, like `end-of-dragons`. A folder you made yourself has neither the tick
+nor the line.
+
+**AX3. Too big to paste.** *(new, 2026-12-29)* Get two or three big packs (Core Tyria) and put their chains' folders into one folder, or duplicate one in
+itself, until the window says it's too long to paste. The button is now **Save the file and open GitHub's form**. Click it: the exports folder
+and the form open, and the window names the file. Drag the file into **The pack's file**: GitHub takes it. Close the page without
+submitting. Import the file: without the tick it has no notes. Delete it and the folder.
+
+**AX4. What the library wouldn't take.** *(new, 2026-12-29)* Type a name of two letters: a red line, and the button is grey. The same with a
+description over 300 characters and with 16 tags. Correct them: the button works. Then paste a long Chinese text (about 250 characters)
+into **What is it for?** and one into **Tags**, and click the button: what didn't fit is named, with a button that copies it, and it pastes into its field. Last, share
+a macro that whispers to a name you typed: a yellow line counts it. One whose whisper has no name yet isn't counted.
+
+**AX6. Your stars.** *(new, 2026-12-29)* In **Get packs**, select a pack that's in your library. Move the mouse over the stars at **Your
+rating**: they fill up to the mouse, and the tooltip says how many. Click the fourth: GitHub's form opens with the pack's id and `4` filled
+in. Close the page without sending. The window shows four stars. Click the second: the form has `2`. Restart the game: two stars are still there.
+
+**AX7. Ratings in the list.** *(new, 2026-12-29)* Select a pack that isn't in your library: no **Your rating**. A pack nobody has rated says
+**Not rated yet** and has no star in the list. Choose **Best rated** in **Sort**: rated packs come first, the others A-Z, and it's still chosen after a
+restart. If a pack has comments, click **Read comments**: GitHub shows only that pack's ratings (skip this while no pack has any).
+
+**AX8. Looks.** *(new, 2026-12-29)* In German and at the biggest Text size, look at the **Get packs** details and the **Share to the pack
+library** window, also made narrow: nothing is cut off, and the stars stay in one row. With [Pie UI](https://github.com/PieOrCake/pie_ui)'s colours (or skip it)
+the texts are still easy to read.
