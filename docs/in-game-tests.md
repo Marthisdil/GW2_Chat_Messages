@@ -74,9 +74,9 @@ most important first. No release waits for the rounds. Stop after any round: wha
 
 ### Before the next release: nothing left
 
-All 24 checks the next release (sharing, ratings and schedule chains) waited for passed with `2802f3b` on 2026-12-30: AX1
-to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15,
-AY16 and AX8 passed too. A change merged after that build may add a check here, or make one due again.
+All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule chains) passed with `2802f3b` on
+2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
+published on 2026-12-31, after the full security audit. The next release has no checks of its own yet.
 
 ### After the release: 152 checks
 
