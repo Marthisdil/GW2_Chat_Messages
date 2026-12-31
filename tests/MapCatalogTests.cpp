@@ -15,7 +15,6 @@ static void TestApiLang()
     CHECK(ApiLang("de") == "de");
     CHECK(ApiLang("fr") == "fr");
     CHECK(ApiLang("es") == "es");
-    CHECK(ApiLang("pt-br") == "en"); // built in, but the GW2 API has no Portuguese names
     CHECK(ApiLang("zh") == "zh");
     CHECK(ApiLang("en") == "en");
     CHECK(ApiLang("pt-br") == "en");
