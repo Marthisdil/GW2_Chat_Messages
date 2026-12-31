@@ -6,6 +6,8 @@ Chat macros for Guild Wars 2, as a [Nexus](https://raidcore.gg/Nexus) addon.
 
 > Download it from the [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest).
 
+[![Watch the overview video: GW2 Chat Messages, see what it does](docs/images/overview-video.png)](https://youtu.be/K3zqrQsyKfw)
+
 ## What it does
 
 GW2 Chat Messages keeps your chat macros in a library you organise yourself, and types them into

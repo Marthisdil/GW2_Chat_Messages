@@ -4,10 +4,8 @@ The plan for the addon's videos (owner, 2026-12-27): one overview, and a short c
 a wiki page explains. They're made by `tools/doc_pictures/`, which draws the addon's real windows
 without the game.
 
-**Status (2026-12-27):** all nine wiki clips are made (two more since: schedule chains on 2026-12-29, sharing a pack on
-2026-12-30). The overview is finished,
-and the owner uploads it after the next full release: the title, the description and the steps are in
-"The upload" below.
+**Status (2026-12-31):** all nine wiki clips are made (two more since: schedule chains on 2026-12-29, sharing a pack on
+2026-12-30). The owner uploaded the overview after release 2026.12.31.0551: <https://youtu.be/K3zqrQsyKfw>.
 
 ## What they're for
 
@@ -48,85 +46,18 @@ To make it: run the `overview-*` scripts with `tools/doc_pictures/run.ps1`, then
 `tools/doc_pictures/join_overview.ps1 -GameShot <the recording>`. It writes
 `build/doc_pictures/out/overview.mp4`.
 
-It's published after the next full release, since it shows **Get packs**. The video itself stays out of
+The video itself stays out of
 the repository. The README, the wiki's Home and the Raidcore page (`nexus-library-listing.md` and its
 HTML copy) link to it with a clickable picture, `docs/images/overview-video.png` (script
 `overview-video`). Whether Raidcore's page can play a video isn't
 confirmed, so the plan doesn't need it to.
 
-## The upload (when the owner posts the overview)
+## The upload
 
-**When:** after the first full release with **Get packs** in it. Whoever does that release reminds the
-owner (`CLAUDE.md`, "Raidcore listing").
-
-**Before it:**
-
-1. `overview.mp4` is in the owner's hands. It isn't in the repository. If it's lost, make it again
-   ("The overview" above); that needs the owner's recording of the game shot.
-2. Watch it once next to the released version. If a screen in it now misleads, make it again first.
-3. Read ArenaNet's Content Terms of Use again, and check the notice in the text below against the wiki's
-   Home.
-4. Check that the text below is still right: the features, the links and the times.
-
-**Settings:** category Gaming, language English, not made for children, no paid promotion. Set it to
-**Unlisted** first, check the video, the links and the chapters, then make it **Public**.
-
-**Thumbnail:** `docs/images/overview-video.png` (1280 x 720), the same picture the links use.
-
-**Title** (YouTube's limit is 100 characters):
-
-```text
-GW2 Chat Messages: chat macros for Guild Wars 2 (free Nexus addon)
-```
-
-**Description** (paste all of it; YouTube takes no angle brackets, and there are none):
-
-```text
-Write your Guild Wars 2 chat messages once, then send them with a hotkey, a menu or a button. GW2 Chat Messages is a free addon for Nexus.
-
-What it does:
-• Keeps your messages in folders, with a search
-• Sends each line to the channel you pick: say, map, party, squad, guild, whisper and more
-• Sends from a hotkey you choose, the quick menu or a button on the screen
-• Chains: the right message at each step of a meta event
-• Scheduled macros: a box reminds you when it's time, and you press send
-• Get packs: ready-made messages for meta events and world bosses. You see every line before you add them
-
-It only sends when you press something. It never plays the game for you.
-
-Chapters:
-0:00 Your macro library
-0:12 Make a macro
-0:25 Ways to send it
-0:44 Chains and scheduled macros
-1:01 Get packs
-
-Get it:
-In the game: Nexus' addon library, "Chat Messages"
-Raidcore: https://raidcore.gg/gw2/addons/chat-messages
-GitHub: https://github.com/Marthisdil/GW2_Chat_Messages
-You need Nexus first: https://raidcore.gg/Nexus
-
-Learn more:
-Quick start guide: https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Quick-Start-Guide
-Using it within ArenaNet's rules: https://github.com/Marthisdil/GW2_Chat_Messages/wiki/ArenaNet-Policies
-Report a problem or share an idea: https://github.com/Marthisdil/GW2_Chat_Messages/issues
-
-The video has no sound. The addon's windows were recorded outside the game, and the chat message was recorded in the game.
-
-This is an unofficial, fan-made addon and video. It isn't made, approved or endorsed by ArenaNet or NCSOFT.
-
-© ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity, and all associated logos, designs, and composite marks are trademarks or registered trademarks of NCSOFT Corporation. All other trademarks are the property of their respective owners.
-
-#GuildWars2 #GW2
-```
-
-The times are from the finished video of 2026-12-27 (75.8 seconds). YouTube wants the first chapter at 0:00
-and each one at least 10 seconds long, so chains and scheduled macros share one.
-
-**After it:** the owner sends the video's address, and the second PR adds the links (README, the wiki's
-Home, `nexus-library-listing.md` and its HTML copy), each as `overview-video.png` linked to the
-video. Write the address here too.
+Done (owner, 2026-12-31): <https://youtu.be/K3zqrQsyKfw>, titled "Guild Wars 2 - Nexus Chat Messages Plugin Overview".
+The README, the wiki's Home and the Raidcore page (`nexus-library-listing.md` and its HTML copy) link to it with
+`docs/images/overview-video.png`. A new video gets a new address: change it in all of them. Before making one, read
+ArenaNet's Content Terms of Use again for the notice in its description.
 
 ## The wiki clips
 
