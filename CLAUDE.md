@@ -122,6 +122,8 @@ owner switches the main session in the app. Claude can't do it unasked.
 | Design for those areas, or for a feature of several PRs | Opus | high |
 | Other design; new features or bigger changes in `Ui.cpp` | Opus | medium (high for a large new window or a hard bug) |
 | Code reviews, security reviews and scans | Opus | medium for the session; the review or scan itself keeps its documented level |
+| Release planning (which areas to scan, what holds it up); a release that fails, is held as a draft or gets flagged; changes to the release workflow or its scripts | Opus | medium |
+| Release step: the release PR (version, changelog, Raidcore listing, media check), the tag (on the owner's OK), checking the published release, the follow-up docs PR | Sonnet | medium |
 | Picture and clip scripts (`tools/doc_pictures/`) | Sonnet | medium |
 | Small fixes outside the input path | Sonnet | medium (high if the cause is unclear) |
 | Todo changes, docs-only PRs, wiki, merge cleanups, restore zips, screenshot and in-game-test lists | Sonnet | medium |
@@ -134,6 +136,9 @@ owner switches the main session in the app. Claude can't do it unasked.
   passes both to `start_session` (a left-out effort is inherited), and says which it used.
 - **Start side sessions from Opus:** a session can't start one with a stronger model or a higher
   effort than its own. If a task needs more, ask the owner to switch; never run it on less.
+- **Releases (owner, 2026-12-30):** start the release step in a new session, once the scans are
+  recorded and nothing is open. If it needs a code fix, stop: the fix goes to its own session, by
+  this table.
 - **Check the 5-hour window before big work** (a feature PR, a scan): run one large Opus session
   at a time. With less than about 40% left, say so and suggest waiting or doing Sonnet work first.
 - **After a break of over an hour, start a new task in a new session.** A quick merge cleanup
