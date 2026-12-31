@@ -505,6 +505,8 @@ namespace
                    bool aAdvancedHint = false);
     void RunSetupCheck();               // "Check my setup", below with the settings
     void ShowSetupCheck();              // opens the Settings window at it, and runs it
+    void ForgetOldUndo(const char* aLabel, const std::string& aText); // with InputString, below
+    bool InputNumber(const char* aLabel, int* aValue, int aStep, int aStepFast);
     void ShowAdvancedTab();             // opens the Settings window at its Advanced tab
     std::string SetupCheckText();       // the list as text, for the error report
     std::string SetupListText();        // the last check's list as text: complete once its answers are back
@@ -2243,7 +2245,7 @@ namespace
         row.Next(Px(70.0f));
         ImGui::SetNextItemWidth(Px(70.0f));
         int sec = aMacro.CooldownSec;
-        if (ImGui::InputInt("##cooldown", &sec, 0, 0))
+        if (InputNumber("##cooldown", &sec, 0, 0))
         {
             sec = std::clamp(sec, 0, Cooldown::kMaxSec);
             if (sec != aMacro.CooldownSec)
@@ -2303,6 +2305,7 @@ namespace
 
         UiFont::Row row;
         ImGui::SetNextItemWidth(Px(240.0f));
+        ForgetOldUndo("##mapsearch", s_MapSearch);
         ImGui::InputTextWithHint("##mapsearch", T("Find a map by name or id"), s_MapSearch, sizeof(s_MapSearch));
         row.Next(UiFont::ButtonWidth(T("Maps you've been to")) + ImGui::GetFrameHeight());
         ImGui::SetNextItemWidth(UiFont::ButtonWidth(T("Maps you've been to")) + ImGui::GetFrameHeight());
@@ -2542,7 +2545,7 @@ namespace
         if (!canAddCurrent) ImGui::PopStyleVar();
         addRow.Next(Px(90.0f));
         ImGui::SetNextItemWidth(Px(90.0f));
-        ImGui::InputInt("##mapid", &s_MapIdInput, 0, 0);
+        InputNumber("##mapid", &s_MapIdInput, 0, 0);
         addRow.Next(UiFont::ButtonWidth(T("Add id")));
         if (ImGui::SmallButton(T("Add id"))) addMap(s_MapIdInput);
         DrawMapPicker(hasMap, addMap);
@@ -4518,6 +4521,7 @@ namespace
         ImGui::TextUnformatted(title);
         FocusNextBox("##name", s_NameFocus);
         ImGui::SetNextItemWidth(-1.0f);
+        ForgetOldUndo("##name", s_NameBuf);
         const bool enter = ImGui::InputText("##name", s_NameBuf, kMaxNameLength + 1,
                                             ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_AutoSelectAll);
 
@@ -4863,8 +4867,33 @@ namespace
         return 0;
     }
 
+    // Whether the text box ImGui remembers (the last one used) still has this text.
+    bool BoxMemoryIs(const std::string& aText)
+    {
+        const ImGuiInputTextState& st = GImGui->InputTextState;
+        std::vector<ImWchar> w(aText.size() + 1);
+        const int n = ImTextStrFromUtf8(w.data(), static_cast<int>(w.size()), aText.c_str(), nullptr);
+        return n == st.CurLenW && st.TextW.Size > n && std::equal(w.begin(), w.begin() + n, st.TextW.Data);
+    }
+
+    // Right before a text box whose text can be set from outside: ImGui keeps the box's undo steps by
+    // its id and never checks them, and an old step on a shorter text writes outside it (SEC-093).
+    void ForgetOldUndo(const char* aLabel, const std::string& aText)
+    {
+        ImGuiInputTextState& st = GImGui->InputTextState;
+        if (st.ID == ImGui::GetID(aLabel) && GImGui->ActiveId != st.ID && !BoxMemoryIs(aText)) st.ID = 0;
+    }
+
+    // ImGui::InputInt, whose text is the number: it changes with the - and + buttons, and when it's put into its limits.
+    bool InputNumber(const char* aLabel, int* aValue, int aStep, int aStepFast)
+    {
+        ForgetOldUndo(aLabel, std::to_string(*aValue)); // with buttons too, the text box's id is the label's
+        return ImGui::InputInt(aLabel, aValue, aStep, aStepFast);
+    }
+
     bool InputString(const char* aLabel, const char* aHint, std::string& aStr, ImGuiInputTextFlags aFlags = 0)
     {
+        ForgetOldUndo(aLabel, aStr);
         aFlags |= ImGuiInputTextFlags_CallbackResize;
         const bool changed = ImGui::InputTextWithHint(aLabel, aHint, aStr.data(), aStr.capacity() + 1, aFlags,
                                                       StringResizeCallback, &aStr);
@@ -4876,6 +4905,7 @@ namespace
 
     bool InputStringMultiline(const char* aLabel, std::string& aStr, const ImVec2& aSize)
     {
+        ForgetOldUndo(aLabel, aStr);
         return ImGui::InputTextMultiline(aLabel, aStr.data(), aStr.capacity() + 1, aSize,
                                          ImGuiInputTextFlags_CallbackResize, StringResizeCallback, &aStr);
     }
@@ -5969,12 +5999,7 @@ namespace
     {
         ImGuiInputTextState& st = GImGui->InputTextState;
         if (aBoxId == 0 || st.ID != aBoxId) return;
-        auto textIs = [&st](const std::string& aText) {
-            std::vector<ImWchar> w(aText.size() + 1);
-            const int n = ImTextStrFromUtf8(w.data(), static_cast<int>(w.size()), aText.c_str(), nullptr);
-            return n == st.CurLenW && st.TextW.Size > n && std::equal(w.begin(), w.begin() + n, st.TextW.Data);
-        };
-        if (textIs(aBefore))
+        if (BoxMemoryIs(aBefore))
         {
             const char* s = aBefore.c_str();
             st.Stb.select_start = ImTextCountCharsFromUtf8(s, s + aAt.Start);
@@ -5985,7 +6010,7 @@ namespace
             st.OnKeyPressed(static_cast<int>(aCp));
             st.UserFlags = flags;
         }
-        if (!textIs(aAfter)) st.ID = 0;
+        if (!BoxMemoryIs(aAfter)) st.ID = 0;
     }
 
     void PickCharacter(const CharPicker::Cell& aCell, bool aFromRecent)
@@ -7322,7 +7347,7 @@ namespace
             changed  = true;
             MarkDirty();
         };
-        if (ImGui::InputInt("##schedule_every", &every, 0, 0)) set(std::clamp(every, 1, Schedule::kMaxEvery / unit) * unit);
+        if (InputNumber("##schedule_every", &every, 0, 0)) set(std::clamp(every, 1, Schedule::kMaxEvery / unit) * unit);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("From 1 minute to 24 hours."));
         const float comboW = std::max(UiFont::TextWidth(T("minutes")), UiFont::TextWidth(T("hours"))) +
                              ImGui::GetStyle().FramePadding.x * 2.0f + ImGui::GetFrameHeight();
@@ -7384,7 +7409,7 @@ namespace
             row.Next(w);
             ImGui::SetNextItemWidth(w);
             int times = s.Times;
-            if (ImGui::InputInt("##schedule_times", &times, 0, 0))
+            if (InputNumber("##schedule_times", &times, 0, 0))
             {
                 times = std::clamp(times, Schedule::kMinTimes, Schedule::kMaxTimes);
                 if (times != s.Times)
@@ -7902,7 +7927,7 @@ namespace
         row.Next(w);
         ImGui::SetNextItemWidth(w);
         int times = s.Times;
-        if (ImGui::InputInt("##stage_times", &times, 0, 0))
+        if (InputNumber("##stage_times", &times, 0, 0))
         {
             times = std::clamp(times, Schedule::kMinTimes, Schedule::kMaxTimes);
             if (times != s.Times)
@@ -9366,6 +9391,7 @@ namespace
             const char* hint = T("Search (arrows pick, Enter sends)");
             ImGui::SetNextItemWidth(std::max(UiFont::Px(220.0f), ImGui::CalcTextSize(hint).x + ImGui::GetStyle().FramePadding.x * 2.0f));
             aSearch.Id = ImGui::GetID("##menusearch");
+            ForgetOldUndo("##menusearch", aSearch.Buf);
             const bool enter = ImGui::InputTextWithHint("##menusearch", hint, aSearch.Buf, sizeof(aSearch.Buf),
                                                         ImGuiInputTextFlags_EnterReturnsTrue);
             const bool boxActive = ImGui::IsItemActive();
@@ -14580,6 +14606,7 @@ namespace
             s_SearchFocus = false;
         }
         ImGui::SetNextItemWidth(std::max(aWidth - clearW, Px(60.0f)));
+        ForgetOldUndo("##search", s_SearchBuf);
         ImGui::InputTextWithHint("##search", T("Search (Ctrl+F)"), s_SearchBuf, sizeof(s_SearchBuf));
         // Escape leaves the box; it also clears it.
         if (ImGui::IsItemDeactivated() && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false)) s_SearchBuf[0] = '\0';
@@ -16150,6 +16177,7 @@ namespace
         char note[Checklist::kMaxNote + 1] = {};
         if (m && !old) std::snprintf(note, sizeof(note), "%s", m->Note.c_str());
         ImGui::SetNextItemWidth(-FLT_MIN);
+        ForgetOldUndo("##note", note);
         if (ImGui::InputTextWithHint("##note", T("Note (optional)"), note, sizeof(note)))
         {
             Checklist::SetNote(s_ChkResults.Checks[aCheck.Id], aCheck, note, BuildStamp::Text());
@@ -16426,7 +16454,7 @@ namespace
         ImGui::SetNextItemWidth(Px(90.0f));
         int sec = s_WaitForChatSec;
         if (!s_WaitForChat) ImGui::TextUnformatted(std::to_string(s_WaitForChatSec).c_str()); // greyed out, not editable
-        else if (ImGui::InputInt("##chatwait_sec", &sec, 1, 1))
+        else if (InputNumber("##chatwait_sec", &sec, 1, 1))
         {
             sec = ChatWait::ClampDelay(sec);
             if (sec != s_WaitForChatSec)
@@ -17037,7 +17065,7 @@ namespace
         ImGui::SameLine();
         ImGui::SetNextItemWidth(Px(90.0f));
         int every = s_Backup.Every;
-        if (ImGui::InputInt("##backup_every", &every, 1, 1) && every != s_Backup.Every)
+        if (InputNumber("##backup_every", &every, 1, 1) && every != s_Backup.Every)
         {
             s_Backup.Every = every;
             SaveBackupSettings();
@@ -17063,7 +17091,7 @@ namespace
         ImGui::SameLine();
         ImGui::SetNextItemWidth(Px(90.0f));
         int keep = s_Backup.Keep;
-        if (ImGui::InputInt("##backup_keep", &keep, 1, 5) && keep != s_Backup.Keep)
+        if (InputNumber("##backup_keep", &keep, 1, 5) && keep != s_Backup.Keep)
         {
             s_Backup.Keep = keep;
             SaveBackupSettings();
@@ -17766,7 +17794,7 @@ namespace
             ImGui::SameLine();
             ImGui::SetNextItemWidth(Px(90.0f));
             int idle = s_MenuIdleSec;
-            if (ImGui::InputInt("##menu_idle", &idle, 1, 10))
+            if (InputNumber("##menu_idle", &idle, 1, 10))
             {
                 idle = QuickWindow::ClampIdle(idle);
                 if (idle != s_MenuIdleSec)
@@ -17783,7 +17811,7 @@ namespace
             ImGui::SameLine();
             ImGui::SetNextItemWidth(Px(90.0f));
             int count = s_RecentCount;
-            if (ImGui::InputInt("##recent_count", &count, 1, 1))
+            if (InputNumber("##recent_count", &count, 1, 1))
             {
                 count = std::clamp(count, 0, QuickLists::kMaxRecent);
                 if (count != s_RecentCount)

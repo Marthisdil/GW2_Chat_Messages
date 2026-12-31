@@ -509,7 +509,8 @@ decided by the owner on 2026-12-12 and 2026-12-23. The research, the tabs and wh
   type", `docs/todo.md`, section 4, is for that).
 - **Undo:** ImGui keeps one undo memory per box id, and line 1's box has the same id in every
   macro, so Ctrl+Z could bring in another macro's text. The memory is now dropped when the box
-  shows another message than the one it was made for.
+  shows another message than the one it was made for. Every other text or number box does the same when its text isn't
+  the one ImGui remembers (`ForgetOldUndo`, 2026-12-31, SEC-093): an old step on a shorter text crashed the game.
 - **Rules** in `src/CharPicker.*`, no Nexus or ImGui, tested by `tests/CharPickerTests.cpp` (the
   whole table on ten code pages, against `SendPlan`, and against the font file).
 - **Frame rate:** which characters show and how they're sent is worked out once (again only when
