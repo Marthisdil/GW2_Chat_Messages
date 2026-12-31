@@ -10991,6 +10991,20 @@ namespace
         return w.Width;
     }
 
+    // When a stage is in this run: "8:02 pm to 8:03 pm", "0:02 to 0:03 after Start", or "over".
+    std::string StageWhen(const ScheduleBoxes::StageTime& aTime)
+    {
+        switch (aTime.Kind)
+        {
+        case ScheduleBoxes::EStageTime::Clock:
+            return aTime.From == aTime.To ? Schedule::Clock(aTime.From, s_12Hours)
+                                          : Fmt(T("%s to %s"), Schedule::Clock(aTime.From, s_12Hours).c_str(), Schedule::Clock(aTime.To, s_12Hours).c_str());
+        case ScheduleBoxes::EStageTime::AfterStart: return SpanWords(ScheduleChain::Start{}, {aTime.From, aTime.To});
+        case ScheduleBoxes::EStageTime::Over:       return T("over");
+        }
+        return {};
+    }
+
     // What the box's parts say on hover (BoxTooltip): the macro's note and lines as an on-screen button's,
     // why it can't be sent, what a click does and the schedule in words. Built only while hovered.
     // A schedule chain's says it for its current stage, and lists its stages with their times in this run.
@@ -11000,17 +11014,7 @@ namespace
         for (size_t i = 0; i < times.size() && i < aSeries.Children.size(); i++)
         {
             const ScheduleBoxes::StageTime& t = times[i];
-            std::string when;
-            switch (t.Kind)
-            {
-            case ScheduleBoxes::EStageTime::Clock:
-                when = t.From == t.To ? Schedule::Clock(t.From, s_12Hours)
-                                      : Fmt(T("%s to %s"), Schedule::Clock(t.From, s_12Hours).c_str(), Schedule::Clock(t.To, s_12Hours).c_str());
-                break;
-            case ScheduleBoxes::EStageTime::AfterStart: when = SpanWords(ScheduleChain::Start{}, {t.From, t.To}); break;
-            case ScheduleBoxes::EStageTime::Over:       when = T("over"); break;
-            }
-            std::string line = std::to_string(i + 1) + ". " + aSeries.Children[i]->Name + "  " + when;
+            std::string line = std::to_string(i + 1) + ". " + aSeries.Children[i]->Name + "  " + StageWhen(t);
             if (t.Here) line += std::string("  ") + T("(you are here)");
             if (t.Here) ImGui::TextUnformatted(line.c_str());
             else ImGui::TextDisabled("%s", line.c_str());
@@ -11049,7 +11053,11 @@ namespace
             ImGui::TextDisabled("%s", ScheduleChain::StartWords(aBox.Plan.Begin, s_12Hours).c_str());
         }
         else ImGui::TextDisabled("%s", Schedule::Words(aBox.Times, s_12Hours).c_str());
-        ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more.") : T("Drag the grip or the title to move the box. Right-click for more."));
+        if (aBox.Series)
+            ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more, and to see each stage's message.")
+                                                  : T("Drag the grip or the title to move the box. Right-click for more, and to see each stage's message."));
+        else
+            ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more.") : T("Drag the grip or the title to move the box. Right-click for more."));
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
     }
@@ -11095,6 +11103,34 @@ namespace
 
     enum class EBoxAct { None, Send, Skip, Cancel, GoToStage, HideUntilDue, ShowAlways, Lock, Unlock, OpenInLibrary };
 
+    // What a stage sends, while Go to stage's item for it is hovered: its name, times, note and lines. It only shows.
+    // Beside the menu (right, or left when there's no room), so it never covers the stages below.
+    void StagePreview(const ScheduleBoxes::Box& aBox, const Node& aStage)
+    {
+        static ImVec2 s_Size; // as last drawn: this one's isn't known before it's drawn
+        const ImVec2 menu = ImGui::GetWindowPos(), screen = ImGui::GetIO().DisplaySize;
+        const float menuW = ImGui::GetWindowSize().x, gap = Px(4.0f);
+        const QuickWindow::Vec pos = OnScreenButtons::FolderWindowPos(
+            {menu.x, ImGui::GetItemRectMin().y}, {menu.x + menuW, ImGui::GetItemRectMax().y},
+            {s_Size.x, s_Size.y}, {screen.x, screen.y}, gap);
+        ImGui::SetNextWindowPos(ImVec2(std::floor(pos.X), std::floor(pos.Y)), ImGuiCond_Always);
+        ImGui::BeginTooltip();
+        // As wide as other tooltips (UiFont::PushTooltipWrap), but never wider than the room at the wider side:
+        // long lines at a big text size fitted on neither, and covered the stages.
+        const float room = std::max(menu.x, screen.x - menu.x - menuW) - gap - ImGui::GetStyle().WindowPadding.x - 1.0f;
+        ImGui::PushTextWrapPos(std::min(ImGui::GetFontSize() * 35.0f, std::max(room, ImGui::GetFontSize() * 8.0f)));
+        ImGui::TextUnformatted(aStage.Name.c_str());
+        for (const ScheduleBoxes::StageTime& t : ScheduleBoxes::StageTimes(s_Boxes, aBox, BoxNow()))
+            if (t.Id == aStage.Id) ImGui::TextDisabled("%s", StageWhen(t).c_str());
+        if (IsBlocked(aStage))
+            ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off:\n"
+                                                   "turn on \"Advanced options\" on the addon's options page to send it."));
+        ButtonTipLines(aStage);
+        ImGui::PopTextWrapPos();
+        s_Size = ImGui::GetWindowSize();
+        ImGui::EndTooltip();
+    }
+
     // A schedule chain's Go to stage: every stage, "(now)" after the current one. A pick only counts when its press
     // began on it (SEC-071). It never sends: the stage's first turn becomes due.
     EBoxAct DrawGoToStage(const ScheduleBoxes::Box& aBox, BoxWin& aWin)
@@ -11120,6 +11156,7 @@ namespace
                 aWin.GoTo = s.Id;
                 act = EBoxAct::GoToStage;
             }
+            if (ImGui::IsItemHovered()) StagePreview(aBox, s);
             ImGui::PopID();
         }
         ImGui::EndMenu();

@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     click** on **Start** or **Send**.
   - It can begin at a set time on the days you choose, or when you click **Start**. If you're late, the times stay as they are.
   - **Go to stage** in the box's right-click menu is for an event that starts early or late. It sends nothing.
+    Point at a stage there to see its times and its message.
   - **Same message as the stage before** is for when only the timer changes.
   - After a restart of the game, an event with a start time goes on where it was.
   - They're in exports, share codes, the quick menu, **New** > **Button**, the send log and the trash bin. They can't be in packs of the

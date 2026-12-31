@@ -866,6 +866,8 @@
     "Click to start: this sends the first message.": "Haz clic para iniciar: esto envía el primer mensaje.",
     "It isn't time yet: the button can be clicked when it is.": "Todavía no es la hora: podrás hacer clic en el botón cuando llegue.",
     "Its hours haven't begun: Start can be clicked when they do.": "Su franja horaria no ha empezado: entonces podrás hacer clic en Iniciar.",
+    "Right-click for more, and to see each stage's message.": "Clic derecho para más opciones y para ver el mensaje de cada etapa.",
+    "Drag the grip or the title to move the box. Right-click for more, and to see each stage's message.": "Arrastra el asa o el título para mover el cuadro. Clic derecho para más opciones y para ver el mensaje de cada etapa.",
     "Drag the grip or the title to move the box. Right-click for more.": "Arrastra el asa o el título para mover el cuadro. Clic derecho para más opciones.",
     "Go to stage": "Ir a la etapa",
     "This stage is being sent, or waits until you've closed chat.": "Esta etapa se está enviando, o espera a que cierres el chat.",

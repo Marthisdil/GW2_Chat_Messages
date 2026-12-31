@@ -69,7 +69,7 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 151 checks that are left, across the sessions: rounds, the
+order to run the 152 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
 ### Before the next release: nothing left
@@ -78,7 +78,7 @@ All 24 checks the next release (sharing, ratings and schedule chains) waited for
 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15,
 AY16 and AX8 passed too. A change merged after that build may add a check here, or make one due again.
 
-### After the release: 151 checks
+### After the release: 152 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -90,7 +90,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
-| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14 | The same for scheduled macros, and a schedule chain's edits and menus. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14: the `Short` chain from session AY. |
+| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14 and AY17: the `Short` chain from session AY. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
 | **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
@@ -159,7 +159,7 @@ addon or the game does.
 alerts, and whether Nexus draws the lines can only be seen in the game. It passed with `71e8bd9` (2026-12-29).
 
 **AY** (schedule chains, new 2026-12-29) is **Before** for the release that ships them, which is the next one (owner, 2026-12-29):
-they change how the library is saved, and their box must never send without a click. Only AY13 to AY16 can wait: a real evening, edits, two boxes at once and
+they change how the library is saved, and their box must never send without a click. Only AY13 to AY17 can wait: a real evening, edits, two boxes at once, what each stage sends and
 looks. The scheduled macros' boxes share that code, so AV1 to AV4 and AV16 are **Before** too. All of them passed with
 `2802f3b` (2026-12-30), and so did AX1 to AX8.
 
@@ -190,7 +190,7 @@ current build.
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
 | 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV1 to AV4 and AV16 passed (`2802f3b`, 2026-12-30), AV12, AV26 and AV27 (`233e5e4`), AV30 (`71e8bd9`), all in Done. The rest not run yet | Can wait |
-| 2 | AY. Schedule chains | 1 | AY14: a party or squad (or your own guild chat), the `Short` chain from the session's setup, `Advert` and the trash bin on. | AY1 to AY13, AY15 and AY16 passed (`2802f3b`, 2026-12-30, in Done). AY14 skipped, not run yet | Can wait |
+| 2 | AY. Schedule chains | 1 | AY14 and AY17: a party or squad (or your own guild chat), the `Short` chain from the session's setup, `Advert` and the trash bin on. | AY1 to AY13, AY15 and AY16 passed (`2802f3b`, 2026-12-30, in Done). AY14 skipped, not run yet. AY17 new (2026-12-30) | Can wait |
 | 3 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
 | 4 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
 | 5 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
@@ -404,6 +404,12 @@ each with a line to `/party` (or `/squad`) that says its own name. The whole eve
 new text is what `Two` sends. Change `One`'s timer: the box is back at **Start**, and the log says **Cancelled**. Delete the chain: the box closes; **Restore**: no box. The send log
 names the stages ("Short: One") with **Scheduled box, Start** and **Scheduled box**. **Send now** on a stage changes nothing in the box. The quick menu's **Scheduled** has a **Schedule Chains** folder: a click opens the
 box and sends nothing. Its search finds `Short`, and Enter does nothing there. **New** > **Button** lists it: a pick opens the box. **Cancel all...** on **Scheduled** closes it with the others.
+
+**AY17. [P3] What each stage sends.** *(new, 2026-12-30)* Right-click `Short`'s box > **Go to stage**, and point at each stage without clicking: beside the menu its name, its
+times and its own line in its channel's colour. It never covers the stages below, and moving down the list changes it at once. Nothing is sent and the box stays as it was. Drag the box to the
+right edge of the screen, then to the bottom: the whole message is on the screen. Give `Two` a note and three more lines, and tick **Same message as the stage before** on `Three`: `Two` shows
+all of it, and `Three` shows `Two`'s message. The box's own tooltip ends with "Right-click for more, and to see each stage's message."; the box of `Advert` still says "Right-click for more.". Then click
+`Three` in the menu: the box is due at `Three`, and nothing is sent until you click **Send**.
 
 ### AN. On-screen buttons
 
@@ -1865,7 +1871,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
-AY14
+AY14  AY17 (did a message cover the list, or leave the screen?):
 AN11
 AQ20 (did a step key send anything?):  AQ12
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13

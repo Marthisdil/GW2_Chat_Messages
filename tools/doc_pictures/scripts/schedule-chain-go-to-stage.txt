@@ -9,6 +9,8 @@ clock 20:09
 due "WvW rally"
 load
 wait 500
+drag "WvW rally" to at 300 300
+wait 300
 rightclick "WvW rally"
 wait 300
 move "Go to stage"
@@ -16,4 +18,5 @@ wait 500
 expect "2. 1st Hour (now)"
 move "3. 2nd Hour"
 wait 300
-shot schedule-chain-go-to-stage.png pad 30 "WvW rally" "Hide until due" "3. 2nd Hour"
+expect "9:15 pm to 9:30 pm"
+shot schedule-chain-go-to-stage.png pad 30 "WvW rally" "Hide until due" "3. 2nd Hour" "9:15 pm to 9:30 pm"
