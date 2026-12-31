@@ -111,6 +111,8 @@ chat for you, from a hotkey, a menu or a button.
 
 ![The Get packs window with a pack selected](docs/images/get-packs.png)
 
+![A pack's rating and Your rating in the Get packs window](docs/images/pack-rating.png)
+
 ![The Share to the pack library window, filled in](docs/images/pack-share.png)
 
 ![The quick menu](docs/images/quick-menu.png)

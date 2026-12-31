@@ -1,5 +1,5 @@
 # docs/videos.md: the clip on the wiki's Share codes page. The clipboard is the tool's own, never the PC's.
-screen 1440 900
+screen 1440 1080 # tall enough for the right-click menu to stay above the caption
 scale 1.5
 setup "7. Import and export"
 setting advanced_options "false"
