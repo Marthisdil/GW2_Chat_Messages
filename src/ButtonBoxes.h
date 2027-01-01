@@ -222,6 +222,10 @@ namespace ButtonBoxes
         bool OnLeft = false; // of the box: its right edge is what stays
         bool Over   = false; // it was put over the box, as there was no other room
         Vec  Offset;
+        // What its place was found for (Ui.cpp, BesideBox): the text size, its width, and the frames left in
+        // which another width means another place (a new window's own size is only right after a few).
+        float TextPx = 0.0f, Width = 0.0f;
+        int   Fresh  = 0;
     };
     Beside KeepBeside(const Rect& aBox, Vec aPos, Vec aSize);
     Vec    BesideNow(const Beside& aBeside, const Rect& aBox, Vec aSize, Vec aScreen);

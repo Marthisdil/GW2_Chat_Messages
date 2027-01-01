@@ -11965,7 +11965,12 @@ namespace
                 room = room && MakeButtonAt(*g.Button, at, what);
                 if (!room) continue;
             }
-            else if (OnByItself(g.Id)) PutBoxAt(g.Id, at);
+            else if (OnByItself(g.Id))
+            {
+                PutBoxAt(g.Id, at); // the next one goes below it, not over it
+                at.Y += Px(130.0f);
+                continue;
+            }
             else continue; // another button box that's shown has it
             at = {at.X + step, at.Y + step};
         }
@@ -11981,27 +11986,43 @@ namespace
 
     bool OnSquare(const BoxView& aView, uint64_t aItem) { return aView.OnItem == aItem; }
 
-    // Beside the button box, level with the item's square and clear of the windows that are open beside one: chains',
-    // schedules' boxes and the folder's. Once it has settled it only moves with the box, or to stay on the screen.
+    // What a window beside aBox keeps clear of: the windows that are open beside a button box (chains', schedules'
+    // boxes and the folder's) but aItem's own, and the other button boxes. Not what the player put there: then it
+    // could end up far from its square.
+    std::vector<ButtonBoxes::Rect> TakenBeside(uint64_t aBox, uint64_t aItem)
+    {
+        std::vector<ButtonBoxes::Rect> out;
+        for (const SquareWin& o : s_SquareWins)
+            if (o.Item != aItem && o.Win.Size.X > 0.0f && o.Win.Appearing == 0)
+                out.push_back({o.Win.Pos, {o.Win.Pos.X + o.Win.Size.X, o.Win.Pos.Y + o.Win.Size.Y}});
+        OpenBoxRects(aItem, out);
+        if (const FolderWin& f = s_FolderWin; f.Open && f.BoxId && f.ButtonId != aItem && f.Appearing == 0)
+            out.push_back({f.Pos, {f.Pos.X + f.Size.X, f.Pos.Y + f.Size.Y}});
+        for (const ButtonBoxes::Box& b : s_ButtonBoxes.Boxes())
+            if (const auto v = s_BoxViews.find(b.Id); b.Shown && b.Id != aBox && v != s_BoxViews.end() && v->second.Drawn.Max.X > v->second.Drawn.Min.X)
+                out.push_back(v->second.Drawn);
+        return out;
+    }
+
+    // Beside the button box, level with the item's square and clear of what's there. Once it has settled it only moves with the box, or to stay on the screen.
     QuickWindow::Vec BesideBox(const BoxView& aView, uint64_t aBox, uint64_t aItem, ButtonBoxes::Beside& aBeside, QuickWindow::Vec aSize, bool aSettled)
     {
         const QuickWindow::Vec screen = ScreenSize();
-        if (aBeside.Placed)
+        const float font = ImGui::GetFontSize();
+        const bool grew = aBeside.Fresh > 0 && aBeside.Width != aSize.X;
+        if (aBeside.Fresh > 0) aBeside.Fresh--;
+        if (aBeside.Placed && aBeside.TextPx == font && !grew)
         {
             const QuickWindow::Vec at = ButtonBoxes::BesideNow(aBeside, aView.Drawn, aSize, screen);
             if (aView.Win.Dragging || !ButtonBoxes::NeedsNewPlace(aBeside, aView.Drawn, at, aSize)) return at;
         }
-        std::vector<ButtonBoxes::Rect> open; // only while a window looks for its place
-        for (const SquareWin& o : s_SquareWins)
-            if (o.Item != aItem && o.Win.Size.X > 0.0f && o.Win.Appearing == 0)
-                open.push_back({o.Win.Pos, {o.Win.Pos.X + o.Win.Size.X, o.Win.Pos.Y + o.Win.Size.Y}});
-        OpenBoxRects(aItem, open);
-        if (const FolderWin& f = s_FolderWin; f.Open && f.BoxId && f.ButtonId != aItem && f.Appearing == 0)
-            open.push_back({f.Pos, {f.Pos.X + f.Size.X, f.Pos.Y + f.Size.Y}});
         const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
         const float rowTop = b ? SquareTop(*b, aView, aItem) : aView.Drawn.Min.Y;
-        const QuickWindow::Vec at = ButtonBoxes::BesidePos(aView.Drawn, rowTop, aSize, open, screen, Px(6.0f));
+        const QuickWindow::Vec at = ButtonBoxes::BesidePos(aView.Drawn, rowTop, aSize, TakenBeside(aBox, aItem), screen, Px(6.0f));
         aBeside = aSettled ? ButtonBoxes::KeepBeside(aView.Drawn, at, aSize) : ButtonBoxes::Beside{};
+        aBeside.TextPx = font; // another text size (the chosen one loads a moment after the start): a new place
+        aBeside.Width  = aSize.X;
+        aBeside.Fresh  = 3;
         return at;
     }
 
@@ -12109,13 +12130,13 @@ namespace
             QuickWindow::Vec pos;
             if (!OnByItself(aItem)) return;
             if (!BoxOutBeside(aItem, aBox, pos)) // it's out there: it stays where it is
-                pos = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, {Px(200.0f), Px(130.0f)}, {}, ScreenSize(), Px(6.0f)); // about a box's
+                pos = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, {Px(200.0f), Px(130.0f)}, TakenBeside(aBox, aItem), ScreenSize(), Px(6.0f)); // about a box's
             PutBoxAt(aItem, pos);
             return;
         }
         if (!n || s_Buttons.IsShown(aItem)) return;
         const QuickWindow::Vec size{Px(200.0f), ImGui::GetFrameHeight() + Px(6.0f)}; // about a button's
-        QuickWindow::Vec at = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, size, {}, ScreenSize(), Px(6.0f));
+        QuickWindow::Vec at = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, size, TakenBeside(aBox, aItem), ScreenSize(), Px(6.0f));
         for (const SquareWin& w : s_SquareWins)
             if (w.Item == aItem && w.Box == aBox && w.Win.Size.X > 0.0f) at = w.Win.Pos; // its window is open: it stays there
         MakeButtonAt(*n, at, what);
@@ -12315,7 +12336,10 @@ namespace
         ButtonBoxes::SquareBox Square;   // the button box it belongs to, and whether it's out beside that one
         uint64_t    BesideOf   = 0;      // the button box it's drawn beside; 0: on the screen by itself, in its own place
         ButtonBoxes::Beside Beside;      // where, from that one
+        bool        Stays      = false;  // it was beside one that's gone, and has no place of its own: it stays at StaysAt
+        QuickWindow::Vec StaysAt;
         float       Tallest    = 0.0f;   // its height in the state that needs the most
+        float       Wide       = 0.0f;   // and its width: a new window's own size is only right after a few frames
         size_t      Slot       = 0;      // a first place no other box has
         // Its texts, built again when the box changes, and each second while it counts down.
         uint64_t    TextGen  = 0;
@@ -13051,6 +13075,12 @@ namespace
         if (w.LastFrame != ImGui::GetFrameCount() - 1 || bw.BesideOf != besideOf) // shown again, or elsewhere: settle unseen first
         {
             w.Appearing = OnScreenButtons::kAppearFrames;
+            if (besideOf) bw.Stays = false;
+            else if (bw.BesideOf && bw.Beside.Placed)
+            {
+                bw.Stays   = true;
+                bw.StaysAt = w.Pos;
+            }
             bw.BesideOf = besideOf;
             bw.Beside   = {};
             bw.Guard.NotDrawn();
@@ -13059,8 +13089,8 @@ namespace
         w.LastFrame = ImGui::GetFrameCount();
         const bool hidden = w.Appearing > 0;
         const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(180.0f), Px(110.0f)};
-        const QuickWindow::Vec first = OnScreenButtons::DefaultPos(bw.Slot, size, screen, step);
-        if (aBeside) w.Pos = BesideBox(*aBeside, besideOf, aBox.Id, bw.Beside, {size.X, std::max(size.Y, bw.Tallest)}, !hidden);
+        const QuickWindow::Vec first = bw.Stays ? QuickWindow::Clamp(bw.StaysAt, size, screen) : OnScreenButtons::DefaultPos(bw.Slot, size, screen, step);
+        if (aBeside) w.Pos = BesideBox(*aBeside, besideOf, aBox.Id, bw.Beside, {bw.Wide > 0.0f ? bw.Wide : size.X, std::max(size.Y, bw.Tallest)}, !hidden);
         else if (!w.Dragging) w.Pos = aBox.Place.Valid ? QuickWindow::AtSpot(aBox.Place, size, screen, first) : first;
 
         const std::string& when = BoxWhen(aBox);
@@ -13104,7 +13134,11 @@ namespace
 
             bool        dragged = false; // by its grip
             const float width   = BoxTitleRow(aBox, bw, active, blocked, left, dragged);
-            if (aBeside) bw.Tallest = BoxTallest(aBox, bw, width);
+            if (aBeside)
+            {
+                bw.Tallest = BoxTallest(aBox, bw, width);
+                bw.Wide    = width + style.WindowPadding.x * 2.0f;
+            }
 
             // A schedule chain's stage, when, and that it isn't set for this map.
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width + 1.0f);
