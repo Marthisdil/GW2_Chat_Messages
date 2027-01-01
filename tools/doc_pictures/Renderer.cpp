@@ -196,12 +196,13 @@ Renderer::Video::~Video()
     if (m_Pipe) _pclose(m_Pipe);
 }
 
-void Renderer::Video::Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps, int aGifWidth)
+void Renderer::Video::Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps, int aGifWidth, bool aSmooth)
 {
     if (aFile.find_first_of(L"\"%") != std::wstring::npos) throw std::runtime_error("The video's name can't have a quote or a % in it");
     const bool gif = aFile.size() > 4 && aFile.compare(aFile.size() - 4, 4, L".gif") == 0;
     m_Gif      = gif ? aFile : std::wstring();
     m_GifWidth = aGifWidth;
+    m_Smooth   = aSmooth;
     // A GIF's colours are picked from all of its frames, so those go to a lossless video first.
     const std::wstring format = gif ? L" -i - -an -c:v libx264rgb -preset ultrafast -qp 0 \"" + aFile + L".mkv\""
                                     : L" -i - -an -c:v libx264 -preset medium -crf 18 -vf scale=out_color_matrix=bt709 -colorspace bt709"
@@ -233,8 +234,10 @@ void Renderer::Video::Close()
     // 12.5 frames a second: a GIF counts in hundredths of a second, and this is 8 of them.
     const std::wstring size  = L"fps=25/2,scale=" + std::to_wstring(m_GifWidth) + L":-1:flags=lanczos";
     const std::wstring start = L"ffmpeg -hide_banner -loglevel error -y -i \"" + frames + L"\" ";
+    // A GIF has 256 colours. Dots in a fixed pattern hide the steps in a colour wheel, and make a bigger file.
+    const std::wstring dither = m_Smooth ? L"bayer:bayer_scale=2" : L"none";
     const bool made = !failed && _wsystem((start + L"-vf " + size + L",palettegen \"" + colours + L"\"").c_str()) == 0 &&
-                      _wsystem((start + L"-i \"" + colours + L"\" -lavfi " + size + L"[v];[v][1:v]paletteuse=dither=none:diff_mode=rectangle \"" + gif + L"\"").c_str()) == 0;
+                      _wsystem((start + L"-i \"" + colours + L"\" -lavfi " + size + L"[v];[v][1:v]paletteuse=dither=" + dither + L":diff_mode=rectangle \"" + gif + L"\"").c_str()) == 0;
     _wremove(frames.c_str());
     _wremove(colours.c_str());
     if (!made) throw std::runtime_error("ffmpeg failed");

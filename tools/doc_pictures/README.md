@@ -101,7 +101,7 @@ After it:
 | `playmark` | A plain play mark in the middle, over everything: for a picture that links to a video |
 | `shot FILE [pad N] ["WINDOW"...]` | A PNG of the screen, or just around those windows |
 | `shot FILE at X Y W H` | A PNG of that part of the screen |
-| `record FILE [WIDTH]`, `caption ["TEXT"]`, `stop` | A clip, 30 frames a second. A name ending in `.gif` makes a GIF: 12.5 frames a second and `WIDTH` pixels wide (960 without it) |
+| `record FILE [WIDTH [smooth]]`, `caption ["TEXT"]`, `stop` | A clip, 30 frames a second. A name ending in `.gif` makes a GIF: 12.5 frames a second and `WIDTH` pixels wide (960 without it). `smooth` is for a clip with a colour wheel: a GIF has 256 colours, and this hides the steps between them, in a bigger file |
 | `pause`, `resume` | The clip leaves out what happens in between, like a long wait |
 | `view X Y WIDTH [MS]`, `view all [MS]` | The part of the screen a clip shows, for a closer view; its height follows. It moves there in 0.7 seconds, or in `MS`; before `record`, the clip starts with it. The caption keeps its size |
 | `card [icon] "TITLE" ["TEXT"...] [small "TEXT"]`, `card` | A title or an end card over everything, with the addon's icon; `small` is wrapped. `card` alone takes it away |

@@ -887,11 +887,12 @@ namespace
                 else s_Card.Lines.push_back(w[i]);
             Frame();
         }
-        else if (c == "record") // record FILE [WIDTH]: the width is a GIF's
+        else if (c == "record") // record FILE [WIDTH [smooth]]: both are for a GIF
         {
             if (s_Video.IsOpen()) Fail("The clip before this one needs `stop` first");
+            if (w.size() > 3 && w[3] != "smooth") Fail("After the width only `smooth` can follow");
             s_VideoFile = s_Out / fs::u8path(At(w, 1));
-            s_Video.Open(s_VideoFile.wstring(), s_Options.Width, s_Options.Height, kFps, w.size() > 2 ? static_cast<int>(Number(w[2])) : 960);
+            s_Video.Open(s_VideoFile.wstring(), s_Options.Width, s_Options.Height, kFps, w.size() > 2 ? static_cast<int>(Number(w[2])) : 960, w.size() > 3);
             s_Frames    = 0;
             s_Paused    = false;
             s_NextFrame = Clock::now();

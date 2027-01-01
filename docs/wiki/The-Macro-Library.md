@@ -136,6 +136,8 @@ The colour is saved with the folder in `macros.json` and goes along when you exp
 Click the colour wheel at the end of a **Colour:** row. It works for folders, chains and schedule chains, and for the
 [squares of a button box](Button-Boxes#colour-letters-and-symbols).
 
+![Clip: a folder's colour is dragged on the wheel, then typed as a hex code, and used again on a second folder](../images/clip-custom-colours.gif)
+
 ![The colour picker: the wheel with New and Before, the hex, RGB and HSV boxes, the recent colours, OK and Cancel](../images/colour-picker.png)
 
 - **The wheel:** drag on the ring to pick the colour, and in the triangle to make it lighter, darker or greyer. The name in
