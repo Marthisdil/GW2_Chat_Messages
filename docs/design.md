@@ -1851,6 +1851,10 @@ big as a letter, and **Change look...** has a solid background, since the screen
 - **The gold border** is set off by a dark line inside the square's edge and stays until the turn is answered. The guild channel's
   colour is nearly the same gold.
 
+**Measured for 2** (2026-12-31, in `tools/doc_pictures`, a Release build; the addon's part of a frame, usual and slowest 1%): 0.03
+and 0.3 ms with no button box; 0.25 and 0.9 ms with 50 squares in 10 button boxes; 0.29 and 1.1 ms when 10 of them are of a running
+schedule.
+
 ### Decisions (owner, 2026-12-29 and 2026-12-30)
 
 1. A button dragged into a button box becomes a square with a colour and a character or symbol, both changed by
