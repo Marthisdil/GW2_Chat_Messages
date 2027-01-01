@@ -83,8 +83,9 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | `clip-organise.gif` | The macro library | A folder made, a macro dragged into it, a colour, the search | 22 s |
 | `clip-filters.gif` | Filters | A macro and a folder limited to WvW, **Only active in** ticked | 19 s |
 | `clip-restore.gif` | Backups and restore | A deleted macro back from the trash bin, then a backup restored | 28 s |
+| `clip-button-boxes.gif` | Button boxes | Two on-screen buttons dragged into a button box, a square moved to another place, and a chain's window opened from its square | 18 s |
 
-These nine cover what the addon does now. New features can need more: see below.
+These twelve cover what the addon does now. New features can need more: see below.
 
 ## When a feature needs a clip
 
@@ -114,7 +115,7 @@ each task, and at most two on a page.
 
 | Clip | Wiki page | What it shows | Length | Suggested |
 |---|---|---|---|---|
-| `clip-button-boxes.gif` | Button boxes | On-screen buttons dragged into a button box, a square moved to another place, and a chain's window opened from its square | about 15 s | 2026-12-31; the owner agreed. Made with part 2 of button boxes |
+| *(none at the moment)* | | | | |
 
 ## What's never faked
 

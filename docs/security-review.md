@@ -79,7 +79,10 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      control and invisible ones left out; that names and labels are drawn as text, never as a format or an ImGui id; and that
      nothing in it opens a window or sends. **A square sends only through `SendMacro` with `ESendFrom::Button`,** for a click that
      passed `OnScreenButtons::PressStartedIn` on a square that still stands for the same item: report any path from a drag, a drop,
-     **Add...**, a restart, a map or library change or a setting to `SendMacro`.
+     **Add...**, a restart, a map or library change or a setting to `SendMacro`. **A square may name a scheduled macro or a schedule
+     chain** (`ButtonRef::Timed`, never `Item`): it only opens that item's box, and the click on **Start** or **Send** in it goes through
+     `ApplyBoxAct`, as for any box. Report it if something read from the file opens a box or turns a schedule on; if moving, removing or
+     hiding a square or button box turns one off; or if a box that opens by itself takes a press before `PressGuard`'s half second.
    - **The button boxes' symbols** (since 2026-12-31, `"button_box_symbols"` in `settings.json`, `BoxSymbols::Saved::FromJson`): check
      that at most 10 recent symbols are kept, only ones in the list and each once, and a folded group only by a key the list has. A
      private character (U+E000 on) in a saved label is drawn only when it's in the list, else the default label is.

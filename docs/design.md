@@ -1749,7 +1749,7 @@ blocked while the box is off.
   is, with `DrawChainFace` drawing the title row, the main button and the Prev / Next row. See
   "Chained macros", "Sending".
 
-## Button boxes (designed 2026-12-30, first part built 2026-12-31)
+## Button boxes (designed 2026-12-30, built 2026-12-31)
 
 *(Brainstormed with the owner 2026-12-29 and 2026-12-30 from the todo list (section 1a, "one button or container for
 many things"), after a player said they had six or seven on-screen buttons.)* A **button box** is a small window on
@@ -1771,10 +1771,7 @@ folder, chain, scheduled macro or schedule chain a square stands for.
 |---|---|---|
 | 1a | Button boxes, squares, dragging, **Add...**, colours and letters, for macros, folders and chains | built 2026-12-31 |
 | 1b | The 298 symbols: the icon font, the symbol list, the credits | built 2026-12-31 |
-| 2 | Scheduled macros and schedule chains, and the clip | not built |
-
-So "Schedules" and what the rest says about them isn't there yet: a schedule's box can't be dragged in, and **Add...** doesn't
-list schedules.
+| 2 | Scheduled macros and schedule chains, and the clip | built 2026-12-31 |
 
 **Decided for 1a** (owner, 2026-12-31, with its plan):
 
@@ -1823,6 +1820,36 @@ big as a letter, and **Change look...** has a solid background, since the screen
 | Nexus' font texture, text at 100% | 1024 x 2048 | 1024 x 2048 |
 | Nexus' font texture, text at 150% | 1024 x 2048 | 2048 x 2048 (8 MB more) |
 | The addon's part of a frame, usual and slowest 1% | 0.03 and 0.08 ms, no button box | 0.14 and 0.29 ms, 50 squares with icons; 0.24 and 0.47 ms, **Change look...** open over them with every group unfolded |
+
+**Decided for 2** (owner, 2026-12-31, with its plan):
+
+1. **A square is gold** for a due turn, and for **Ready** once its hours or its start time have begun. **Ready** without hours has its
+   normal colour, or it would be gold all day with nothing due.
+2. **When a square comes onto the screen with its schedule on** (after a restart, a box dragged in, a hidden button box shown
+   again), a gold one has its box open, any other starts tucked away.
+3. **A scheduled macro that's moved out of Scheduled loses its squares,** and the question before the move says so. Otherwise a
+   square that always opened a box would send at the next click.
+4. **The map doesn't dim a schedule's square,** since its box works anywhere (**Force**): dimmed only means off. The same for a
+   linked macro while Advanced options are off: the box opens, and its button is greyed.
+5. **Go to stage** in the square's menu also opens the box. It's greyed while the schedule is off.
+6. **Taking out a schedule that's on** shows its box also with **Hide until due**, until it's due the next time.
+7. **A box that opens by itself stays behind our other windows,** as the ordinary ones do. Opened by a click it comes to the front
+   once.
+8. **Places:** an open box whose item has a square takes none, also when that button box is hidden.
+
+**Settled while building 2:**
+
+- **A scheduled item is kept apart in the code** (`ButtonRef::Timed`, not `Item`), so nothing that sends a button's macro can reach
+  one. An item written by hand into `"screen_buttons"` shows "Missing macro", as before.
+- **Windows beside a button box keep clear of the other button boxes** on the screen too, 1b's chain and folder windows as well: a
+  box that opened by itself could end up under one. They don't avoid ordinary boxes and buttons, or they'd end up far from their
+  square.
+- **A place is found again when the window's width or the text size turns out different** in its first frames: ImGui starts a new
+  window at 20 px.
+- **Out by itself without a place of its own** (its button box was hidden or removed): the box stays where it was.
+- **Turn them into buttons** puts the next button 130 px below a schedule's box, so they don't overlap.
+- **The gold border** is set off by a dark line inside the square's edge and stays until the turn is answered. The guild channel's
+  colour is nearly the same gold.
 
 ### Decisions (owner, 2026-12-29 and 2026-12-30)
 
@@ -2005,7 +2032,8 @@ what a click on **Send** does are unchanged.
   greyed, with the reason.
 - **Schedule on:** normal colour. While it waits, the countdown ("2:14", from an hour on "1 h") is under the label,
   from a square size of 36 up; the tooltip always has it. Before its time and at **Ready** there's no countdown.
-- **Ready or due:** the square is gold with a gold border, pulsing for 5 seconds and then steady until it's answered,
+- **Ready or due** (Ready: only once its hours or start time have begun): the square is gold with a gold border, pulsing for 5
+  seconds and then steady until it's answered,
   and the box opens by itself. That is when a box hidden until due shows today: hours begin or a turn comes, not when
   a run ends into **Ready**.
 - **It tucks itself away** once the turn was really sent, skipped or missed. A refused or failed send leaves it open.

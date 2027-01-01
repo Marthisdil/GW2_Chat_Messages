@@ -86,7 +86,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 185; 150 to 159, 178 and 179 were never given).
+  next one (the last given is 186; 150 to 159, 178 and 179 were never given).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -208,6 +208,7 @@ screen a clip shows runs its script again and replaces the file in `docs/images/
 | `clip-organise.gif` | `clip-organise.txt` | The **New** menu, the New folder name box, a macro dragged onto a folder, a folder's details with its **Colour** row, and the search with its matches | The macro library |
 | `clip-filters.gif` | `clip-filters.txt` | A macro's and a folder's **Where it's active** with the game modes, faded items and a folder's `[WvW]` in the tree, and the tree with **Only active in** ticked | Filters |
 | `clip-restore.gif` | `clip-restore.txt` | A macro's right-click menu with **Delete**, the trash bin open with an item selected, the settings' **Backups** and **Restore** tabs, the question before a restore, and the library after it with **Undo restore** | Backups and restore |
+| `clip-button-boxes.gif` | `clip-button-boxes.txt` | A button box with two squares; an on-screen button and a chain's window dragged in by their grips, a square dragged to the front, and the chain's window opened from its square | Button boxes |
 
 ## Done
 
@@ -366,9 +367,10 @@ its row goes back to **Needed** in the list above.
 | 161 | `pack-share-notes.png` | With **Advanced options** off: the same window for a folder with two notes, two hotkeys and a whisper to a name (demo library: `Raids`): **Include the notes** ticked, the notes shown under it, the grey line about what's left out and the yellow one about the whisper. | Share a pack | Captured (2026-12-29) |
 | 162 | `pack-share-too-big.png` | With **Advanced options** off: the same window for a folder that's too long to paste with its notes (the picture tool's `Guild library`): the notes ticked, the yellow text, and the button **Save the file and open GitHub's form**. | Share a pack | Captured (2026-12-29) |
 | 164 | `pack-rating.png` | With **Advanced options** off (the same with it on): the **Get packs** window sorted by **Best rated**, with made-up packs and numbers. The selected one is in the library: its average, **Read comments (5)** and four of five stars at **Your rating**. | Get packs | Captured (2026-12-29) |
-| 180 | `button-box.png` | With **Advanced options** off (the same with it on): two button boxes on the screen. One with its name (`WvW`) and two rows of squares: macros without a mark, a faded one, a folder and a chain with the small mark in the corner, some with letters of their own, some with a symbol. One without its name, the grip at the left of its squares. | Button boxes | Captured (2026-12-31) |
+| 180 | `button-box.png` | With **Advanced options** off (the same with it on): two button boxes on the screen. One with its name (`WvW`) and two rows of squares: macros without a mark, a faded one, a folder and a chain with the small mark in the corner, some with letters of their own, some with a symbol, and a schedule chain. One without its name, the grip at the left of its squares. | Button boxes | Captured (2026-12-31) |
 | 181 | `button-box-new.png` | **New** > **Button box...**: the pop-up with the name box, **Create**, the grey explanation, and two button boxes with **Shown** and **Remove...**. Crop to the pop-up. | Button boxes | Captured (2026-12-31) |
 | 182 | `button-box-chain.png` | A click on a chain's square: the chain's window open beside the button box, without a grip. Crop to both. | Button boxes | Captured (2026-12-31) |
+| 186 | `button-box-schedule.png` | A scheduled macro that's due, in a button box: its square is gold with a dark line inside its edge, and its box is open beside the button box with the gold **Send**. Around it squares for a schedule chain that's waiting, a chain, a folder and macros, one of them guild chat (nearly the same gold, without the line). Crop to both. | Button boxes | Captured (2026-12-31) |
 | 183 | `button-box-square-look.png` | **Change look...** for a square: the square as it will be with its name, the colours in one row with one picked, **Letters:**, **Symbol:** with the search box, the list with its **Recent** row and the first groups, the credit line, **Default look** and **Close**, the button box beside it. | Button boxes | Captured (2026-12-31) |
 | 185 | `button-box-symbols.png` | **Change look...** for a square with `heart` in the search box: the groups it finds something in, the mouse on a symbol with its name, and that symbol on the square at the top. The button box beside it. | Button boxes | Captured (2026-12-31) |
 | 184 | `button-box-look.png` | **Look...** for a button box: **Columns**, **Square size**, **Show the name** and **Close**, over the box. | Button boxes | Captured (2026-12-31) |

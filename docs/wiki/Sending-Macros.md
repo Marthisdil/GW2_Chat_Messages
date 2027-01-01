@@ -360,7 +360,7 @@ button to send it. It can be moved, locked and hidden like an on-screen button, 
 its stages.
 
 **A button box** holds many buttons as coloured squares in one small window. Make one with **New** > **Button box...** and
-drag your buttons into it: see [Button boxes](Button-Boxes). Its squares count toward the 50 too.
+drag your buttons into it, scheduled macros' boxes too: see [Button boxes](Button-Boxes). Its squares count toward the 50 too.
 
 On-screen buttons aren't an [advanced option](Advanced-Options): they work the same with
 **Advanced options** on or off. Exports leave them out.

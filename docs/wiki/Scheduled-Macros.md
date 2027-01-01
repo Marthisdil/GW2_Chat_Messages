@@ -276,6 +276,8 @@ The addon has nothing to do with these sites, and sites change: check that the s
 - They're also hidden during loading screens, character select and cutscenes. A turn that came
   meanwhile is there when you're back.
 - Open boxes count toward the 50 [on-screen buttons](Sending-Macros#on-screen-buttons) you can have.
+- **Too many boxes?** Drag them into a [button box](Button-Boxes#scheduled-macros-and-schedule-chains). Each is a small square
+  there that counts down, and its box only opens when it's time.
 
 ![The right-click menu of a box](../images/scheduled-box-menu.png)
 
@@ -323,6 +325,7 @@ schedule or the box.
 - The quick menu's search finds them by **name**, under a **Scheduled** heading. Enter and the arrow keys skip
   them.
 - **New** > **Button** lists them too: picking one opens its box and selects the macro.
+- When the macro has a square in a [button box](Button-Boxes) on the screen, its box opens beside it, from all of these.
 - The library's [search](The-Macro-Library#search) finds them like any macro.
 
 ![The quick menu's Scheduled row open](../images/quick-menu-scheduled.png)
