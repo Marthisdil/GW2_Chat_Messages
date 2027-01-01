@@ -1972,6 +1972,8 @@ Drag on the ring and in the triangle: the name in the library changes while you 
 **Cancel**: the old colour is back. Open it again, type `#3FA9F5` in **Hex**: the name is blue, and your keys don't move your character.
 Click **OK**. Open it again, type 255, 136 and 0 in the **RGB** boxes, then click somewhere else in the library: the orange stays. Do the same with
 another colour and close the library instead: it stays too. Type `#101010`: the yellow line about reading shows. Click **Before**, then **OK**.
+Give `Test` the blue square, open the picker, type `#FF0000` in **Hex** and press Esc: the code is blue's again.
+Click **OK**: the blue square is still the framed one.
 The colours you kept are at **Recent**, the newest first; a click uses one. Give a chain a colour the same way.
 Restart the game: the names have their colours, and **Recent** is the same.
 

@@ -106,6 +106,16 @@ static void TestDraft()
     d.UseBefore();
     CHECK(d.Key() == "blue" && !d.Changed() && d.Now() == d.Before());
 
+    // Esc or Ctrl+Z in a code box puts the first bytes back: nothing to save, so Default, Automatic or Blue stays.
+    for (const char* key : {"", "blue", "rgb-0000ff"})
+    {
+        d.Start(key, {0, 0, 255});
+        d.SetRgb({1, 2, 3});
+        CHECK(d.Key() == "rgb-010203" && d.Changed());
+        d.SetRgb({0, 0, 255});
+        CHECK(d.Key() == key && !d.Changed());
+    }
+
     d.Start("", {0, 0, 255});
     d.SetHsvPart(1, 0); // white: the hue is still blue
     CHECK(d.Now() == Rgb{255, 255, 255});

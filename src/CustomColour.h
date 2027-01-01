@@ -61,7 +61,7 @@ namespace CustomColour
         const Rgb& Now() const { return m_Now; }
         const Rgb& Before() const { return m_Before; }
         const Hsv& NowHsv() const { return m_Hsv; }
-        const std::string& Key() const { return m_Key; }     // what to save: the key it started with until it's changed
+        const std::string& Key() const { return m_Key; }     // what to save: the key it started with while it's the first colour
         bool Changed() const { return m_Key != m_StartKey; } // false: there's nothing to save
 
     private:

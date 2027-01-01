@@ -70,7 +70,7 @@ paths:
   `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui
   dependency. Tested by `tests/MacroTreeTests.cpp` and `tests/FormatTests.cpp`
   (`docs/design.md`, "Folder colours").
-- `src/CustomColour.*`: custom colours (`docs/design.md`, "Custom colours"): the key `rgb-3fa9f5` (`FromKey`, `ToKey`; untrusted), hex
+- `src/CustomColour.*`: custom colours (`docs/design.md`, "Custom colours"): the key `rgb-3fa9f5` (`FromKey`, `KeyOf`; untrusted), hex
   codes, RGB and HSV, the contrast of two colours, the open picker's `Draft` (exact bytes, hue and saturation kept for greys)
   and the last 8 colours (`Recent`, `"recent_colours"`). No Nexus or ImGui dependency. Tested by `tests/CustomColourTests.cpp`.
   `Ui.cpp` draws the picker (`WheelButton`, `DrawColourPicker`). **While it's open only the draft changes** (`Drafted`, `InkOf`): the library or

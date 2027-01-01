@@ -144,7 +144,7 @@ namespace CustomColour
     {
         if (aColour == m_Now) return;
         m_Now = aColour;
-        m_Key = KeyOf(aColour);
+        m_Key = aColour == m_Before ? m_StartKey : KeyOf(aColour); // the first colour again: as if nothing was picked
     }
 
     void Draft::SetRgb(const Rgb& aColour)

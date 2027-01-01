@@ -837,7 +837,8 @@ Colour: [■][■][■][■][■][■][■][■][■] (o)        (o) = the wheel
 - **As built:** the draft and the recent colours are `CustomColour::Draft` and `Recent`; the open picker is
   `s_ColourPick` in `Ui.cpp`, and `StepColourPicker` makes the one change, once a frame after everything is drawn. A
   hex code that's still being typed counts when the picker closes by a click elsewhere, the short form too. Typing exactly one of
-  the eight colours' codes saves the custom key: a later version may retune the palette. A colour whose item is gone
+  the eight colours' codes saves the custom key: a later version may retune the palette. The colour the picker opened with is no
+  change, however it's reached (Esc, Ctrl+Z, its code typed again): **Default**, **Automatic** or **Blue** stays. A colour whose item is gone
   at the end isn't remembered.
 - **Render-thread budget:** reading one short key for each drawn folder row, and the ring's few shapes for each wheel
   button. Nothing is written while dragging. The recent colours go through the writer thread, as the recent symbols do.
