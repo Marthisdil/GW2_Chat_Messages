@@ -1523,7 +1523,8 @@ namespace
 
     // Opens the box of a scheduled macro or a schedule chain, or points it out when it's open already;
     // never sends. aWhat: what the user did, for the error window. Below, with the boxes.
-    void OpenBox(const Node& aItem, const char* aWhat);
+    // aButtonBox: the button box whose square was clicked; else its box goes beside the first one that has it.
+    void OpenBox(const Node& aItem, const char* aWhat, uint64_t aButtonBox = 0);
     bool IsBoxHidden(const ScheduleBoxes::Box& aBox);
 
     // --- Waiting for chat (ChatWait.h; docs/design.md, "Waiting for chat") ---------------------
@@ -10047,6 +10048,7 @@ namespace
         bool             Open      = false;
         uint64_t         ButtonId  = 0;
         uint64_t         BoxId     = 0; // opened from its square in this button box; 0: from its own button
+        QuickWindow::Vec Pos;           // as drawn last
         ButtonBoxes::Beside Beside;     // its place beside that box
         int              Appearing = 0;
         QuickWindow::Vec Size{0.0f, 0.0f};
@@ -10838,6 +10840,7 @@ namespace
         const QuickWindow::Vec pos = box ? BesideBox(*box, w.BoxId, w.ButtonId, w.Beside, size, !hidden)
                                          : OnScreenButtons::FolderWindowPos({bw->second.FaceMin.x, bw->second.FaceMin.y},
                                                                             {bw->second.FaceMax.x, bw->second.FaceMax.y}, size, screen, Px(6.0f));
+        w.Pos = pos;
         ImGui::SetNextWindowPos(ImVec2(pos.X, pos.Y), ImGuiCond_Always);
         ImGui::SetNextWindowSizeConstraints(ImVec2(0.0f, 0.0f), ImVec2(FLT_MAX, OnScreenButtons::FolderMaxHeight(screen.Y)));
         if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
@@ -11293,6 +11296,9 @@ namespace
     bool BoxPulses(uint64_t aItem); // below
     bool DrawSquareStages(const Node& aSeries); // below
     void TimedTooltip(const Node& aItem, const ButtonBoxes::Box& aBox); // below
+    void ClickTimed(uint64_t aBox, const Node& aItem); // below
+    void GoToPickedStage(uint64_t aBox, uint64_t aItem); // below
+    void OpenBoxRects(uint64_t aItem, std::vector<ButtonBoxes::Rect>& aOut); // below
 
     SquareState TimedState(const Node& aItem, const ScheduleBoxes::Box* aOpen, int aSquarePx)
     {
@@ -11940,8 +11946,8 @@ namespace
 
     bool OnSquare(const BoxView& aView, uint64_t aItem) { return aView.OnItem == aItem; }
 
-    // Beside the button box, level with the item's square and clear of the chain windows that are open. Once it
-    // has settled it only moves with the box, or to stay on the screen.
+    // Beside the button box, level with the item's square and clear of the windows that are open beside one: chains',
+    // schedules' boxes and the folder's. Once it has settled it only moves with the box, or to stay on the screen.
     QuickWindow::Vec BesideBox(const BoxView& aView, uint64_t aBox, uint64_t aItem, ButtonBoxes::Beside& aBeside, QuickWindow::Vec aSize, bool aSettled)
     {
         const QuickWindow::Vec screen = ScreenSize();
@@ -11954,6 +11960,9 @@ namespace
         for (const SquareWin& o : s_SquareWins)
             if (o.Item != aItem && o.Win.Size.X > 0.0f && o.Win.Appearing == 0)
                 open.push_back({o.Win.Pos, {o.Win.Pos.X + o.Win.Size.X, o.Win.Pos.Y + o.Win.Size.Y}});
+        OpenBoxRects(aItem, open);
+        if (const FolderWin& f = s_FolderWin; f.Open && f.BoxId && f.ButtonId != aItem && f.Appearing == 0)
+            open.push_back({f.Pos, {f.Pos.X + f.Size.X, f.Pos.Y + f.Size.Y}});
         const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
         const float rowTop = b ? SquareTop(*b, aView, aItem) : aView.Drawn.Min.Y;
         const QuickWindow::Vec at = ButtonBoxes::BesidePos(aView.Drawn, rowTop, aSize, open, screen, Px(6.0f));
@@ -12009,6 +12018,7 @@ namespace
     void ClickSquare(uint64_t aBox, uint64_t aItem, const Here& aHere)
     {
         const ButtonRef& ref = ButtonRefOf(aItem);
+        if (ref.Timed) ClickTimed(aBox, *ref.Timed); // only its box: that one sends, on a click of its own
         if (!ref.Item) return;
         const double until = ImGui::GetTime() + kPulseSec;
         const OnScreenButtons::EState state = ButtonStateOf(ref, aHere);
@@ -12172,7 +12182,7 @@ namespace
         case EBoxDo::Rename:
         case EBoxDo::Look:
         case EBoxDo::AskRemove: break; // pop-ups, opened while it was drawn
-        case EBoxDo::GoToStage: break;
+        case EBoxDo::GoToStage: GoToPickedStage(aBox, aItem); break;
         case EBoxDo::Click: ClickSquare(aBox, aItem, aHere); break;
         case EBoxDo::StartOver:
             if (const Node* chain = ButtonRefOf(aItem).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
@@ -12248,6 +12258,9 @@ namespace
         double      PulseUntil = 0.0;    // the border pulses until then
         bool        Revealed   = false;  // hidden until due, but shown because the player asked for it
         ButtonBoxes::SquareBox Square;   // the button box it belongs to, and whether it's out beside that one
+        uint64_t    BesideOf   = 0;      // the button box it's drawn beside; 0: on the screen by itself, in its own place
+        ButtonBoxes::Beside Beside;      // where, from that one
+        float       Tallest    = 0.0f;   // its height in the state that needs the most
         size_t      Slot       = 0;      // a first place no other box has
         // Its texts, built again when the box changes, and each second while it counts down.
         uint64_t    TextGen  = 0;
@@ -12433,15 +12446,31 @@ namespace
         FlushBoxes();
     }
 
-    // Open, but not to be seen: hidden until due, or with all the on-screen buttons. OpenBox shows it again.
+    // Open, but not to be seen: hidden until due, tucked away in its square, or with all the on-screen buttons.
+    // OpenBox shows it again.
     bool IsBoxHidden(const ScheduleBoxes::Box& aBox)
     {
         const auto w = s_BoxWins.find(aBox.Id);
-        const bool revealed = w != s_BoxWins.end() && w->second.Revealed;
-        return !s_ButtonsAllShown || (!revealed && !ScheduleBoxes::ShowsNow(aBox));
+        const bool known = w != s_BoxWins.end();
+        if (!s_ButtonsAllShown) return true;
+        if (known && w->second.Square.Host) return !w->second.Square.Out;
+        return !(known && w->second.Revealed) && !ScheduleBoxes::ShowsNow(aBox);
     }
 
-    void OpenBox(const Node& aItem, const char* aWhat)
+    // Out beside its button box, as if its square in aButtonBox had been clicked (that one, or the first that has
+    // it). True when it was out already, or has no square that's shown.
+    bool TakeBoxOut(uint64_t aItem, uint64_t aButtonBox)
+    {
+        BoxWin& w = s_BoxWins[aItem];
+        const ScheduleBoxes::Box* b = s_Boxes.Find(aItem);
+        const uint64_t host = s_ButtonBoxes.HostOf(aItem, aButtonBox);
+        if (!b || !host || (w.Square.Out && s_ButtonBoxes.HostOf(aItem, w.Square.Host) == w.Square.Host)) return true;
+        w.Square      = {host, true, b->Answered};
+        w.Win.ToFront = true;
+        return false;
+    }
+
+    void OpenBox(const Node& aItem, const char* aWhat, uint64_t aButtonBox)
     {
         // What's taken besides the open boxes themselves. It needs no place when it has a square.
         const size_t others = s_ButtonBoxes.HasItem(aItem.Id)
@@ -12456,12 +12485,13 @@ namespace
         else opened = s_Boxes.Open(aItem.Id, aItem.Schedule, BoxNow(), others);
         switch (opened)
         {
-        case ScheduleBoxes::EOpen::Opened: break;
+        case ScheduleBoxes::EOpen::Opened: TakeBoxOut(aItem.Id, aButtonBox); break;
         case ScheduleBoxes::EOpen::Already:
         {
             BoxWin& w = s_BoxWins[aItem.Id];
             w.PulseUntil = ImGui::GetTime() + ScheduleBoxes::kPulseSec;
-            w.Revealed   = true;
+            TakeBoxOut(aItem.Id, aButtonBox);
+            if (!w.Square.Host) w.Revealed = true;
             break;
         }
         case ScheduleBoxes::EOpen::NotSet:
@@ -12622,6 +12652,7 @@ namespace
                     const ButtonBoxes::Box* aSquareIn = nullptr)
     {
         using ScheduleBoxes::EState;
+        const bool fixed = aBox.Locked || aWin.BesideOf; // no grip
         const Node& aMacro = *aWin.Sends;
         ImGui::BeginTooltip();
         UiFont::PushTooltipWrap();
@@ -12660,10 +12691,10 @@ namespace
             ImGui::TextDisabled("%s", aSquareIn->Locked ? T("Right-click for more.") : T("Drag it to move it. Right-click for more."));
         }
         else if (aBox.Series)
-            ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more, and to see each stage's message.")
+            ImGui::TextDisabled("%s", fixed ? T("Right-click for more, and to see each stage's message.")
                                                   : T("Drag the grip or the title to move the box. Right-click for more, and to see each stage's message."));
         else
-            ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more.") : T("Drag the grip or the title to move the box. Right-click for more."));
+            ImGui::TextDisabled("%s", fixed ? T("Right-click for more.") : T("Drag the grip or the title to move the box. Right-click for more."));
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
     }
@@ -12833,13 +12864,16 @@ namespace
             act = DrawGoToStage(aBox, aWin);
             ImGui::Separator();
         }
-        if (ImGui::MenuItem(T("Hide until due"), nullptr, aBox.HideUntilDue)) act = aBox.HideUntilDue ? EBoxAct::ShowAlways : EBoxAct::HideUntilDue;
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", T("Ticked: the box is hidden while it waits, and shows again when it's ready or due.\n"
-                                      "To see it sooner, open it from the library or the quick menu."));
-        if (ImGui::MenuItem(aBox.Locked ? T("Unlock") : T("Lock"))) act = aBox.Locked ? EBoxAct::Unlock : EBoxAct::Lock;
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", aBox.Locked ? T("Shows the grip again, to move the box.") : T("Hides the grip, so the box can't be moved by mistake."));
+        if (!aWin.BesideOf) // beside a button box its square does both
+        {
+            if (ImGui::MenuItem(T("Hide until due"), nullptr, aBox.HideUntilDue)) act = aBox.HideUntilDue ? EBoxAct::ShowAlways : EBoxAct::HideUntilDue;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Ticked: the box is hidden while it waits, and shows again when it's ready or due.\n"
+                                          "To see it sooner, open it from the library or the quick menu."));
+            if (ImGui::MenuItem(aBox.Locked ? T("Unlock") : T("Lock"))) act = aBox.Locked ? EBoxAct::Unlock : EBoxAct::Lock;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", aBox.Locked ? T("Shows the grip again, to move the box.") : T("Hides the grip, so the box can't be moved by mistake."));
+        }
         if (ImGui::MenuItem(T("Open in the library"))) act = EBoxAct::OpenInLibrary;
         ImGui::EndPopup();
         return act;
@@ -12878,7 +12912,8 @@ namespace
     float BoxTitleRow(const ScheduleBoxes::Box& aBox, BoxWin& aWin, bool aActive, bool aBlocked, float aLeft, bool& aDragged)
     {
         ButtonWin& w = aWin.Win;
-        if (!aBox.Locked)
+        const bool fixed = aBox.Locked || aWin.BesideOf;
+        if (!fixed)
         {
             GripHandle("##grip", ImGui::GetFrameHeight(), true);
             aDragged = ImGui::IsItemActive();
@@ -12890,7 +12925,7 @@ namespace
         const float  width = BoxWidth(aWin, aBox, title.x - aLeft);
         const float  textY = title.y + std::floor((ImGui::GetFrameHeight() - ImGui::GetTextLineHeight()) * 0.5f);
         ImGui::InvisibleButton("##title", ImVec2(std::max(1.0f, aLeft + width - title.x), ImGui::GetFrameHeight()));
-        w.TitleHeld = !aBox.Locked && ImGui::IsItemActive() && (w.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
+        w.TitleHeld = !fixed && ImGui::IsItemActive() && (w.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
         if (!w.TitleHeld && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup)) BoxTooltip(aBox, aWin, aActive, aBlocked, false);
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddText(ImVec2(title.x, textY), ImGui::GetColorU32(ImGuiCol_Text), w.Title.c_str());
@@ -12900,9 +12935,35 @@ namespace
         return width;
     }
 
+    // How tall the box is at most, aWidth wide inside: due, and not set for this map. Beside a button box its place is
+    // found for that size, so it never moves when a turn comes.
+    float BoxTallest(const ScheduleBoxes::Box& aBox, const BoxWin& aWin, float aWidth)
+    {
+        const ImGuiStyle& style = ImGui::GetStyle(); // the box's own spacing and padding
+        const float frame = ImGui::GetFrameHeight(), gap = style.ItemSpacing.y;
+        const auto  lines = [&](const char* aText) { return gap + ImGui::CalcTextSize(aText, nullptr, false, aWidth + 1.0f).y; };
+        float tall = style.WindowPadding.y * 2.0f + frame;
+        if (aBox.Series) tall += lines(aWin.StageLine.c_str());
+        tall += lines(aWin.When.c_str()) + lines(T("Not set for this map"));
+        return std::ceil(tall + gap + std::floor(frame * 1.6f) + gap + frame);
+    }
+
+    // The open boxes beside button boxes, each as tall as it gets, for a window that looks for a place there.
+    void OpenBoxRects(uint64_t aItem, std::vector<ButtonBoxes::Rect>& aOut)
+    {
+        for (const auto& kv : s_BoxWins)
+        {
+            const BoxWin& w = kv.second;
+            if (kv.first == aItem || !w.BesideOf || !w.Beside.Placed || !w.Square.Out || w.Win.LastFrame < ImGui::GetFrameCount() - 1) continue;
+            aOut.push_back({w.Win.Pos, {w.Win.Pos.X + w.Win.Size.X, w.Win.Pos.Y + std::max(w.Win.Size.Y, w.Tallest)}});
+        }
+    }
+
     // One box's window: placed, moved and settled unseen like an on-screen button's. Returns what was
     // clicked; nothing is changed or sent while it's drawn (ApplyBoxAct does it after).
-    EBoxAct DrawBox(const ScheduleBoxes::Box& aBox, BoxWin& bw, const Here& aHere)
+    // aBeside: the button box it's beside (its square is there), null: in its own place. Beside one it has no grip,
+    // isn't dragged and no place is saved.
+    EBoxAct DrawBox(const ScheduleBoxes::Box& aBox, BoxWin& bw, const Here& aHere, const BoxView* aBeside)
     {
         using ScheduleBoxes::EState;
         ButtonWin&  w = bw.Win;
@@ -12910,9 +12971,12 @@ namespace
         const double now = ImGui::GetTime();
         const QuickWindow::Vec screen = ScreenSize();
         const float step = Px(30.0f);
-        if (w.LastFrame != ImGui::GetFrameCount() - 1) // shown again: settle unseen first
+        const uint64_t besideOf = aBeside ? bw.Square.Host : 0;
+        if (w.LastFrame != ImGui::GetFrameCount() - 1 || bw.BesideOf != besideOf) // shown again, or elsewhere: settle unseen first
         {
             w.Appearing = OnScreenButtons::kAppearFrames;
+            bw.BesideOf = besideOf;
+            bw.Beside   = {};
             bw.Guard.NotDrawn();
             if (!aBox.Place.Valid) bw.Slot = FreeBoxSlot(aBox.Id, w.Size, screen, step);
         }
@@ -12920,7 +12984,8 @@ namespace
         const bool hidden = w.Appearing > 0;
         const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(180.0f), Px(110.0f)};
         const QuickWindow::Vec first = OnScreenButtons::DefaultPos(bw.Slot, size, screen, step);
-        if (!w.Dragging) w.Pos = aBox.Place.Valid ? QuickWindow::AtSpot(aBox.Place, size, screen, first) : first;
+        if (aBeside) w.Pos = BesideBox(*aBeside, besideOf, aBox.Id, bw.Beside, {size.X, std::max(size.Y, bw.Tallest)}, !hidden);
+        else if (!w.Dragging) w.Pos = aBox.Place.Valid ? QuickWindow::AtSpot(aBox.Place, size, screen, first) : first;
 
         const std::string& when = BoxWhen(aBox);
         const bool active  = IsActiveHere(n, aHere);
@@ -12953,12 +13018,17 @@ namespace
             const ImGuiWindow* win = ImGui::GetCurrentWindow();
             const ImGuiStyle& style = ImGui::GetStyle();
             const float left = ImGui::GetCursorScreenPos().x;
+            // Without taking focus. One that opens by itself beside a button box stays behind our other windows.
+            if (w.ToFront) ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
+            else if (aBeside && w.Appearing == OnScreenButtons::kAppearFrames) ImGui::BringWindowToDisplayBack(ImGui::GetCurrentWindow());
+            w.ToFront = false;
             bw.Guard.Drawn(BoxLook(aBox, bw.StageId, !active, blocked), w.Pos, {win->Size.x, win->Size.y}, now);
             if (hidden) bw.Guard.NotDrawn(); // the half second counts from when it can be seen
             const bool counts = bw.Guard.Counts(ImGui::GetIO().MouseClickedTime[ImGuiMouseButton_Left]);
 
             bool        dragged = false; // by its grip
             const float width   = BoxTitleRow(aBox, bw, active, blocked, left, dragged);
+            if (aBeside) bw.Tallest = BoxTallest(aBox, bw, width);
 
             // A schedule chain's stage, when, and that it isn't set for this map.
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width + 1.0f);
@@ -12998,7 +13068,8 @@ namespace
                 OnScreenButtons::PressStartedIn({press.x, press.y}, {win->Pos.x, win->Pos.y}, {win->Pos.x + win->Size.x, win->Pos.y + win->Size.y}))
                 ImGui::OpenPopup("##boxctx");
             if (const EBoxAct menu = DrawBoxContext(aBox, bw); menu != EBoxAct::None) act = menu;
-            if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen))
+            if (aBeside) w.Dragging = false;
+            else if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen))
                 s_Boxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
             else if (!hidden && !aBox.Place.Valid && !w.Dragging) // kept while it's open, so it stays put when another box closes
                 s_Boxes.SetFirstPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
@@ -13071,8 +13142,36 @@ namespace
         }
     }
 
+    // A click on the square of a scheduled macro or schedule chain. Off: its box opens, which turns the schedule on.
+    // On: its box comes out beside this button box, is tucked away again (the schedule goes on), or is pointed out
+    // beside another one. Nothing is sent and nothing is turned off.
+    void ClickTimed(uint64_t aBox, const Node& aItem)
+    {
+        const ScheduleBoxes::Box* b = s_Boxes.Find(aItem.Id);
+        if (!b)
+        {
+            if (CanOpenBox(aItem)) OpenBox(aItem, T("Clicked a square in a button box"), aBox);
+            return;
+        }
+        BoxWin& w = s_BoxWins[aItem.Id];
+        switch (ButtonBoxes::Click(w.Square, aBox, b->Answered))
+        {
+        case ButtonBoxes::EBoxClick::Out:      w.Win.ToFront = true; break;
+        case ButtonBoxes::EBoxClick::Tucked:   break;
+        case ButtonBoxes::EBoxClick::PointOut: w.PulseUntil = ImGui::GetTime() + kPulseSec; break;
+        }
+    }
+
+    // Go to stage in the menu of its square: that stage is due then, so its box comes out.
+    void GoToPickedStage(uint64_t aBox, uint64_t aItem)
+    {
+        ApplyBoxAct(aItem, EBoxAct::GoToStage, 0);
+        if (s_Boxes.Find(aItem)) TakeBoxOut(aItem, aBox);
+    }
+
     // Every open box. Not in gameplay, or hidden with the on-screen buttons: nothing is drawn, and
-    // their time goes on (StepBoxes).
+    // their time goes on (StepBoxes). One that has a square in a shown button box is only drawn while it's
+    // out (ButtonBoxes::Follow), beside that one.
     void DrawBoxes()
     {
         if (s_Boxes.Empty()) return;
@@ -13086,7 +13185,10 @@ namespace
             BoxWin& w = s_BoxWins[b.Id];
             if (s_BoxItemsGen == s_TreeGen) BoxStage(w, b);
             if (ScheduleBoxes::ShowsNow(b)) w.Revealed = false; // it shows by itself now, and hides again after
-            if (!shown || s_BoxItemsGen != s_TreeGen || !w.Item || !w.Sends || (!w.Revealed && !ScheduleBoxes::ShowsNow(b)))
+            ButtonBoxes::Follow(w.Square, s_ButtonBoxes, b.Id, {ScheduleBoxes::Awaits(b), b.Alert, b.Answered});
+            const BoxView* beside = w.Square.Host ? ShownSquare(w.Square.Host, b.Id) : nullptr;
+            const bool there = w.Square.Host ? w.Square.Out && beside && beside->Win.Appearing == 0 : w.Revealed || ScheduleBoxes::ShowsNow(b);
+            if (!shown || s_BoxItemsGen != s_TreeGen || !w.Item || !w.Sends || !there)
             {
                 if (w.Win.Dragging) // hidden mid-drag: it stays where it was let go of
                 {
@@ -13095,7 +13197,7 @@ namespace
                 }
                 continue;
             }
-            const EBoxAct a = DrawBox(b, w, here);
+            const EBoxAct a = DrawBox(b, w, here, beside);
             if (a == EBoxAct::None) continue;
             id   = b.Id;
             act  = a;
