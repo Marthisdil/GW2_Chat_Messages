@@ -302,15 +302,15 @@ void StepColourPicker();                                    // once a frame afte
 
 **Files:** Modify `CHANGELOG.md`, `docs/design.md` ("Custom colours": built; "Folder colours", "Button boxes"), `docs/wiki/The-Macro-Library.md`, `docs/wiki/Button-Boxes.md`, `docs/security-review.md`, `docs/security-audit.md` (area A), `docs/in-game-tests.md`, `docs/screenshots.md`, `.claude/rules/library.md`, `.claude/rules/ui.md`. Create `tools/doc_pictures/scripts/colour-picker.txt`, `docs/images/colour-picker.png`.
 
-- [ ] **Step 1: The docs.** The wiki explains the wheel button, the codes (with "for a CMYK or Pantone colour, look up its hex code and type that"), what closes and keeps, and the warning. `security-review.md` gets `"recent_colours"` and the custom key, beside the button boxes' symbols. `library.md`'s `paths:` and text get `CustomColour`.
-- [ ] **Step 2: In-game checks,** with the next free numbers, in "What to run next", their sessions and the Progress table:
+- [x] **Step 1: The docs.** The wiki explains the wheel button, the codes (with "for a CMYK or Pantone colour, look up its hex code and type that"), what closes and keeps, and the warning. `security-review.md` gets `"recent_colours"` and the custom key, beside the button boxes' symbols. `library.md`'s `paths:` and text get `CustomColour`.
+- [x] **Step 2: In-game checks,** with the next free numbers, in "What to run next", their sessions and the Progress table:
   - AA, P3: a folder's custom colour by wheel and by code, each way of closing, the same after a restart.
   - AA, P3: with the frame recorder, a large library open and the colour dragged for ten seconds: no more milliseconds a frame than with the picker open and untouched.
   - BA, P3: both colours of a square, also of an item in two boxes, and a schedule's square that turns gold (its symbol is black or white then).
   - J, P3: an export with a custom colour imported in release 2027.01.01.0000: **NEWER VERSION** in the preview, the default colour after it, and the custom one again when that library is opened in this build.
-- [ ] **Step 3: Pictures.** `colour-picker.png`, number 188: the picker over the library with `Raids` in `#3FA9F5` and three recent colours. Again, as the row has a new button: `folder-colours.png` and the six scripts that open **Change look...** or draw a colour row (`grep -l "Colour:\|Change look" tools/doc_pictures/scripts/*.txt`; their `right by` offsets to a swatch don't move). Look through `docs/images/` for other pictures with a folder's or chain's details (`chain-details`, `chain-note`, `pack-folder-details`, `schedule-chain-page`, `clip-organise.gif` ...) and run each script whose picture shows the row. Then `tools\update_screenshots.ps1`.
-- [ ] **Step 4: The tests** (they read the two lists). Expected: exit code 0.
-- [ ] **Step 5: Commit** the docs and the pictures: "Document custom colours and take their pictures".
+- [x] **Step 3: Pictures.** `colour-picker.png`, number 188: the picker over the library with `Raids` in `#3FA9F5` and three recent colours. Again, as the row has a new button: `folder-colours.png` and the six scripts that open **Change look...** or draw a colour row (`grep -l "Colour:\|Change look" tools/doc_pictures/scripts/*.txt`; their `right by` offsets to a swatch don't move). Look through `docs/images/` for other pictures with a folder's or chain's details (`chain-details`, `chain-note`, `pack-folder-details`, `schedule-chain-page`, `clip-organise.gif` ...) and run each script whose picture shows the row. Then `tools\update_screenshots.ps1`.
+- [x] **Step 4: The tests** (they read the two lists). Expected: exit code 0.
+- [x] **Step 5: Commit** the docs and the pictures: "Document custom colours and take their pictures".
 
 ### Task 6: Finish
 

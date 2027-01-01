@@ -198,4 +198,4 @@ type "heart"
 wait 300
 move "Raids" in "##symbols" left by -18 29
 wait 400
-shot button-box-symbols.png at 495 170 640 610
+shot button-box-symbols.png at 495 158 672 622

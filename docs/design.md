@@ -696,8 +696,8 @@ colour of its own, so *Raids*, *WvW* or *Guild* stand out in a big tree.
 - **Palette, not free colours:** `src/FolderColours.*` has eight entries (red, orange, yellow,
   green, teal, blue, purple, pink), each a saved key, a `TX` label and an RGB light enough to
   read on Nexus' and Pie UI's dark backgrounds. Free RGB was left out: it would allow colours
-  that can't be read on a dark theme. (Since 2027-01-01 there's a design for it: "Custom
-  colours" below.)
+  that can't be read on a dark theme. (Since 2027-01-01 a player can pick any colour, with a
+  warning: "Custom colours" below.)
 - **Saved:** `"colour": "<key>"` on the folder in `macros.json` and exports (left out for the
   default). Additive: `kFormatVersion` stays 1. Keys are 1 to 24 of `a-z`, `0-9`, `_`, `-`
   (`MacroTree::ValidColourKey`); anything else is dropped on load with a warning. A key this
@@ -707,7 +707,8 @@ colour of its own, so *Raids*, *WvW* or *Guild* stand out in a big tree.
   reuse a key: a new colour gets a new one.
 - **Picker:** a **Colour:** row in the folder's details (under **Favourite**): **Default**, then
   the eight swatches (`ColorButton`, the frame height square, a `UiFont::Row` that wraps), each
-  with its name as a tooltip; the chosen one has a frame in the text colour.
+  with its name as a tooltip; the chosen one has a frame in the text colour. Last comes the wheel
+  button ("Custom colours").
 - **Where it shows** (`FolderColourVec`): the tree row, favourite folders and folders in the
   quick menu, the Import preview, the Export window and **Move to...** (a folder it can't go into is faded in its own colour). Dimming for "not active here" still
   applies. Not inherited: the folders inside keep their own colour, and macros keep their
@@ -719,7 +720,7 @@ colour of its own, so *Raids*, *WvW* or *Guild* stand out in a big tree.
 - **Render-thread budget:** per drawn folder row, at most eight string compares; nothing cached
   or written per frame. A change marks the library dirty like any edit.
 
-## Custom colours (designed 2027-01-01, not built)
+## Custom colours (built 2027-01-01)
 
 From the owner (2027-01-01): a small colour wheel button to the right of the colour buttons opens a window with a
 wheel and boxes for colour codes, so a folder or square can have any colour, not only one of eight. The owner agreed
@@ -833,6 +834,11 @@ Colour: [■][■][■][■][■][■][■][■][■] (o)        (o) = the wheel
   for all of it. **Change look...** counts the wheel button in the width of both rows.
 - **Input safety:** the input path isn't touched. The boxes are ordinary text fields of ours, and the wheel only
   follows a press that began on it.
+- **As built:** the draft and the recent colours are `CustomColour::Draft` and `Recent`; the open picker is
+  `s_ColourPick` in `Ui.cpp`, and `StepColourPicker` makes the one change, once a frame after everything is drawn. A
+  hex code that's still being typed counts when the picker closes by a click elsewhere, the short form too. Typing exactly one of
+  the eight colours' codes saves the custom key: a later version may retune the palette. A colour whose item is gone
+  at the end isn't remembered.
 - **Render-thread budget:** reading one short key for each drawn folder row, and the ring's few shapes for each wheel
   button. Nothing is written while dragging. The recent colours go through the writer thread, as the recent symbols do.
 - **Texts** in all four languages in the same PR.
@@ -2164,7 +2170,7 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
   name** (on). When the columns don't fit on the screen, fewer are drawn.
 - **A square** is filled with its colour, with its label in black or white, whichever reads better on it, or the one picked
   with **Symbol colour**.
-  - **Colour:** the eight folder colours, or **Default**: a folder's or chain's own colour, else the first line's
+  - **Colour:** the eight folder colours, a custom one ("Custom colours"), or **Default**: a folder's or chain's own colour, else the first line's
     channel colour (a schedule chain: its first stage's).
   - **Label:** 1 to 3 characters, or one symbol from **Change look...**. **Default** is
     made from the name: the first letters of its first two words ("WvW Rally": WR), or the first two characters of a
@@ -2172,9 +2178,9 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
     label falls back to the default one, and the default one to a dot. A label too wide for its square is drawn
     smaller.
   - **Symbol colour** (owner, 2027-01-01): **Automatic** (the start value: whichever reads better, black on all eight
-    colours), **White** or **Black**, for each square. It's also the letters', countdown's and corner mark's colour, so a square
+    colours), **White**, **Black** or a custom one, for each square. It's also the letters', countdown's and corner mark's colour, so a square
     never mixes the two. White is faint on yellow, green and teal; it's allowed, since the square in the window shows it. A gold
-    or greyed square is always **Automatic**: a turn that waits must be easy to see (`ButtonBoxes::DarkLabel`). Not behind
+    or greyed square is always **Automatic**: a turn that waits must be easy to see (`ButtonBoxes::LabelColour`). Not behind
     **Advanced options**: a plain choice of looks. Saved as `"symbol_colour"`; a key this version doesn't know is drawn as
     **Automatic** and kept.
 - **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
@@ -2231,8 +2237,8 @@ background). Nothing may suggest that the artists endorse the addon.
 ┌──────┐
 │  WP  │ Waypoint        the square as it will be
 └──────┘
-Colour:   [■][■][■][■][■][■][■][■][■]
-Symbol colour: (•) Automatic ( ) White ( ) Black
+Colour:   [■][■][■][■][■][■][■][■][■] (o)
+Symbol colour: (•) Automatic ( ) White ( ) Black (o)
 Letters:  [WP ]
 Symbol:   [Search                                 ]
 ┌─────────────────────────────────────────────────┐

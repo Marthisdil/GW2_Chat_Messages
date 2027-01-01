@@ -120,7 +120,8 @@ Examples
 ### Folder colours
 
 Select a folder and pick a colour in its **Colour:** row: **Default** (the usual pale yellow) or
-one of eight colours (red, orange, yellow, green, teal, blue, purple, pink). The folder's name
+one of eight colours (red, orange, yellow, green, teal, blue, purple, pink). For any other colour, click the colour
+wheel at the end of the row ([below](#your-own-colours)). The folder's name
 is drawn in it in the library, the quick menu, **Move to...** and the Import and Export windows, so *Raids*,
 *WvW* or *Guild* stand out in a big library. Only that folder's name changes: the folders inside
 it keep their own colour, and macros keep their channel's colour. A folder that isn't active
@@ -129,6 +130,24 @@ where you are is still dimmed.
 The colour is saved with the folder in `macros.json` and goes along when you export it.
 
 ![Coloured folders in the library, and a folder's Colour row](../images/folder-colours.png)
+
+### Your own colours
+
+Click the colour wheel at the end of a **Colour:** row. It works for folders, chains and schedule chains, and for the
+[squares of a button box](Button-Boxes#colour-letters-and-symbols).
+
+![The colour picker: the wheel with New and Before, the hex, RGB and HSV boxes, the recent colours, OK and Cancel](../images/colour-picker.png)
+
+- **The wheel:** drag on the ring to pick the colour, and in the triangle to make it lighter, darker or greyer. The name in
+  the library changes while you drag.
+- **Codes:** type or paste a **Hex** code (`#3FA9F5`, or the short form `#3AF` and Enter), or type the numbers of an **RGB** or
+  **HSV** colour. For a CMYK or Pantone colour, look up its hex code and type that.
+- **Recent:** the last 8 colours you made, to use again. It's there once you've made one.
+- **Close it:** **OK**, a click elsewhere or closing the library keeps the new colour. **Only Cancel puts the old one back.** To go
+  back to the old one and carry on, click **Before**.
+- **"Hard to read on this background."** is a warning, in yellow. You can use the colour anyway.
+
+An older version of the addon shows the usual pale yellow for a colour of your own, and keeps yours for the next update.
 
 ### Folders from the macro pack library
 

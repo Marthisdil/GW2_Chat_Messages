@@ -196,4 +196,4 @@ click "Colour:" partly right by 148 0
 wait 200
 park
 wait 300
-shot button-box-square-look.png at 495 170 640 610
+shot button-box-square-look.png at 495 158 672 622

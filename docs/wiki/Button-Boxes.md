@@ -73,9 +73,11 @@ and the box comes back for the next message. **The box never sends by itself.**
 Right-click a square > **Change look...**. The square at the top shows how it will look.
 
 - **Colour:** one of eight, or **Default**: a folder's or chain's own colour, or the colour of the channel its first line
-  goes to.
+  goes to. For any other colour, click the colour wheel at the end of the row
+  ([Your own colours](The-Macro-Library#your-own-colours)).
 - **Letters:** up to 3 letters, digits or signs. Leave it empty for the first letters of its name.
-- **Symbol colour:** **White** or **Black** for the symbol or letters, with the countdown and the small corner mark.
+- **Symbol colour:** **White**, **Black** or, with the colour wheel, any other colour for the symbol or letters, with the
+  countdown and the small corner mark.
   **Automatic** picks whichever is easier to read on the square's colour. White is hard to see on the light colours: look at the
   square at the top before you close the window. A gold or grey square always uses **Automatic**.
 - **Symbol:** one of 338, in place of the letters. Point at one to see its name and how it looks on the square, and click it

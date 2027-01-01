@@ -1,7 +1,7 @@
 ---
 paths:
-  - "src/{MacroTree,LibraryOrder,FolderColours,Search,Examples}.*"
-  - "tests/{MacroTree,Filter,Trash,Format,Schema,Series,LibraryOrder,Search,Examples}Tests.cpp"
+  - "src/{MacroTree,LibraryOrder,FolderColours,CustomColour,Search,Examples}.*"
+  - "tests/{MacroTree,Filter,Trash,Format,Schema,Series,LibraryOrder,CustomColour,Search,Examples}Tests.cpp"
   - "src/Ui.cpp"
   - "tests/samples/macros_*.json"
   - "docs/macros.schema.json"
@@ -65,10 +65,16 @@ paths:
   "Arrange the library by hand" is ticked, and draws the **Sort A-Z?** window
   (`DrawSortAskWindow`).
 - `src/FolderColours.*`: the folder colour palette (eight keys saved in `macros.json` as a folder's
-  `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key. The field is
+  `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key, and never start one with `rgb-`.
+  **Whatever draws a colour asks `ColourOf`**, which knows the custom ones too; `Find` is for the palette alone. The field is
   `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui
   dependency. Tested by `tests/MacroTreeTests.cpp` and `tests/FormatTests.cpp`
   (`docs/design.md`, "Folder colours").
+- `src/CustomColour.*`: custom colours (`docs/design.md`, "Custom colours"): the key `rgb-3fa9f5` (`FromKey`, `ToKey`; untrusted), hex
+  codes, RGB and HSV, the contrast of two colours, the open picker's `Draft` (exact bytes, hue and saturation kept for greys)
+  and the last 8 colours (`Recent`, `"recent_colours"`). No Nexus or ImGui dependency. Tested by `tests/CustomColourTests.cpp`.
+  `Ui.cpp` draws the picker (`WheelButton`, `DrawColourPicker`). **While it's open only the draft changes** (`Drafted`, `InkOf`): the library or
+  button box changes once, in `StepColourPicker`. A new place with a colour needs an `EPick` and its part in `KeepPicked`.
 - `src/Search.*`: the library's search box: what matches (names, line text, whisper recipients,
   hotkeys, notes; case and accents ignored) and which tree nodes show, plus the "only active here" filter (`Where`), also used by the
   quick menu search, and `FoldCache` (folded text kept per node, folded again only when its

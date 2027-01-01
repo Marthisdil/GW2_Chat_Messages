@@ -1,0 +1,20 @@
+# docs/screenshots.md #188
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+setting recent_colours ["rgb-ff8800","rgb-00c896","rgb-b48cff"]
+load
+open library
+place "Chat Messages" 60 50 1010 600
+click "Collapse all"
+click "Raids" partly in "##tree"
+click "Colour:" partly right by 260 0
+wait 300
+click "Hex:" right by 30 0
+key ctrl+a
+type "#3FA9F5"
+wait 100
+park
+wait 300
+expect "Recent:"
+shot colour-picker.png at 48 38 1100 624
