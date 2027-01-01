@@ -38,6 +38,7 @@
 #include "Advanced.h"
 #include "AlertText.h"
 #include "Backups.h"
+#include "BoxSymbols.h"
 #include "ButtonBoxes.h"
 #include "ButtonPicker.h"
 #include "ChainSteps.h"
@@ -102,6 +103,7 @@
 #include "CharLabUi.h"
 #endif
 #include "Storage.h"
+#include "IconFont.h"
 #include "SymbolFont.h"
 #include "UiFont.h"
 #include "Welcome.h"
@@ -10878,17 +10880,24 @@ namespace
     // kCacheRefreshSec: another text font can lack a character).
     struct SquareLook
     {
+        enum class EFont
+        {
+            Text,
+            Symbol, // SymbolFont: the text font lacks it
+            Icon,   // IconFont: one of BoxSymbols' icons, whatever the text font has under its number
+        };
         struct Glyph
         {
-            std::string Text;           // one character
-            bool        Symbol = false; // drawn in SymbolFont: the text font lacks it
-            float       Width  = 0.0f;
+            std::string Text; // one character
+            EFont       Font  = EFont::Text;
+            float       Width = 0.0f;
         };
         std::string        Name, Chosen;
         float              Square  = 0.0f;
         float              Font    = 0.0f;
-        unsigned           FontGen = 0;
+        unsigned           FontGen = 0, IconGen = 0;
         double             At      = -1.0;
+        uint32_t           Symbol  = 0; // the label is this one symbol: drawn big (DrawSymbol), not as Glyphs
         std::vector<Glyph> Glyphs;
         float              TextPx = 0.0f;
         float              Width  = 0.0f;
@@ -11038,15 +11047,45 @@ namespace
     {
         return aCp <= 0xFFFF && ImGui::GetFont()->FindGlyphNoFallback(static_cast<ImWchar>(aCp)) != nullptr;
     }
-    // Private characters (U+E000 on) are the game symbols of a later version: drawn as the default label.
-    bool SquareCanDraw(uint32_t aCp) { return !(aCp >= 0xE000 && aCp <= 0xF8FF) && (TextFontHas(aCp) || SymbolFont::Has(aCp)); }
+    SquareLook::EFont SquareFont(uint32_t aCp)
+    {
+        if (BoxSymbols::IsIcon(aCp)) return SquareLook::EFont::Icon;
+        return TextFontHas(aCp) ? SquareLook::EFont::Text : SquareLook::EFont::Symbol;
+    }
+    // Any other private character (U+E000 on) is an icon of a later version: drawn as the default label.
+    bool SquareCanDraw(uint32_t aCp)
+    {
+        if (aCp >= 0xE000 && aCp <= 0xF8FF) return BoxSymbols::IsIcon(aCp) && IconFont::Has(aCp);
+        return TextFontHas(aCp) || SymbolFont::Has(aCp);
+    }
+
+    // One of BoxSymbols' symbols, about aSize big with its middle at aMiddle: an icon's drawing is that
+    // size, a shape (the character picker's font has them at all sizes and heights) is fitted into a
+    // little less, by what's seen of it.
+    void DrawSymbol(ImDrawList* aList, const ImVec2& aMiddle, float aSize, ImU32 aColour, uint32_t aCp)
+    {
+        const std::string text = CharPicker::Utf8(aCp);
+        if (BoxSymbols::IsIcon(aCp))
+        {
+            const float size = std::floor(aSize);
+            IconFont::Draw(aList, ImVec2(std::floor(aMiddle.x - size * 0.5f), std::floor(aMiddle.y - size * 0.5f)), size, aColour, text.c_str());
+            return;
+        }
+        const ImFont*      font  = SymbolFont::Get();
+        const ImFontGlyph* glyph = font ? font->FindGlyphNoFallback(static_cast<ImWchar>(aCp)) : nullptr;
+        const float        seen  = glyph ? std::max(glyph->X1 - glyph->X0, glyph->Y1 - glyph->Y0) : 0.0f;
+        if (seen <= 0.0f) return;
+        const float scale = aSize * 0.8f / seen;
+        SymbolFont::Draw(aList, ImVec2(std::floor(aMiddle.x - (glyph->X0 + glyph->X1) * 0.5f * scale), std::floor(aMiddle.y - (glyph->Y0 + glyph->Y1) * 0.5f * scale)),
+                         font->FontSize * scale, aColour, text.c_str());
+    }
 
     void UpdateSquareLook(SquareLook& aLook, const ButtonBoxes::Square& aSquare, const std::string& aName, float aSquarePx)
     {
         const float  font = ImGui::GetFontSize();
         const double now  = ImGui::GetTime();
         if (aLook.Name == aName && aLook.Chosen == aSquare.Label && aLook.Square == aSquarePx && aLook.Font == font &&
-            aLook.FontGen == SymbolFont::Gen() && now >= aLook.At && now - aLook.At < kCacheRefreshSec)
+            aLook.FontGen == SymbolFont::Gen() && aLook.IconGen == IconFont::Gen() && now >= aLook.At && now - aLook.At < kCacheRefreshSec)
             return;
         aLook = SquareLook{};
         aLook.Name    = aName;
@@ -11054,15 +11093,23 @@ namespace
         aLook.Square  = aSquarePx;
         aLook.Font    = font;
         aLook.FontGen = SymbolFont::Gen();
+        aLook.IconGen = IconFont::Gen();
         aLook.At      = now;
         const std::string label = ButtonBoxes::LabelOf(aSquare, aName, SquareCanDraw);
+        const uint32_t symbol = BoxSymbols::SymbolOf(label);
+        if (BoxSymbols::IsIcon(symbol) || SymbolFont::Has(symbol))
+        {
+            aLook.Symbol = symbol;
+            return;
+        }
         const auto measure = [&aLook](float aPx) {
             aLook.TextPx = aPx;
             aLook.Width  = 0.0f;
             for (SquareLook::Glyph& g : aLook.Glyphs)
             {
-                g.Width = g.Symbol ? SymbolFont::Measure(aPx, g.Text.c_str()).x
-                                   : ImGui::GetFont()->CalcTextSizeA(aPx, FLT_MAX, 0.0f, g.Text.c_str()).x;
+                g.Width = g.Font == SquareLook::EFont::Icon     ? IconFont::Measure(aPx, g.Text.c_str()).x
+                          : g.Font == SquareLook::EFont::Symbol ? SymbolFont::Measure(aPx, g.Text.c_str()).x
+                                                                : ImGui::GetFont()->CalcTextSizeA(aPx, FLT_MAX, 0.0f, g.Text.c_str()).x;
                 aLook.Width += g.Width;
             }
         };
@@ -11070,7 +11117,7 @@ namespace
         {
             unsigned int cp = 0;
             const int bytes = std::max(1, ImTextCharFromUtf8(&cp, p, nullptr));
-            aLook.Glyphs.push_back({std::string(p, static_cast<size_t>(bytes)), !TextFontHas(cp), 0.0f});
+            aLook.Glyphs.push_back({std::string(p, static_cast<size_t>(bytes)), SquareFont(cp), 0.0f});
             p += bytes;
         }
         // The text size, or what a small square has room for; smaller again when the label is too wide.
@@ -11126,11 +11173,18 @@ namespace
             const ImVec2 corner(max.x - in, max.y - in);
             aList->AddTriangleFilled(ImVec2(corner.x, corner.y - side), corner, ImVec2(corner.x - side, corner.y), text);
         }
+        if (aLook.Symbol)
+        {
+            // It fills most of the square; a little smaller and away from the corner mark.
+            const float middle = px * (aState.Mark ? 0.44f : 0.5f);
+            DrawSymbol(aList, ImVec2(aPos.x + middle, aPos.y + middle), px * (aState.Mark ? 0.66f : 0.78f), text, aLook.Symbol);
+        }
         float x = std::floor(aPos.x + (px - aLook.Width) * 0.5f);
         const float y = std::floor(aPos.y + (px - aLook.TextPx) * 0.5f);
         for (const SquareLook::Glyph& g : aLook.Glyphs)
         {
-            if (g.Symbol) SymbolFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
+            if (g.Font == SquareLook::EFont::Icon) IconFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
+            else if (g.Font == SquareLook::EFont::Symbol) SymbolFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
             else aList->AddText(ImGui::GetFont(), aLook.TextPx, ImVec2(x, y), text, g.Text.c_str());
             x += g.Width;
         }

@@ -109,6 +109,8 @@ namespace ButtonBoxes
 
     namespace
     {
+        // Unicode's private characters: the game symbols' numbers, and another font's own characters.
+        bool IsPrivate(uint32_t cp) { return cp >= 0xE000 && cp <= 0xF8FF; }
         bool IsSpace(uint32_t cp) { return cp == ' ' || cp == 0xA0 || cp == 0x3000 || IsControl(cp); }
         // A sign rather than a letter, a digit or a symbol: "(", ":", "-" ...
         bool IsSign(uint32_t cp)
@@ -127,7 +129,7 @@ namespace ButtonBoxes
             {
                 if (!words.back().empty()) words.emplace_back();
             }
-            else if (IsInvisible(cp) || !aCanDraw(cp)) continue;
+            else if (IsInvisible(cp) || IsPrivate(cp) || !aCanDraw(cp)) continue;
             else (IsSign(cp) ? signs : words.back()).push_back(cp);
         }
         if (words.back().empty()) words.pop_back();
