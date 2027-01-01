@@ -5966,11 +5966,11 @@ squad), typed into the squad broadcast box:
 | Typed | Result |
 |---|---|
 | `/1 test` | "Incoming Broadcast", then `Subgroup: test`. The `/1` isn't shown |
-| `/sg test` | A `[P]` chat line with no "Incoming Broadcast" in the owner's screenshot |
+| `/sg test` | An ordinary `[P]` message to the player's own party, not a broadcast (owner) |
 | `/squad test` | An ordinary `[Squad]` chat message, not a broadcast |
 
 So the targets are the whole squad (nothing in front, as today) and `/1` to `/15`. "My subgroup"
-(`/sg`) is left out, because the screenshot shows a chat line and not a broadcast. Only `/1` was
+(`/sg`) is left out, because it isn't a broadcast. Only `/1` was
 tried; the other numbers, other game languages and who sees it in a full squad are in-game checks.
 
 **Approaches:** the target is written in the message, `/3 Move to B` (chosen). The sender already
