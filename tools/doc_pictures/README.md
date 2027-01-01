@@ -64,6 +64,7 @@ Before `load`:
 | `setup "2. The library window"` | The library and settings of that group in `docs/screenshots.md` |
 | `map ID` | Where the player is (50, Lion's Arch, without it) |
 | `setting NAME "JSON"` | One of `settings.json`'s settings, instead of the set-up's |
+| `buttonbox "NAME" X Y COLUMNS SQUARE "ITEM"...` | A button box that's there from the start, with a square for each item: `"WvW rally"`, or with its label and colour `"WvW rally\|WR\|blue"`. `SQUARE` is the squares' size (28 to 56) |
 | `sound "FILE" SECONDS` | A silent WAV file in the player's `sounds` folder |
 | `file "WHERE" "FILE"` | A file of ours in the addon's folder, like `"imports/Alex.json"`. `no_documents/` in it is the player's Documents |
 | `maplist "FILE"` | The ids of every map, for "Map list: N maps" (`files/map-ids.json`). Without it the list only has the few maps the pictures name |

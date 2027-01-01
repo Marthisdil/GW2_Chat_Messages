@@ -17,6 +17,7 @@
 #include <fstream>
 #include <functional>
 #include <map>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -52,6 +53,7 @@ namespace
     bool               s_DueSoon = true; // when the next minute begins; false: in just under 15 minutes
     std::string        s_Clock;     // the time of the day it is for the addon, like "19:45"; none: the PC's
     json               s_Settings = json::object(); // put over the set-up's
+    std::vector<Words> s_ButtonBoxes; // each `buttonbox` line
     std::map<std::string, float> s_Sounds; // the player's own sound files: their seconds
     std::map<std::string, std::string> s_Files; // more files in the addon's folder: where, and what's in them
     json               s_MapIds;    // every map's id, instead of the few MakeHome names
@@ -203,6 +205,38 @@ namespace
         return {std::istreambuf_iterator<char>(in), {}};
     }
 
+    // buttonbox "NAME" X Y COLUMNS SQUARE "ITEM[|LABEL[|COLOUR]]"...: button boxes that are there from the start.
+    void MakeButtonBoxes(ScreenshotMode::Demo& aDemo)
+    {
+        if (s_ButtonBoxes.empty()) return;
+        const auto hex = [](uint64_t aId) { char id[17]; std::snprintf(id, sizeof(id), "%016llx", static_cast<unsigned long long>(aId)); return std::string(id); };
+        json boxes = json::array();
+        for (const Words& w : s_ButtonBoxes)
+        {
+            json squares = json::array();
+            for (size_t i = 6; i < w.size(); i++)
+            {
+                std::stringstream parts(w[i]);
+                std::string name, label, colour;
+                std::getline(parts, name, '|');
+                std::getline(parts, label, '|');
+                std::getline(parts, colour, '|');
+                MacroTree::Node* n = nullptr;
+                for (MacroTree::Node* top : {&aDemo.Library.Root(), &aDemo.Library.Chains(), &aDemo.Library.Scheduled(), &aDemo.Library.ScheduleChains()})
+                    if (!n) n = FindMacro(*top, name);
+                if (!n) Fail("Nothing called " + name);
+                json square{{"id", hex(n->Id)}};
+                if (!label.empty()) square["label"] = label;
+                if (!colour.empty()) square["colour"] = colour;
+                squares.push_back(square);
+            }
+            boxes.push_back({{"id", hex(0xB0C5000000000001ull + boxes.size())}, {"name", w[1]}, {"shown", true}, {"locked", false}, {"show_name", true},
+                             {"columns", std::stoi(w[4])}, {"square", std::stoi(w[5])}, {"x", std::stof(w[2]) * s_Options.Scale}, {"y", std::stof(w[3]) * s_Options.Scale},
+                             {"screen_w", s_Options.Width}, {"screen_h", s_Options.Height}, {"squares", squares}});
+        }
+        aDemo.Settings["button_boxes"] = boxes;
+    }
+
     // A silent WAV file (8,000 Hz, mono, 16 bit) in the player's sounds folder.
     void MakeSound(const fs::path& aDir, const std::string& aName, float aSeconds)
     {
@@ -235,6 +269,7 @@ namespace
         ScreenshotMode::Demo demo =
             ScreenshotMode::Build(*group, static_cast<float>(s_Options.Width), static_cast<float>(s_Options.Height), now);
         if (!s_DueMacro.empty()) MakeDue(demo, now);
+        MakeButtonBoxes(demo);
         if (!ScreenshotMode::WantsNotes(*group)) demo.Settings[ReleaseNotes::kSeenSetting] = CHATMSG_VER_TEXT; // no What's new
         for (const auto& kv : s_Settings.items()) demo.Settings[kv.key()] = kv.value();
 
@@ -726,7 +761,7 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "clock", "due", "started", "setting", "sound", "file", "savedkeys", "nochatkey", "opens", "maplist", "gamefolder", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "clock", "due", "started", "setting", "buttonbox", "sound", "file", "savedkeys", "nochatkey", "opens", "maplist", "gamefolder", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
@@ -735,6 +770,12 @@ namespace
         if (c == "clock") { s_Clock = At(w, 1); return; }
         if (c == "due" || c == "started") { s_DueMacro = At(w, 1); s_DueSoon = c == "due"; return; }
         if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
+        if (c == "buttonbox")
+        {
+            for (size_t i = 2; i < 6; i++) Number(At(w, i));
+            s_ButtonBoxes.push_back(w);
+            return;
+        }
         if (c == "sound") { s_Sounds[At(w, 1)] = Number(At(w, 2)); return; }
         if (c == "file") // file "WHERE" "FILE"
         {
