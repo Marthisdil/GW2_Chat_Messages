@@ -43,7 +43,8 @@ with (2026-12-31), neither of them part of the addon or the repository:
 5. **An icon that's newer than that commit:** change the commit in the script (`COMMIT`) and here, and look at every icon again, since
    an old one may have been redrawn.
 6. **Credit it:** `build\venv\Scripts\python -I -X utf8 tools\build_icon_font.py --credits` prints the list for
-   `THIRD-PARTY-NOTICES.txt`. A new artist goes into every place of the credits table in `docs/design.md`, "Button boxes", "Game symbols".
+   `THIRD-PARTY-NOTICES.txt`. A new artist goes into every place of the credits table in `docs/design.md`, "Button boxes", "Game symbols",
+   and into `FOLDERS` and `ADDRESSES` in the script, as `license.txt` gives them.
 7. **Delete** `build\venv` and `build\game-icons.git` again.
 
 ## Calls

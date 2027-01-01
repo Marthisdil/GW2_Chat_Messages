@@ -346,8 +346,8 @@ namespace BoxSymbols
         struct Table
         {
             std::vector<Symbol> Shapes;
-            Part                ShapesPart[1];
-            Group               Groups[10];
+            Part                ShapesPart[1] = {};
+            Group               Groups[10] = {};
 
             Table()
             {

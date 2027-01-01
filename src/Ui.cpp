@@ -11083,7 +11083,8 @@ namespace
         }
         const ImFont*      font  = SymbolFont::Get();
         const ImFontGlyph* glyph = font ? font->FindGlyphNoFallback(static_cast<ImWchar>(aCp)) : nullptr;
-        const float        seen  = glyph ? std::max(glyph->X1 - glyph->X0, glyph->Y1 - glyph->Y0) : 0.0f;
+        if (!glyph) return;
+        const float seen = std::max(glyph->X1 - glyph->X0, glyph->Y1 - glyph->Y0);
         if (seen <= 0.0f) return;
         const float scale = aSize * 0.8f / seen;
         SymbolFont::Draw(aList, ImVec2(std::floor(aMiddle.x - (glyph->X0 + glyph->X1) * 0.5f * scale), std::floor(aMiddle.y - (glyph->Y0 + glyph->Y1) * 0.5f * scale)),
@@ -11368,9 +11369,6 @@ namespace
         return 0;
     }
 
-    // "Change look...": a square's colour and letters, with effect at once. It's about the box and the item,
-    // so it closes when the square goes. Saved on a colour's click, and once the letters box is left
-    // (FlushButtonBoxes).
     // Who made the icons: their licence asks for it (THIRD-PARTY-NOTICES.txt has every icon's name).
     std::string IconCredits()
     {
@@ -11491,6 +11489,9 @@ namespace
         return picked;
     }
 
+    // "Change look...": a square's colour, letters and symbol, with effect at once. It's about the box and the
+    // item, so it closes when the square goes. Saved on a click on a colour or symbol, and once the letters
+    // box is left (FlushButtonBoxes).
     void DrawSquareLook(const ButtonBoxes::Box& aBox)
     {
         ImGui::SetNextWindowBgAlpha(1.0f); // what's behind it would show through between the symbols

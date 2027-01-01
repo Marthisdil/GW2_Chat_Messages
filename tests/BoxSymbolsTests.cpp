@@ -113,13 +113,7 @@ static void TestMatchesTheList()
     {
         if (!line.empty() && line.back() == '\r') line.pop_back();
         if (line.compare(0, 3, "## ") == 0) heading = line; // kept only with icons under it
-        else if (line.compare(0, 4, "### ") == 0)
-        {
-            if (!heading.empty()) list.push_back(heading);
-            heading.clear();
-            list.push_back(line);
-        }
-        else if (line.compare(0, 4, "| U+") == 0)
+        else if (line.compare(0, 4, "### ") == 0 || line.compare(0, 4, "| U+") == 0)
         {
             if (!heading.empty()) list.push_back(heading);
             heading.clear();
