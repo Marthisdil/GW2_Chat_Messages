@@ -1847,7 +1847,10 @@ big as a letter, and **Change look...** has a solid background, since the screen
 - **A place is found again when the window's width or the text size turns out different** in its first frames: ImGui starts a new
   window at 20 px.
 - **Out by itself without a place of its own** (its button box was hidden or removed): the box stays where it was.
-- **Turn them into buttons** puts the next button 130 px below a schedule's box, so they don't overlap.
+- **Turn them into buttons** puts the boxes of schedules that are on beside where the button box was, clear of the new buttons and of
+  each other, also at the edge of the screen.
+- **A box with Hide until due shows** when its last shown square is removed, or its button box is removed, until it's due the next
+  time, as after taking it out (6 above). Else the schedule would look cancelled. Only hiding the button box leaves it hidden.
 - **The gold border** is set off by a dark line inside the square's edge and stays until the turn is answered. The guild channel's
   colour is nearly the same gold.
 

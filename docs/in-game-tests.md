@@ -508,7 +508,9 @@ Click **Send**: sent once.
 with a grip, and goes on counting. Drag it back in by its title: the square counts on, and nothing was sent. **Hide this button
 box**: `Advert`'s box is on the screen by itself and goes on counting. Show the button box again: the box is beside it. Right-click
 the square > **Remove from the box**: the box is on the screen by itself. Put it back with **Add...**, remove the button box with **Take them
-off the screen**: `Advert`'s box is still there and on. In the send log, none of this has an entry. Only **Cancel** turns it off.
+off the screen**: `Advert`'s box is still there and on. Make a button box at the bottom of the screen with `Advert`, `Rally` (click its
+square, so it's on) and `Say`, and remove it with **Turn them into buttons**: both boxes and the button are on the screen, none on top of
+another. In the send log, none of this has an entry. Only **Cancel** turns it off.
 
 **BA5. [P3] Windows beside a box.** Open `Meta`'s and another chain's window from their squares: they're below each other beside the
 box. Drag the box by its name: they move with it. Drag it to the right edge of the screen and let go: they change to its

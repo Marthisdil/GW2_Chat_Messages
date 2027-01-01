@@ -11313,6 +11313,8 @@ namespace
     void GoToPickedStage(uint64_t aBox, uint64_t aItem); // below
     void OpenBoxRects(uint64_t aItem, std::vector<ButtonBoxes::Rect>& aOut); // below
     void PutBoxAt(uint64_t aItem, QuickWindow::Vec aPos); // below
+    void ShowBoxAlone(uint64_t aItem); // below
+    std::vector<ButtonBoxes::Rect> TakenBeside(uint64_t aBox, uint64_t aItem); // below
     bool BoxOutBeside(uint64_t aItem, uint64_t aBox, QuickWindow::Vec& aPos); // below
 
     // Its schedule is on and no shown button box has it: its box is on the screen by itself.
@@ -11931,55 +11933,54 @@ namespace
 
     // Removes a button box. aButtons: its squares become buttons, each a step from the last, from where
     // the box was; an item that's gone, or has a button on the screen, gets none. The box of a schedule that's on
-    // goes into that row too. Without aButtons such a box is in its own place from now on. No schedule is turned off.
+    // then goes beside where the button box was, clear of those and of each other. Without aButtons such a box is in
+    // its own place from now on. No schedule is turned off.
     void RemoveButtonBox(uint64_t aBox, bool aButtons)
     {
         const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
         if (!b) return;
-        struct Goes
+        std::vector<const Node*> buttons;
+        std::vector<uint64_t>    timed;
+        for (const ButtonBoxes::Square& q : b->Squares)
         {
-            uint64_t    Id     = 0;
-            const Node* Button = nullptr; // null: a schedule that's on
-        };
-        std::vector<Goes> items;
-        const Node* button = nullptr;
-        size_t      buttons = 0;
-        if (aButtons)
-            for (const ButtonBoxes::Square& q : b->Squares)
-            {
-                const ButtonRef& ref = ButtonRefOf(q.Id);
-                if (ref.Timed && s_Boxes.Find(q.Id)) items.push_back({q.Id, nullptr});
-                if (!ref.Item || s_Buttons.IsShown(q.Id)) continue;
-                items.push_back({q.Id, ref.Item});
-                button = ref.Item;
-                buttons++;
-            }
+            const ButtonRef& ref = ButtonRefOf(q.Id);
+            if (ref.Timed) timed.push_back(q.Id);
+            else if (aButtons && ref.Item && !s_Buttons.IsShown(q.Id)) buttons.push_back(ref.Item);
+        }
         const char* const what = T("Turned a button box's squares into buttons");
-        if (button && !RoomForButtons(buttons, what, *button)) return;
+        if (!buttons.empty() && !RoomForButtons(buttons.size(), what, *buttons.front())) return;
         const auto v = s_BoxViews.find(aBox);
         const QuickWindow::Vec screen = ScreenSize();
         QuickWindow::Vec at = v != s_BoxViews.end() && v->second.Win.Size.X > 0.0f
                                   ? v->second.Win.Pos : QuickWindow::AtSpot(b->Place, {}, screen, BoxStartPos(0, {}, screen));
+        const ButtonBoxes::Rect was = v != s_BoxViews.end() ? v->second.Drawn : ButtonBoxes::Rect{at, at};
         s_ButtonBoxes.RemoveBox(aBox);
         SaveButtonBoxes();
         if (v != s_BoxViews.end()) s_BoxViews.erase(v);
+        std::vector<ButtonBoxes::Rect> taken;
         const float step = Px(30.0f);
-        bool room = true;
-        for (const Goes& g : items)
+        for (const Node* n : buttons)
         {
-            if (g.Button)
-            {
-                room = room && MakeButtonAt(*g.Button, at, what);
-                if (!room) continue;
-            }
-            else if (OnByItself(g.Id))
-            {
-                PutBoxAt(g.Id, at); // the next one goes below it, not over it
-                at.Y += Px(130.0f);
-                continue;
-            }
-            else continue; // another button box that's shown has it
+            if (!MakeButtonAt(*n, at, what)) break;
+            // About a button's, or a chain's window's.
+            const QuickWindow::Vec size = n->IsChain() ? QuickWindow::Vec{Px(240.0f), Px(90.0f)}
+                                                       : QuickWindow::Vec{Px(200.0f), ImGui::GetFrameHeight() + Px(6.0f)};
+            const QuickWindow::Vec p = QuickWindow::Clamp(at, size, screen);
+            taken.push_back({p, {p.X + size.X, p.Y + size.Y}});
             at = {at.X + step, at.Y + step};
+        }
+        for (const uint64_t id : timed)
+        {
+            if (!aButtons) ShowBoxAlone(id);
+            else if (OnByItself(id)) // else it's off, or another button box that's shown has it
+            {
+                const QuickWindow::Vec size{Px(200.0f), Px(140.0f)}; // about a box's
+                std::vector<ButtonBoxes::Rect> others = TakenBeside(aBox, id);
+                others.insert(others.end(), taken.begin(), taken.end());
+                const QuickWindow::Vec p = ButtonBoxes::BesidePos(was, was.Min.Y, size, others, screen, Px(6.0f));
+                PutBoxAt(id, p);
+                taken.push_back({p, {p.X + size.X, p.Y + size.Y}});
+            }
         }
     }
 
@@ -12271,7 +12272,10 @@ namespace
             break;
         case EBoxDo::OpenInLibrary: OpenInLibraryInFront(aItem); break;
         case EBoxDo::TakeOut: TakeSquareOut(aBox, aItem); break;
-        case EBoxDo::RemoveSquare: changed = s_ButtonBoxes.Take(aBox, aItem); break;
+        case EBoxDo::RemoveSquare:
+            changed = s_ButtonBoxes.Take(aBox, aItem);
+            if (changed) ShowBoxAlone(aItem);
+            break;
         case EBoxDo::Lock:
         case EBoxDo::Unlock: changed = s_ButtonBoxes.SetLocked(aBox, aDo == EBoxDo::Lock); break;
         case EBoxDo::Hide: changed = s_ButtonBoxes.SetShown(aBox, false); break;
@@ -12565,6 +12569,13 @@ namespace
         const QuickWindow::Vec size   = w.Win.Size.X > 0.0f ? w.Win.Size : QuickWindow::Vec{Px(180.0f), Px(110.0f)};
         s_Boxes.SetPlace(aItem, QuickWindow::SpotFor(QuickWindow::Clamp(aPos, size, screen), screen));
         w.Revealed = true;
+    }
+
+    // Its last shown square is gone: its box is on the screen, also one that's hidden until due, until it has been
+    // due again. Otherwise the schedule would look cancelled. Nothing while it's off, or another button box has it.
+    void ShowBoxAlone(uint64_t aItem)
+    {
+        if (OnByItself(aItem)) s_BoxWins[aItem].Revealed = true;
     }
 
     // Where it's drawn beside aBox, while it's out there.
