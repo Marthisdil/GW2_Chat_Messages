@@ -22,6 +22,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - The limit of 50 on-screen buttons and open boxes now counts the squares in button boxes too.
 
+## [2027.01.01.0000] - 2027-01-01 (Rel)
+
 ### Fixed
 - **Ctrl+Z could crash the game** in one of the addon's text or number boxes, after the box had been emptied or its text
   replaced. For example: type in the library's search box, press Backspace, click its **x**, click the box again and press Ctrl+Z.
