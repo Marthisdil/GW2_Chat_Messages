@@ -21,26 +21,19 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Nine releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Ten releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
 2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
 fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros), 2026.12.28.2303
-(Get packs and sounds for scheduled macros) and 2026.12.31.0551 (schedule chains, and sharing and
-rating packs). **The current version is 2026.12.31.0551** (published 2026-12-31 UTC). The addon has
-been listed in Raidcore's library since about 2026-12-09:
-https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
+(Get packs and sounds for scheduled macros), 2026.12.31.0551 (schedule chains, and sharing and
+rating packs) and 2027.01.01.0000 (the Ctrl+Z crash fix). **The current version is
+2027.01.01.0000** (published 2027-01-01 UTC). The addon has been listed in Raidcore's library
+since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
 
-**Now (2026-12-31):** 2026.12.31.0551 is out, after a full security audit. It released:
-- **Schedule chains** (section 7, item hh).
-- **Sharing and rating packs** from the game (item gg).
-- **Get packs:** a toolbar button and **Only packs I don't have** (items bb and cc).
-- **Show a button on the screen** in the library's right-click menu (item dd).
-- **Fixes:** long on-screen alerts are no longer cut off (item ee); unloading no longer waits on a
-  `sounds` folder on a network drive, which isn't used any more (item ff); **Chains**, **Scheduled**
-  and the **Trash bin** stay open or closed as you left them; a damaged or made-up library file can
-  no longer freeze or crash the game when a macro is restored from the trash bin.
-
-The overview video is posted and linked (item jj). Next: button boxes (section 1, item f).
+**Now (2027-01-01):** 2027.01.01.0000 is out, and it has only the fix for the Ctrl+Z crash.
+**Button boxes** (section 7, item ll) and **Brazilian Portuguese** are in `main` and wait for the
+next release, which needs its in-game checks first (`docs/in-game-tests.md`, "Before the next
+release") and the full security audit (`docs/security-findings.md`).
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -198,22 +191,7 @@ in `docs/design.md`, "Brazilian Portuguese".
 `привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
 sent.
 
-### f) Button boxes: one button or container for many things (added 2026-12-28, owner; was 1a a; was item c; was b) (moved from section 1a to section 1, 2026-12-31, owner)
-
-**The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
-things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
-they were using 6-7 different buttons on their screen for things. so i told them i'd brainstorm about
-it."
-
-**Designed 2026-12-30** ([PR #439](https://github.com/Marthisdil/GW2_Chat_Messages/pull/439)), **not
-built.** The design is in `docs/design.md`, "Button boxes".
-- **When:** next. The release it waited for, 2026.12.31.0551, is out.
-- **How:** two pull requests, released together: 1. button boxes with macros, folders and chains;
-  2. scheduled macros and schedule chains.
-- **Model:** Opus.
-- **Advanced option?** **No.**
-
-### g) Translator mode (added 2026-12-02, brainstorm) (moved from section 4 to section 5, 2026-12-19, owner; was 4c) (moved from section 5 to section 1, 2026-12-31, owner; was 5f)
+### f) Translator mode (added 2026-12-02, brainstorm) (moved from section 4 to section 5, 2026-12-19, owner; was 4c) (moved from section 5 to section 1, 2026-12-31, owner; was 5f; was 1g)
 
 **Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
 
@@ -981,7 +959,7 @@ send. Fast for a few callouts in combat.
   hold-and-release reading must never block or swallow game input (Nexus InputBind events only),
   and a release outside a slice must send nothing.
 
-(suggested 2026-12-31) Best left until button boxes (section 1, item f) and "A quick menu that's
+(suggested 2026-12-31) Best left until button boxes (section 7, item ll) and "A quick menu that's
 ready to type" (item o) are out, as they may cover the same need.
 
 **Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
@@ -1615,8 +1593,8 @@ In-game checks AI3 to AI7 and N4; screenshots #102 and #103. Advanced options: n
 ### v) ~~Special character picker, with the paste list~~ (added 2026-11-20, owner; decided 2026-12-12 and 2026-12-23, owner; built 2026-12-23, [PR #312](https://github.com/Marthisdil/GW2_Chat_Messages/pull/312); was 3i, and part 2 of 3a)
 
 Details: `docs/design.md`, "Special character picker"; what's in it and what's left out:
-`docs/reference/gw2-chat-characters.md`. Names are English only for now (section 1, "Brainstorm:
-translate the special character picker's names"). In-game session AT; screenshot #104. Advanced
+`docs/reference/gw2-chat-characters.md`. Names are English only for now (section 4, item h,
+"Brainstorm: translate the special character picker's names"). In-game session AT; screenshot #104. Advanced
 options: no.
 
 ### w) ~~Preview in the game's chat look~~ (added 2026-11-29, owner: from the UI review; decided and built 2026-12-23, [PR #315](https://github.com/Marthisdil/GW2_Chat_Messages/pull/315); was 3g)
@@ -1865,6 +1843,19 @@ options: no.
 **Still owed:** the in-game checks left in session AS. **Upkeep:** after a game update, run the script
 again to flag changed wiki pages.
 
+### ll) ~~Button boxes: one button or container for many things~~ (added 2026-12-28, owner; designed 2026-12-30, [PR #439](https://github.com/Marthisdil/GW2_Chat_Messages/pull/439); built 2026-12-31, merged by 2027-01-01 UTC, [PR #464](https://github.com/Marthisdil/GW2_Chat_Messages/pull/464), [PR #468](https://github.com/Marthisdil/GW2_Chat_Messages/pull/468), [PR #469](https://github.com/Marthisdil/GW2_Chat_Messages/pull/469); was 1a a; was 1f; was item c; was b)
+
+Details: `docs/design.md`, "Button boxes". A small window of coloured squares that does the work of many
+on-screen buttons: macros, folders, chains, scheduled macros and schedule chains. Advanced options: no.
+
+**Merged, not released yet:** it waits for the next release, with the in-game checks (session BA, and AV1 and
+AV3 again) and the full security audit first.
+
+**The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
+things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
+they were using 6-7 different buttons on their screen for things. so i told them i'd brainstorm about
+it."
+
 ## 8. Removed
 
 Items the owner decided **not** to implement (first batch 2026-12-14). The title is struck through; the text stays as the record, so the idea is not suggested again by accident. Removed items are never deleted outright. Built items go to section 7, Completed, not here.
@@ -1952,7 +1943,7 @@ part of `{txt}` (a random line) with no file reading: every choice is written in
 
 ### g) ~~On-screen icon bar for macros (added 2026-11-20)~~
 
-*Removed 2026-12-30 (owner): button boxes (section 1, item f) take care of it. Their first version
+*Removed 2026-12-30 (owner): button boxes (section 7, item ll) take care of it. Their first version
 has no full-colour icons (`docs/design.md`, "Button boxes"). The text below is kept as the record.*
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons

@@ -596,7 +596,7 @@ works with the box off and on.
 
 ## Library order (built 2026-12-17)
 
-From the todo list (section 1, item e; owner's request 2026-12-13, answers 2026-12-17). Not
+From the todo list (section 7, item i; owner's request 2026-12-13, answers 2026-12-17). Not
 behind Advanced options (owner, 2026-12-14): sorting by default is the everyday, expected
 behaviour, and the checkbox that turns it off is itself the switch. Works with the box off and on.
 
@@ -1538,7 +1538,7 @@ coming, we decide again.
 
 ## Quick menu window
 
-Built 2026-12-16 from the todo list (section 2, items a and b: "Keep the quick menu open until a
+Built 2026-12-16 from the todo list (section 7, item d: "Keep the quick menu open until a
 macro is sent" and "Open the quick menu where you want it", the owner's requests of 2026-12-13,
 revised 2026-12-15, decided 2026-12-16). The quick menu opened by its **key** is a window of ours
 instead of an ImGui pop-up. What it lists is unchanged (Favourites with the pinned first, Recently
@@ -1635,7 +1635,7 @@ the box off and on.
 
 ## On-screen buttons
 
-Built 2026-12-16 from the todo list (section 2, item c: "A button on the screen for a macro or a
+Built 2026-12-16 from the todo list (section 7, item e: "A button on the screen for a macro or a
 folder", the owner's request of 2026-12-13, reworked 2026-12-15, every open point decided
 2026-12-16). A macro or a folder can have a small button of its own on the screen. Advanced
 options: **no** (2026-12-13, as for chains and the icon bar): it's a way to send, like the quick
@@ -1751,7 +1751,7 @@ blocked while the box is off.
 
 ## Button boxes (designed 2026-12-30, built 2026-12-31)
 
-*(Brainstormed with the owner 2026-12-29 and 2026-12-30 from the todo list (section 1a, "one button or container for
+*(Brainstormed with the owner 2026-12-29 and 2026-12-30 from the todo list (section 7, item ll, "one button or container for
 many things"), after a player said they had six or seven on-screen buttons.)* A **button box** is a small window on
 the screen that holds on-screen buttons as coloured **squares**. It does the work of many buttons in one spot. A
 player can have several, for example one for WvW and one for raids.
@@ -2168,7 +2168,7 @@ what a click on **Send** does are unchanged.
 
 ## The New button
 
-Built 2026-12-16 from the todo list (section 1, "One New button in the library", the owner's
+Built 2026-12-16 from the todo list (section 7, item f, "One New button in the library", the owner's
 request of 2026-12-16). The library's toolbar has one **New** button (a down arrow after the word,
 drawn with `ImGui::RenderArrow`: the fonts may not have a "v" glyph) in place of **New folder** and
 **New macro**. Advanced options: **no** (owner, 2026-12-16): it's how every player makes things;
@@ -2227,7 +2227,7 @@ off and on. (**Chained macro** was greyed here until 2026-12-16; it's on since c
 
 ## Chained macros
 
-The library side was built 2026-12-16 (PR 1 of 2) from the todo list (section 3, "Chained macros:
+The library side was built 2026-12-16 (PR 1 of 2) from the todo list (section 7, item g, "Chained macros:
 one button that steps through a list"); the sending side (the step, the on-screen chain window,
 the quick menu's Chains entry, **New** > **Chained macro** and the example chain) was built the
 same day (PR 2 of 2, below, "Sending"). A **chain** is a named, ordered list
@@ -2572,7 +2572,7 @@ change (one walk of the Chains tree and the bin), never per frame.
 
 ## Scheduled macros
 
-*(Designed with the owner 2026-12-23, from the todo list (section 4, "Reminder box for a macro",
+*(Designed with the owner 2026-12-23, from the todo list (section 7, item x, then "Reminder box for a macro",
 first added 2026-11-24 as "Scheduled and repeating macros"). **Built 2026-12-24** in two PRs, the
 library side (PR #331) and the boxes: "As built" at the end says what each settled.)*
 
@@ -2913,8 +2913,8 @@ What the second PR settled beyond the design above.
 ## Sounds for scheduled macros (designed 2026-12-26, built 2026-12-27)
 
 **This is one piece of work: todo 3h and 3i are built together, at the same time (owner, 2026-12-26).** They
-are the entries "A sound checkbox per scheduled macro" (3h) and "Custom sound choices for the per-macro sound"
-(3i) in `docs/todo.md`, section 3; both point here. When work on either starts, start from this design and do
+are the entries "A sound checkbox per scheduled macro" (then 3h) and "Custom sound choices for the per-macro sound"
+(then 3i), now `docs/todo.md`, section 7, items z and aa; both point here. When work on either starts, start from this design and do
 both. **Built (2026-12-27):** PR 1, the choice (#370, #371), and PR 2, the player's own files (the `sounds` folder).
 The plan for both is `docs/superpowers/plans/2026-12-27-scheduled-sounds.md`.
 
@@ -3239,7 +3239,7 @@ your own price" with nothing said about 0. They're added only if the owner opens
 saved format, exports (PR #427); 2. the library (PR #433); 3. the box, the quick menu, the log, the wiki ("As built: the box", below).
 The next release ships all three, after the full audit and the checks named in `docs/in-game-tests.md`.)*
 
-*(Brainstormed with the owner 2026-12-28 from the todo list (section 1, item g, "chained, scheduled
+*(Brainstormed with the owner 2026-12-28 from the todo list (section 7, item hh, "chained, scheduled
 macros").)* A **schedule chain** is one event made of **stages**. Each stage has a message, a timer and
 a count, and takes over when the one before it is done. One box on the screen follows the whole event.
 **Nothing is ever sent without a click**, as for scheduled macros.
@@ -3933,7 +3933,7 @@ channel summary, unit tested in `tests/SendLogTests.cpp`), the window and the en
 
 ## Help menu
 
-*(Built 2026-12-12 from the todo list (section 1, "Help (?) button in the library's toolbar",
+*(Built 2026-12-12 from the todo list (section 7, item a, "Help (?) button in the library's toolbar",
 added by the owner the same day); all in `Ui.cpp`'s `DrawToolbar`.)*
 
 - **Where:** a **?** button at the end of the library window's toolbar, just before the settings
@@ -3961,7 +3961,7 @@ added by the owner the same day); all in `Ui.cpp`'s `DrawToolbar`.)*
 
 ## Reports from the game
 
-*(Decided by the owner and built 2026-12-23 from the todo list (section 1, "Send a bug report or
+*(Decided by the owner and built 2026-12-23 from the todo list (section 7, item u, "Send a bug report or
 feature request from the game"); `src/ReportForm.*` (the rules, unit tested in
 `tests/ReportFormTests.cpp`), `Storage::OpenReportForm`, and the window in `Ui.cpp`.)*
 
