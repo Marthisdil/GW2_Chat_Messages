@@ -6,7 +6,7 @@
 # Usage (from the repository root):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Build-MetaPack.ps1 -Source tools/meta_pack/src/en/heart-of-thorns.json -Facts private/meta_pack_facts/heart-of-thorns.facts.json -Out build/meta_packs/en/heart-of-thorns.json
 #
-# A source with a "language" (de, fr, es) is a translation: languages.json has that language's
+# A source with a "language" (de, fr, es, pt-br) is a translation: languages.json has that language's
 # letters, folder mark and note texts, and it must have the chains, steps and waypoints of the
 # English source (../en/<same file name>).
 #
@@ -61,9 +61,10 @@ function Test-Letters([string]$Text) {
     return $true
 }
 
-# The map's official name in the pack's language (Get-MetaFacts.ps1 reads them).
+# The map's official name in the pack's language (Get-MetaFacts.ps1 reads them). A language the game
+# doesn't have ("english_map_names" in languages.json) uses the English one.
 function Get-MapName($Map) {
-    if ($lang -eq "en") { return [string]$Map.name }
+    if ($lang -eq "en" -or (Get-Field $texts "english_map_names")) { return [string]$Map.name }
     $found = @(Get-Field $factData "names") | Where-Object { $_ -and $_.kind -eq "map" -and $_.en -ceq $Map.name } | Select-Object -First 1
     $name = Get-Field $found $lang
     if (-not $name) { Fail "The facts have no official $lang name for the map '$($Map.name)'"; return "?" }

@@ -3,7 +3,8 @@
 Ready-made [chains](Chained-Macros) for Guild Wars 2's meta events and world bosses: the callouts
 for each step, with waypoint links. They aren't built into the addon: you add the ones you want in its
 [Get packs](Get-Packs) window, or download a pack from the website and [import](Import-and-Export) it. They
-come in **English**, **German**, **French** and **Spanish**.
+come in **English**, **German**, **French** and **Spanish**. They're translated into **Brazilian
+Portuguese** too, but those aren't in the library yet.
 
 They're in the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/),
 a website where you can search every pack and read its messages before you download it. My own packs

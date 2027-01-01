@@ -1,0 +1,347 @@
+{
+  "pack": "janthir-wilds",
+  "language": "pt-br",
+  "folder": "Janthir Wilds (PT-BR)",
+  "chains": [
+    {
+      "map": "ls",
+      "name": "Lowland Shore: Sleuth Brawlfields",
+      "pages": [
+        "Sleuth Brawlfields"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sleuth Brawlfields em Lowland Shore: venham assistir e lutar na arena kodan! Entrem no squad."
+            }
+          ]
+        },
+        {
+          "name": "Lutas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Entrem na arena para lutar. Os eventos alternam entre lutas de treino e treino de filhotes, a cada 3 a 5 minutos."
+            }
+          ]
+        },
+        {
+          "name": "Torcida",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sentem-se num assento ou falem com Brushing Branches para pegar as skills de torcida."
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Barbed Vale entra no ringue: provem o seu valor!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Boas lutas! Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "js",
+      "name": "Janthir Syntri: Of Mists and Monsters",
+      "pages": [
+        "Of Mists and Monsters"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Of Mists and Monsters em breve em Janthir Syntri! Entrem no squad, waypoint Stricken Plains <<wp:Stricken Plains Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Divisão",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se por igual: norte para Decima (Kindle Barrens), sul para Greer (Infested Quag). Os dois titãs têm que morrer com até 30 segundos de diferença."
+            }
+          ]
+        },
+        {
+          "name": "Mecânicas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Decima: pelo menos 3 jogadores na linha verde até os conduítes. Greer: 3 juntos em cada círculo verde. Evitem o vermelho e o roxo; levem cleanses ao sul."
+            }
+          ]
+        },
+        {
+          "name": "Fase warclaw",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Em 75% e 25%: quebrem a breakbar e deem a volta no boss com o warclaw, em sentido anti-horário, pelos portões."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os titãs ficaram sem o banquete. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Mistburned Barrens: Valley of Agony",
+      "pages": [
+        "Survey: Into the Valley of Agony"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Into the Valley of Agony (lane norte, Mistburned Barrens)! Entrem no squad, waypoint Alliance Staging Ground <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Escolta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Coletem energia das Mists dos inimigos caídos e joguem no construto de jade, depois escoltem o construto pelo vale."
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dependendo da sequência: sobrecarreguem o construto, mantenham-no vivo contra os titãs, ou derrotem Yagon e o construto capturado."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A agonia espectral passou por enquanto. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Mistburned Barrens: Wraith's Pass",
+      "pages": [
+        "Survey: Wraith's Pass"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Wraith's Pass (lane central, Mistburned Barrens)! Entrem no squad, waypoint Alliance Staging Ground <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Preparação",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ajudem a equipe de pesquisa primeiro: façam arcos e tranquilizantes, ou programem os golems e levem os golems à entrada das ruínas."
+            }
+          ]
+        },
+        {
+          "name": "Jornada",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Achem e destruam a fonte do cheiro de Mists runoff."
+            }
+          ]
+        },
+        {
+          "name": "Pesquisa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Último passo: tranquilizem as criaturas para pesquisa, ou limpem a área enquanto os golems coletam amostras."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pesquisa concluída! Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Mistburned Barrens: Blood Phenom's Corridor",
+      "pages": [
+        "Survey: The Blood Phenom's Corridor"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: The Blood Phenom's Corridor (lane sul, Mistburned Barrens)! Entrem no squad, waypoint Alliance Staging Ground <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Escolta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltem Priory Scholar Ciana até as ruínas do sul."
+            }
+          ]
+        },
+        {
+          "name": "Meio",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Depois: farejem amostras de bloodstone com o warclaw e protejam Ciana, ou defendam os scanners das abelhas e deem descanso aos fantasmas."
+            }
+          ]
+        },
+        {
+          "name": "Manikaz",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Impeçam Manikaz de completar o ritual!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A equipe do sul se instalou no laboratório. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bn",
+      "name": "Bava Nisos: A Titanic Voyage",
+      "pages": [
+        "A Titanic Voyage"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "A Titanic Voyage em breve em Bava Nisos! Entrem no squad, waypoint Mantle's Arrival <<wp:Mantle's Arrival Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Livia",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alimentem o feitiço de Livia com energia titanspawn, depois persigam Livia para dentro do titã e derrotem Lextalion the Merciless."
+            }
+          ]
+        },
+        {
+          "name": "Órgãos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se entre norte, centro e sul e confirmem com seu contato: a aliança ataca as câmaras dos órgãos quando os três estiverem prontos."
+            }
+          ]
+        },
+        {
+          "name": "Barreiras",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rompam as membranas: dano de cerco com turtle ou skyscale, ou derrubem destroços com a corrente do warclaw."
+            }
+          ]
+        },
+        {
+          "name": "Ataque",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ataquem o North Lung, o coração titânico e o South Lung antes que a Spectral Agony inunde o corpo."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Saevus Saxum está gravemente ferido! Encontro em Pericardial Nexus. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

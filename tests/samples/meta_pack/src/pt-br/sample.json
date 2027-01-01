@@ -1,0 +1,49 @@
+{
+  "language": "pt-br",
+  "pack": "sample",
+  "folder": "Sample (PT-BR)",
+  "chains": [
+    {
+      "map": "m1",
+      "name": "Sequência de teste",
+      "pages": [
+        "Test page"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunião",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "O meta de teste já vai começar, encontro em <<wp:North Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Divisão",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Norte <<wp:North Waypoint>> e sul <<wp:South Waypoint>>: dividam-se em dois grupos."
+            }
+          ]
+        },
+        {
+          "name": "Agradecimento",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Valeu por virem, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

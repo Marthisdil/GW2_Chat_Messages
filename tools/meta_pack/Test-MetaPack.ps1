@@ -2,7 +2,7 @@
 # Tests the meta pack scripts on the made-up pack in tests\samples\meta_pack\: no network, and
 # nothing from private\. Run by tools\run_tests.ps1, or by hand from the repository root:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Test-MetaPack.ps1
-# Writes below build\tests\meta_pack\ (the two good packs right in it, for tools\check_schema.ps1).
+# Writes below build\tests\meta_pack\ (the good packs right in it, for tools\check_schema.ps1).
 # Plain ASCII, like every script here: accented letters are written as [char] codes.
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version 2.0
@@ -39,7 +39,7 @@ function Invoke-Builder([string]$Source, [string]$FactsFile, [string]$Out) {
 New-Item -ItemType Directory -Force -Path (Join-Path $root $work) | Out-Null
 Get-ChildItem (Join-Path $root "$work/*.json") -File | Remove-Item -Force
 
-# --- The two good packs ---------------------------------------------------------------------
+# --- The good packs -------------------------------------------------------------------------
 $r = Invoke-Builder "$samples/src/en/sample.json" "$samples/sample.facts.json" "$work/sample.json"
 Check "the English sample builds" ($r.Code -eq 0) $r.Said
 if ($r.Code -eq 0) {
@@ -60,6 +60,20 @@ if ($r.Code -eq 0) {
     Check "German: the note's first line, with the map's official name" ($note[0] -ceq "Paket Sample (DE): Pr${ue}fkette (Pr${ue}fkarte, Karte 1).") $note[0]
     Check "German: the credit, read as UTF-8" ($note[2].Contains("f${ue}r dieses Paket")) $note[2]
     Check "German: both waypoint codes" ($chain.children[1].lines[0].message.Contains("[&BAwAAAA=], Norden [&BAsAAAA=]")) $chain.children[1].lines[0].message
+}
+
+# The game has no Portuguese, and the facts have no "pt-br" names: the map keeps its English one.
+$ecirc = [string][char]0xEA
+$r = Invoke-Builder "$samples/src/pt-br/sample.json" "$samples/sample.facts.json" "$work/sample_pt-br.json"
+Check "the Portuguese sample builds" ($r.Code -eq 0) $r.Said
+if ($r.Code -eq 0) {
+    $folder = (Read-Text "$work/sample_pt-br.json" | ConvertFrom-Json).chains.children[0]
+    $chain = $folder.children[0]
+    $note = $chain.chain_note -split "`n"
+    Check "Portuguese: the folder says its language" ($folder.name -ceq "Sample (PT-BR)") $folder.name
+    Check "Portuguese: the note's first line, with the map's English name" ($note[0] -ceq "Pacote Sample (PT-BR): Sequ${ecirc}ncia de teste (Test Map, mapa 1).") $note[0]
+    Check "Portuguese: the note says it's machine-translated" ($note[2].Contains("Tradu" + [char]0xE7 + [char]0xE3 + "o autom" + [char]0xE1 + "tica")) $note[2]
+    Check "Portuguese: both waypoint codes" ($chain.children[1].lines[0].message.Contains("[&BAsAAAA=] e sul [&BAwAAAA=]")) $chain.children[1].lines[0].message
 }
 
 # --- What stops a translated pack -------------------------------------------------------------
@@ -112,6 +126,12 @@ Expect-Problem "another schedule segment" {
 } "English source"
 Expect-Problem "a missing chain" { $de.chains = @() } "English source"
 Expect-Problem "a map without an official name" { $factData.names[0].de = $null } "no official de name for the map 'Test Map'"
+Expect-Problem "a map without an official French name" {
+    $factData.names[0].fr = $null; $de.language = "fr"; $de.folder = "Sample (FR)"; $case.Out = "$dir/out/sample_fr.json"
+} "no official fr name for the map 'Test Map'"
+Expect-Problem "a map without an official Spanish name" {
+    $factData.names[0].es = $null; $de.language = "es"; $de.folder = "Sample (ES)"; $case.Out = "$dir/out/sample_es.json"
+} "no official es name for the map 'Test Map'"
 Expect-Problem "facts without names" { $factData.PSObject.Properties.Remove("names") } "no official de name for the map 'Test Map'"
 Expect-Problem "a missing facts file" { $case.Facts = "$dir/none.facts.json" } ("Not found: " + [Regex]::Escape((Join-Path $root "")) + ".*none\.facts\.json.*full path")
 
@@ -135,10 +155,11 @@ Check "a name of 201 characters is none" ($null -eq (Get-CleanName ("a" * 201)))
 Check "a name's no-break spaces, curly apostrophe and line break tag become plain" (Same (Get-CleanName ("L" + [char]0x2019 + "Or" + [char]0xA0 + ":" + [char]0x202F + "A<br>B")) "L'Or : A B")
 $languages = Read-JsonFile "tools/meta_pack/languages.json"
 $western = [Text.Encoding]::GetEncoding(1252, (New-Object Text.EncoderExceptionFallback), (New-Object Text.DecoderExceptionFallback))
-foreach ($l in @("de", "fr", "es")) {
+foreach ($l in @("de", "fr", "es", "pt-br")) {
     try { $western.GetBytes([string]$languages.$l.letters) | Out-Null; $ok = $true } catch { $ok = $false }
     Check "$l`: every letter is in code page 1252" $ok
 }
+foreach ($l in @("de", "fr", "es")) { Check "$l`: needs the maps' official names" ($null -eq (Get-Field $languages.$l "english_map_names")) }
 Check "fr: the letters of 'Mont Maelstr.m', an official map name" ($languages.fr.letters.IndexOf([char]0xF6) -ge 0)
 
 function New-Events($Rows, [int]$Column) {

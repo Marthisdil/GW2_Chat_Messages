@@ -1,0 +1,360 @@
+{
+  "pack": "living-world-season-3",
+  "language": "pt-br",
+  "folder": "Living World Season 3 (PT-BR)",
+  "chains": [
+    {
+      "map": "bf",
+      "name": "Bloodstone Fen: Bloodstone Maw",
+      "pages": [
+        "Bloodstone Maw (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bloodstone Maw em Bloodstone Fen! Entrem no squad, waypoint Depths of the Maw <<wp:Depths of the Maw Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Construtos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem os construtos de jade antes que drenem a bloodstone (quatro locais)."
+            }
+          ]
+        },
+        {
+          "name": "Guardian",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dispersem o Unbound Guardian no fundo da Maw. Se todos os bosses de jade caírem, um legendary aparece na Cavern of Unseen Lights."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Feito. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Bloodstone Fen: Fragmented Wastes",
+      "pages": [
+        "Fragmented Wastes (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Fendas de Fragmented Wastes em Bloodstone Fen! Entrem no squad, waypoint Ground Zero <<wp:Ground Zero Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fendas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Fechem as oito fendas: matem as feras que saem das fendas flamejantes, gélidas e trovejantes."
+            }
+          ]
+        },
+        {
+          "name": "Elemental",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Fendas fechadas: matem o enorme elemental de bloodstone em Bloodstone's Shell!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Bloodstone Fen: Spirits of the Canyons",
+      "pages": [
+        "The spirits mostly come out at night. Mostly..."
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Espíritos de Haunted Canyons em Bloodstone Fen (meta noturno): entrem no squad! Waypoint Zealot's Overlook <<wp:Zealot's Overlook Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Exorcismo",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "À noite: exorcizem os espíritos enfurecidos nos cânions."
+            }
+          ]
+        },
+        {
+          "name": "Espíritos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Derrotem os espíritos furiosos um por vez: Ehrin, Nyle, Josa e Lloyd, depois escoltem Alari Doubleblade."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os cânions estão em silêncio. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bt",
+      "name": "Bitterfrost: Beacons of Koda",
+      "pages": [
+        "Beacons of Koda"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Beacons of Koda em Bitterfrost Frontier! Entrem no squad, waypoint Koda's Welcome <<wp:Koda's Welcome Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Braseiros",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Acendam os nove braseiros de Koda antes que a tempestade chegue e mantenham-nos acesos."
+            }
+          ]
+        },
+        {
+          "name": "Nevasca",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nevasca de Jormag: dividam-se e continuem defendendo e reacendendo os braseiros."
+            }
+          ]
+        },
+        {
+          "name": "Champions",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem os nove champions de Jormag e mantenham os braseiros acesos!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A Koda's Flame brilha forte: usem-na para achar tesouros no gelo. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ld",
+      "name": "Lake Doric: White Mantle Control",
+      "pages": [
+        "Lake Doric White Mantle Control"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Saidra"
+        },
+        {
+          "segment": 2,
+          "label": "Loamhurst"
+        },
+        {
+          "segment": 3,
+          "label": "Noran"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Lutas pelos povoados de Lake Doric: entrem no squad! O alvo é anunciado 5 minutos antes de começar. Doric's Landing <<wp:Doric's Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Povoados",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Saidra's Haven <<wp:Doric's Landing Waypoint>> New Loamhurst <<wp:Lakeside Bazaar Waypoint>> Noran's Homestead <<wp:Red Leaf Retreat Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Luta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defendam ou retomem o povoado anunciado. Todos para lá!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Boa luta. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sl",
+      "name": "Siren's Landing: Shrine Power Grid",
+      "pages": [
+        "Orrian Shrine Power Grid"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Orrian Shrine Power Grid em Siren's Landing! Entrem no squad, waypoint Camp Reclamation <<wp:Camp Reclamation Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Energia",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se em quatro: energizem os santuários nordeste, noroeste, sudeste e sudoeste."
+            }
+          ]
+        },
+        {
+          "name": "Defesa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defendam os quatro santuários e mantenham a rede energizada."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A rede foi restaurada. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dr",
+      "name": "Draconis Mons: Cull the Destroyers",
+      "pages": [
+        "Cull the destroyers"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Cull the Destroyers em Draconis Mons! Entrem no squad, waypoint Mariner Landing <<wp:Mariner Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Acúmulo",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reduzam os destroyers que se acumulam (sete grupos)."
+            }
+          ]
+        },
+        {
+          "name": "Tocas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruam os aglomerados de tocas e os champions que os guardam (quatro)."
+            }
+          ]
+        },
+        {
+          "name": "Tenentes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem os dois tenentes destroyer no Boiling Sea, oeste e leste."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os destroyers foram abatidos. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
