@@ -17,4 +17,4 @@ wait 900
 pointer on
 expect "Start over"
 expect "Step 2/4"
-shot chain-details.png pad 6 "##details"
+shot chain-details.png pad 6 "##details" "##Tooltip_00"

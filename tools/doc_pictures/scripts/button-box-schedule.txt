@@ -13,7 +13,7 @@ drag "Missions tonight" to at 900 800 # out of the picture
 drag "Guild rally" to at 900 900
 click at 88 115 # WvW rally's square: its box opens, and its schedule is on
 wait 400
-expect "Starts 7:45 pm"
+expect "Click to tuck its box away. Its schedule goes on."
 click at 88 115 # tucked away again
 park
 wait 300

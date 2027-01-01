@@ -5,7 +5,7 @@ setup "2. The library window"
 setting advanced_options "false"
 load
 open library
-place "Chat Messages" 40 40 1100 640
+place "Chat Messages" 40 40 1100 720
 click "Collapse all"
 click "Scheduled" partly in "##tree" left
 click "Guild evenings" partly in "##tree" left
@@ -14,4 +14,5 @@ wait 300
 park
 expect "At a set time"
 expect "Every day" partly
+expect "Pin to Favourites"
 shot scheduled-set-time.png pad 6 "##details"

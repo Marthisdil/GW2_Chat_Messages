@@ -1,0 +1,49 @@
+# docs/screenshots.md #187
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+clock 18:20
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+move at 200 60
+open menu
+wait 300
+click "Scheduled" in "chatmsg_quickmenu"
+wait 300
+rightclick "Squad advert" partly in "chatmsg_quickmenu"
+wait 300
+click "Pin to Favourites"
+wait 300
+click "Schedule Chains" partly in "chatmsg_quickmenu"
+wait 300
+rightclick "WvW rally" partly in "chatmsg_quickmenu"
+wait 300
+click "Pin to Favourites"
+wait 300
+click "Scheduled" in "chatmsg_quickmenu"
+wait 300
+click "Chains" in "chatmsg_quickmenu"
+wait 300
+click "Meta trains" partly in "chatmsg_quickmenu"
+wait 300
+rightclick "Meta formups: " partly in "chatmsg_quickmenu"
+wait 300
+click "Pin to Favourites"
+wait 300
+click "Chains" in "chatmsg_quickmenu"
+wait 300
+rightclick "Meta formups: " partly in "chatmsg_quickmenu"
+wait 300
+click "Move up"
+wait 300
+rightclick "Meta formups: " partly in "chatmsg_quickmenu"
+wait 300
+click "Move up"
+wait 300
+park
+wait 300
+expect "Favourites"
+expect "Squad advert"
+expect "WvW rally"
+shot quick-menu-pinned-chains.png at 190 50 430 560
