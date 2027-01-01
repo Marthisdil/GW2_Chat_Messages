@@ -42,7 +42,7 @@ namespace Renderer
     {
     public:
         ~Video();
-        void Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps, int aGifWidth);
+        void Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps, int aGifWidth, bool aSmooth);
         void Add(const Image& aFrame);
         void Close(); // throws if ffmpeg failed
         bool IsOpen() const { return m_Pipe != nullptr; }
@@ -51,5 +51,6 @@ namespace Renderer
         FILE*        m_Pipe = nullptr;
         std::wstring m_Gif;            // the GIF to make at the end, else empty
         int          m_GifWidth = 0;
+        bool         m_Smooth   = false; // the GIF's colours are mixed from dots
     };
 }

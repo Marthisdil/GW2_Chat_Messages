@@ -1,0 +1,55 @@
+# docs/videos.md: the second clip on the wiki's The macro library page: a colour of your own
+screen 1440 1020
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 12 928 540
+click "Collapse all"
+click "Raids" partly in "##tree"
+move at 480 420
+
+record clip-custom-colours.gif 960 smooth
+caption "For any colour you like, click the colour wheel"
+wait 1500
+click "Colour:" partly right by 260 0
+expect "Hex:"
+wait 900
+caption "Drag on the ring: the name in the library changes at once"
+hold at 825 339 to at 819 306
+move at 802 276
+move at 776 254
+move at 744 243
+move at 710 243
+move at 678 254
+move at 652 276
+move at 638 298
+drop
+wait 900
+caption "In the triangle, make it lighter, darker or greyer"
+hold at 721 304 to at 697 350
+move at 730 297
+drop
+wait 900
+caption "Or type a code: hex, RGB or HSV"
+click "Hex:" right by 30 0
+key ctrl+a
+type "#FF9E3D"
+wait 1400
+click "OK"
+move at 480 420
+wait 800
+caption "Your last 8 colours are there for the next folder"
+click "WvW" in "##tree"
+wait 500
+click "Colour:" partly right by 260 0
+expect "Recent:"
+wait 700
+click "Recent:" right by 6 0
+wait 1400
+never "#85DB75"
+click "OK"
+move at 480 420
+wait 2200
+stop

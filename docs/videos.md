@@ -81,11 +81,12 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | `clip-share-codes.gif` | Share codes | A macro copied as a code, a friend's code pasted, read in the preview and added | 25 s |
 | `clip-share-pack.gif` | Share a pack | A chain shared to the pack library: its texts typed in, the button, and the steps left on GitHub's form | 29 s |
 | `clip-organise.gif` | The macro library | A folder made, a macro dragged into it, a colour, the search | 22 s |
+| `clip-custom-colours.gif` | The macro library, "Your own colours" | The colour wheel opened, a drag on the ring and in the triangle, a hex code typed, and that colour used again on a second folder | 24 s |
 | `clip-filters.gif` | Filters | A macro and a folder limited to WvW, **Only active in** ticked | 19 s |
 | `clip-restore.gif` | Backups and restore | A deleted macro back from the trash bin, then a backup restored | 28 s |
 | `clip-button-boxes.gif` | Button boxes | Two on-screen buttons dragged into a button box, a square moved to another place, and a chain's window opened from its square | 18 s |
 
-These twelve cover what the addon does now. New features can need more: see below.
+These thirteen cover what the addon does now. New features can need more: see below.
 
 ## When a feature needs a clip
 
