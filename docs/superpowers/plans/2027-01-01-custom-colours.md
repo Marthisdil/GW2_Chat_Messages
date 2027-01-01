@@ -290,13 +290,13 @@ void StepColourPicker();                                    // once a frame afte
 - Consumes: everything task 3 produces.
 - Produces: `ImVec4 SquareColour(const ButtonBoxes::Square& aSquare, const Node* aItem, uint64_t aBox)` (0: without a draft) and `const std::string& InkOf(uint64_t aBox, const ButtonBoxes::Square& aSquare)` (the draft's key while that square's **Symbol colour** picker is open).
 
-- [ ] **Step 1: The draft shows.** The three callers of `DrawSquare` pass their box's id to `SquareColour` and set `SquareState::Ink` from `InkOf`. The **Default** swatch (`plain`) passes 0.
-- [ ] **Step 2: The rows.** `DrawSquareLook` gives `DrawColourSwatches` the target `{EPick::Square, item, box}`. `DrawInkRow` gets its target and ends with `WheelButton` after **Black**, in both its one-line and its wrapped form, and `InkRowWidth` counts it. The wheel button's colour there is what the label is drawn in now. The `swatches` width counts `FolderColours::Count() + 2`.
-- [ ] **Step 3: The pop-up.** `DrawSquareLook` calls `DrawColourPicker(true)` right before its `EndPopup`.
-- [ ] **Step 4: Closing.** `StepColourPicker` for a square: `s_ButtonBoxes.FindSquare(Box, Id)`, and when it's there `SetLook` with its label and the one colour that changed, then `SaveButtonBoxes()`.
-- [ ] **Step 5: The tests and the build.** Expected: both pass, no new warnings.
-- [ ] **Step 6: Try it with the picture tool:** the same item in two button boxes, a custom colour in one of them (the other doesn't change, neither while dragging nor after); a custom **Symbol colour**, where the countdown and corner mark follow; a click outside both pop-ups (kept); **Default look** (both gone); **Change look...** in German at the largest text size (both rows fit or wrap).
-- [ ] **Step 7: Commit** "Add the colour picker to button box squares".
+- [x] **Step 1: The draft shows.** The three callers of `DrawSquare` pass their box's id to `SquareColour` and set `SquareState::Ink` from `InkOf`. The **Default** swatch (`plain`) passes 0.
+- [x] **Step 2: The rows.** `DrawSquareLook` gives `DrawColourSwatches` the target `{EPick::Square, item, box}`. `DrawInkRow` gets its target and ends with `WheelButton` after **Black**, in both its one-line and its wrapped form, and `InkRowWidth` counts it. The wheel button's colour there is what the label is drawn in now. The `swatches` width counts `FolderColours::Count() + 2`.
+- [x] **Step 3: The pop-up.** `DrawSquareLook` calls `DrawColourPicker(true)` right before its `EndPopup`.
+- [x] **Step 4: Closing.** `StepColourPicker` for a square: `s_ButtonBoxes.FindSquare(Box, Id)`, and when it's there `SetLook` with its label and the one colour that changed, then `SaveButtonBoxes()`.
+- [x] **Step 5: The tests and the build.** Expected: both pass, no new warnings.
+- [x] **Step 6: Try it with the picture tool:** the same item in two button boxes, a custom colour in one of them (the other doesn't change, neither while dragging nor after); a custom **Symbol colour**, where the countdown and corner mark follow; a click outside both pop-ups (kept); **Default look** (both gone); **Change look...** in German at the largest text size (both rows fit or wrap).
+- [x] **Step 7: Commit** "Add the colour picker to button box squares".
 
 ### Task 5: Docs, checks and pictures
 
