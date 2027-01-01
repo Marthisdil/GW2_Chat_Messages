@@ -1,9 +1,10 @@
 ---
 paths:
-  - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,BoxSymbols,BoxSymbolTable,SavedPlace,ButtonPicker,Advanced,CharPicker,CharTable}.*"
+  - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,BoxSymbols,BoxSymbolTable,SavedPlace,ButtonPicker,Advanced,CharPicker,CharTable,LabelText}.*"
   - "src/{SymbolFont,IconFont,EmbeddedFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,AlertText,CursorSize,GameCursor,PieTheme,PieUi}.*"
   - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,BoxSymbols,ButtonPicker,Advanced,CharPicker}Tests.cpp"
   - "tests/{EditorLayout,Welcome,TextSize,AlertText,CursorSize,PieTheme}Tests.cpp"
+  - "tests/LabelTextTests.cpp"
   - "tools/build_symbol_font.py"
 ---
 
@@ -12,6 +13,10 @@ paths:
 - `src/Ui.*`: the library window (tree + details pane), popups, and debounced saving. The tree is
   only touched on the render thread. Never change the tree while drawing it: queue an `Action`
   and apply it after. Open popups at the main window's ID level, not from inside a child window.
+- `src/LabelText.*`: names as ImGui labels (SEC-052): ImGui hides what follows a `##` in a label, so a macro, folder
+  or file name that is a widget's label (a menu entry, a selectable, a combo's preview) goes through `Label`,
+  which puts a space after a `#` that another follows. Display only: saved names never change. Names drawn with
+  `"%s"` need nothing. No Nexus or ImGui dependency. Tested by `tests/LabelTextTests.cpp`.
 - `src/QuickLists.*`: the quick menu's Favourites and Recently sent lists (`Recent`, `Build`) and
   the `"recently_sent"` / `"recent_count"` settings. No Nexus or ImGui dependency. Tested by
   `tests/QuickListsTests.cpp`. The favourite mark itself is `Node::Favourite` (`MacroTree`); the pinned
