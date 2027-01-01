@@ -314,7 +314,7 @@ void StepColourPicker();                                    // once a frame afte
 
 ### Task 6: Finish
 
-- [ ] **Step 1:** The screenshots script, the Release build, the tests, `tools\pack_check\build.ps1 -Test` and `tools\run_audit.ps1 -Tests`. Expected: all clean.
-- [ ] **Step 2:** Ask the owner: code review and quick audit, code review only, or skip. The input path isn't touched, so the review is **medium**. Fix what's real on this branch.
+- [x] **Step 1:** The screenshots script, the Release build, the tests, `tools\pack_check\build.ps1 -Test` and `tools\run_audit.ps1 -Tests`. Expected: all clean.
+- [x] **Step 2:** Ask the owner: code review and quick audit, code review only, or skip. The input path isn't touched, so the review is **medium**. Fix what's real on this branch.
 - [ ] **Step 3:** On the owner's OK, push and open the pull request. Its body says: additive saved files; "Render-thread budget: one short key read for each drawn folder row, 12 segments for each wheel button"; wiki pages changed; "Pictures: ..."; "Clips: none needed"; the review and audit lines; and that the release with it is a **major** one.
 - [ ] **Step 4:** Tell the owner what follows the release: the packs repository's pin.
