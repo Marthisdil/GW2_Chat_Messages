@@ -123,6 +123,10 @@ function Add-Pack([string]$Folder, [string]$Id, [string]$Lang, [string]$From)
 New-Item -ItemType Directory -Force -Path "$work\no_packs" | Out-Null
 Add-Pack "own_packs" "heart-of-thorns" "en" "tests\samples\official\en\heart-of-thorns.json"
 Add-Pack "own_packs" "heart-of-thorns-de" "de" "tests\samples\official\de\heart-of-thorns_de.json"
+# A language whose code has a hyphen: the id ends in all of it.
+$portuguese = [IO.File]::ReadAllText((Join-Path $root "tests\samples\official\de\heart-of-thorns_de.json"), $utf8).Replace("(DE)", "(PT-BR)")
+[IO.File]::WriteAllText("$work\heart-of-thorns_pt-br.json", $portuguese, $utf8)
+Add-Pack "own_packs" "heart-of-thorns-pt-br" "pt-br" "build\pack_check\test\heart-of-thorns_pt-br.json"
 Add-Pack "no_english" "heart-of-thorns-de" "de" "tests\samples\official\de\heart-of-thorns_de.json"
 Test-Official "own_packs" 0
 Test-Official "no_english" 1

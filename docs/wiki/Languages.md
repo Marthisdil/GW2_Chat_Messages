@@ -1,13 +1,13 @@
 # Languages
 
 The addon's own text (windows, buttons, tooltips and messages) can be shown in **English (US),
-Deutsch, Français and Español**. That includes the error messages (from sending, imports, link
+Deutsch, Français, Español and Português Brasileiro**. That includes the error messages (from sending, imports, link
 files and the library) and the key names shown for hotkeys ("Maus 4", "Bild auf"; Ctrl, Alt and
 Shift keep their names). Your macros are never translated: they're sent exactly as you
 wrote them.
 
-> The German, French and Spanish texts were made by AI and haven't been checked by a native
-> speaker yet. If a text reads oddly, please tell me (see
+> The German, French, Spanish and Brazilian Portuguese texts were made by AI and haven't been
+> checked by a native speaker yet. If a text reads oddly, please tell me (see
 > [Contributing](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/CONTRIBUTING.md)).
 
 ## Choosing the language
@@ -29,6 +29,11 @@ tooltip, follow Nexus' language.
 ![The Language dropdown on the addon's options page](../images/language-options.png)
 
 ![The library in German](../images/library-german.png)
+
+In Brazilian Portuguese, what the game shows on its own screen (channel names, game modes,
+names of the game's settings and actions) stays in English, as the game has no Portuguese. Map
+names are in English too, because the GW2 API has no Portuguese ones, and **Get packs** lists
+English packs.
 
 ## More languages
 

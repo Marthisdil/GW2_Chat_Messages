@@ -110,6 +110,7 @@ up what could send it out of order:
 - its cooldown,
 - its favourite mark and pin,
 - its on-screen button (it's hidden),
+- its squares in [button boxes](Button-Boxes) (they're removed),
 - **Send one line at random**: in a chain, all its lines are sent.
 
 If the macro has any of these, a pop-up asks **Move it into the chain?** and lists what goes. The
@@ -193,6 +194,10 @@ screen, each new one a little lower and to the right. It's the same kind of wind
 hidden during loading screens, character select and cutscenes, and the **Show/hide on-screen
 buttons** key and the chat bubble's **Hide on-screen buttons** hide it too. Untick the box and it
 goes; its place is remembered.
+
+A chain can be a square in a [button box](Button-Boxes) instead. A click on the square opens the same window beside the
+box, without the grip and without **Lock** and **Hide this button** in its right-click menu: it moves with the box, and
+another click on the square tucks it away.
 
 Hover the box for what it does: "Puts this chain's window on the screen: its main button sends
 the current step, Prev and Next move along the chain. Drag it by the grip on its left; right-click

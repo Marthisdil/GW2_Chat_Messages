@@ -74,6 +74,16 @@ namespace
         // Translated packs: marked with their language, and like the English one.
         const fs::path unmarked = Changed(kGerman, "unmarked_de", [](json& f) { f["name"] = "Heart of Thorns"; });
         CHECK(Problem({english, {unmarked, "heart-of-thorns", "de"}}, unmarked, "(DE)"));
+        // A language whose code has a hyphen, with its own letters.
+        const fs::path portuguese = Changed(kGerman, "heart-of-thorns_pt-br", [](json& f) {
+            f["name"] = "Heart of Thorns (PT-BR)";
+            f["children"][0]["children"][0]["lines"][0]["message"] =
+                "\xC3\xA3 \xC3\xB5 \xC3\xA7 \xC3\xA1 \xC3\xA0 \xC3\xA2 \xC3\xA9 \xC3\xAA \xC3\xAD \xC3\xB3 \xC3\xB4 \xC3\xBA";
+        });
+        const File brazilian{portuguese, "heart-of-thorns", "pt-br"};
+        CHECK(OfficialPacks::Check({english, german, brazilian}).empty());
+        CHECK(Problem({english, {kGerman, "heart-of-thorns", "pt-br"}}, kGerman, "(PT-BR)"));
+        CHECK(Problem({english, {portuguese, "heart-of-thorns", "de"}}, portuguese, "(PT-BR)"));
         const fs::path fewer = Changed(kGerman, "fewer_de", [](json& f) { f["children"].erase(0); });
         CHECK(Problem({english, {fewer, "heart-of-thorns", "de"}}, fewer, "English"));
         const fs::path otherMap = Changed(kGerman, "other_map_de", [](json& f) { f["children"][0]["map_ids"][0] = 15; });

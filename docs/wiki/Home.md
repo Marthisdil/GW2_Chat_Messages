@@ -3,6 +3,8 @@
 GW2 Chat Messages is a [Nexus](https://raidcore.gg/Nexus) addon for Guild Wars 2. It keeps your
 chat macros in folders and types them into chat for you.
 
+[![Watch the overview video: GW2 Chat Messages, see what it does](../images/overview-video.png)](https://youtu.be/K3zqrQsyKfw)
+
 > More screenshots for these pages are coming soon.
 
 These pages describe the newest version; a few features may still be on their way in the next
@@ -28,6 +30,8 @@ release.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts,
   special characters, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys, the quick menu and on-screen buttons.
+- [Button boxes](Button-Boxes): many on-screen buttons as coloured squares in one small window, in the
+  order, colours and letters you choose.
 - [Game keys](Game-Keys): how the hotkey warnings know your game and Nexus keys, which files
   are read (never changed), and how to keep them up to date.
 - [Filters](Filters): limit a macro, or a whole folder, to game modes and maps.
@@ -40,8 +44,8 @@ release.
 - [Share a pack](Share-a-Pack): put your own macros or a chain into the pack library, starting in the game.
 - [Meta chain packs](Chain-Packs): ready-made chains for meta events and world bosses, and which
   pack to get.
-- [Languages](Languages): show the addon in English, German, French, Spanish, or a language
-  file of your own.
+- [Languages](Languages): show the addon in English, German, French, Spanish, Brazilian
+  Portuguese, or a language file of your own.
 - [Files and data](Files-and-Data): where your macros are saved.
 - [Backups and restore](Backups-and-Restore): backups on a schedule you choose, and putting
   one back.

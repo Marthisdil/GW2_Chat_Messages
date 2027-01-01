@@ -17,7 +17,7 @@ namespace
     // The languages, and how a pack's folder in the library is marked (English isn't).
     const std::map<std::string, std::string>& Marks()
     {
-        static const std::map<std::string, std::string> kMarks = {{"en", ""}, {"de", " (DE)"}, {"fr", " (FR)"}, {"es", " (ES)"}};
+        static const std::map<std::string, std::string> kMarks = {{"en", ""}, {"de", " (DE)"}, {"fr", " (FR)"}, {"es", " (ES)"}, {"pt-br", " (PT-BR)"}};
         return kMarks;
     }
 

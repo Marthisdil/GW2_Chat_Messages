@@ -1151,7 +1151,7 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
   - Tested by `tests/LocalizationTests.cpp` (`TestFormats`) with
     `tests/samples/language_format1.json`, every field a format-1 file can have; a breaking
     change adds a sample of the new format.
-- **Built in:** `en`, `de`, `fr`, `es` are embedded in the DLL (resource type `LOCALE`), since the
+- **Built in:** `en`, `de`, `fr`, `es`, `pt-br` are embedded in the DLL (resource type `LOCALE`), since the
   updater ships only the DLL. The tests require every built-in language to translate every text.
 - **Extra languages:** read only after the "Use language files from the localization folder"
   box under the Language dropdown is ticked (`"own_language_files"` in `settings.json`, off
@@ -1205,11 +1205,10 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 - **Fonts:** Nexus' fonts cover Latin with accents. Other scripts need fonts of their own
   (todo).
 
-## Brazilian Portuguese (approved 2026-12-24, not built)
+## Brazilian Portuguese (approved 2026-12-24; built in 2026-12-31, not yet tested in game)
 
 `docs/todo.md`, "Brainstorm: more languages that need no new fonts". The pilot for a fifth language:
-the addon in Brazilian Portuguese, checked by a native speaker before it's built in, and the meta
-chain packs after that. The research behind it: `docs/reference/gw2-languages.md`.
+the addon in Brazilian Portuguese, and the meta chain packs after that. The research behind it: `docs/reference/gw2-languages.md`.
 
 **Why this language:** after English it has the most Steam reviews of the game among the languages we
 have counts for, more than Spanish or German; the game itself will not be translated into it; and
@@ -1220,13 +1219,15 @@ game's chat.
 a way of adding a language that the next one can follow.
 **Not goals:** other languages, European Portuguese, fonts of our own, writing other alphabets in
 Latin letters, translating a player's own macros or chat, any change to the sending code.
-**It has failed if** a translation nobody has checked is built in, or if the fifth language holds up
-releases.
+**It has failed if** the fifth language holds up releases.
 
 ### Decisions (owner, 2026-12-24)
 
 1. Brazilian Portuguese first, for the addon; the chain packs later.
-2. Claude writes the translation. It's built in only after a native speaker has checked it.
+2. Claude writes the translation. ~~It's built in only after a native speaker has checked it.~~
+   **Replaced (owner, 2026-12-31):** it's built in without that check, marked as machine-translated
+   like German, French and Spanish, so that every later text is translated into it too. A native
+   speaker's review is still welcome; players may send corrections. Done before the button boxes.
 3. No fonts of our own for now ("Fonts on hold" below).
 
 ### Approaches (owner, 2026-12-24: A)
@@ -1238,9 +1239,10 @@ releases.
 - **C. A button that rewrites a message in Latin letters** (`привет` to `privet`). Useful for
   Russian, but no help for reading the addon. Kept as an idea.
 
-### Step 1: a draft anyone can try
+### Step 1: a draft anyone can try (not needed since 2026-12-31)
 
-`localization/pt-br.json` goes into the repository but not into the DLL. The addon can already load
+No draft was published: the file was written and built in in one PR. The wording rules below are
+the ones it was written by. The plan was: `localization/pt-br.json` goes into the repository but not into the DLL. The addon can already load
 it: the player ticks **Use language files from the localization folder** and puts the file there
 (wiki, `Languages`). So a reviewer needs only the released addon, not a build from us.
 **Claude's call:** the unchecked draft is public, clearly marked, because that's the easiest way to
@@ -1263,7 +1265,7 @@ find and equip a reviewer. Decision 2 is about what's built in.
 - One word list at the top of the work, so the same English word is always the same Portuguese one.
 - The rules in `CONTRIBUTING.md` (%-codes, line breaks, names) apply as for every language.
 
-### Step 2: the review
+### Step 2: the review (welcome, no longer required)
 
 The owner finds the reviewer; Claude writes the text asking for one, and the owner posts it. The
 reviewer is a native Brazilian Portuguese speaker who plays the game.
@@ -1278,9 +1280,10 @@ reviewer is a native Brazilian Portuguese speaker who plays the game.
 - Corrections come in as a pull request or an issue and are treated as untrusted input (`docs/issues.md`):
   read as a diff, and the file must pass the addon's own checks with nothing skipped.
 - The reviewer is credited by the name they choose, if they want that.
-- **No reviewer found:** it stays a draft file. It's never built in unchecked, and nothing waits for it.
+- **No reviewer found:** the language stays as it is, marked as machine-translated (owner,
+  2026-12-31).
 
-### Step 3: built in
+### Step 3: built in (done 2026-12-31)
 
 - `pt-br.json` becomes the fifth `LOCALE` resource: `src/resource.h`, the `.rc`, the `.vcxproj` and
   `LoadBuiltIn` in `src/Languages.cpp`. The DLL grows by about 240 KB, like for each other language.
@@ -1289,11 +1292,10 @@ reviewer is a native Brazilian Portuguese speaker who plays the game.
   (basic Latin and Latin-1; checked 2026-12-24: it has all of Portuguese).
 - Nothing else in the code changes. The chat commands stay as they are, because no client has
   Portuguese ones, and `{map}` types the English name, because the API has no Portuguese ones.
-- A player who has the draft in their folder keeps using that file, since a file replaces a built-in
-  language. The release notes say to delete it.
+- A file of the player's own with the id `pt-br` still replaces the built-in language (as for the
+  others). No draft of ours was released, so the release notes need no step for it.
 - **Later texts:** a PR that adds or changes a text translates it into all four languages, as now for
-  three. New Portuguese texts since the last check are listed for the reviewer before each release for
-  players, but the release doesn't wait.
+  three. No review is waited for.
 - The documents that list the languages: README, `CONTRIBUTING.md`, the wiki's `Languages` and `Home`,
   `docs/nexus-library-listing.md` with its HTML copy, `CLAUDE.md`, and `CHANGELOG.md`. The rows in
   `docs/screenshots.md` that show the language dropdown change with it.
@@ -1747,7 +1749,7 @@ blocked while the box is off.
   is, with `DrawChainFace` drawing the title row, the main button and the Prev / Next row. See
   "Chained macros", "Sending".
 
-## Button boxes (designed 2026-12-30, not built)
+## Button boxes (designed 2026-12-30, first part built 2026-12-31)
 
 *(Brainstormed with the owner 2026-12-29 and 2026-12-30 from the todo list (section 1a, "one button or container for
 many things"), after a player said they had six or seven on-screen buttons.)* A **button box** is a small window on
@@ -1762,6 +1764,42 @@ macro. Everything works the same with the Advanced options box off and on.
 **Words used here:** a *button box* is this window; a *box* alone is a scheduled macro's or schedule chain's own
 window, as in "Scheduled macros". A *normal button* is what "On-screen buttons" describes. An *item* is the macro,
 folder, chain, scheduled macro or schedule chain a square stands for.
+
+**Built in three pull requests, released together** (owner, 2026-12-31; the first of the two planned here was split):
+
+| | Holds | State |
+|---|---|---|
+| 1a | Button boxes, squares, dragging, **Add...**, colours and letters, for macros, folders and chains | built 2026-12-31 |
+| 1b | The 298 symbols: the icon font, the symbol list, the credits | not built |
+| 2 | Scheduled macros and schedule chains, and the clip | not built |
+
+So "Game symbols", "The symbol list", "Schedules" and what the rest says about them isn't there yet: **Change look...** has the
+colours and letters only, a schedule's box can't be dragged in, and **Add...** doesn't list schedules.
+
+**Decided for 1a** (owner, 2026-12-31, with its plan):
+
+1. **The 50 places:** only what "Limits" lists counts. A hidden button's saved entry doesn't any more. When all 50 saved
+   entries are in use, the oldest hidden one goes to make room, and only its remembered place is lost.
+2. **Moving is free:** a button dragged into a box, a square dragged to another box and one taken out use the place they
+   had, so they work with every place taken.
+3. **A macro moved into a chain, Scheduled or a schedule chain loses its squares,** and the question before the move says so.
+   Deleting an item asks nothing new: its square stays, greyed, and works again after a restore.
+4. **A drop counts only on a button box the player can see at the pointer.** With another window in front of it there, it
+   doesn't light up or take the drop.
+5. **The symbols' private characters** (U+E000 on) are already read and kept in a label. Until 1b they're drawn as the
+   default label.
+
+**Settled while building 1a:**
+
+- A box that's too tall for the screen gets more columns than chosen (as many as fit), and never more than it has squares.
+- A window beside a box that the screen's edge pushes over it gets a new place once the box is let go of.
+- A chain window comes to the front once, when its square is clicked. The folder window does too, as it always has.
+- A folder window that's open beside another box closes on that click, as on any click outside it, and opens beside this one.
+- A square let go of over a locked button box stays where it was.
+- **Add...** stays open after a pick, and has **Close** in place of **Cancel**.
+- Moving works with more than 50 places taken too (a hand-edited file, or an older version that didn't count squares). Only a
+  51st button or a 51st square is refused, and then the square or button stays where it was.
+- A drag ends without moving anything when ImGui no longer knows where the mouse is, as it may with another program in front.
 
 ### Decisions (owner, 2026-12-29 and 2026-12-30)
 
@@ -1822,7 +1860,7 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
 - **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
   without it sends at once.
 - **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the letters, and
-  the symbols ("The symbol list" below). Each square has its own look, also when its item is in two button boxes.
+  the symbols (1b; "The symbol list" below). Each square has its own look, also when its item is in two button boxes.
 
 ### Game symbols
 
@@ -2056,9 +2094,7 @@ what a click on **Send** does are unchanged.
   turn; a failed send.
 - **In game:** camera drags over a button box, left and right; a drag that ends on its own square; a due box appearing
   under the pointer; at least two text sizes, a resolution change, and Advanced options off and on.
-- **Two pull requests, released together** (owner, 2026-12-30): 1. button boxes with macros, folders and chains; 2.
-  scheduled macros and schedule chains. Until the second, a schedule's box can't be dragged in, and **Add...** doesn't
-  list them. Both on Opus.
+- **Three pull requests, released together** (owner, 2026-12-31): see the table at the top of this section. All on Opus.
 - **When:** after the next release (sharing, ratings and schedule chains), so its audit and checks don't grow.
 - **Security:** `"button_boxes"` is a new untrusted input, so the release with it needs the **full audit**.
   `ButtonBoxes` joins the areas in `docs/security-audit.md` and the inputs in `docs/security-review.md`.
@@ -4341,7 +4377,7 @@ and `packs/` is gone from this repository. Where this section says `packs/`, it'
 
 **Goals:** a folder per language that holds only files a player imports; game names that are the
 game's own; the same steps, channels and waypoints in every language.
-**Not goals:** choosing a pack from inside the addon (todo 1a, item a), more languages, any change
+**Not goals:** choosing a pack from inside the addon (todo section 7, item gg), more languages, any change
 to the sending code, waiting for the review of the English packs.
 
 ### Decisions (owner, 2026-12-24)
@@ -4444,7 +4480,7 @@ The packs are downloads, so players get them at the merge, without a new release
 
 ## Macro pack library (designed 2026-12-25; built, with ratings and sharing from the game since 2026-12-29)
 
-`docs/todo.md`, section 1a, item a. Players share chain packs and macro packs with each other: a
+`docs/todo.md`, section 7, item gg. Players share chain packs and macro packs with each other: a
 separate public repository holds them, each one checked and approved before it's published, and the
 addon's **Get packs** window finds, imports, updates and rates them. No server of our own: GitHub
 does all of it.
@@ -5596,6 +5632,6 @@ The options page also links the repository (`kRepositoryUrl`).
     tested in game)*
 12. "Only active here" filter in the library and a search in the quick menu. *(done; not yet
     tested in game)*
-13. Languages: English, German, French and Spanish built in, Nexus' language followed, extra
+13. Languages: English, German, French, Spanish and Brazilian Portuguese built in, Nexus' language followed, extra
     language files from the localization folder. *(done; not yet tested in game; the German,
-    French and Spanish texts need a native speaker's review)*
+    French, Spanish and Portuguese texts need a native speaker's review)*

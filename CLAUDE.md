@@ -212,7 +212,8 @@ reviewing code, read the area's rule file yourself if it isn't loaded.
 
 - `code-basics.md`: `entry.cpp`, version, build stamp, the tests, the writer thread, paths,
   `vendor/`, the project files.
-- `localization.md`: every text the player sees (`T`, `TX`, `TR`) and the language files.
+- `localization.md`: every text the player sees (`T`, `TX`, `TR`) and the language files. A new or changed
+  text is translated into all four built-in languages (`de`, `fr`, `es`, `pt-br`) in the same PR.
 - `sending.md`: hotkeys, typing, placeholders, the send plan, the paste path, the sender, the send
   log.
 - `library.md`: the macro tree and its rules, the saved format, A-Z order, folder colours, search,
@@ -272,9 +273,6 @@ same PR. A rule that must always hold, above all "Input safety", stays in this f
   `docs/nexus-library-listing.md` against the new changelog section and updates it for new or
   changed major features, or says "Raidcore listing: no change" in its body. After the release is
   published, remind the owner to paste the page content into the Raidcore page if it changed.
-  **The overview video (owner, 2026-12-28; delete this once it's posted):** after the first Rel release
-  with **Get packs**, also remind the owner to upload it, and give them the title, description and
-  steps from `docs/videos.md`, "The upload".
   **The HTML copy (owner, 2026-12-24):** `docs/nexus-library-listing-tinymce.html` is the same page
   content for Raidcore's TinyMCE editor, and it's the file the owner pastes from. Every change to
   the "Page content" section of `docs/nexus-library-listing.md` updates it in the same commit:

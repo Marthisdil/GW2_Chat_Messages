@@ -2,6 +2,7 @@
 // Standalone tests for src/Localization.cpp (language files and their checks), plus a check of
 // the shipped files in localization\ (run from the repository root: tools\run_tests.ps1 does).
 
+#include <cstdint>
 #include <fstream>
 #include <iterator>
 #include <string>
@@ -239,6 +240,22 @@ static void TestFormats()
     CHECK(!OwnFilesFromSettings(nlohmann::json::parse("{\"advanced_options\": true}")));
 }
 
+// The code points of a UTF-8 string that ParseCatalog accepted.
+static std::vector<uint32_t> CodePoints(const std::string& aText)
+{
+    std::vector<uint32_t> out;
+    for (size_t i = 0; i < aText.size();)
+    {
+        const unsigned char c = static_cast<unsigned char>(aText[i]);
+        const int      more = c < 0x80 ? 0 : c < 0xE0 ? 1 : c < 0xF0 ? 2 : 3;
+        uint32_t       cp   = more == 0 ? c : c & (0x3F >> more);
+        for (int k = 1; k <= more; ++k) cp = (cp << 6) | (static_cast<unsigned char>(aText[i + k]) & 0x3F);
+        out.push_back(cp);
+        i += static_cast<size_t>(more) + 1;
+    }
+    return out;
+}
+
 static void TestShippedFiles()
 {
     const std::string enText = File("localization/en.json");
@@ -253,7 +270,8 @@ static void TestShippedFiles()
         CHECK(kv.first == kv.second);
     }
     CHECK(known.size() > 300);
-    for (const char* path : {"localization/de.json", "localization/fr.json", "localization/es.json"})
+    for (const char* path : {"localization/de.json", "localization/fr.json", "localization/es.json",
+                             "localization/pt-br.json"})
     {
         Catalog c;
         const bool ok = ParseCatalog(File(path), &known, c, err);
@@ -265,6 +283,21 @@ static void TestShippedFiles()
             for (const std::string& k : known)
                 if (!c.Texts.count(k)) { std::printf("  %s is missing: %s\n", path, k.c_str()); break; }
     }
+    // Portuguese is built in too, and Nexus' font has only basic Latin and Latin-1: any other letter
+    // in it must be one the English text already uses.
+    std::unordered_set<uint32_t> english;
+    for (const auto& kv : en.Texts)
+        for (const uint32_t cp : CodePoints(kv.second)) english.insert(cp);
+    Catalog pt;
+    CHECK(ParseCatalog(File("localization/pt-br.json"), &known, pt, err) && pt.Id == "pt-br" &&
+          pt.DisplayName == "Portugu\xC3\xAAs Brasileiro");
+    for (const auto& kv : pt.Texts)
+        for (const uint32_t cp : CodePoints(kv.second))
+        {
+            const bool drawn = cp == '\n' || (cp >= 0x20 && cp < 0x7F) || (cp >= 0xA0 && cp <= 0xFF) || english.count(cp);
+            CHECK(drawn);
+            if (!drawn) std::printf("  pt-br.json has U+%04X, which Nexus' font may not have\n", cp);
+        }
     Catalog t;
     CHECK(ParseCatalog(File("localization/template.json"), &known, t, err) && t.Skipped == 0 && t.Texts.empty());
 }

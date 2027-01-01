@@ -6,6 +6,8 @@ Chat macros for Guild Wars 2, as a [Nexus](https://raidcore.gg/Nexus) addon.
 
 > Download it from the [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest).
 
+[![Watch the overview video: GW2 Chat Messages, see what it does](docs/images/overview-video.png)](https://youtu.be/K3zqrQsyKfw)
+
 ## What it does
 
 GW2 Chat Messages keeps your chat macros in a library you organise yourself, and types them into
@@ -58,6 +60,8 @@ chat for you, from a hotkey, a menu or a button.
     **New** > **Button** in the library) and a small button appears on the screen. Click a
     macro's button to send it, or a folder's to open a list of what's in it beside the button.
     Drag a button by its grip, lock it in place, and hide or show them all with a keybind.
+  - **Button boxes:** many buttons as coloured squares in one small window. Make one with **New** > **Button box...**, drag
+    your buttons into it, and give each square its own colour and letters.
   - **Send now** in the library. **Preview**, next to it, shows how your lines will read
     in chat, in the game's colours, with what's typed for them underneath, without sending anything.
   - A **send log** lists your last sends and what happened to each (sent, or why not), so "did
@@ -97,7 +101,7 @@ chat for you, from a hotkey, a menu or a button.
   Restore tab puts one back (with undo).
 - **Text size:** make the addon's text bigger (or smaller) with the fonts Nexus provides; the
   windows resize to match.
-- **Languages:** English, German, French and Spanish, following Nexus' language or your own
+- **Languages:** English, German, French, Spanish and Brazilian Portuguese, following Nexus' language or your own
   choice. Every message and key name is translated, and map names come in your language where
   the GW2 API has them. More languages can be added with a file (see [Contributing](#contributing)).
 
@@ -193,8 +197,8 @@ builds with the same version can be told apart.
 
 Translations, bug reports, ideas and code are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md)
 explains how, including how to translate the addon into your language with the files in
-[localization/](localization/). The German, French and Spanish translations were made by AI, so
-corrections from native speakers would help a lot.
+[localization/](localization/). The German, French, Spanish and Brazilian Portuguese
+translations were made by AI, so corrections from native speakers would help a lot.
 
 ## Frame rate
 

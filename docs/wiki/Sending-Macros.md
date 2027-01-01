@@ -341,7 +341,7 @@ or open a folder's list, without opening the library or a menu.
   cutscenes. To hide or show them all, set a key for **Show/hide on-screen buttons** in Nexus >
   Options > Keybinds (it has no key until you set one), or use **Hide on-screen buttons** /
   **Show on-screen buttons** in the chat bubble icon's right-click menu (it's there while at least
-  one button is ticked). This is kept after a restart.
+  one button is ticked, or you have a [button box](Button-Boxes)). This is kept after a restart.
 - **Your keys and the mouse:** a click on a button never reaches the game, and the buttons never
   take your keys. Only a click that **starts** on a button sends: if you drag on the game world
   (turning the camera) and let go over a button or a row, nothing is sent. Nothing sends by
@@ -358,6 +358,9 @@ starts on the button. Every button and mouse-over of it is described in
 button to send it. It can be moved, locked and hidden like an on-screen button, and counts toward the
 50. See [Scheduled macros](Scheduled-Macros#the-box-on-the-screen). A [schedule chain](Schedule-Chains#the-box) has one box for all
 its stages.
+
+**A button box** holds many buttons as coloured squares in one small window. Make one with **New** > **Button box...** and
+drag your buttons into it: see [Button boxes](Button-Boxes). Its squares count toward the 50 too.
 
 On-screen buttons aren't an [advanced option](Advanced-Options): they work the same with
 **Advanced options** on or off. Exports leave them out.

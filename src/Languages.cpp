@@ -113,7 +113,7 @@ namespace
             return;
         }
         for (const auto& kv : en.Texts) s_Known.insert(kv.first);
-        const int ids[] = {IDR_LANG_DE, IDR_LANG_FR, IDR_LANG_ES};
+        const int ids[] = {IDR_LANG_DE, IDR_LANG_FR, IDR_LANG_ES, IDR_LANG_PT_BR};
         for (const int id : ids)
         {
             auto cat = std::make_unique<Localization::Catalog>();

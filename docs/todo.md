@@ -21,23 +21,26 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Eight releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Nine releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
 2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
-fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros) and 2026.12.28.2303
-(Get packs and sounds for scheduled macros; the latest, 2026-12-28). The addon has been listed in
-Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed
-2026-12-23, owner).
+fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros), 2026.12.28.2303
+(Get packs and sounds for scheduled macros) and 2026.12.31.0551 (schedule chains, and sharing and
+rating packs). **The current version is 2026.12.31.0551** (published 2026-12-31 UTC). The addon has
+been listed in Raidcore's library since about 2026-12-09:
+https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
 
-**Now (2026-12-30):** scheduled macros (section 7, item x), the Get packs window (item gg there) and the
-scheduled macros' sounds (items z and aa) are released, after a full security audit. Merged since and not
-released: the follow-ups the owner put after that release (items bb to ff), rating and sharing packs from
-the game (item gg) and schedule chains, now complete (item hh). **The next release ships sharing and
-rating packs and schedule chains together** (owner, 2026-12-30 UTC). It waits for the in-game checks in
-`docs/in-game-tests.md`, "What to run next", and then for the full security audit from commit `9ea52a3`.
-Sessions AX (rating and sharing) and AY (schedule chains) haven't been run, AV1 to AV4 and AV16 are due
-again, and of the checks for items bb to ff only N7 is left. Button boxes (section 1a, item b) are
-designed and not built: they come after that release.
+**Now (2026-12-31):** 2026.12.31.0551 is out, after a full security audit. It released:
+- **Schedule chains** (section 7, item hh).
+- **Sharing and rating packs** from the game (item gg).
+- **Get packs:** a toolbar button and **Only packs I don't have** (items bb and cc).
+- **Show a button on the screen** in the library's right-click menu (item dd).
+- **Fixes:** long on-screen alerts are no longer cut off (item ee); unloading no longer waits on a
+  `sounds` folder on a network drive, which isn't used any more (item ff); **Chains**, **Scheduled**
+  and the **Trash bin** stay open or closed as you left them; a damaged or made-up library file can
+  no longer freeze or crash the game when a macro is restored from the trash bin.
+
+The overview video is posted and linked (item jj). Next: button boxes (section 1, item f).
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -80,92 +83,7 @@ instead: 4 agents that only read, one per group of areas, and the session made e
 took about 4 minutes and 900,000 tokens. It suggested 27 cleanups, of which about 20 were used. The
 same shape would do for pass 2, asked for by name.
 
-### c) Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
-
-**Status (2026-12-30):** made, except that the overview isn't posted yet. `tools/doc_pictures/` draws the
-addon's real windows without the game, way (b) below (trial 2026-12-26, owner: "Start the trial"). All
-nine wiki clips are made and on their wiki pages (section 7, item ii), and two more since:
-`clip-schedule-chain.gif` (PR #436) and `clip-share-pack.gif` (PR #437). The overview is finished and the
-owner uploads it: that waited for the first full release with **Get packs**, 2026.12.28.2303, which is
-out. No address is recorded yet, so the links in the README, the wiki and on Raidcore wait too
-(`docs/videos.md`, "The upload"). No other clip is suggested at the moment.
-
-The brainstorm below is kept as the record; what was decided is in `docs/videos.md`.
-
-**The owner's words:** "add to the todo in section 1 - if possible, create an video (or
-videos), walking through all features/usage - even if it's just generated and not recorded in
-game. brainstorm possibilities"
-
-**Format**
-- **One long overview** (8-12 min). Pro: one thing to make and link. Con: goes stale as soon as
-  one screen changes, and the whole video has to be redone; few people watch to the end. Effort:
-  medium to make, high to keep current.
-- **Short clips per feature** (1-3 min, one per wiki page: The macro library, Editing macros,
-  Sending macros, the quick menu, hotkeys, Filters, Import and Export, Backups, the paste path),
-  plus a 60-second "what is this" first. Pro: a change redoes one clip; each links from its own
-  wiki page. Con: more files to track. Effort: a few hours each at first, minutes to redo.
-- **Where they live:** hosted on YouTube (free, captions, no repo weight; never committed to the
-  repo), linked from the README, the wiki Home page, the matching wiki page and the Help (?)
-  menu. The addon never fetches or plays one itself (it only opens the link, as the other Help
-  links do). Recommended: short clips, with the overview as a playlist of them.
-
-**Ways to make them**
-- **(a) Recorded in game with OBS**, with captions or voice-over. Pro: the real thing, and
-  shows the chat box and the sending. Con: needs the game and a quiet instance, takes retakes,
-  shows other players' names and chat (must be a private instance, names hidden or blurred), and
-  every UI change means re-recording. Effort: high per clip.
-- **(b) Generated without the game**: a mock-up of the addon's windows, animated as a slideshow
-  (pan, zoom, highlight boxes, captions). Sources: the existing screenshots in `docs/images/`
-  (no new work), or screens rendered from the real UI by a small test harness (the ImGui code
-  draws to an image; more work, never out of date). Tools: a scripted HTML/CSS page recorded
-  headless (Playwright or similar; easy to script and re-run), **Manim** (good for diagrams, heavy
-  for screenshots), or **ffmpeg** from stills and a text file of captions (simplest, no extra
-  tools, repeatable from a script in `tools\`). Pro: re-run on a changed screenshot; no game, no
-  other players. Con: it shows pictures, not the game reacting, so the sending itself is shown by
-  a diagram. Effort: a script once (a day), then minutes per clip.
-- **(c) Animated GIFs or WebM loops** embedded in the wiki pages (a 5-10 s loop per action:
-  open the quick menu, drag a macro, pick a hotkey). Pro: no hosting, plays inline, no
-  sound to make. Con: wiki images are linked from `docs/images/` (size limits for the repo; keep
-  each loop small, WebM or an optimised GIF, or host it elsewhere); no narration. Effort: low per
-  loop, from (a) or (b).
-- **(d) Narration:** **captions only** (recommended: no sound to make, works in any language,
-  a clip can ship with captions in English, German, French and Spanish like the addon), or
-  **text-to-speech** (a free local or cloud voice; pro: spoken, cheap to redo; con: sounds
-  synthetic, and one voice per language). Voice-over by the owner: best sound, hard to keep
-  current.
-
-**Keeping them current:** tie each clip to its screenshot rows in `docs/screenshots.md` (a column
-or a list of the screens it uses). When a screen's row goes back to "Needed", every clip using
-it is marked **out of date** in that file, the same way a picture is today, and the clip is
-re-run (for (b) that is just the script on the new screenshot). Add the clips as a short section
-at the bottom of `docs/screenshots.md` (or its own `docs/videos.md`) with the script that builds
-each one and its source rows; the wiki links are changed with the clip.
-
-**Constraints**
-- **ArenaNet's assets:** nothing beyond what their content terms allow for fan videos; check
-  the current terms before using anything from the game (game footage, the logo, the UI art,
-  music). The addon's own screens and the owner's own artwork are fine. Music: none, or music
-  with a licence that allows it (never a track from the game).
-- **No real player names or chat** in the footage; the game's own names only through made-up
-  ones (the example macros' names and the sample library).
-- **Advanced options:** a feature behind the box is shown in a clip of its own or labelled
-  "Advanced options on" in the caption; the clips for everyday features are shot with the box off
-  (the default), then the same screens again with it on where they differ (the project's rule
-  that UI designs work both ways).
-- No account, key or personal path on screen (the screenshots list's usual rule).
-
-**Advanced option?** **No:** it's documentation, not a feature of the addon.
-
-**Suggested first step** (from before the trial; `docs/videos.md` replaced it): 4-6 short captioned clips made with
-approach (b) from the existing screenshots with ffmpeg: *What it is*, *Make a macro*, *Send it
-(hotkey and quick menu)*, *Filters*, *Import and export*, and *Backups*. Captions only, English
-first, YouTube, linked from the README, Home and the wiki pages. It costs no game time and shows
-at once whether the format is worth keeping; in-game recording (a) is a later add-on for the
-paste path and the quick menu, where seeing the game react matters. Open: which screenshot set
-(many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
-and the channel's name and owner.
-
-### d) Split `Ui.cpp` into several files (added 2026-12-24, owner; a reminder, not decided)
+### c) Split `Ui.cpp` into several files (added 2026-12-24, owner; a reminder, not decided)
 
 **Reminder (owner):** decide on this at pass 2 of the cleanup (item b), after the in-game testing.
 
@@ -227,7 +145,7 @@ the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
 
-### e) Brainstorm: a reset button for scheduled macros (added 2026-12-30, owner)
+### d) Brainstorm: a reset button for scheduled macros (added 2026-12-30, owner)
 
 **The owner's words:** "brainstorm a reset button (using the word reset or a small, square, icon
 with the reset symbol (something like attached), that would take a scheduled macro back to the
@@ -260,70 +178,27 @@ if what's saved changes).
 **Advanced option?** No (proposed): it sends nothing and only moves a run back, on the player's
 click; scheduled macros already work with the box off.
 
-## 1a. Next, from the owner's list (added 2026-12-23)
+### e) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (moved from section 4 to section 1, 2026-12-31, owner) (was 4e; was 4f; was 4g; was 4k; was 4j)
 
-What the owner listed to be built next after section 1: the chain pack library and the meta
-chain packs that fill it. The library is built (section 7, item gg).
+Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
+letters (Latin with accents), for example which ones GW2 players are likely to want, and what
+each needs (a translator, or AI with a native speaker to check).
 
-### a) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner; was item b) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
+**Brainstormed and designed (2026-12-24, owner):** Brazilian Portuguese is the pilot. The design is
+in `docs/design.md`, "Brazilian Portuguese".
 
-Claude generates importable chain packs for GW2 meta events and world bosses; first a **pilot with
-Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), measured with
-`/usage`, before the rest. The goal is section 7, item gg's pack library; the pilot is an importable export file.
-- **Findings (2026-12-19):** the wiki's Meta_event page has 134 entries on 61 maps (about 90
-  separate trains); world bosses are on the separate "World boss" page. Waypoint chat codes are
-  computed from the wiki's waypoint ids (`id=2013` -> `[&BN0HAAA=]`, matches `src/Examples.cpp`).
-  Wiki text is GNU FDL 1.3 and game content is ArenaNet's, so messages are written from scratch
-  using facts only, crediting the wiki as a source. ArenaNet's fan content terms are still to be
-  read before publishing.
-- **Method:** a script pulls the facts (wikitext through the wiki's `api.php`, events, waypoint ids
-  to chat codes, page revision). Sonnet writes the messages in batches by expansion, one subagent
-  per meta; Opus designs the message template and reviews a sample. **The script is kept in the
-  repo and updated as things change, never rewritten from scratch.** The wiki refuses plain
-  fetches: the owner allows the script's API reads (permission rule), or the built-in browser is used.
-- **Usage estimate:** whole pack (about 90 chains) 3-6M tokens in batches; the agreed scope (about
-  50 chains) 1.5-3M; Sonnet is about 40-50% of Opus in limit terms. One big session is the worst choice.
-- **Owner's decisions (2026-12-19):**
-  1. Scope: world bosses + HoT and later; HoT is the pilot.
-  2. English first. After a successful pilot each other language (de, fr, es) becomes its own todo item, one per language.
-     (Replaced 2026-12-24, owner: all three at once, without waiting for the review of the English
-     packs. Built: section 7, item y. A later English fix is made in all four languages.)
-  3. Map chat for the formup step, squad for the calls, no broadcast by default.
-  4. Short lines written from scratch; more or longer messages per step are fine when needed; no `{time}` countdowns; the UTC schedule goes in the chain's note.
-  5. Waypoint chat links in the messages.
-  6. One file per expansion: a chain folder named for the expansion at the top, one chain per meta.
-  7. A script validates the format, the owner reviews each expansion's file, and each pack gets one import check and one real meta run before release.
-  8. Record the wiki page revision each chain was built from; re-run the script after game updates to flag changed pages; the chain's note carries the date/time it was last updated.
-  9. Shipped as a download, not in the addon (only the Tarir example stays built in).
-  10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
-- **The packs have moved (2026-12-25,** [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348)**):**
-  they're now in the macro pack library (section 7, item gg) and no longer in `packs/` here, so the
-  `packs/en/...` paths below are where they used to be.
-- **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
-  and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
-  The HoT pack is `packs/en/heart-of-thorns.json` (messages in
-  `tools/meta_pack/src/en/heart-of-thorns.json`, facts in
-  `private/meta_pack_facts/heart-of-thorns.facts.json`, local only, not in git), checked by
-  `tests/PackTests.cpp`. In-game check: session AS.
-- **World bosses built (2026-12-22):** `packs/en/world-bosses.json` (13 chains, the bosses on the
-  wiki's main timer; Drakkar, Dragonstorm and the like belong to their expansions' packs). Pack
-  notes are now the chain's own note.
-- **Other expansions and releases built (2026-12-23):** 10 packs, 100 chains, in `packs/en/`
-  (core Tyria, Living World Seasons 2 to 4, Path of Fire, The Icebrood Saga, End of Dragons,
-  Secrets of the Obscure, Janthir Wilds, Visions of Eternity). Metas run as one train are one chain
-  (Silverwastes, Dry Top, Dragonfall, Drizzlewood north and south, the Jade Sea preparations, the
-  Invasions of Orr with the Temple of Balthazar). Left out: the core metas that only lead up to a
-  world boss already in the world boss pack, and special/festival, dungeon and public-instance
-  events. Aspenwood (on the wiki's event timer, not its meta list) is in. **Left:** the owner's
-  review of each file and the in-game checks (AS).
-- **ArenaNet's Content Terms of Use** (read 2026-12-22, updated 2025-10-28,
-  https://www.arena.net/en/legal/content-terms-of-use): the owner decides on publishing. Free,
-  non-commercial fan projects with some originality are typically allowed; they need the ArenaNet
-  notice and must look unofficial; ArenaNet can withdraw permission. Translations of their content
-  are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
-  Agreement.
+- **Built in (2026-12-31):** `localization/pt-br.json`, the fifth built-in language, marked as
+  machine-translated. The owner dropped the rule that a native speaker checks it first. No draft
+  file was published.
+- **Left:** the chain packs in Portuguese, in their own PR (the design's step 4; the German, French
+  and Spanish packs it follows are built, section 7, item y), and a native speaker's corrections,
+  when someone sends them.
 
-### b) Button boxes: one button or container for many things (added 2026-12-28, owner; was item c)
+**Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
+`привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
+sent.
+
+### f) Button boxes: one button or container for many things (added 2026-12-28, owner; was 1a a; was item c; was b) (moved from section 1a to section 1, 2026-12-31, owner)
 
 **The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
 things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
@@ -332,11 +207,101 @@ it."
 
 **Designed 2026-12-30** ([PR #439](https://github.com/Marthisdil/GW2_Chat_Messages/pull/439)), **not
 built.** The design is in `docs/design.md`, "Button boxes".
-- **When:** after the next release.
+- **When:** next. The release it waited for, 2026.12.31.0551, is out.
 - **How:** two pull requests, released together: 1. button boxes with macros, folders and chains;
   2. scheduled macros and schedule chains.
 - **Model:** Opus.
 - **Advanced option?** **No.**
+
+### g) Translator mode (added 2026-12-02, brainstorm) (moved from section 4 to section 5, 2026-12-19, owner; was 4c) (moved from section 5 to section 1, 2026-12-31, owner; was 5f)
+
+**Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
+
+With **Use language files from the localization folder** on, a second box shows untranslated
+texts in a marked colour and each text's English key on hover, so a translator sees in game what
+is missing and where. `CONTRIBUTING.md` points to it.
+- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
+
+**Advanced option?** No: it sits under the language files' own opt-in.
+
+To be brainstormed with the owner later; nothing decided.
+
+## 1a. Next, from the owner's list (added 2026-12-23)
+
+What the owner listed to be built next after section 1. The chain pack library and the meta
+chain packs that fill it are built (section 7, items gg and kk).
+
+### a) Broadcast to a subgroup (added 2026-12-31, suggested)
+
+A squad line with **Broadcast** ticked gets a target: the whole squad (as today), my subgroup, or
+subgroup 1 to 15. Search excerpts of the GW2 wiki's Commander page say a commander can type
+`/squad` or `/d` (whole squad), `/subgroup` or `/sg` (own subgroup) and `/1` to `/15` in the
+broadcast box. The page itself couldn't be read (it refuses automated reading).
+- **Player:** an on-screen message for one subgroup. **Developer:** small to medium; a new saved
+  line field (additive) and the input path (Opus, high effort).
+- Points to settle: first a quick in-game test (do these work in the broadcast box, are they the
+  same in German, French and Spanish, and does a macro line that starts with one already work
+  today); how it is written in Raw text; what is sent when the player isn't the commander (today a
+  normal squad message); the length count; exports and older versions. Test it in the same sitting
+  as item b.
+
+**Advanced option?** No (proposed): a choice on a line that already broadcasts.
+
+### b) Broadcast as a lieutenant (added 2026-12-31, suggested)
+
+Search excerpts of the GW2 wiki say lieutenants can broadcast too, but the addon only broadcasts
+when MumbleLink says the player is the commander (`Mumble::Identity.IsCommander`,
+`src/Sender.cpp`), so a lieutenant's Broadcast line goes out as a normal squad message.
+MumbleLink isn't known to say who is a lieutenant.
+- **Player:** lieutenants get their broadcasts on screen. **Developer:** medium; the input path
+  (Opus, high effort).
+- Points to settle: first an in-game test (what the Squad Broadcast key does for a lieutenant and
+  for a plain member, and whether the addon can tell from what happens, for example whether a text
+  box opened, so it can fall back to a normal squad message safely); otherwise perhaps a setting
+  the player ticks. Test it in the same sitting as item a.
+
+**Advanced option?** No (proposed), to be settled after the test.
+
+### c) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested) (was 6h) (moved from section 6 to section 1a, 2026-12-31, owner)
+
+A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
+shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
+a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
+is only seen on its macro or by searching its key.
+- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
+  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
+  window, like the send log.
+
+(suggested 2026-12-31) It could also show on the screen while you play, with only the keys
+active on this map.
+
+**Advanced option?** No: it only reads and shows what is already set.
+
+### d) Your own text values (suggested 2026-11-23) (was 6b) (moved from section 6 to section 1a, 2026-12-31, owner)
+
+Placeholders you define once on the options page, like
+`{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
+place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
+(suggested 2026-12-31) A value could be changed from a small on-screen box (for example
+`{v:boss}`), set before sending. That covers much of the removed "Fill-in values when sending"
+(section 8, item i) without a pop-up during a send. It stays behind **Advanced options**, as the
+owner decided 2026-11-25.
+
+**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
+
+### e) Find and replace across the library (added 2026-12-14, suggested) (was 6g) (moved from section 6 to section 1a, 2026-12-31, owner)
+
+A window with "find" and "replace with" for line text (and optionally names and notes), a preview
+list of every change, and a button that applies them. For a guild tag, a boss name or a
+wing number that changes in fifty macros. It is the no-placeholder way to get what "Your own text values" is for: the text is changed once, where it stands.
+- **Player:** one change instead of fifty edits. **Developer:** medium; run through the tree
+  off the frame (a cached walk, a few nodes a frame), build the preview, then apply as one
+  action with the usual line checks (199 units, the code page) and a backup copy first.
+- Points to settle: case and whole-word options, whether it can touch whisper recipients
+  (suggest no), and a warning when a result would fail a line check.
+
+**Advanced option?** Yes (suggested): it can change many macros at once, which surprises
+anyone who didn't expect it; the preview and the safety backup are the guards.
 
 ## 2. Requests from players
 
@@ -528,6 +493,21 @@ that [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261) built).
 **Advanced option?** Proposed **no**: it only changes what the window shows; with option 2 each
 click still sends one macro the player chose, as the quick menu does.
 
+### g) Paste a list, get macros (added 2026-12-31, suggested)
+
+Paste a list of messages (from Notepad or Discord) into the Import window or a **New** menu item,
+and each row becomes a macro of its own, named from its first words, with a channel command such
+as `/d` at the start understood as in Raw text, and a preview before anything is added. Today a
+.txt file or pasted text becomes one macro with many lines.
+- **Player:** a new player who already keeps callouts in a text file has them as macros at once.
+  **Developer:** small to medium; pasted text is an untrusted input, with the same checks as any
+  import.
+- Points to settle: where it lives; how the choice "one macro" or "one per row" is shown; names
+  that clash or are too long; blank rows; numbering or bullets at the start of a row; limits; undo
+  through **Undo import**.
+
+**Advanced option?** No: it's an ordinary import with a preview.
+
 ## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
@@ -545,6 +525,8 @@ lines with filters set (squad broadcasts for commanders, map-filtered callouts).
 translated like the examples.
 - **Player:** useful macros on day one. **Developer:** content work and translations; reuses
   `Examples` (each pack needs its own reserved id, or none and a plain copy).
+
+See also section 6, item p ("What do you play?" in the welcome, added 2026-12-31).
 
 **Brainstorm: a pack library to pick from (owner, 2026-12-02).** How players find and get packs,
 and whether they must be built in. Three ways, which can be combined:
@@ -621,15 +603,14 @@ sending.
 
 ### c) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm) (was 4d; was 4h; was 4g)
 
-**Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
+**Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (the location placeholders, section 8, item j, would have needed the same data).
 
 Waypoint and item links are typed as text today (`[&BDAEAAA=]`), which means finding the code
 somewhere else first. A **Link...** button next to the message box: search the GW2 API's items,
 skills or waypoints by name (in the player's language), and it inserts the chat code at the
 cursor. Cached like `maps.json`, fetched on a worker thread.
 - **Player:** trading, LFG and guild missions ("meet at [waypoint]") in seconds. **Developer:**
-  medium; reuses `Http` and the map cache pattern. Waypoint codes need the map data (shared with
-  the location placeholders below).
+  medium; reuses `Http` and the map cache pattern. Waypoint codes need the map data.
 - Points to settle: how big the item list is (download on demand by search, not all of it), and
   that only the API's own codes are inserted (no free-form decoding).
 
@@ -648,28 +629,7 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### e) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4f; was 4g; was 4k; was 4j)
-
-Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
-letters (Latin with accents), for example which ones GW2 players are likely to want, and what
-each needs (a translator, or AI with a native speaker to check).
-
-**Brainstormed and designed (2026-12-24, owner):** Brazilian Portuguese is the approved pilot,
-**not built yet**. The design is in `docs/design.md`, "Brazilian Portuguese"; its four steps:
-
-1. **Draft file:** `localization/pt-br.json`, marked unchecked, in the repository but not the DLL.
-   Waits on nothing.
-2. **Native speaker's review:** waits on step 1 and on the owner finding a reviewer. Without one it
-   stays a draft.
-3. **Built in,** as the fifth language: waits on step 2.
-4. **Chain packs** in Portuguese, in their own PR: waits on step 3. The German, French and Spanish
-   packs it follows are built (section 7, item y).
-
-**Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
-`привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
-sent.
-
-### f) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4g; was 4h; was 4k)
+### e) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4f; was 4g; was 4h; was 4k)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
@@ -712,7 +672,7 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### g) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4h; was 4i; was 4l)
+### f) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4g; was 4h; was 4i; was 4l)
 
 **The owner's request (2026-12-16, verbatim):**
 
@@ -764,7 +724,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
   with the box off and on; the welcome tour and error window must stay readable in all of them.
 
-### h) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4i; was 4j; was 4q)
+### g) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4h; was 4i; was 4j; was 4q)
 
 The goal: put the library in, for example, a Dropbox folder, so several computers use the same
 macros at the same time, with **only one able to change them**. Designed, but the owner set no
@@ -830,7 +790,7 @@ build date and no release for it.
 **Advanced option?** Yes (owner): a rare need with surprising behaviour. Wiki: yes, when built.
 CHANGELOG: when built.
 
-### i) Brainstorm: translate the special character picker's names (added 2026-12-23, owner) (was 4j)
+### h) Brainstorm: translate the special character picker's names (added 2026-12-23, owner) (was 4i; was 4j)
 
 The picker is built (section 7, "Special character picker"); its names are English only at
 first. That's about 700 short names in German, French and Spanish. The tests require those languages
@@ -895,18 +855,7 @@ owner 2026-11-23, documented in the README and the wiki's Sending Macros page). 
 - Depends on in-game check F2: whether mouse buttons reach our hook at all while the pointer is
   over the addon window.
 
-### f) Translator mode (added 2026-12-02, brainstorm) (moved from section 4 to section 5, 2026-12-19, owner; was 4c)
-
-**Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
-
-With **Use language files from the localization folder** on, a second box shows untranslated
-texts in a marked colour and each text's English key on hover, so a translator sees in game what
-is missing and where. `CONTRIBUTING.md` points to it.
-- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
-
-**Advanced option?** No: it sits under the language files' own opt-in.
-
-### g) Emote list, and which emotes the player has (added 2026-11-21) (moved from section 4 to section 5, 2026-12-23, owner; was 4c; was 4f; was 4e)
+### f) Emote list, and which emotes the player has (added 2026-11-21) (moved from section 4 to section 5, 2026-12-23, owner; was 4c; was 4f; was 4e) (was 5g)
 
 **Decided (owner, 2026-12-23):** not now. Which emotes an account has can't be reliably detected
 through the API. Look again if the API's list becomes complete.
@@ -973,101 +922,12 @@ check, folder colours and the send log to section 2; the test checklist, sharing
 chat link picker, starter packs, the tabbed editor and translator mode to section 3.
 On 2026-12-14 (owner) five ideas were removed (see section 8) and five new ones added at the end
 (suggested by Claude from what is built, removed and still open; the owner rates them).
+On 2026-12-31 nine ideas (k to s) were added at the end (suggested by Claude, listed by the owner,
+not rated yet; no player request is behind them, ArenaNet's policy page couldn't be re-read that
+day, and each keeps to one press or click sending one macro). The same day the owner reordered the
+older ideas and moved three of them to section 1a.
 
-### a) Lock the library (added 2026-12-02, brainstorm)
-
-A padlock button in the toolbar: while locked, the tree and the editor can't be changed (no
-drag, rename, delete, line edits; the grab handles are greyed), but everything can still be
-sent, searched and previewed. With grab handles on every row, a stray drag in the middle of a
-fight is now easy.
-- **Player:** a library set up once stays as it is. **Developer:** small; one flag checked where
-  actions are queued (`s_Pending`), plus greyed controls.
-- Points to settle: saved in `settings.json` or only for the session; whether the quick menu's
-  right-click Favourite still works while locked.
-
-**Advanced option?** No: a simple, visible safety switch, off by default.
-
-### b) Keyboard shortcuts in the library (added 2026-12-02, brainstorm)
-
-While the library window has focus (never while a text box is open, never reaching the game):
-up/down to move the selection, left/right to fold folders, F2 to rename, Delete to delete (or to
-the trash bin), Ctrl+D to duplicate, Ctrl+F to the search box. Not Enter to send.
-- **Player:** big libraries without the mouse. **Developer:** small; the actions exist, only
-  the keys are new. ImGui's own focus rules keep them out of the game.
-
-**Advanced option?** No: standard list keys, only in our window.
-
-### c) Your own text values (suggested 2026-11-23)
-
-Placeholders you define once on the options page, like
-`{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
-place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
-**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
-
-### d) Fill-in values when sending: `{ask:Boss}` (added 2026-12-02, brainstorm)
-
-A placeholder that asks for its value at send time: a small box over the game ("Boss:") with
-the last value filled in; Enter sends, Escape cancels. For LFG and callouts that change each
-time ("LFM {ask:Fractal level} T4").
-- **Player:** one macro instead of ten. **Developer:** touches the input path (the prompt is on
-  the render thread before the plan is built; the value gets the SEC-013 mask), so an Opus task
-  with a high review.
-- Points to settle: what a hotkey does (open the box, which takes the keyboard from the game
-  until it's closed), and never more than one box.
-
-**Advanced option?** Yes: it opens a text box from a hotkey, which surprises anyone who doesn't
-expect it, and few players need it.
-
-### e) Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)
-
-Chat Shorts (Blish HUD) has these three: the nearest waypoint's and point of interest's chat
-link, and the name of the area you're in (check exactly what each sends in bhm-chat-macros'
-source). Here they're sent as typed, and the Blish HUD import warns about them. This reopens
-the "no `{wp}`, `{poi}` or `{area}`" decision of 2026-11-20 (`docs/design.md`, "Placeholders").
-
-- Points to settle: where the positions come from (the GW2 API's continent and floor data, much
-  bigger than the map list; fetched how, cached in `maps.json` or a file of its own, refreshed
-  when), how the player's MumbleLink position maps onto those coordinates, what "nearest"
-  means (straight line, same map only), and what to send while the data isn't there yet (an
-  error, like an unknown map). Underwater and instanced maps, and areas the API has no name for.
-- **If/when they're built:** update the Blish HUD import (`src/ChatShorts.cpp`,
-  `FixPlaceholders` and its `kMissing` list) so they come through without the warning, and the
-  tests, `docs/design.md` ("From Blish HUD") and the wiki's Import-and-Export page with it.
-
-**Advanced option?** Suggested no (2026-11-28, owner to confirm): like `{map}`, it fills in text
-from MumbleLink and the GW2 API, and a waypoint link is ordinary chat text.
-
-### f) Undo for edits (suggested 2026-11-23)
-
-Ctrl+Z in the library for the last few changes (rename, move, delete, line
-edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
-Advanced option? No (2026-11-26).
-
-### g) A radial quick menu (added 2026-12-02, brainstorm)
-
-Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
-send. Fast for a few callouts in combat.
-- **Player:** the quickest way to send. **Developer:** bigger, and close to the input path: the
-  hold-and-release reading must never block or swallow game input (Nexus InputBind events only),
-  and a release outside a slice must send nothing.
-
-**Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
-expecting the normal menu.
-
-### h) Select several macros at once (added 2026-12-14, suggested)
-
-Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
-delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
-every action is one node at a time, which is slow for a library of hundreds (after an import,
-say).
-- **Player:** tidying a big or freshly imported library. **Developer:** medium; the tree's
-  selection is a single id today, the `Action` queue works on one node, and the move rules
-  (6 levels, unique names) must be checked for the whole set before any of it is applied.
-- Points to settle: what the details pane shows for a selection, and drag and drop of a set.
-
-**Advanced option?** No: standard list selection, and a single click behaves as before.
-
-### i) Pause all hotkeys with one switch (added 2026-12-14, suggested)
+### a) Pause all hotkeys with one switch (added 2026-12-14, suggested) (was 6f)
 
 A toggle in the toolbar and the quick menu: while paused, no macro hotkey fires (the library, the
 quick menu and Send now still work). For a raid leader on voice, a screen share, or a
@@ -1081,33 +941,53 @@ a hotkey is dead.
 
 **Advanced option?** No: a visible safety switch, off by default (like "Lock the library").
 
-### j) Find and replace across the library (added 2026-12-14, suggested)
+### b) Lock the library (added 2026-12-02, brainstorm) (was 6a)
 
-A window with "find" and "replace with" for line text (and optionally names and notes), a preview
-list of every change, and a button that applies them. For a guild tag, a boss name or a
-wing number that changes in fifty macros. It is the no-placeholder way to get what "Your own text values" is for: the text is changed once, where it stands.
-- **Player:** one change instead of fifty edits. **Developer:** medium; run through the tree
-  off the frame (a cached walk, a few nodes a frame), build the preview, then apply as one
-  action with the usual line checks (199 units, the code page) and a backup copy first.
-- Points to settle: case and whole-word options, whether it can touch whisper recipients
-  (suggest no), and a warning when a result would fail a line check.
+A padlock button in the toolbar: while locked, the tree and the editor can't be changed (no
+drag, rename, delete, line edits; the grab handles are greyed), but everything can still be
+sent, searched and previewed. With grab handles on every row, a stray drag in the middle of a
+fight is now easy.
+- **Player:** a library set up once stays as it is. **Developer:** small; one flag checked where
+  actions are queued (`s_Pending`), plus greyed controls.
+- Points to settle: saved in `settings.json` or only for the session; whether the quick menu's
+  right-click Favourite still works while locked.
 
-**Advanced option?** Yes (suggested): it can change many macros at once, which surprises
-anyone who didn't expect it; the preview and the safety backup are the guards.
+**Advanced option?** No: a simple, visible safety switch, off by default.
 
-### k) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested)
+### c) Select several macros at once (added 2026-12-14, suggested) (was 6e)
 
-A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
-shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
-a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
-is only seen on its macro or by searching its key.
-- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
-  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
-  window, like the send log.
+Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
+delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
+every action is one node at a time, which is slow for a library of hundreds (after an import,
+say).
+- **Player:** tidying a big or freshly imported library. **Developer:** medium; the tree's
+  selection is a single id today, the `Action` queue works on one node, and the move rules
+  (6 levels, unique names) must be checked for the whole set before any of it is applied.
+- Points to settle: what the details pane shows for a selection, and drag and drop of a set.
 
-**Advanced option?** No: it only reads and shows what is already set.
+**Advanced option?** No: standard list selection, and a single click behaves as before.
 
-### l) Mark newly imported macros until they are seen (added 2026-12-14, suggested)
+### d) Undo for edits (suggested 2026-11-23) (was 6c)
+
+Ctrl+Z in the library for the last few changes (rename, move, delete, line
+edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
+Advanced option? No (2026-11-26).
+
+### e) A radial quick menu (added 2026-12-02, brainstorm) (was 6d)
+
+Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
+send. Fast for a few callouts in combat.
+- **Player:** the quickest way to send. **Developer:** bigger, and close to the input path: the
+  hold-and-release reading must never block or swallow game input (Nexus InputBind events only),
+  and a release outside a slice must send nothing.
+
+(suggested 2026-12-31) Best left until button boxes (section 1, item f) and "A quick menu that's
+ready to type" (item o) are out, as they may cover the same need.
+
+**Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
+expecting the normal menu.
+
+### f) Mark newly imported macros until they are seen (added 2026-12-14, suggested) (was 6i)
 
 After an import or "Add the example macros", the new macros show a small dot in the tree until
 the player opens them (or clicks **Clear marks**), and a "New" filter in the search box lists
@@ -1120,7 +1000,7 @@ macros sit among the old ones.
 
 **Advanced option?** No: a marker only, no behaviour change.
 
-### m) Snooze a due box (added 2026-12-23, owner)
+### g) Snooze a due box (added 2026-12-23, owner) (was 6j)
 
 A **Snooze** choice on a scheduled macro's due box ("remind me in 5 minutes"), for a player who's
 in the middle of something and doesn't want to skip the turn. Scheduled macros are built (section 7,
@@ -1130,7 +1010,7 @@ item x).
 **Advanced option?** No (proposed): one more button on the box, and nothing is sent without a
 click.
 
-### n) Schedules in UTC (added 2026-12-23, owner) (was 6o)
+### h) Schedules in UTC (added 2026-12-23, owner) (was 6k; was 6o)
 
 A schedule's times given in UTC, so an event time doesn't shift when the player's clocks change
 (summer time, a change of time zone). Scheduled macros are built (section 7, item x).
@@ -1140,7 +1020,7 @@ A schedule's times given in UTC, so an event time doesn't shift when the player'
 **Advanced option?** Yes (proposed): a rare need, and a time that isn't the player's own clock is
 easy to get wrong.
 
-### o) Event presets for a schedule (added 2026-12-23, owner) (was 6p)
+### i) Event presets for a schedule (added 2026-12-23, owner) (was 6l; was 6p)
 
 Pick a meta event from a list and its times are filled in. Scheduled macros are built (section 7,
 item x).
@@ -1150,7 +1030,7 @@ item x).
 
 **Advanced option?** No (proposed): it only fills in a schedule, which helps new players most.
 
-### p) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6q; was 6m)
+### j) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6m; was 6q; was 6m)
 
 **Lowest priority (owner, 2026-12-23).** The notes below are the automatic sends taken out of
 "Scheduled and repeating macros"; the version that sends only on a click is built (section 7,
@@ -1187,6 +1067,128 @@ ArenaNet's policies page and the README promise that nothing is sent on a timer.
     send".
 
 **Advanced option?** Yes, if it's ever built.
+
+### k) A chain moves on after sending (added 2026-12-31, suggested)
+
+A tick box per chain, off by default: after the current step was really sent, the chain moves to
+the next step. A failed or refused send doesn't move it, and it stops on the last step. A six-step
+chain takes 6 clicks instead of 11 (6 sends and 5 **Next**). **This reopens the owner's decision
+of 2026-12-04 that only Next moves the chain** (`docs/design.md`, "Chained macros", decision 7).
+- **Player:** about half the clicks during a meta. **Developer:** small; a saved setting.
+- Points to settle: whether it also applies to a send from the quick menu, which never moves the
+  chain today; the 1-second guard against a double click sending two steps; where the setting is
+  saved and whether exports carry it.
+
+**Advanced option?** No (proposed): it is off by default, and each click still sends one macro.
+
+### l) A key that sends the current chain step (added 2026-12-31, suggested)
+
+One press sends the current step of the chain window used last (the one the Prev and Next keys
+move). With item k, a whole meta event runs without the mouse; one press still sends one macro.
+**This reopens the owner's decisions "no hotkeys in chains" (`docs/design.md`, "Chained macros",
+decision 7) and the `CLAUDE.md` input safety rule that the chain keys never send, so the owner
+must agree both.**
+- **Player:** lead a meta from the keyboard. **Developer:** medium; a built-in hotkey
+  (`src/Hotkeys.*`: it only listens, never blocks a key, ignored while a text box is focused), not
+  a Nexus InputBind. It touches the input path: Opus, high effort, and the full security audit
+  before its release.
+- Points to settle: what happens with several chain windows or a hidden one; clash warnings.
+
+**Advanced option?** No (proposed): leading a meta isn't a rare need.
+
+### m) Hide on-screen buttons that aren't active here (added 2026-12-31, suggested)
+
+A setting, off by default: buttons and chain windows whose macro, folder or chain isn't active on
+this map or game mode are hidden instead of dimmed, and come back where they are active (the
+**Example: Battle in Tarir** window appears in Auric Basin). **This reopens the owner's decision of
+2026-12-16, "dimmed, no option to hide it instead"** (`docs/design.md`, "On-screen buttons").
+- **Player:** less clutter on the screen. **Developer:** small.
+- Points to settle: one setting for all or per button; how to reach a hidden button to unlock or
+  untick it; a button appearing under the pointer (the half-second guard the schedule boxes use);
+  scheduled boxes (suggest never hidden by this, so a due turn isn't lost); and how it fits with
+  button boxes, whose first version leaves out showing only on chosen maps.
+
+**Advanced option?** No: a look setting, off by default.
+
+### n) Hotkey sets (added 2026-12-31, suggested)
+
+Mark folders as sets ("Raid", "Fractals", "Meta train") and switch the active set from the toolbar
+or the quick menu. Only the active set's hotkeys, plus those in no set, work.
+- **Player:** the same few keys do different jobs, also where map and game mode filters can't tell
+  activities apart. **Developer:** medium to large; additive saved data, and it changes which
+  hotkeys fire (input path: Opus, high effort).
+- Points to settle: how the active set is shown on the screen; how the shared-hotkey check treats
+  sets; whether the active set is kept after a restart; whether a key may switch sets.
+- Related: item a, "Pause all hotkeys with one switch".
+
+**Advanced option?** Yes (proposed): a rarer need, and a key that does nothing because another set
+is active would surprise anyone who didn't set it up.
+
+### o) A quick menu that's ready to type (added 2026-12-31, suggested)
+
+A setting, off by default: the quick menu window opened by its key starts with the cursor in its
+search box, so key, a few letters, Enter sends. Today the box must be clicked first. **This reopens
+the owner's decision of 2026-12-16 that the box isn't focused on opening, because a menu that stays
+open mustn't keep the game's keys** (`docs/design.md`, "Quick menu window"). The catch, to be said
+in the setting's tooltip: while the box has the keyboard, movement and skill keys type into it
+instead of reaching the game, until a macro is sent or Escape.
+- **Player:** sending by name without the mouse. **Developer:** small, with input path care
+  (`src/TextInput.*`).
+- Points to settle: closing on Escape (today it needs a click in the window first); letting go of
+  the keyboard on a click in the game; a movement key held down when the menu opens (it must not
+  get stuck); the key that opened the menu not landing in the box.
+
+**Advanced option?** No (proposed): a setting that is off by default.
+
+### p) "What do you play?" in the welcome (added 2026-12-31, suggested)
+
+The first-run welcome asks what the player does (commander, raids and strikes, fractals, guild and
+social) and suggests matching packs. A new way to do "Starter packs for roles" (section 4, item a):
+the packs go in the macro pack library, so a new or fixed pack doesn't need a release.
+- **Player:** useful macros on day one. **Developer:** medium, mostly content.
+- Points to settle: who writes and translates the packs; how a pack is marked for a role; nothing
+  downloaded until the player clicks; what shows without internet; the tour.
+
+**Advanced option?** No: it is for new players.
+
+### q) Check the Chat key on the first run (added 2026-12-31, suggested)
+
+The welcome warns when Nexus has no Chat key set, and says what to do, before a first send fails.
+Today **Check my setup** only runs on a click (in the settings, or from the error window after a
+failed send), or when the report form opens.
+- **Player:** a new player fixes it before it matters. **Developer:** small; it reuses the check
+  (`GameBinds_IsBound(GB_UiChatFocus)`, `src/SetupCheck.*`), which only reads and presses nothing.
+- Points to settle: only the Chat key or the other lines too; whether it shows again until it's
+  fixed; whether players who updated see it (the welcome shows only on a first run).
+
+**Advanced option?** No: it's for new players.
+
+### r) A Tidy up window (added 2026-12-31, suggested)
+
+One list of what may need attention: macros with the same text, empty macros, lines over the
+limit, clashing hotkeys, each with a click that opens it in the library; never-sent macros too once
+"How often each macro is used" (section 3, item d) is built. It changes nothing by itself.
+- **Player:** keeping a library of hundreds of macros in order. **Developer:** medium; the checks
+  mostly exist. The list is built when the window opens and cached, never walking the library
+  every frame.
+- Points to settle: which checks; whether chains and scheduled macros count; deleting from the
+  list (to the trash bin).
+
+**Advanced option?** No: it only reads and shows.
+
+### s) Squad message templates (added 2026-12-31, suggested)
+
+Keep several squad messages (the text a commander sets for the squad, which players see on
+joining), with a counter for its limit and a **Copy** button; the player pastes it into the game's
+squad window. A search excerpt of the GW2 wiki puts the limit at 250 characters; to check in game,
+with line breaks and symbols. Old WvW forum posts recommend having one ready and refreshing it
+often. A new angle on "Copy to clipboard as a fallback" (section 8, item e, removed 2026-12-14):
+this text can't be sent through chat, so copying is the only way.
+- **Player:** the squad message is ready when a squad forms. **Developer:** medium.
+- Points to settle: where they live in the library; never sendable as a macro; exports and packs;
+  the clipboard is only written on the player's click.
+
+**Advanced option?** No (proposed): it only copies text on a click.
 
 ## 7. Completed
 
@@ -1613,7 +1615,7 @@ In-game checks AI3 to AI7 and N4; screenshots #102 and #103. Advanced options: n
 ### v) ~~Special character picker, with the paste list~~ (added 2026-11-20, owner; decided 2026-12-12 and 2026-12-23, owner; built 2026-12-23, [PR #312](https://github.com/Marthisdil/GW2_Chat_Messages/pull/312); was 3i, and part 2 of 3a)
 
 Details: `docs/design.md`, "Special character picker"; what's in it and what's left out:
-`docs/reference/gw2-chat-characters.md`. Names are English only for now (section 4, "Brainstorm:
+`docs/reference/gw2-chat-characters.md`. Names are English only for now (section 1, "Brainstorm:
 translate the special character picker's names"). In-game session AT; screenshot #104. Advanced
 options: no.
 
@@ -1647,30 +1649,30 @@ problems found in review, PR #376 the player's own WAV files. Advanced options: 
 
 ### bb) ~~Get packs: show only the packs you don't have~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1e)
 
-Details: `docs/design.md`, "The Get packs window": the **Only packs I don't have** tick. In-game check AW22, passed with `71e8bd9`.
+Details: `docs/design.md`, "The Get packs window": the **Only packs I don't have** tick. In-game check AW22, passed with `71e8bd9`. Released in 2026.12.31.0551.
 Advanced options: no.
 
 ### cc) ~~A Get packs button in the library's toolbar~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1f)
 
 Details: `docs/design.md`, "The Get packs window". The button sits just before **Import and export**, and the two
-older ways to open the window stay. Advanced options: no.
+older ways to open the window stay. Released in 2026.12.31.0551. Advanced options: no.
 
 ### dd) ~~Show a button on the screen from the library's right-click menu~~ (added 2026-12-28, owner; built 2026-12-28, merged 2026-12-29 UTC, [PR #425](https://github.com/Marthisdil/GW2_Chat_Messages/pull/425); was 1h)
 
 Details: `docs/design.md`, "On-screen buttons". Chains have the item too; for a scheduled macro it takes the place
-of **Open box**. In-game checks AN13, AN14 and AW21, passed with `71e8bd9`. Advanced options: no.
+of **Open box**. In-game checks AN13, AN14 and AW21, passed with `71e8bd9`. Released in 2026.12.31.0551. Advanced options: no.
 
 ### ee) ~~Error alerts get cut off on the right side of the screen~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #424](https://github.com/Marthisdil/GW2_Chat_Messages/pull/424); was 1i)
 
 Details: `docs/design.md`, "Alerts on the screen": Nexus draws an alert on one line, so the addon puts the line
 breaks in. In-game check N6 passed with `71e8bd9`. **Still owed:** check N7. Not done: asking Nexus' author to wrap
-alerts, which the item also suggested. Advanced options: no.
+alerts, which the item also suggested. Released in 2026.12.31.0551. Advanced options: no.
 
 ### ff) ~~Unloading the addon can wait for a slow sound file~~ (added 2026-12-28, owner, a bug; built 2026-12-28, merged 2026-12-29 UTC, [PR #423](https://github.com/Marthisdil/GW2_Chat_Messages/pull/423); was 1j)
 
 Details: `docs/design.md`, "A sounds folder on a network drive" (SEC-087): the addon no longer uses a `sounds`
-folder on a network drive. In-game checks L5 and AV30 passed with `71e8bd9`. **Still owed:** area A's security scan before the next
-release; a network drive that dies while in use wasn't tried. Advanced options: no.
+folder on a network drive. In-game checks L5 and AV30 passed with `71e8bd9`. Released in 2026.12.31.0551, after the
+full security audit. **Still owed:** a network drive that dies while in use wasn't tried. Advanced options: no.
 
 ### gg) ~~A macro pack library: a separate repository to share chain packs and macro packs, with Get packs, ratings and sharing from the game~~ (added 2026-12-13 as "Chain packs: a separate repository to share chained macros", owner; built 2026-12-25 to 2026-12-29, merged by 2026-12-30 UTC, [PR #345](https://github.com/Marthisdil/GW2_Chat_Messages/pull/345), [PR #346](https://github.com/Marthisdil/GW2_Chat_Messages/pull/346), [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348), [PR #359](https://github.com/Marthisdil/GW2_Chat_Messages/pull/359), [PR #362](https://github.com/Marthisdil/GW2_Chat_Messages/pull/362), [PR #365](https://github.com/Marthisdil/GW2_Chat_Messages/pull/365), [PR #432](https://github.com/Marthisdil/GW2_Chat_Messages/pull/432), [PR #434](https://github.com/Marthisdil/GW2_Chat_Messages/pull/434); was 1a a; was 3h; was 4m; was 1e)
 
@@ -1691,8 +1693,8 @@ https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs. Advanced options: n
    the player pastes and submits it. Ruled out: a server of our own, a GitHub token in the DLL and signing
    in from the addon.
 
-**Still owed:** part 3 isn't released (the next release ships it together with schedule chains, item hh) or
-checked in the game (session AX), and the full security audit comes before that release.
+Part 3 was released in **2026.12.31.0551**; in-game session AX passed. **Still owed:** a vote that counts and
+its `rated:<id>` label haven't been seen (they need another player's rating).
 
 ### hh) ~~Schedule chains: events made of stages, each message sent by your click~~ (added 2026-12-26, owner, as "Brainstorm: chained, scheduled macros"; with "Scheduled chains", added 2026-12-23, owner; moved from sections 3 and 6 to section 1, 2026-12-28, owner; built and merged 2026-12-29 and 2026-12-30 UTC, [PR #427](https://github.com/Marthisdil/GW2_Chat_Messages/pull/427), [PR #433](https://github.com/Marthisdil/GW2_Chat_Messages/pull/433), [PR #436](https://github.com/Marthisdil/GW2_Chat_Messages/pull/436); was 1e; was 3h; was 3j; was 6n; was 1g)
 
@@ -1713,8 +1715,8 @@ boxes are an additive key in `settings.json`. Advanced options: no.
 sharing packs and schedule chains together, instead of going out sooner with schedule chains hidden. The
 full security audit comes before it (two new untrusted inputs).
 
-**Still owed:** not released and not checked in the game: session AY, and AV1 to AV4 and AV16 again (the
-boxes' code changed). The full security audit comes before the release.
+**Released in 2026.12.31.0551**, after the full security audit; session AY's release checks, and AV1 to AV4 and AV16
+again, passed. **Still owed:** checks AY14 and AY17.
 
 **The owner's words:** "brainstorm the idea of chained, scheduled, macros" (2026-12-26), and
 "scheduled macros that can be chained? basically a series of chained macros with different
@@ -1727,7 +1729,7 @@ What it would be: a chain whose steps come due at set times, so a meta train fol
 example a chain in the Scheduled section where each turn's **Send** sends the chain's next step.
 Chains and scheduled macros are both built (scheduled macros: section 7, item x). Every step is still
 sent only by the player's click (ArenaNet's macro policy). The times are also touched by section 6,
-items n (schedules in UTC) and o (event presets), and item m there covers snoozing a due box.
+items h (schedules in UTC) and i (event presets), and item g there covers snoozing a due box.
 
 **Starting point for the brainstorm** (Claude's suggestion, included at the owner's request; not
 decided): treat them as two features, and design the timed chain first, as it fits meta trains best.
@@ -1767,10 +1769,101 @@ decided): treat them as two features, and design the timed chain first, as it fi
 **Advanced option?** No (owner, 2026-12-28): nothing is sent without a click, and anyone who runs events
 may need it.
 
-### ii) ~~Walk-through videos: the nine wiki clips~~ (added 2026-12-13, owner; built 2026-12-27, merged 2026-12-27 and 2026-12-28 UTC, [PR #390](https://github.com/Marthisdil/GW2_Chat_Messages/pull/390), [PR #392](https://github.com/Marthisdil/GW2_Chat_Messages/pull/392), [PR #394](https://github.com/Marthisdil/GW2_Chat_Messages/pull/394), [PR #395](https://github.com/Marthisdil/GW2_Chat_Messages/pull/395), [PR #396](https://github.com/Marthisdil/GW2_Chat_Messages/pull/396), [PR #398](https://github.com/Marthisdil/GW2_Chat_Messages/pull/398), [PR #400](https://github.com/Marthisdil/GW2_Chat_Messages/pull/400); part of section 1, item c)
+### ii) ~~Walk-through videos: the nine wiki clips~~ (added 2026-12-13, owner; built 2026-12-27, merged 2026-12-27 and 2026-12-28 UTC, [PR #390](https://github.com/Marthisdil/GW2_Chat_Messages/pull/390), [PR #392](https://github.com/Marthisdil/GW2_Chat_Messages/pull/392), [PR #394](https://github.com/Marthisdil/GW2_Chat_Messages/pull/394), [PR #395](https://github.com/Marthisdil/GW2_Chat_Messages/pull/395), [PR #396](https://github.com/Marthisdil/GW2_Chat_Messages/pull/396), [PR #398](https://github.com/Marthisdil/GW2_Chat_Messages/pull/398), [PR #400](https://github.com/Marthisdil/GW2_Chat_Messages/pull/400); was part of section 1, item c)
 
 Details: `docs/videos.md`. GIFs made by `tools/doc_pictures/`, each on the wiki page it explains. The
-overview video is scripted and finished (PRs #391 and #401) but not posted: section 1, item c.
+overview video (PRs #391 and #401) is item jj.
+
+### jj) ~~Walk-through videos: the overview~~ (added 2026-12-13, owner, as "Walk-through videos of the features"; posted and linked 2026-12-31, [PR #458](https://github.com/Marthisdil/GW2_Chat_Messages/pull/458); was 1c)
+
+Details: `docs/videos.md`. The owner uploaded the overview after release 2026.12.31.0551:
+https://youtu.be/K3zqrQsyKfw, linked from the README, the wiki's Home page and the Raidcore listing. The nine
+wiki clips are item ii; two more followed, `clip-schedule-chain.gif` (PR #436) and `clip-share-pack.gif`
+(PR #437).
+
+The brainstorm below is kept as the record; what was decided is in `docs/videos.md`.
+
+**The owner's words:** "add to the todo in section 1 - if possible, create an video (or
+videos), walking through all features/usage - even if it's just generated and not recorded in
+game. brainstorm possibilities"
+
+**Format**
+- **One long overview** (8-12 min). Pro: one thing to make and link. Con: goes stale as soon as
+  one screen changes, and the whole video has to be redone; few people watch to the end. Effort:
+  medium to make, high to keep current.
+- **Short clips per feature** (1-3 min, one per wiki page: The macro library, Editing macros,
+  Sending macros, the quick menu, hotkeys, Filters, Import and Export, Backups, the paste path),
+  plus a 60-second "what is this" first. Pro: a change redoes one clip; each links from its own
+  wiki page. Con: more files to track. Effort: a few hours each at first, minutes to redo.
+- **Where they live:** hosted on YouTube (free, captions, no repo weight; never committed to the
+  repo), linked from the README, the wiki Home page, the matching wiki page and the Help (?)
+  menu. The addon never fetches or plays one itself (it only opens the link, as the other Help
+  links do). Recommended: short clips, with the overview as a playlist of them.
+
+**Ways to make them**
+- **(a) Recorded in game with OBS**, with captions or voice-over. Pro: the real thing, and
+  shows the chat box and the sending. Con: needs the game and a quiet instance, takes retakes,
+  shows other players' names and chat (must be a private instance, names hidden or blurred), and
+  every UI change means re-recording. Effort: high per clip.
+- **(b) Generated without the game**: a mock-up of the addon's windows, animated as a slideshow
+  (pan, zoom, highlight boxes, captions). Sources: the existing screenshots in `docs/images/`
+  (no new work), or screens rendered from the real UI by a small test harness (the ImGui code
+  draws to an image; more work, never out of date). Tools: a scripted HTML/CSS page recorded
+  headless (Playwright or similar; easy to script and re-run), **Manim** (good for diagrams, heavy
+  for screenshots), or **ffmpeg** from stills and a text file of captions (simplest, no extra
+  tools, repeatable from a script in `tools\`). Pro: re-run on a changed screenshot; no game, no
+  other players. Con: it shows pictures, not the game reacting, so the sending itself is shown by
+  a diagram. Effort: a script once (a day), then minutes per clip.
+- **(c) Animated GIFs or WebM loops** embedded in the wiki pages (a 5-10 s loop per action:
+  open the quick menu, drag a macro, pick a hotkey). Pro: no hosting, plays inline, no
+  sound to make. Con: wiki images are linked from `docs/images/` (size limits for the repo; keep
+  each loop small, WebM or an optimised GIF, or host it elsewhere); no narration. Effort: low per
+  loop, from (a) or (b).
+- **(d) Narration:** **captions only** (recommended: no sound to make, works in any language,
+  a clip can ship with captions in English, German, French and Spanish like the addon), or
+  **text-to-speech** (a free local or cloud voice; pro: spoken, cheap to redo; con: sounds
+  synthetic, and one voice per language). Voice-over by the owner: best sound, hard to keep
+  current.
+
+**Keeping them current:** tie each clip to its screenshot rows in `docs/screenshots.md` (a column
+or a list of the screens it uses). When a screen's row goes back to "Needed", every clip using
+it is marked **out of date** in that file, the same way a picture is today, and the clip is
+re-run (for (b) that is just the script on the new screenshot). Add the clips as a short section
+at the bottom of `docs/screenshots.md` (or its own `docs/videos.md`) with the script that builds
+each one and its source rows; the wiki links are changed with the clip.
+
+**Constraints**
+- **ArenaNet's assets:** nothing beyond what their content terms allow for fan videos; check
+  the current terms before using anything from the game (game footage, the logo, the UI art,
+  music). The addon's own screens and the owner's own artwork are fine. Music: none, or music
+  with a licence that allows it (never a track from the game).
+- **No real player names or chat** in the footage; the game's own names only through made-up
+  ones (the example macros' names and the sample library).
+- **Advanced options:** a feature behind the box is shown in a clip of its own or labelled
+  "Advanced options on" in the caption; the clips for everyday features are shot with the box off
+  (the default), then the same screens again with it on where they differ (the project's rule
+  that UI designs work both ways).
+- No account, key or personal path on screen (the screenshots list's usual rule).
+
+**Advanced option?** **No:** it's documentation, not a feature of the addon.
+
+**Suggested first step** (from before the trial; `docs/videos.md` replaced it): 4-6 short captioned clips made with
+approach (b) from the existing screenshots with ffmpeg: *What it is*, *Make a macro*, *Send it
+(hotkey and quick menu)*, *Filters*, *Import and export*, and *Backups*. Captions only, English
+first, YouTube, linked from the README, Home and the wiki pages. It costs no game time and shows
+at once whether the format is worth keeping; in-game recording (a) is a later add-on for the
+paste path and the quick menu, where seeing the game react matters. Open: which screenshot set
+(many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
+and the channel's name and owner.
+
+### kk) ~~Meta chain packs from the GW2 wiki~~ (added 2026-12-19, owner; pilot built 2026-12-19, the rest by 2026-12-23, moved to the pack library 2026-12-25, [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348); released with Get packs in 2026.12.28.2303; was 1a a)
+
+Details: `docs/design.md`, "Chain packs in four languages", and `tools/meta_pack/README.md` (the scripts,
+which are kept and updated, never rewritten). The packs are in the macro pack library (item gg). Advanced
+options: no.
+
+**Still owed:** the in-game checks left in session AS. **Upkeep:** after a game update, run the script
+again to flag changed wiki pages.
 
 ## 8. Removed
 
@@ -1859,7 +1952,7 @@ part of `{txt}` (a random line) with no file reading: every choice is written in
 
 ### g) ~~On-screen icon bar for macros (added 2026-11-20)~~
 
-*Removed 2026-12-30 (owner): button boxes (section 1a, item b) take care of it. Their first version
+*Removed 2026-12-30 (owner): button boxes (section 1, item f) take care of it. Their first version
 has no full-colour icons (`docs/design.md`, "Button boxes"). The text below is kept as the record.*
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
@@ -1891,3 +1984,52 @@ Points to settle:
 
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
+
+### h) ~~Keyboard shortcuts in the library (added 2026-12-02, brainstorm)~~
+
+*Removed 2026-12-31 (owner). The text below is kept as the record.*
+
+While the library window has focus (never while a text box is open, never reaching the game):
+up/down to move the selection, left/right to fold folders, F2 to rename, Delete to delete (or to
+the trash bin), Ctrl+D to duplicate, Ctrl+F to the search box. Not Enter to send.
+- **Player:** big libraries without the mouse. **Developer:** small; the actions exist, only
+  the keys are new. ImGui's own focus rules keep them out of the game.
+
+**Advanced option?** No: standard list keys, only in our window.
+
+### i) ~~Fill-in values when sending: `{ask:Boss}` (added 2026-12-02, brainstorm)~~
+
+*Removed 2026-12-31 (owner). The text below is kept as the record.*
+
+A placeholder that asks for its value at send time: a small box over the game ("Boss:") with
+the last value filled in; Enter sends, Escape cancels. For LFG and callouts that change each
+time ("LFM {ask:Fractal level} T4").
+- **Player:** one macro instead of ten. **Developer:** touches the input path (the prompt is on
+  the render thread before the plan is built; the value gets the SEC-013 mask), so an Opus task
+  with a high review.
+- Points to settle: what a hotkey does (open the box, which takes the keyboard from the game
+  until it's closed), and never more than one box.
+
+**Advanced option?** Yes: it opens a text box from a hotkey, which surprises anyone who doesn't
+expect it, and few players need it.
+
+### j) ~~Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)~~
+
+*Removed 2026-12-31 (owner). The text below is kept as the record.*
+
+Chat Shorts (Blish HUD) has these three: the nearest waypoint's and point of interest's chat
+link, and the name of the area you're in (check exactly what each sends in bhm-chat-macros'
+source). Here they're sent as typed, and the Blish HUD import warns about them. This reopens
+the "no `{wp}`, `{poi}` or `{area}`" decision of 2026-11-20 (`docs/design.md`, "Placeholders").
+
+- Points to settle: where the positions come from (the GW2 API's continent and floor data, much
+  bigger than the map list; fetched how, cached in `maps.json` or a file of its own, refreshed
+  when), how the player's MumbleLink position maps onto those coordinates, what "nearest"
+  means (straight line, same map only), and what to send while the data isn't there yet (an
+  error, like an unknown map). Underwater and instanced maps, and areas the API has no name for.
+- **If/when they're built:** update the Blish HUD import (`src/ChatShorts.cpp`,
+  `FixPlaceholders` and its `kMissing` list) so they come through without the warning, and the
+  tests, `docs/design.md` ("From Blish HUD") and the wiki's Import-and-Export page with it.
+
+**Advanced option?** Suggested no (2026-11-28, owner to confirm): like `{map}`, it fills in text
+from MumbleLink and the GW2 API, and a waypoint link is ordinary chat text.

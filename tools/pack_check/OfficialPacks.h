@@ -16,7 +16,7 @@ namespace OfficialPacks
     {
         std::filesystem::path Path;
         std::string           Pack; // the pack's name in every language: "heart-of-thorns"
-        std::string           Lang; // "en", "de", "fr" or "es"
+        std::string           Lang; // "en", "de", "fr", "es" or "pt-br"
     };
 
     // Reads every pack as an import does and checks its shape, its texts and its import preview,
