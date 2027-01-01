@@ -7,10 +7,10 @@
 // Included by Globals.h and the .rc
 // file (the DLL's File version / Product version in its Properties), so plain #defines only.
 
-#define CHATMSG_VER_YEAR    2026
-#define CHATMSG_VER_MONTH   12
-#define CHATMSG_VER_DAY     31
-#define CHATMSG_VER_TIME    551
+#define CHATMSG_VER_YEAR    2027
+#define CHATMSG_VER_MONTH   1
+#define CHATMSG_VER_DAY     1
+#define CHATMSG_VER_TIME    0
 #define CHATMSG_VER_CHANNEL "Rel"
-#define CHATMSG_VER_TAG     "2026.12.31.0551"
-#define CHATMSG_VER_TEXT    "2026.12.31.0551"
+#define CHATMSG_VER_TAG     "2027.01.01.0000"
+#define CHATMSG_VER_TEXT    "2027.01.01.0000"
