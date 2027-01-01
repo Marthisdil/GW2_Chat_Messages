@@ -161,6 +161,47 @@ namespace ButtonBoxes
         return (light + 0.05f) / 0.05f > 1.05f / (light + 0.05f); // the contrast with black, and with white
     }
 
+    // --- A schedule's square ------------------------------------------------------------------------
+
+    void Follow(SquareBox& aState, const List& aList, uint64_t aItem, const TurnFacts& aFacts)
+    {
+        if (aList.HostOf(aItem, 0) == 0)
+        {
+            aState = {};
+            return;
+        }
+        if (aState.Host == 0) aState.Out = aFacts.Awaits;
+        else
+        {
+            if (aFacts.Answered != aState.Answered) aState.Out = false;
+            if (aFacts.Alert) aState.Out = true;
+        }
+        aState.Host     = aList.HostOf(aItem, aState.Out ? aState.Host : 0);
+        aState.Answered = aFacts.Answered;
+    }
+
+    EBoxClick Click(SquareBox& aState, uint64_t aBox, unsigned aAnswered)
+    {
+        if (aState.Out && aState.Host != aBox) return EBoxClick::PointOut;
+        aState.Out      = !aState.Out;
+        aState.Host     = aBox;
+        aState.Answered = aAnswered;
+        return aState.Out ? EBoxClick::Out : EBoxClick::Tucked;
+    }
+
+    ScheduleLook LookOf(const ScheduleFacts& f, int aSquarePx)
+    {
+        ScheduleLook l;
+        if (!f.Exists || (!f.On && !f.CanOpen)) l.Greyed = true;
+        else if (!f.On) l.Dimmed = l.BrightMark = true;
+        else
+        {
+            l.Gold      = f.Awaits;
+            l.Countdown = f.Waiting && aSquarePx >= kCountdownSquare;
+        }
+        return l;
+    }
+
     // --- The grid -----------------------------------------------------------------------------------
 
     Grid MakeGrid(size_t aCount, int aColumns, float aSquare, float aGap, float aMaxWidth, float aMaxHeight)
@@ -365,6 +406,23 @@ namespace ButtonBoxes
     bool List::HasItem(uint64_t aItem) const
     {
         return std::any_of(m_Boxes.begin(), m_Boxes.end(), [&](const Box& b) { return FindIn(b, aItem) != nullptr; });
+    }
+
+    size_t List::CountWithout(const std::vector<uint64_t>& aItems) const
+    {
+        return static_cast<size_t>(std::count_if(aItems.begin(), aItems.end(), [&](uint64_t id) { return !HasItem(id); }));
+    }
+
+    uint64_t List::HostOf(uint64_t aItem, uint64_t aKeep) const
+    {
+        uint64_t first = 0;
+        for (const Box& b : m_Boxes)
+        {
+            if (!b.Shown || !FindIn(b, aItem)) continue;
+            if (b.Id == aKeep) return aKeep;
+            if (first == 0) first = b.Id;
+        }
+        return first;
     }
 
     // --- Changes ----------------------------------------------------------------------------------

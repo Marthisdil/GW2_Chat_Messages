@@ -61,7 +61,8 @@ chat for you, from a hotkey, a menu or a button.
     macro's button to send it, or a folder's to open a list of what's in it beside the button.
     Drag a button by its grip, lock it in place, and hide or show them all with a keybind.
   - **Button boxes:** many buttons as coloured squares in one small window. Make one with **New** > **Button box...**, drag
-    your buttons into it, and give each square its own colour, and letters or one of 298 symbols.
+    your buttons into it, and give each square its own colour, and letters or one of 298 symbols. Scheduled macros go in too:
+    their square counts down, and the box with **Send** opens beside it when it's time.
   - **Send now** in the library. **Preview**, next to it, shows how your lines will read
     in chat, in the game's colours, with what's typed for them underneath, without sending anything.
   - A **send log** lists your last sends and what happened to each (sent, or why not), so "did

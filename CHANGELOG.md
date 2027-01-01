@@ -10,7 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   machine translation that no native speaker has checked yet: corrections are very welcome. What the game shows on its own
   screen (channel names, game modes, the names of its settings) stays in English, and so do map names.
 - **Button boxes: many on-screen buttons in one small window**, as coloured squares. Make one with **New** > **Button box...**,
-  then drag your buttons into it, or right-click it > **Add...** to pick macros, folders and chains.
+  then drag your buttons into it, or right-click it > **Add...** to pick macros, folders, chains, scheduled macros and
+  schedule chains.
   - A square does what its button does: a macro's sends it, a folder's opens its list, and a chain's opens its window beside
     the box. **Nothing is ever sent without your click**, and dragging a square never sends.
   - Right-click a square > **Change look...** for its colour and up to 3 letters, or one of **298 symbols**: castles and siege
@@ -19,10 +20,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Drag a square to another place, onto another box, or off the box to make it a normal button again.
   - Right-click the box to rename, lock, hide or remove it, and to choose how many squares are next to each other and how big
     they are. You can have up to 10 boxes.
-  - Scheduled macros and schedule chains can't go in yet: they keep their own boxes on the screen.
+  - **Scheduled macros and schedule chains** go in too. Their square counts down. When it's time, it turns gold and the box with
+    **Send** opens by itself beside the button box, and it's gone again after your click. Moving or removing a square never turns a
+    schedule off: only **Cancel** does.
 
 ### Changed
-- The limit of 50 on-screen buttons and open boxes now counts the squares in button boxes too.
+- The limit of 50 on-screen buttons and open boxes now counts the squares in button boxes too. An open box of a scheduled macro
+  that has a square takes no place of its own.
 
 ## [2027.01.01.0000] - 2027-01-01 (Rel)
 

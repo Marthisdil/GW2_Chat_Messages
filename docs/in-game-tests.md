@@ -69,20 +69,22 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 166 checks that are left, across the sessions: rounds, the
+order to run the 177 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 9 checks
+### Before the next release: 14 checks
 
 AK6: Ctrl+Z in a text box could crash the game. It takes two minutes.
 
 The release with button boxes waits for BA1 to BA8: a square is a new way to send, and dragging is new. Run BA1 to BA4 first.
+It waits for BA14 to BA16 too: a scheduled macro's box that opens by itself beside a button box. Run AV1 and AV3 right before
+them: they're the same box without a button box, and its code changed.
 
 All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule chains) passed with `2802f3b` on
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### After the release: 160 checks
+### After the release: 163 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -94,7 +96,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
-| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14 and AY17: the `Short` chain from session AY. |
+| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17, BA17 to BA19 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14, AY17 and BA19: the `Short` chain from session AY. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, BA9, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
 | **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, BA10, BA13, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
@@ -143,7 +145,8 @@ It passed with `81c6e37` (2026-12-24). **AU** (scheduled macros in the library, 
 **Before** for the release that ships scheduled macros: it changes how the library is saved. So is **AV**
 (their boxes, new 2026-12-24): a box must never send without a click.
 
-**The release with button boxes** (new 2026-12-31): **BA** is **Before**, for BA1 to BA8. A click on a square sends, and dragging one never may.
+**The release with button boxes** (new 2026-12-31): **BA** is **Before**, for BA1 to BA8 and BA14 to BA16, and so
+are **AV1** and **AV3** again. A click on a square sends, and dragging one never may. A box that opens by itself must never take a click that wasn't meant for it.
 
 **Release 2026.12.24.1435:** the owner decided on 2026-12-24 that the checks still open don't hold it up.
 The last two sessions marked **Before** moved to **Can wait**: **Y** (Y5, Y7, Y10, Y11) and **AR**
@@ -197,10 +200,10 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV1 to AV4 and AV16 passed (`2802f3b`, 2026-12-30), AV12, AV26 and AV27 (`233e5e4`), AV30 (`71e8bd9`), all in Done. The rest not run yet | Can wait |
+| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV2, AV4 and AV16 passed (`2802f3b`, 2026-12-30), AV12, AV26 and AV27 (`233e5e4`), AV30 (`71e8bd9`), all in Done. AV1 and AV3 to run again (2026-12-31: button boxes). The rest not run yet | Before (AV1, AV3) |
 | 2 | AY. Schedule chains | 1 | AY14 and AY17: a party or squad (or your own guild chat), the `Short` chain from the session's setup, `Advert` and the trash bin on. | AY1 to AY13, AY15 and AY16 passed (`2802f3b`, 2026-12-30, in Done). AY14 skipped, not run yet. AY17 new (2026-12-30) | Can wait |
 | 3 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
-| 4 | BA. Button boxes | 1 | A3 (`Say`, `Two`, `Test`), AP2's chain `Meta` and one more chain, a key for **Show/hide on-screen buttons**, the trash bin on. BA4 and BA5: a waypoint to another map. BA9: Advanced options on, and session K's linked macro (or skip that part). BA10 and BA13: session M's text sizes. BA10: the game in a window. BA12: the game restarted once. All new (2026-12-31). | Not run yet | Before (BA1 to BA8) |
+| 4 | BA. Button boxes | 1 | A3 (`Say`, `Two`, `Test`), AP2's chain `Meta` and one more chain, a key for **Show/hide on-screen buttons**, the trash bin on. BA4 and BA5: a waypoint to another map. BA9: Advanced options on, and session K's linked macro (or skip that part). BA10 and BA13: session M's text sizes. BA10: the game in a window. BA12 and BA18: the game restarted once. BA14 to BA18: session AU's `Advert`. BA19: session AY's `Short`. All new (2026-12-31). | Not run yet | Before (BA1 to BA8, BA14 to BA16) |
 | 5 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
 | 6 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
 | 7 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
@@ -291,7 +294,7 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 what you didn't ask for. The sessions with something left to run come first, then the ones that are
 done.
 
-### AV. Scheduled macros: the boxes
+### AV. Scheduled macros: the boxes (before release: AV1, AV3)
 
 All new (2026-12-24). The boxes on the screen (`docs/design.md`, "Scheduled macros"; the wiki's
 Scheduled macros page). The rule to watch in every check: **nothing is ever sent without your click on
@@ -304,6 +307,21 @@ over midnight or a clock change isn't needed in game: the unit tests cover them.
 
 **Setup:** in **Scheduled**, `Advert`: one line to `/party` (or `/squad`), **Repeating**, **Every** 1
 minute, nothing else ticked. `Rally`: a line to `/party` and a note, **At a set time**.
+
+**AV1. [P1] Opening a box.** *(re-test, 2026-12-31: the boxes can be dragged into a button box now, and open beside one)* Select `Advert`: its editor's header has **Open box** (its
+right-click menu has **Show a button on the screen** instead: AN14). Click it: a small box appears near the middle of the screen, a plain border, `Advert`,
+"Every 1 min", **Start** and **Cancel**. **Nothing was sent.** Click **Open box** again: no second box, its border
+pulses. A macro whose schedule is "not set" (copy one in from the library) has **Open box** greyed, with the reason in its
+tooltip. Drag the box by its grip and by its title: it moves, and can't leave the screen.
+
+**AV3. [P1] Clicks that must not send.** *(re-test, 2026-12-31: the boxes can be dragged into a button box now, and open beside one)* With `Advert` due:
+- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over
+  **Send**, and let go: nothing is sent;
+- press on **Send**, move off it, let go: nothing is sent;
+- put the pointer where the button will be while the box is still counting down, and click fast and
+  without stopping as it turns due: a click in the first half second does nothing;
+- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets
+  every key as usual, and the box does nothing.
 
 **AV5. [P1] A turn you don't answer.** Leave `Advert` due for 3 minutes: it stays due with the newest time,
 nothing is sent, and the send log has one entry `Advert`, "Missed x2" or so, counting up. Set `Rally` to a
@@ -436,16 +454,17 @@ file (session K), show its button, then untick **Advanced options**: the button 
 tooltip says why, and a click sends nothing; in a folder window the macro is greyed with
 "(advanced option)".
 
-### BA. Button boxes (before release: BA1 to BA8)
+### BA. Button boxes (before release: BA1 to BA8, BA14 to BA16)
 
-All new (2026-12-31). A small window on the screen that holds macros, folders and chains as coloured squares
+All new (2026-12-31). A small window on the screen that holds macros, folders, chains, scheduled macros and schedule chains as coloured squares
 (`docs/design.md`, "Button boxes"; the wiki's Button boxes page). The rule to watch in every check: **nothing is ever sent
 unless you click a macro's square** (or a button in a window that a square opened). If anything goes out by itself or after a
 drag, stop and report it: that's a fail of the worst kind. Start with **Advanced options** off.
 
 **Setup:** on-screen buttons for `Say`, `Two`, the folder `Test` and the chain `Meta`. **New** > **Button box...**, name it
 `WvW`, **Create**. Drag `Say`, `Test` and `Meta` into it by their grips, and add `Two` with a right-click on the box >
-**Add...**. Make a second box, `Raids`, and leave it empty.
+**Add...**. Make a second box, `Raids`, and leave it empty. For BA14 to BA18: `Advert` from session AU, every 1 minute. Open its
+box and drag it into `WvW` by its title.
 
 **BA1. [P1] A click on each kind of square.** Stand where people can hear you, with chat closed. Click `Say`'s square: its line is sent
 once. Click `Test`'s square: the list of what's in it opens beside the box, and nothing is sent. Click a macro in the list: it's
@@ -469,6 +488,30 @@ buttons**: the boxes go. Let go, press the key again: the square is where it was
 loads: click a waypoint, close the map, pick the square up before the loading screen starts and keep holding it until the new map is there, then let go. The
 square is where it was, nothing was sent, and the mouse and the camera work as usual.
 
+**BA14. [P1] A schedule from its square.** `Advert`'s square counts down or has its own colour. Click it: its box opens beside the
+button box, and nothing is sent. Click **Start**: the line is in chat once, the box goes, and the square counts down. Wait: when
+it's due the square turns gold, and the box opens by itself with **Send**. Wait 10 more seconds: nothing is sent. Click **Send**: sent once,
+and the box goes. The next time click **Skip**: nothing is sent, and the box goes. Then click the square and **Cancel** in the box: the
+box goes, the square stays, dimmed with a bright mark, and it never turns gold again until you click it.
+
+**BA15. [P1] The box opens under your mouse.** Note where `Advert`'s box opens beside the button box. Before it's due, put the pointer
+where its **Send** will be and click fast without stopping as it turns due: a click in the first half second does nothing. The next
+time hold the right mouse button there and turn the camera while it's due: the camera goes on turning, and letting go sends
+nothing. The same with the left button. Walk and use skills as the box opens: the game gets every key.
+
+**BA16. [P1] A send that's refused, and a box that's tucked away.** With `Advert` due, open the game's chat, type a letter and click
+**Send**: refused, the box stays open and the square stays gold. Close chat. Click the gold square: the box goes, nothing is sent,
+and the square stays gold. Click it again: the box is back. Tuck it away once more and wait: it opens by itself for the next message.
+Click **Send**: sent once.
+
+**BA17. [P2] In, out, hidden and removed with the schedule on.** With `Advert` started: drag its square off the box. Its own box is there
+with a grip, and goes on counting. Drag it back in by its title: the square counts on, and nothing was sent. **Hide this button
+box**: `Advert`'s box is on the screen by itself and goes on counting. Show the button box again: the box is beside it. Right-click
+the square > **Remove from the box**: the box is on the screen by itself. Put it back with **Add...**, remove the button box with **Take them
+off the screen**: `Advert`'s box is still there and on. Make a button box at the bottom of the screen with `Advert`, `Rally` (click its
+square, so it's on) and `Say`, and remove it with **Turn them into buttons**: both boxes and the button are on the screen, none on top of
+another. In the send log, none of this has an entry. Only **Cancel** turns it off.
+
 **BA5. [P3] Windows beside a box.** Open `Meta`'s and another chain's window from their squares: they're below each other beside the
 box. Drag the box by its name: they move with it. Drag it to the right edge of the screen and let go: they change to its
 left side. Hide the box (right-click > **Hide this button box**): its windows go too. Bring it back with **New** > **Button box...** >
@@ -484,11 +527,21 @@ grip goes, squares can't be dragged, and clicks still work. **Rename...** it, op
 
 **BA7. [P3] Moving, deleting and removing.** In the library, move `Two` into a chain: the question says its squares in
 button boxes are removed, and after **Move** the square is gone. Delete a macro that has a square: the square turns grey, says why, and a click
-sends nothing. Restore it: the square works again. Right-click a square > **Take out of the box**: it's a normal button beside
+sends nothing. Restore it: the square works again. Move a scheduled macro that has a square out of **Scheduled**: the question says its
+squares are removed too, and after **Move** the square is gone. Right-click a square > **Take out of the box**: it's a normal button beside
 the box. Remove a box with **Turn them into buttons**, and another with **Take them off the screen**. No macro is lost.
 
 **BA8. [P3] After a restart.** With two boxes set up, moved, one of them locked, close the game and start it again: both are where
 they were, with the same squares, colours and letters. No chain window is open beside them, and nothing is sent.
+
+**BA18. [P3] Two button boxes, and a restart.** Add `Advert` to `Raids` too (**Add...**). When it's due, both squares are gold and one box
+opens. Send it: both count down. Click the square in `Raids`: the box opens there. Click the one in `WvW` while it's open there: the open
+box's border shines, and no second one opens. Close the game with `Advert` on and start it again: the square is there, nothing is sent, and
+nothing opens that isn't due.
+
+**BA19. [P3] A schedule chain.** Add session AY's `Short` to a button box. Right-click its square: **Go to stage** is grey while it's off.
+Click the square and **Start**: one message is sent. Right-click the square > **Go to stage**, and point at a stage: its message shows. Click
+it: the box opens with that stage, and nothing is sent until you click **Send**. At the end of each stage the square goes on with the next.
 
 **BA9. [P3] Advanced options on.** Tick **Advanced options**: BA1 and BA3 work the same. With a macro linked to a text file
 (session K), add its square, then untick **Advanced options**: the square is grey, the tooltip says why, and a click sends
@@ -1988,10 +2041,10 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
+AV1  AV3 (did anything go out?):  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
 AY14  AY17 (did a message cover the list, or leave the screen?):
 AN11
-BA1 (was anything sent that you didn't click?):  BA2  BA3 (did a drag ever send or open something?):  BA4  BA5  BA6  BA7  BA8  BA9  BA10 (text size and window size):  BA11  BA12  BA13 (text size and Nexus font):
+BA1 (was anything sent that you didn't click?):  BA2  BA3 (did a drag ever send or open something?):  BA4  BA5  BA6  BA7  BA8  BA9  BA14 (was anything sent without your click?):  BA15 (did a click land on Send, or the camera stop?):  BA16  BA17 (did the schedule ever turn off?):  BA18  BA19  BA10 (text size and window size):  BA11  BA12  BA13 (text size and Nexus font):
 AQ20 (did a step key send anything?):  AQ12
 AK6 (which box, if one crashed or changed?):
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
@@ -2393,9 +2446,7 @@ under their old names, and start again: your own library, no examples added.
 | AW22 | Passed | `71e8bd9` | The toolbar's Get packs button. |
 | AW21 | Passed | `71e8bd9` | Only packs I don't have. |
 | N6 | Passed | `71e8bd9` | A long alert fits the screen. |
-| AV1 | Passed | `2802f3b` | Opening a box. |
 | AV2 | Passed | `2802f3b` | Start, countdown and Send; nothing before the click. |
-| AV3 | Passed | `2802f3b` | No stray click or key sent anything. |
 | AV4 | Passed | `2802f3b` | Skip sends nothing. |
 | AV16 | Passed | `2802f3b` | The quick menu and New > Button open boxes and send nothing. |
 | AY1 | Passed | `2802f3b` | Backup, format 4 and back again. |
@@ -4193,25 +4244,10 @@ something) and press the hotkey: nothing is sent. Look at the yellow alert near 
 Then a short one: press a hotkey that's set on two active macros. That alert takes one or two
 lines, and doesn't mention the error window. Note your game window's size and the game's Interface Size.
 
-**AV1. Opening a box.** Select `Advert`: its editor's header has **Open box** (its
-right-click menu has **Show a button on the screen** instead: AN14). Click it: a small box appears near the middle of the screen, a plain border, `Advert`,
-"Every 1 min", **Start** and **Cancel**. **Nothing was sent.** Click **Open box** again: no second box, its border
-pulses. A macro whose schedule is "not set" (copy one in from the library) has **Open box** greyed, with the reason in its
-tooltip. Drag the box by its grip and by its title: it moves, and can't leave the screen.
-
 **AV2. Start, the countdown and Send.** Click **Start**: the line is in chat once, and the box is
 small and says "next in 0:5x", counting down each second. At 0:00: its border pulses gold for about 5 seconds
 and stays gold, and there's a big gold **Send**. **Wait 10 seconds: nothing is sent.** Click **Send**: the line goes out
 once, and the box counts down to the next minute as counted from **Start**, not from your click.
-
-**AV3. Clicks that must not send.** With `Advert` due:
-- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over
-  **Send**, and let go: nothing is sent;
-- press on **Send**, move off it, let go: nothing is sent;
-- put the pointer where the button will be while the box is still counting down, and click fast and
-  without stopping as it turns due: a click in the first half second does nothing;
-- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets
-  every key as usual, and the box does nothing.
 
 **AV4. Skip.** While it counts down, **Skip**: the countdown jumps to the next turn after, and
 nothing is sent. When it's due, **Skip**: nothing is sent and it counts down. On `Rally` (**Every

@@ -919,6 +919,46 @@ namespace
         CHECK(text(none) == "1* 20:00-20:15|2 20:25-21:15|3 21:30-21:45|");
     }
 
+    // As for a scheduled macro: what was offered, then sent, skipped or missed.
+    void TestAnswered()
+    {
+        Pc pc(kTue, 19, 40);
+        pc.Open(Evening());
+        CHECK(!Awaits(pc.B()));
+        pc.RunTo(kTue, 19, 45);
+        CHECK(pc.State() == EState::Ready && Awaits(pc.B()) && pc.B().Answered == 0);
+        pc.Click(false);
+        CHECK(pc.B().Answered == 0);
+        pc.Click();
+        CHECK(pc.State() == EState::Waiting && !Awaits(pc.B()) && pc.B().Answered == 1);
+        pc.Boxes.Skip(kChain, pc.T);
+        CHECK(pc.B().Answered == 1);
+        pc.RunTo(kTue, 19, 51);
+        CHECK(pc.State() == EState::Due && Awaits(pc.B()));
+        pc.Click(false);
+        CHECK(pc.B().Answered == 1);
+        // To another stage, also from a due turn: the box stays for the turn that's due there.
+        CHECK(pc.GoTo(2) && pc.State() == EState::Due && pc.B().Answered == 1);
+        pc.Click();
+        CHECK(pc.B().Answered == 2);
+        pc.RunTo(kTue, 20, 2);
+        CHECK(pc.State() == EState::Due);
+        pc.Boxes.Skip(kChain, pc.T);
+        CHECK(pc.B().Answered == 3);
+        pc.RunTo(kTue, 20, 22); // 20:11 wasn't answered
+        CHECK(pc.State() == EState::Due && pc.B().Answered == 4);
+        pc.Restart(5);
+        CHECK(pc.B().Answered == 0);
+
+        Pc never(kTue, 19, 40);
+        never.Open(Evening());
+        never.RunTo(kTue, 22, 0);
+        CHECK(never.State() == EState::Before && never.B().Answered == 1);
+        Pc none(kTue, 20, 0);
+        none.Open(NoStart());
+        CHECK(none.State() == EState::Ready && !Awaits(none.B()));
+    }
+
     // Days of time, restarts and edits, and not one click: nothing starts, and no turn is used up by a send.
     void TestNothingWithoutClick()
     {
@@ -952,5 +992,6 @@ void RunSeriesBoxesTests()
     TestSavedUntrusted();
     TestBothKinds();
     TestStageTimes();
+    TestAnswered();
     TestNothingWithoutClick();
 }

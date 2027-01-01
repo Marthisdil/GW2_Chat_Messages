@@ -354,6 +354,128 @@ static void TestBesideKept()
     CHECK(!NeedsNewPlace(KeepBeside(edge, pushed, win), edge, pushed, win));
 }
 
+// Boxes 1 to 3, the item 0xA in those of aIn.
+static List ItemIn(const IdList& aIn)
+{
+    List l;
+    for (uint64_t box : {1ull, 2ull, 3ull}) l.AddBox(box, "Box");
+    for (uint64_t box : aIn) l.Add(box, 0xA, 99, 0);
+    return l;
+}
+
+// An open schedule box takes a place only when it has no square: the square has one already.
+static void TestWithoutSquare()
+{
+    List l = ItemIn({1});
+    l.Add(2, 0xB, 99, 0);
+    l.SetShown(2, false);
+    l.Add(1, 0xC, 99, 0);
+    l.Add(3, 0xC, 99, 0);
+    CHECK(l.CountWithout({0xA, 0xB, 0xC}) == 0 && l.CountWithout({0xA, 0xB, 0xC, 0xD}) == 1 && l.CountWithout({}) == 0);
+}
+
+// The button box a schedule's box is beside.
+static void TestHosts()
+{
+    List l = ItemIn({2, 3});
+    CHECK(l.HostOf(0xA, 0) == 2 && l.HostOf(0xA, 3) == 3 && l.HostOf(0xA, 1) == 2 && l.HostOf(0xA, 9) == 2);
+    CHECK(l.HostOf(0xB, 2) == 0 && l.HostOf(0, 0) == 0);
+    l.SetShown(3, false);
+    CHECK(l.HostOf(0xA, 3) == 2);
+    l.SetShown(3, true);
+    l.SetShown(2, false);
+    CHECK(l.HostOf(0xA, 0) == 3);
+    l.RemoveBox(3);
+    CHECK(l.HostOf(0xA, 3) == 0 && l.HostOf(0xA, 0) == 0);
+}
+
+static void TestSquareBoxFollows()
+{
+    const TurnFacts waiting{false, false, 4}, due{true, false, 4}, comes{true, true, 4};
+    const auto      follow = [](SquareBox& s, const List& l, const TurnFacts& t) { Follow(s, l, 0xA, t); };
+    List            l      = ItemIn({2, 3});
+    {
+        // Seen for the first time (a restart, a box dragged in): only a turn that's there is out.
+        SquareBox a, b;
+        follow(a, l, waiting);
+        follow(b, l, due);
+        CHECK(a.Host == 2 && !a.Out && b.Host == 2 && b.Out);
+    }
+    SquareBox s;
+    follow(s, l, waiting);
+    follow(s, l, comes);
+    CHECK(s.Out && s.Host == 2);
+    for (int i = 0; i < 3; i++) follow(s, l, due); // seen; its message is being sent, and was refused
+    CHECK(s.Out);
+    follow(s, l, {false, false, 5}); // sent, or skipped
+    CHECK(!s.Out && s.Host == 2);
+    follow(s, l, {true, true, 5});
+    follow(s, l, {true, true, 6}); // missed, and the next one is due in the same second
+    CHECK(s.Out);
+
+    // Tucked away by the player while it's due: it stays away until the next turn.
+    CHECK(Click(s, 2, 6) == EBoxClick::Tucked);
+    for (int i = 0; i < 3; i++) follow(s, l, {true, false, 6});
+    CHECK(!s.Out);
+    follow(s, l, {true, true, 7});
+    CHECK(s.Out);
+
+    // Its button box is hidden: beside the other one, still out. With none it's on the screen by itself.
+    l.SetShown(2, false);
+    follow(s, l, {true, false, 7});
+    CHECK(s.Out && s.Host == 3);
+    l.SetShown(2, true);
+    follow(s, l, {true, false, 7});
+    CHECK(s.Out && s.Host == 3); // it doesn't jump back
+    l.RemoveBox(3);
+    l.SetShown(2, false);
+    follow(s, l, {true, false, 7});
+    CHECK(s.Host == 0 && !s.Out);
+    l.SetShown(2, true); // back on the screen, as for the first time
+    follow(s, l, {false, false, 7});
+    CHECK(s.Host == 2 && !s.Out);
+
+    // Tucked away it belongs to the first one.
+    List two = ItemIn({2, 3});
+    SquareBox t;
+    CHECK(Click(t, 3, 0) == EBoxClick::Out);
+    follow(t, two, {false, false, 0});
+    CHECK(t.Out && t.Host == 3);
+    follow(t, two, {false, false, 1});
+    CHECK(!t.Out && t.Host == 2);
+}
+
+static void TestSquareBoxClicks()
+{
+    const List l = ItemIn({2, 3});
+    SquareBox  s;
+    Follow(s, l, 0xA, {false, false, 1});
+    CHECK(Click(s, 3, 1) == EBoxClick::Out && s.Out && s.Host == 3);
+    CHECK(Click(s, 2, 1) == EBoxClick::PointOut && s.Out && s.Host == 3);
+    CHECK(Click(s, 3, 1) == EBoxClick::Tucked && !s.Out);
+    CHECK(Click(s, 2, 1) == EBoxClick::Out && s.Host == 2);
+    Follow(s, l, 0xA, {false, false, 1}); // waiting: it stays open
+    CHECK(s.Out);
+    Follow(s, l, 0xA, {false, false, 2});
+    CHECK(!s.Out);
+}
+
+static void TestScheduleLooks()
+{
+    const auto text = [](const ScheduleFacts& f, int aPx) {
+        const ScheduleLook k = LookOf(f, aPx);
+        return std::string(k.Greyed ? "grey " : "") + (k.Dimmed ? "dim " : "") + (k.BrightMark ? "mark " : "") + (k.Gold ? "gold " : "") +
+               (k.Countdown ? "time " : "");
+    };
+    CHECK(text({false, false, false, false, false}, 40) == "grey ");
+    CHECK(text({true, false, false, false, false}, 40) == "grey ");    // no schedule yet
+    CHECK(text({true, true, false, false, false}, 40) == "dim mark "); // off
+    CHECK(text({true, true, true, false, true}, 36) == "time " && text({true, true, true, false, true}, 35).empty());
+    CHECK(text({true, true, true, true, false}, 56) == "gold ");
+    CHECK(text({true, true, true, false, false}, 56).empty()); // on, before its time
+    CHECK(text({true, false, true, false, true}, 56) == "time "); // it runs on, though it couldn't be opened now
+}
+
 static void TestDrops()
 {
     const WindowAt dragged{0, true}, box{5, false}, other{0, false};
@@ -399,4 +521,9 @@ void RunButtonBoxesTests()
     TestBesideKept();
     TestDrops();
     TestDrags();
+    TestWithoutSquare();
+    TestHosts();
+    TestSquareBoxFollows();
+    TestSquareBoxClicks();
+    TestScheduleLooks();
 }

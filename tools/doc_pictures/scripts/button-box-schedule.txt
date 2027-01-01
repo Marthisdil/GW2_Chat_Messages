@@ -1,0 +1,24 @@
+# docs/screenshots.md #186. Takes up to two minutes: the box is due when the next minute begins.
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+map 1043
+setting advanced_options "false"
+setting screen_buttons "[]"
+buttonbox "Events" 60 60 4 40 "WvW rally|WR|blue" "Squad advert" "Example: Battle in Tarir|BT" "Raids" "Boss pull" "Guild ad" "Guild hello"
+clock 19:34
+due "Squad advert"
+load
+drag "Missions tonight" to at 900 800 # out of the picture
+drag "Guild rally" to at 900 900
+click at 88 115 # WvW rally's square: its box opens, and its schedule is on
+wait 400
+expect "Starts 7:45 pm"
+click at 88 115 # tucked away again
+park
+wait 300
+never "Starts 7:45 pm"
+waitfor "due " 65 # opens by itself
+wait 6500 # the border has pulsed
+expect "Send" in "Squad advert"
+shot button-box-schedule.png at 50 50 400 172

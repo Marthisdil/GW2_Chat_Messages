@@ -5,6 +5,7 @@ setup "6. The quick menu"
 map 1043
 setting advanced_options "false"
 setting scheduled_boxes "[]"
+clock 19:34
 load
 open library
 place "Chat Messages" 20 640 700 340
@@ -77,6 +78,14 @@ move at 760 672
 type "Raids"
 wait 400
 click "Raids" in "##button_picker_rows"
+wait 200
+click at 650 307
+wait 100
+key ctrl+a
+move at 760 672
+type "WvW rally"
+wait 400
+click "WvW rally" in "##button_picker_rows" partly
 wait 200
 click "Close"
 wait 200
@@ -172,6 +181,21 @@ click "Raids" in "##symbols" left by -18 29
 wait 200
 click "Close"
 wait 200
+rightclick at 700 350
+wait 200
+click "Change look..."
+wait 300
+click "Colour:" partly right by 200 0
+wait 200
+click "Close"
+wait 200
+click at 700 350 # the schedule chain's square: its box opens, so its schedule is on
+wait 400
+expect "Starts 7:45 pm"
+click at 700 350 # and is tucked away
+park
+wait 300
+never "Starts 7:45 pm"
 drag at 523 258 to at 263 258
 wait 200
 click "New"

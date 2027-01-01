@@ -118,6 +118,8 @@ It's the box of [scheduled macros](Scheduled-Macros#the-box-on-the-screen) with 
   [scheduled macros have](Scheduled-Macros#a-sound-when-its-time).
 - Moving, locking and hiding work as for [scheduled macros' boxes](Scheduled-Macros#moving-locking-and-hiding-the-box). The box
   remembers its place, and counts toward the 50 buttons and boxes you can have.
+- It can be a square in a [button box](Button-Boxes#scheduled-macros-and-schedule-chains) too: the box then only opens when it's
+  time, or when you click the square.
 
 ## Go to stage
 

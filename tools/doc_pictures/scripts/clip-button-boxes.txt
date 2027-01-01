@@ -1,0 +1,49 @@
+# docs/videos.md: the clip on the wiki's Button boxes page
+screen 1440 900
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+map 1043
+setting scheduled_boxes "[]"
+buttonbox "My box" 80 90 4 40 "Guild hello|★|yellow" "Guild ad|GA"
+load
+rightclick "Raids"
+click "Hide this button"
+rightclick "Meta formups"
+click "Hide this button"
+rightclick "Ready check"
+click "Hide this button"
+rightclick "Siege up"
+click "Hide this button"
+drag at 585 87 to at 330 105 # both by their grips
+drag at 585 252 to at 330 200
+move at 330 325
+wait 300
+expect "Boss pull"
+
+view 66 74 500
+record clip-button-boxes.gif
+caption "A button box holds many buttons in one small window"
+wait 2200
+caption "Drag a button in by its grip"
+wait 700
+drag at 330 105 to at 184 146
+move at 330 325
+wait 900
+drag at 330 200 to at 238 146
+move at 330 325
+wait 1200
+caption "Drag a square to another place"
+wait 600
+drag at 208 146 to at 95 146
+move at 330 325
+wait 1500
+caption "A click does what the button did: a chain's opens its window"
+wait 700
+click at 261 146
+move at 330 325
+wait 300
+expect "Pylons: split up"
+wait 2600
+stop
+texts

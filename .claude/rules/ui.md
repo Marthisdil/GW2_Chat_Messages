@@ -33,7 +33,8 @@ paths:
   menu's item (`DrawScreenButtonItem`) and **New** > **Button** all go through `SetScreenButton`; a scheduled
   macro's item opens or cancels its box instead, and a schedule chain has **Open box**.
 - `src/ButtonBoxes.*`: the button boxes' rules (`docs/design.md`, "Button boxes"): the saved list,
-  the 50 places shared with the buttons, labels, the grid, windows beside a box, and drags. It can't
+  the 50 places shared with the buttons, labels, the grid, windows beside a box, drags, and a schedule's square (`LookOf`, `SquareBox`:
+  when its box is out beside it). It can't
   open or send anything. `SavedPlace.h` is shared with `OnScreenButtons.cpp`. Tested by
   `tests/ButtonBoxesTests.cpp`.
 - `src/BoxSymbols.*` and `src/BoxSymbolTable.cpp`: the symbols a square can show (`docs/design.md`, "Game symbols", "The symbol list"): the
