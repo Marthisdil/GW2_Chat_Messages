@@ -78,21 +78,21 @@ uint32_t      SymbolOf(const std::string& aLabel); // the label is exactly one s
 
 Group keys, never changed: `calls`, `wvw`, `pvp`, `pve`, `raids`, `fractals`, `roleplaying`, `fighting`, `other`, `shapes`. The last two start folded. The shapes' names come from `CharPicker::Find`.
 
-- [ ] **Step 1: Write the failing tests** (`RunBoxSymbolsTests`):
+- [x] **Step 1: Write the failing tests** (`RunBoxSymbolsTests`):
   - `Table`: 298 symbols, 249 of them icons; 111 in the first eight groups, 138 in `other` in seven parts, 49 in `shapes`. Icons are `0xE000 + i` in the table's order; no number, name or icon twice. Names are plain ASCII.
   - `MatchesTheList`: each row of `docs/reference/button-box-symbols.md` (number, name, icon, artist, under its heading) is the table's, in the same order, and the other way round.
   - `Pinned`: `Find(0xE000)` is Flag, `0xE00C` Castle, `0xE0F8` Exit. A change of these breaks saved labels.
   - `Fonts`: `FontHas` finds every icon in `game-icons.ttf` and every shape in `symbols.ttf`; `game-icons.ttf` has no `A` and no `0xE0F9`; `CharPicker::Find` knows no icon.
   - `SymbolOf`: `"★"` and `"\uE005"` give their numbers; `""`, `"A"`, `"★★"`, `"A★"` and `"\uE0F9"` give 0.
-- [ ] **Step 2: Run the tests.** Expected: the test build fails.
-- [ ] **Step 3: Write the table** with a throwaway script from the reference list, then the lookups.
-- [ ] **Step 4: Write `tools/build_icon_font.py <bare clone>`.** It reads the table's `{0xE..., "name", "icon", "artist"}` rows, and each `<folder>/<icon>.svg` with `git cat-file --batch` at the pinned commit, so the content is the commit's by its hash.
+- [x] **Step 2: Run the tests.** Expected: the test build fails.
+- [x] **Step 3: Write the table** with a throwaway script from the reference list, then the lookups.
+- [x] **Step 4: Write `tools/build_icon_font.py <bare clone>`.** It reads the table's `{0xE..., "name", "icon", "artist"}` rows, and each `<folder>/<icon>.svg` with `git cat-file --batch` at the pinned commit, so the content is the commit's by its hash.
   It stops when a file isn't exactly the known background and one white path. Font: 2048 units per em, ascent 2048 and descent 0 (so an icon fills its line exactly), scale 4, y flipped, curves through `Cu2QuPen` (at most 1 unit off), every advance 2048,
   fixed dates, name "Chat Game Icons" with the artists, the source and the licence in its name table. `--credits` prints the artists with their icons' names, wrapped at 100, for the notices.
-- [ ] **Step 5: Get the tools and the source** (on the owner's OK): fontTools in `build\venv`, and one bare fetch of the pinned commit into `build\game-icons.git`. Both are ignored by git and removed at the end. Run the script twice: the two files are the same, byte for byte.
-- [ ] **Step 6: Run the tests.** Expected: exit code 0.
-- [ ] **Step 7: Look at all 249** in one picture drawn from the font at 48 and 24 px, next to the SVGs' own shapes: no hole filled in, none upside down or cut off.
-- [ ] **Step 8: Commit** `Add the button boxes' symbol list and icon font`.
+- [x] **Step 5: Get the tools and the source** (on the owner's OK): fontTools in `build\venv`, and one bare fetch of the pinned commit into `build\game-icons.git`. Both are ignored by git and removed at the end. Run the script twice: the two files are the same, byte for byte.
+- [x] **Step 6: Run the tests.** Expected: exit code 0.
+- [x] **Step 7: Look at all 249** in one picture drawn from the font at 48 and 24 px, next to the SVGs' own shapes: no hole filled in, none upside down or cut off.
+- [x] **Step 8: Commit** `Add the button boxes' symbol list and icon font`.
 
 ### Task 2: Load the font and draw symbols on squares
 
@@ -105,14 +105,14 @@ Group keys, never changed: `calls`, `wvw`, `pvp`, `pve`, `raids`, `fractals`, `r
 - Produces: `EmbeddedFont`, a class with what `SymbolFont.cpp` does today (`Init(const char* aFontId, const char* aTextId, int aResource, float aSizePx, const std::vector<uint32_t>&, FONTS_RECEIVECALLBACK)`, `Shutdown`, `OnFont`, `Get`, `Gen`, `Has`, `Draw`,
   `Measure`), and namespace `IconFont` with the same functions as `SymbolFont`. `SymbolFont`'s own interface doesn't change.
 
-- [ ] **Step 1: Write the failing test** in `DefaultLabels`: `"\uE005 Rally"` → `"Ra"`; `"\uE005"` → `"•"`, both with a font that can draw everything.
-- [ ] **Step 2: Run the tests** (they fail), leave private characters out of `DefaultLabel`, and run them again (exit code 0).
-- [ ] **Step 3: Move the loading into `EmbeddedFont`,** then add `IconFont`. Released Nexus takes a font's characters from the texts it knows, so the icons are one text of their own (`CHATMSG_GAME_ICONS`), emptied again in `Shutdown`. Both fonts are released in `AddonUnload`.
-- [ ] **Step 4: Draw them.** `SquareCanDraw`: an icon only with `IconFont::Has`, another private character never, the rest as now. A glyph has a font (`Text`, `Symbol`, `Icon`), and an icon is never asked of the text font, which may have something else under that number. A look is stale when
+- [x] **Step 1: Write the failing test** in `DefaultLabels`: `"\uE005 Rally"` → `"Ra"`; `"\uE005"` → `"•"`, both with a font that can draw everything.
+- [x] **Step 2: Run the tests** (they fail), leave private characters out of `DefaultLabel`, and run them again (exit code 0).
+- [x] **Step 3: Move the loading into `EmbeddedFont`,** then add `IconFont`. Released Nexus takes a font's characters from the texts it knows, so the icons are one text of their own (`CHATMSG_GAME_ICONS`), emptied again in `Shutdown`. Both fonts are released in `AddonUnload`.
+- [x] **Step 4: Draw them.** `SquareCanDraw`: an icon only with `IconFont::Has`, another private character never, the rest as now. A glyph has a font (`Text`, `Symbol`, `Icon`), and an icon is never asked of the text font, which may have something else under that number. A look is stale when
   `IconFont::Gen()` changes too. A lone icon is 0.78 of the square, in the middle; with a corner mark 0.66, moved up and left by 0.06. A lone shape keeps the letters' size. An icon next to letters has their size.
-- [ ] **Step 5: Build, run the tests, and look at it** with a `tools/doc_pictures` script whose `"button_boxes"` setting has icons on a macro, a folder and a greyed square, `"W\uE005"`, and `"\uF8FF"` (default label), at 28, 40 and 56 px and at two text sizes.
-- [ ] **Step 6: Measure and note in `docs/design.md`:** what the DLL grew by, and Nexus' font texture with and without the icons (`FakeNexus` builds it as Nexus does).
-- [ ] **Step 7: Commit** `Draw game symbols on a button box's squares`.
+- [x] **Step 5: Build, run the tests, and look at it** with a `tools/doc_pictures` script whose `"button_boxes"` setting has icons on a macro, a folder and a greyed square, `"W\uE005"`, and `"\uF8FF"` (default label), at 28, 40 and 56 px and at two text sizes.
+- [x] **Step 6: Measure and note in `docs/design.md`:** what the DLL grew by, and Nexus' font texture with and without the icons (`FakeNexus` builds it as Nexus does).
+- [x] **Step 7: Commit** `Draw game symbols on a button box's squares`.
 
 ### Task 3: Search, recent symbols and folded groups
 
@@ -137,16 +137,16 @@ struct ViewGroup { const Group* What; bool Open; std::vector<ViewPart> Parts; };
 std::vector<ViewGroup> Build(const std::string& aSearch, const Saved&);          // empty: nothing with this name
 ```
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `Recents`: 11 picks keep the last 10, newest first; picking one again moves it to the front; `0x41` is ignored.
   - `Folds`: at the start only `other` and `shapes` are folded; `SetFolded` on an unknown key changes nothing.
   - `RoundTrip`: the design's example is read and written back equal.
   - `ReadsUntrusted`: `null`, `5`, `[]` and `{}` give no recents and the start folds. In `"recent"`, `7`, `""`, `"A"`, `"★★"`, `"\uE0F9"` and a repeated one are skipped, and 1,000 entries keep 10. In `"folded"`, `"mauve"` and `3` are skipped; `"folded": []` opens every group; `"folded": "other"` gives the start folds.
   - `Searches`: `"sword"` finds Crossed swords and Sword, each under its own group; `"  WOLF "` finds Wolf with `other` folded, and the folds are the same after it; `"digit seven"` finds ⑦ under `shapes`; `"zzz"` gives an empty view; `""` gives ten groups, two of them closed.
-- [ ] **Step 2: Run the tests.** Expected: the test build fails.
-- [ ] **Step 3: Implement.** Names are folded with `Search::Fold`; the search is trimmed and has to be in the name as it is.
-- [ ] **Step 4: Run the tests.** Expected: exit code 0.
-- [ ] **Step 5: Commit** `Add search and recent symbols to the symbol list`.
+- [x] **Step 2: Run the tests.** Expected: the test build fails.
+- [x] **Step 3: Implement.** Names are folded with `Search::Fold`; the search is trimmed and has to be in the name as it is.
+- [x] **Step 4: Run the tests.** Expected: exit code 0.
+- [x] **Step 5: Commit** `Add search and recent symbols to the symbol list`.
 
 ### Task 4: The list in Change look...
 
@@ -154,28 +154,28 @@ std::vector<ViewGroup> Build(const std::string& aSearch, const Saved&);         
 
 **Interfaces:** Consumes tasks 1 to 3. Produces `BoxSymbols::Saved s_BoxSymbols`; in `BoxEdit`: `Search`, `Recent` (the row as shown), `Hovered` (a symbol's number), the view and what it was built from; `uint32_t DrawSymbolList(...)`, the symbol that was clicked, or 0.
 
-- [ ] **Step 1: The layout:** the square with its name, the colours and **Letters:** as in 1a, then **Symbol:** with the search box ("Search..."), the scrolling list, the credit line, **Default look** and **Close**. The list is ten cells wide (more when the pop-up is wider), and
+- [x] **Step 1: The layout:** the square with its name, the colours and **Letters:** as in 1a, then **Symbol:** with the search box ("Search..."), the scrolling list, the credit line, **Default look** and **Close**. The list is ten cells wide (more when the pop-up is wider), and
   `Px(300)` high, less where the screen has no room for the whole pop-up.
-- [ ] **Step 2: The list:** **Recent** (when there is one and no search is typed), then the groups with a heading that folds them, and small grey headings for the parts of **Other**. Cells look like the character picker's; the square's own symbol has a frame. The tooltip is the name.
+- [x] **Step 2: The list:** **Recent** (when there is one and no search is typed), then the groups with a heading that folds them, and small grey headings for the parts of **Other**. Cells look like the character picker's; the square's own symbol has a frame. The tooltip is the name.
   "No symbol with this name." when nothing fits; "The symbols can't be shown: their font didn't load." without `IconFont`.
-- [ ] **Step 3: Hover and click.** The square on top shows the symbol under the pointer (drawn from last frame's `Hovered`); nothing is saved by that. A click (the press began on the cell) sets the label, empties `Letters`, and calls `Picked`; the window stays open and the shown **Recent** row doesn't move until it's opened again.
-- [ ] **Step 4: Letters.** Opening with a label that's one symbol leaves the letters box empty. Typing a letter replaces the symbol, and emptying the box gives the default label. **Default look** clears the symbol too, and its tooltip and the menu's **Change look...** tooltip name symbols.
-- [ ] **Step 5: The credit line:** "Icons from game-icons.net" (`DrawLink`). Its tooltip: "Icons made by %s.\nLicence: CC BY 3.0. Changed: made into a font, without the black background.\nA click opens game-icons.net.", with the ten artists from the table.
-- [ ] **Step 6: Saving:** `"button_box_symbols"` through `Storage::SaveSetting` on a pick and on a fold; the square's label as every look (`SaveButtonBoxes`).
-- [ ] **Step 7: Build, run the tests, and try it** with `tools/doc_pictures` scripts and the real DLL: pick, search, fold, letters after a symbol and a symbol after letters; the step lists that crashed in SEC-092 and SEC-093, now with a pick in place of **Default look**, in both boxes; the pop-up at the screen's
+- [x] **Step 3: Hover and click.** The square on top shows the symbol under the pointer (drawn from last frame's `Hovered`); nothing is saved by that. A click (the press began on the cell) sets the label, empties `Letters`, and calls `Picked`; the window stays open and the shown **Recent** row doesn't move until it's opened again.
+- [x] **Step 4: Letters.** Opening with a label that's one symbol leaves the letters box empty. Typing a letter replaces the symbol, and emptying the box gives the default label. **Default look** clears the symbol too, and its tooltip and the menu's **Change look...** tooltip name symbols.
+- [x] **Step 5: The credit line:** "Icons from game-icons.net" (`DrawLink`). Its tooltip: "Icons made by %s.\nLicence: CC BY 3.0. Changed: made into a font, without the black background.\nA click opens game-icons.net.", with the ten artists from the table.
+- [x] **Step 6: Saving:** `"button_box_symbols"` through `Storage::SaveSetting` on a pick and on a fold; the square's label as every look (`SaveButtonBoxes`).
+- [x] **Step 7: Build, run the tests, and try it** with `tools/doc_pictures` scripts and the real DLL: pick, search, fold, letters after a symbol and a symbol after letters; the step lists that crashed in SEC-092 and SEC-093, now with a pick in place of **Default look**, in both boxes; the pop-up at the screen's
   bottom right corner, on a 1024 by 768 screen and at the biggest text size; German texts.
-- [ ] **Step 8: Commit** `Let the player pick a symbol for a square`.
+- [x] **Step 8: Commit** `Let the player pick a symbol for a square`.
 
 ### Task 5: Credits, texts, docs and the checks
 
 **Files:** `THIRD-PARTY-NOTICES.txt`, `tests/LicencesTests.cpp`, `README.md`, `localization/*.json`, `CHANGELOG.md`, `docs/design.md`, `docs/wiki/` (`Button-Boxes.md`, `Home.md`, `Files-and-Data.md`), `docs/nexus-library-listing.md` and `-tinymce.html`, `docs/security-audit.md`,
 `docs/security-review.md`, `docs/in-game-tests.md`, `docs/screenshots.md`, `docs/images/`, `tools/doc_pictures/scripts/`.
 
-- [ ] **Step 1: Write the failing test** in `LicencesTests`: every artist and every icon name in the table is in the notices, with `https://game-icons.net`, `https://github.com/game-icons/icons` and `https://creativecommons.org/licenses/by/3.0/`. The rules for plain lines of at most 110 characters stay.
-- [ ] **Step 2: The credits,** in each place of the design's table. The notices get a section "Under the Creative Commons Attribution 3.0 licence (CC BY 3.0)" from `--credits`, with each artist's address where `license.txt` gives one, what was changed, and that the artists don't endorse the addon. Read `license.txt` and the licence again while writing. README's "License" says that the icon font isn't under the LGPL.
-- [ ] **Step 3: Texts.** `tools\localization.ps1 -Write`, then `de`, `fr`, `es` and `pt-br`: 17 headings and about 8 texts.
-- [ ] **Step 4: Docs.** The changelog's button box entry (symbols are part of the same unreleased feature). `design.md`: 1b built, the six decisions, the measurements, `BoxSymbols` in place of `ButtonBoxes` for the list. The wiki page's "Colour, letters and symbols", what `settings.json` keeps. `BoxSymbols` joins area A and the untrusted inputs.
-- [ ] **Step 5: In-game checks:** BA6 rewritten for the new pop-up. New: **BA11** [P3] pick, search, fold and Ctrl+Z in both boxes; **BA12** [P3] symbols, recent ones and folds after a restart; **BA13** [P4] a change of Nexus' font or text size with **Change look...** open. In "What to run next" and "Progress" too.
-- [ ] **Step 6: Pictures:** #180 and #183 again, with symbols; new **#185** `button-box-symbols.png` (a search in the list, with the square previewing it). `licences.png` again only if what it shows changed. No clip: part 2 has it.
-- [ ] **Step 7: Check everything:** the build, the tests, `tools\run_audit.ps1 -Tests`, and frame times with no box, with 50 squares showing icons, and with **Change look...** open and every group unfolded (`docs/performance.md`).
-- [ ] **Step 8: Commit,** report to the owner, and ask which review they want. Push and open the PR only after that answer. The body has: saved files (additive), the render-thread budget, Wiki, Pictures, Clips (in part 2), Advanced options (no), the review and the audit.
+- [x] **Step 1: Write the failing test** in `LicencesTests`: every artist and every icon name in the table is in the notices, with `https://game-icons.net`, `https://github.com/game-icons/icons` and `https://creativecommons.org/licenses/by/3.0/`. The rules for plain lines of at most 110 characters stay.
+- [x] **Step 2: The credits,** in each place of the design's table. The notices get a section "Under the Creative Commons Attribution 3.0 licence (CC BY 3.0)" from `--credits`, with each artist's address where `license.txt` gives one, what was changed, and that the artists don't endorse the addon. Read `license.txt` and the licence again while writing. README's "License" says that the icon font isn't under the LGPL.
+- [x] **Step 3: Texts.** `tools\localization.ps1 -Write`, then `de`, `fr`, `es` and `pt-br`: 17 headings and about 8 texts.
+- [x] **Step 4: Docs.** The changelog's button box entry (symbols are part of the same unreleased feature). `design.md`: 1b built, the six decisions, the measurements, `BoxSymbols` in place of `ButtonBoxes` for the list. The wiki page's "Colour, letters and symbols", what `settings.json` keeps. `BoxSymbols` joins area A and the untrusted inputs.
+- [x] **Step 5: In-game checks:** BA6 rewritten for the new pop-up. New: **BA11** [P3] pick, search, fold and Ctrl+Z in both boxes; **BA12** [P3] symbols, recent ones and folds after a restart; **BA13** [P4] a change of Nexus' font or text size with **Change look...** open. In "What to run next" and "Progress" too.
+- [x] **Step 6: Pictures:** #180 and #183 again, with symbols; new **#185** `button-box-symbols.png` (a search in the list, with the square previewing it). `licences.png` again only if what it shows changed. No clip: part 2 has it.
+- [x] **Step 7: Check everything:** the build, the tests, `tools\run_audit.ps1 -Tests`, and frame times with no box, with 50 squares showing icons, and with **Change look...** open and every group unfolded (`docs/performance.md`).
+- [x] **Step 8: Commit,** report to the owner, and ask which review they want. Push and open the PR only after that answer. The body has: saved files (additive), the render-thread budget, Wiki, Pictures, Clips (in part 2), Advanced options (no), the review and the audit.

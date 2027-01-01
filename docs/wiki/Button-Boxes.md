@@ -62,8 +62,8 @@ and the box comes back for the next message. **The box never sends by itself.**
 
 - **Only Cancel in the box (and Cancel all...) turns a schedule off.** Moving the square, taking it out, removing it, or hiding or
   removing the button box never does.
-- **When the button box is hidden or removed,** the scheduled macro's box is on the screen by itself again, so you don't miss a
-  message. When its square was the only thing that went, the same.
+- **When the button box is hidden or removed, or only the square is,** the scheduled macro's box is on the screen by itself again,
+  so you don't miss a message.
 - **In two button boxes,** both squares turn gold, and the box opens beside one of them.
 - **On a map it isn't set for,** the square looks as always. The box says so, and has its **Force** button.
 - **Go to stage** is in the right-click menu of a schedule chain's square too.

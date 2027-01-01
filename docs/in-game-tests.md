@@ -504,6 +504,12 @@ nothing. The same with the left button. Walk and use skills as the box opens: th
 and the square stays gold. Click it again: the box is back. Tuck it away once more and wait: it opens by itself for the next message.
 Click **Send**: sent once.
 
+**BA17. [P2] In, out, hidden and removed with the schedule on.** With `Advert` started: drag its square off the box. Its own box is there
+with a grip, and goes on counting. Drag it back in by its title: the square counts on, and nothing was sent. **Hide this button
+box**: `Advert`'s box is on the screen by itself and goes on counting. Show the button box again: the box is beside it. Right-click
+the square > **Remove from the box**: the box is on the screen by itself. Put it back with **Add...**, remove the button box with **Take them
+off the screen**: `Advert`'s box is still there and on. In the send log, none of this has an entry. Only **Cancel** turns it off.
+
 **BA5. [P3] Windows beside a box.** Open `Meta`'s and another chain's window from their squares: they're below each other beside the
 box. Drag the box by its name: they move with it. Drag it to the right edge of the screen and let go: they change to its
 left side. Hide the box (right-click > **Hide this button box**): its windows go too. Bring it back with **New** > **Button box...** >
@@ -525,12 +531,6 @@ the box. Remove a box with **Turn them into buttons**, and another with **Take t
 
 **BA8. [P3] After a restart.** With two boxes set up, moved, one of them locked, close the game and start it again: both are where
 they were, with the same squares, colours and letters. No chain window is open beside them, and nothing is sent.
-
-**BA17. [P3] In, out, hidden and removed with the schedule on.** With `Advert` started: drag its square off the box. Its own box is there
-with a grip, and goes on counting. Drag it back in by its title: the square counts on, and nothing was sent. **Hide this button
-box**: `Advert`'s box is on the screen by itself and goes on counting. Show the button box again: the box is beside it. Right-click
-the square > **Remove from the box**: the box is on the screen by itself. Put it back with **Add...**, remove the button box with **Take them
-off the screen**: `Advert`'s box is still there and on. In the send log, none of this has an entry. Only **Cancel** turns it off.
 
 **BA18. [P3] Two button boxes, and a restart.** Add `Advert` to `Raids` too (**Add...**). When it's due, both squares are gold and one box
 opens. Send it: both count down. Click the square in `Raids`: the box opens there. Click the one in `WvW` while it's open there: the open
