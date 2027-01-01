@@ -200,15 +200,18 @@ Nothing is sent when the game starts.
 - The [quick menu](Sending-Macros#quick-menu) lists them under **Scheduled**, in a **Schedule Chains** folder. Each shows its
   start time or, while its box is open, what the box shows. **A click only opens the box, and never sends.** Its stages
   aren't listed.
+- **Keep one at the top of the quick menu:** tick **Favourite** or **Pin to Favourites** on its page, or right-click its row
+  in the menu > **Pin to Favourites**. See [Favourites](Sending-Macros#favourites-and-recently-sent). A click there only
+  opens its box too.
 - The quick menu's search finds them by **name**, under **Scheduled**.
 - **New** > **Button** lists them too: picking one opens its box.
 - The library's search finds chains and stages by name, text and note.
 
 ## Send log
 
-The [send log](Sending-Macros#send-log) and **Recently sent** name the stage with its chain: "WvW rally: Form Up". The log
+The [send log](Sending-Macros#send-log) names the stage with its chain: "WvW rally: Form Up". The log
 says **Skipped**, **Missed** and **Cancelled** as for [scheduled macros](Scheduled-Macros#send-log). Missed messages in
-a row are one entry per stage. Clicking a stage in **Recently sent** sends its message, and never touches the box.
+a row are one entry per stage. The quick menu's **Recently sent** doesn't list stages.
 
 ## Import and export
 

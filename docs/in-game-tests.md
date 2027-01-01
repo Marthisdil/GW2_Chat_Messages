@@ -69,10 +69,10 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 177 checks that are left, across the sessions: rounds, the
+order to run the 181 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 14 checks
+### Before the next release: 16 checks
 
 AK6: Ctrl+Z in a text box could crash the game. It takes two minutes.
 
@@ -80,11 +80,13 @@ The release with button boxes waits for BA1 to BA8: a square is a new way to sen
 It waits for BA14 to BA16 too: a scheduled macro's box that opens by itself beside a button box. Run AV1 and AV3 right before
 them: they're the same box without a button box, and its code changed.
 
+It waits for AL10 and AL11 as well: a pinned chain is a new place to send from, and a pinned scheduled macro must only open its box.
+
 All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule chains) passed with `2802f3b` on
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### After the release: 163 checks
+### After the release: 165 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -97,7 +99,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17, BA17 to BA19 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14, AY17 and BA19: the `Short` chain from session AY. |
-| **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
+| **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, AL12, AL13, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, BA9, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
 | **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, BA10, BA13, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
@@ -237,7 +239,7 @@ current build.
 | 35 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on, and administrator rights (it edits the Windows `hosts` file for a while). | Not run yet | Can wait |
 | 36 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). AR11: a chain, a scheduled macro, something in the trash bin, and the game restarted twice. All new (2026-12-17); AR11 new (2026-12-29). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
 | 37 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
-| 38 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
+| 38 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. AL10 to AL13: AP2's chain `Meta`, `Advert` and `Rally` from session AU and a schedule chain (session AY's `Short`). All new (2026-12-15); AL10 to AL13 new (2027-01-01). | Not run yet | Can wait |
 | 39 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). N7: a macro with a `★` and a hotkey, a picture to copy; also a windowed game, the game's Interface Size and the addon's language, and Advanced options on for its last part. N7 new (2026-12-28). | N1 to N3 and N5 passed (`2ca43dd`), N6 (`71e8bd9`, 2026-12-29), in Done. N4 re-test (2026-12-23: the form in the game). N7 not run yet. | Can wait |
 | 40 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | I1 to I4 and I7 to I9 passed (`2ca43dd`), I6 after its rewrite (`6baa4ee`, 2026-12-13), all in Done. I5 to re-test (2026-12-26): downloads work differently inside. | Can wait |
 | 41 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Can wait |
@@ -610,7 +612,7 @@ closes, the step is still `3/4`. Do the same from the chat bubble's right-click 
 sub-menu, and a click sends and closes it. With the current step set for another map (AQ8) but
 `Step 2` still active: the row is faded and a click does nothing. With every macro of `Meta` set
 for another map: `Meta` is gone from the menu, and with nothing else in Chains so is the **Chains**
-row. A chain isn't offered under Favourites or pinned (right-click its row: no pin menu). There
+row. Right-click its row: **Pin to Favourites** (AL10), and nothing is sent. There
 is no **Prev** or **Next** in the menu.
 
 ### L. Final checks
@@ -762,20 +764,18 @@ macro**: at the top of **Scheduled**. A second `Advert` there is refused. Give e
 `/party`; delete the extra ones.
 
 **AU6. [P1] Moving in and out.** Drag `Say` (hotkey, favourite, on-screen button) onto **Scheduled**: a
-pop-up "Move it to Scheduled?" lists what it loses (its hotkey Ctrl+F1, its favourite mark, its
-on-screen button). **Cancel**: nothing changes. Drag it again, **Move**: it's in **Scheduled** with
-"every 15 min", no hotkey, no `*`, its on-screen button is gone, and **Ctrl+F1 in the game sends
+pop-up "Move it to Scheduled?" lists what it loses (its hotkey Ctrl+F1 and its
+on-screen button; it stays a favourite). **Cancel**: nothing changes. Drag it again, **Move**: it's in **Scheduled** with
+"every 15 min", no hotkey, still a `*`, its on-screen button is gone, and **Ctrl+F1 in the game sends
 nothing**. Drag it back to `Test`: a pop-up "Move it out of Scheduled?" says its schedule is removed.
-**Move**: no schedule in its row, and no hotkey (give it Ctrl+F1, Favourite and its button again).
+**Move**: no schedule in its row, and no hotkey (give it Ctrl+F1 and its button again).
 Then the same with the right-click menu: **Move to Scheduled...** opens a window with **Scheduled**
 already picked and the same loss lines above **Move**, with no second question. **Move to...** on a
 scheduled macro lists the library and **Scheduled**. **Move to chain...** on `Rally` says its schedule
 goes; **Cancel**.
 
 **AU10. [P1] Sending and preview.** **Send now** on `Rally` sends its line and **Preview** shows it, as for
-any macro; its schedule doesn't change. The quick menu's **Recently sent** lists it as
-`Rally  (Scheduled > Guild)`: a click sends it, and right-clicking it there doesn't offer **Pin to
-Favourites** (nor for a chain's macro). Move AD's macro with **Send one line at random** into
+any macro; its schedule doesn't change. The quick menu's **Recently sent** doesn't list it. Move AD's macro with **Send one line at random** into
 **Scheduled**: it keeps the box, and one line goes each time. Leave the game running for 20 minutes
 with `Advert` on every 15 minutes and its box closed: **nothing is sent and nothing opens**.
 
@@ -829,11 +829,11 @@ chain...** on `Rally` into `Meta`: a yellow line says the copy has no schedule. 
 the folder `Guild` from Scheduled into the library: each is refused with a reason in the drag
 tooltip, and nothing moves. Folders in **Scheduled** go at most 6 deep.
 
-**AU9. [P3] Never a hotkey, favourite, pin or button.** `Rally`'s editor has a grey line "In Scheduled: no
-hotkey, cooldown, favourite or on-screen button." and no **Hotkey and favourite** section; its
-right-click menu and that of `Guild` have no **Favourite**; `Guild`'s details have no **Favourite**,
-**Pin to Favourites** or **Show a button on the screen**. In the quick menu they're only in its own
-**Scheduled** row, never among the library's folders (AV16).
+**AU9. [P3] Never a hotkey, cooldown or button.** `Rally`'s editor has a grey line "In Scheduled: no
+hotkey, cooldown or on-screen button.", no **Hotkey and favourite** section, and the **Favourite** and **Pin to
+Favourites** boxes (AL11); `Guild`'s right-click menu has no **Favourite**, and its details have no **Favourite**,
+**Pin to Favourites** or **Show a button on the screen**. In the quick menu they're in its own
+**Scheduled** row (AV16) and, as a favourite, under **Favourites**, never among the library's folders.
 
 **AU11. [P3] Search and filters.** Type `Rally` in the library's search box: **Scheduled** and `Guild` open
 with it marked; a word from its line or note finds it too. Give `Guild` a filter (WvW only): in PvE
@@ -878,8 +878,8 @@ toolbar makes a chain too (session AQ1).
 
 **AP2. [P3] Making chains and folders.** Right-click **Chains** > **New chain**, name it `Meta`: it's
 under **Chains**, shown as `Meta  (chain, 0)`, and selected. Its details: "Chain with 0
-macro(s)...", a colour row, the filters and **New macro inside**, but no Favourite or on-screen
-button box. Click **New macro inside**, name it `Step 1`, give it a line to `/party`, and make
+macro(s)...", a colour row, **Favourite**, **Pin to Favourites** and **Show a button on the screen**, the filters
+and **New macro inside**. Click **New macro inside**, name it `Step 1`, give it a line to `/party`, and make
 `Step 2` the same way. **New folder for chains**, name it `Trains`; right-click it: **New folder
 inside** and **New chain inside** (no **New macro inside**). Make a chain `Night` in it. Try a
 second chain `Meta` at the top of Chains, then a folder `Meta`: both refused ("There is already
@@ -917,12 +917,12 @@ back: each keeps its own. Then:
 **AP5. [P3] The order and the editor.** *(2026-12-17: the chain's own macros can be reordered whichever way the setting is; the Sort A-Z buttons need **Arrange the library by hand** ticked)* In `Meta`, drag `Step 2` above `Step 1`: the order changes,
 and the chain's details number them in the new order. **Move up** on the first macro and **Move
 down** on the last are greyed (a macro never leaves its chain that way). A chain's right-click
-menu has no **Sort contents A-Z** and no **Favourite**; with **Arrange the library by hand** ticked, the toolbar's **Sort A-Z** (after its **Confirm**) sorts the
+menu has **Favourite** and no **Sort contents A-Z**; with **Arrange the library by hand** ticked, the toolbar's **Sort A-Z** (after its **Confirm**) sorts the
 library and the folders of chains, never inside `Meta`. Select `Step 1`: the editor has the
 lines, filters and note, a grey line "In a chain: no hotkey...", no **Hotkey and favourite**
 section and no **Send one line at random** box. **Send now** and **Preview** work. Open the quick menu: its macros aren't listed
-in the folders or found by its search (the **Chains** row, AQ12, shows the chain itself), but
-**Recently sent** lists `Meta: Step 1`, and a click sends it.
+in the folders or found by its search (the **Chains** row, AQ12, shows the chain itself), and
+**Recently sent** doesn't list them.
 
 **AP7. [P3] Filters.** Give `Meta` a filter (WvW only) in its details: in PvE, `Meta` and its macros
 are dimmed, and with **Only active here** ticked they're hidden (and **Chains** with them when
@@ -1519,6 +1519,20 @@ order you choose (`docs/design.md`, "Favourites and recently sent"). Start with 
 options** off; AL8 runs it on. Needs A3's `Test` folder with a few macros (`Say`, `Two`,
 `Whisper`, `Fill`...) and enough room to mark four favourites.
 
+**AL10. [P1] A pinned chain.** Put `Meta` on `3/4`. In the quick menu, open **Chains** and right-click `Meta`: **Pin to
+Favourites**; nothing is sent. It's now under **Favourites** too, with a pin and the same text as lower down (`Meta: 3/4 Step 3`). Click
+it there: `Step 3` is sent once, the menu closes, and the step is still `3/4`. Do the same from the chat bubble's right-click
+menu. Press the mouse button somewhere else in the menu and let go over the row: nothing is sent. Set `Step 3` for another map: the
+row is faded and a click does nothing. Set every macro of `Meta` for another map: **Chains** hides it, **Favourites**
+still lists it, faded, and a click does nothing. Take the filters away again. Make a new chain without macros and tick **Favourite** in
+its details: it's listed greyed as "No macros yet", and a click does nothing.
+
+**AL11. [P1] A pinned scheduled macro and schedule chain.** Tick **Pin to Favourites** in `Advert`'s editor and on the page of
+`Short`. Both are under **Favourites** with their times at the right. Click each: **nothing is sent**, its box opens. Click again:
+the open box pulses. Wait until `Advert` is due and click its row: still nothing is sent, only the box's own **Send** does. Right-click
+each row: **Unpin**, **Move up** and **Move down**, and nothing is sent or opened. Mix them with two macros and `Meta`, and put them in
+another order in the settings' list: the menu agrees, also after a restart.
+
 **AL1. [P3] Pin from the editor.** Open `Say`: next to **Favourite** there is a **Pin to Favourites**
 box. Tick it: **Favourite** ticks too. Do the same for `Two` and `Fill` (in that order). Open the
 quick menu: **Favourites** lists `Say`, `Two`, `Fill`, each with a small pin at its left, and the
@@ -1551,6 +1565,10 @@ Delete a pinned macro to the trash bin and restore it: it comes back a favourite
 **AL7. [P3] Where it's active.** Pin a macro whose filter excludes the map you're on: its row is
 faded (and its pin), it still sends, and its hotkey still follows its filters.
 
+**AL12. [P3] Recently sent.** Send a step of `Meta` from its window and from the quick menu, a stage of `Short` and `Advert`
+from their boxes, and each once with **Send now**: none of them gets into **Recently sent**, and the macros that were in it stay. The send
+log lists every one. Send `Two`: it's first in **Recently sent**.
+
 **AL8. [P3] Advanced options on.** Tick **Advanced options**: everything above looks and works the
 same (pinning isn't behind the box).
 
@@ -1565,6 +1583,12 @@ ordinary macro, not pinned and not a favourite. **Duplicate** a pinned macro: th
 favourite or pinned. Open `macros.json` (game closed) in a text editor: a top-level `"pinned"`
 list of ids, in your order. Take the line out and start the game: the favourites are in library
 order, nothing else lost.
+
+**AL13. [P2] Moving, the bin and files.** Pin `Say` and move it to **Scheduled**: the question doesn't name its favourite mark,
+and afterwards it's still pinned; give it a schedule, and a click on it opens its box. Move it into `Meta`: now the question says
+"It's no longer a favourite.", and it's gone from **Favourites**. Delete a pinned chain to the bin and restore it: a favourite, no longer pinned,
+with its step. **Duplicate** `Advert`: the copy isn't a favourite. Export `Meta` and import it under another name: not a favourite.
+A step, a stage and a folder in **Chains**, **Scheduled** or **Schedule Chains** have no **Favourite** anywhere.
 
 ### N. The error window
 
@@ -2062,7 +2086,7 @@ AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still fill
 H3  H1  H2  H5  H6  H9  H10  H4 (map: mode, map id):  H7  H8
 AR5  AR6  AR8  AR2 (did a macro row take a drop?):  AR3  AR4  AR9  AR11 (what was open or closed wrongly?):  AR7  AR10 (the Sort A-Z? window's text):
 U2  U1  U4 (did the name clash show an error?):  U5  U6  U7  U3
-AL1  AL2  AL3  AL4  AL6  AL7  AL8  AL5  AL9
+AL10 (did a click send anything but the current step?):  AL11 (was anything ever sent?):  AL1  AL2  AL3  AL4  AL6  AL7  AL12  AL8  AL5  AL9  AL13
 N4  N7
 I5
 Y5  Y7  Y10  Y11
@@ -3999,7 +4023,7 @@ open; the arrow keys skip it. Click it: it sends. Then type a word that finds an
 and a chain: **Enter** sends the highlighted ordinary macro as before.
 
 **AQ14. Other ways to send never move the chain.** At `2/4`: **Send now** on `Step 4`, **Preview** on
-`Step 1`, a click on `Meta: Step 1` in the quick menu's **Recently sent**: each sends or shows its macro
+`Step 1`: each sends or shows its macro
 and the step stays `2/4`. The send log names the macro `Meta: Step 4` in every case. Chain macros
 have no hotkey (their editor has no hotkey section).
 

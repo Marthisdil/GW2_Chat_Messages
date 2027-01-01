@@ -211,38 +211,45 @@ folder, **Keep it here** or **Open macro library** never counts as a send.
 
 Above the folders, the quick menu lists:
 
-- **Favourites:** the folders and macros you marked as a favourite, in library order, on
-  **every map**, whatever their filters. Mark one with the **Favourite** box (in a macro's editor
-  or a folder's details), or right-click it in the library > **Favourite** (click again to
-  unmark it). Favourites have a `*` after their name in the library.
+- **Favourites:** what you marked as a favourite, in library order, on **every map**, whatever the
+  filters: folders, macros, [chains](Chained-Macros), [scheduled macros](Scheduled-Macros) and
+  [schedule chains](Schedule-Chains). Mark one with the **Favourite** box (in its details on the
+  right), or right-click it in the library > **Favourite** (click again to unmark it). Favourites have a `*` after their name in the library.
   - A favourite that isn't [active where you are](Filters) is **faded**. Clicking it still sends
     it; its hotkey still follows its filters.
   - A favourite **folder** opens as a sub-menu in the right-click menu, and in place in the
     window, with everything inside it, whatever the filters (what isn't active here is faded).
-  - You can have up to **10** favourites (folders and macros together). To mark another,
+  - A favourite **chain** shows its current step, like `Battle in Tarir: 2/6 Pylons`. A click sends
+    that step and leaves the chain on it. If that step isn't set for this map, the row is faded and
+    does nothing.
+  - A favourite **scheduled macro** or **schedule chain** shows its time at the right. A click only
+    opens its box on the screen: nothing is sent.
+  - You can have up to **10** favourites, all kinds together. To mark another,
     untick one first: the addon tells you if you try.
   - **Pin to Favourites:** a pinned favourite sits at the top of the list, above the others, in
     the order you choose, with a small pin at its left. Right-click an entry in the quick menu
-    (a favourite, a recently sent macro, a folder, or a search result) > **Pin to Favourites**,
-    or tick the **Pin to Favourites** box next to **Favourite** in a macro's editor or a
-    folder's details. Pinning also ticks **Favourite**, and unticking **Favourite** unpins it.
+    (a favourite, a recently sent macro, a folder, a chain, a scheduled macro, or a search result) >
+    **Pin to Favourites**, or tick the **Pin to Favourites** box next to **Favourite** in its details. Pinning also ticks **Favourite**, and unticking **Favourite** unpins it.
     Right-click a pinned entry for **Unpin** (it stays a favourite), **Move up** and
     **Move down**; the settings' **Library** tab, under **Quick menu**, lists the pinned with
     grab handles to drag them into order. The limit stays 10 in all: with 10 taken, **Pin to
     Favourites** is greyed out. A pinned item inside a favourite folder is listed on its own too,
     and a pinned one that isn't active where you are is faded like any favourite.
 - **Recently sent:** the macros you sent last, newest first, from anywhere (a hotkey, the quick
-  menu, an on-screen button, a scheduled macro's box or Send now). A favourite isn't listed here again. It shows 5 by default; set 0 to 10, or
+  menu, an on-screen button or Send now). What you send from a chain, a schedule chain or a scheduled
+  macro isn't listed here, and neither is a favourite. It shows 5 by default; set 0 to 10, or
   **Clear the list**, in the settings' **Library** tab, under **Quick menu** (**Recently sent in the quick
   menu**). The list is kept when you restart the game.
 
-Recently sent only shows macros that are active where you are. Both lists show each item with
-its folders in brackets, and deleted macros drop out. A macro you export or import isn't a favourite (or pinned) on the other side:
+Recently sent only shows macros that are active where you are. Both lists show macros and folders with
+their folders in brackets, and deleted macros drop out. What you export or import isn't a favourite (or pinned) on the other side:
 favourites are your own.
 
 ![The quick menu with Favourites and Recently sent above the folders](../images/quick-menu-favourites.png)
 
 ![The quick menu with pinned favourites, and the right-click menu on one](../images/quick-menu-pinned.png)
+
+![The quick menu's Favourites with a pinned chain, a schedule chain and a scheduled macro](../images/quick-menu-pinned-chains.png)
 
 ![The settings' list of pinned favourites, with a row being dragged](../images/pinned-settings-list.png)
 

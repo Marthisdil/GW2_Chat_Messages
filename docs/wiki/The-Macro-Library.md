@@ -186,7 +186,7 @@ Right-click any item in the tree for:
 - **Send now** (macros)
 - **Duplicate** (macros): a copy right below it, without the hotkey, see
   [Editing macros](Editing-Macros#duplicate)
-- **Favourite**: ticks or unticks it (folders and macros, up to 10), see [Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)
+- **Favourite**: ticks or unticks it (folders, macros, chains, scheduled macros and schedule chains, up to 10 in all), see [Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)
 - **Show a button on the screen**: puts its [on-screen button](Sending-Macros#on-screen-buttons) there or takes it
   away (macros, folders and chains). It has a tick while the button is on. For a scheduled macro it opens or closes
   its [box](Scheduled-Macros#the-box-on-the-screen), or shows it again while it's hidden.
