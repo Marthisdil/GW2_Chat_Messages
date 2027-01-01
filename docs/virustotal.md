@@ -164,7 +164,8 @@ Past flags are listed below.
   Microsoft (submission `71065140-2f44-4513-a685-480900d3e258`, submitted 2027-01-01 UTC).
 - **Outcome:** answered the same day, with the same text as for 2026.12.26.0130 (below): the file
   doesn't meet their criteria for malware or potentially unwanted applications, and the detection
-  has been removed. The release note was updated on 2027-01-01; the DLL wasn't changed.
+  has been removed. **Reanalyze** on VirusTotal the same day: 0 of 64 engines. The release note was
+  updated on 2027-01-01; the DLL wasn't changed.
 
 ### 2026.12.26.0130: Microsoft, `Trojan:Win32/Wacatac.B!ml` (cleared: false positive)
 
