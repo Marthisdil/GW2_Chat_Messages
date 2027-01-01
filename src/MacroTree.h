@@ -120,7 +120,7 @@ namespace MacroTree
     {
         uint64_t    Id   = 0;
         ENodeType   Type = ENodeType::Folder;
-        bool        Favourite = false; // a folder or macro at the top of the quick menu (QuickLists.h)
+        bool        Favourite = false; // at the top of the quick menu (QuickLists.h); only where CanBeFavourite
         // Folders: the name's colour, a FolderColours key ("blue"); empty = the default folder
         // colour. A key this version doesn't know (a newer version's) is kept and saved as it is.
         // Read and written on any node, so a newer version's macro colour isn't lost.
@@ -189,6 +189,13 @@ namespace MacroTree
     enum class ESection : uint8_t { Library, Chains, Scheduled, ScheduleChains };
     ESection SectionOf(const Node& aNode);
 
+    // Whether a node of this kind may be a favourite, and so be pinned (docs/design.md, "Favourite chains and
+    // scheduled macros"): the library's folders and macros, whole chains and schedule chains, and scheduled
+    // macros. Never a chain's step, a stage, or a folder in those three sections. Everything that reads, sets
+    // or shows the mark asks this.
+    bool CanBeFavourite(ESection aSection, const Node& aNode);
+    bool CanBeFavourite(const Node& aNode); // in one of the trees; false for their top nodes
+
     // --- Chained macros (docs/design.md, "Chained macros") ---
     // Whether a node is in the Chains tree (the Chains node itself, its folders, chains and their
     // macros), told by the top node's id. Walks up at most a few levels.
@@ -206,8 +213,8 @@ namespace MacroTree
     // --- Scheduled macros (docs/design.md, "Scheduled macros") ---
     // Whether a node is in the Scheduled tree (the Scheduled node itself, its folders and macros).
     bool InScheduled(const Node& aNode);
-    // What a macro loses on going into Scheduled: its hotkey, cooldown and favourite mark (the
-    // caller unpins it). "Send one line at random" stays.
+    // What a macro loses on going into Scheduled: its hotkey and cooldown. "Send one line at random" and the
+    // favourite mark stay.
     void StripForScheduled(Node& aMacro);
 
     // --- Schedule chains (docs/design.md, "Schedule chains") ---
@@ -215,7 +222,8 @@ namespace MacroTree
     bool InScheduleChains(const Node& aNode);
     // The schedule chain a stage is in, or nullptr.
     const Node* SeriesOf(const Node& aNode);
-    // What a macro loses on going into a schedule chain: as into Scheduled, and its schedule.
+    // What a macro loses on going into a schedule chain: as into Scheduled, its favourite mark (the caller
+    // unpins it) and its schedule.
     void StripForSeries(Node& aMacro);
     // The timer of a stage put at aAt in aSeries: as the stage before it, or the default.
     ScheduleChain::Stage NewStage(const Node& aSeries, size_t aAt);

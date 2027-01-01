@@ -2,6 +2,8 @@
 // Tests for QuickLists (favourites and recently sent in the quick menu) and the favourite mark.
 
 #include <cstdio>
+#include <fstream>
+#include <iterator>
 #include <memory>
 #include <string>
 #include <vector>
@@ -369,8 +371,122 @@ static void TestPinTrashAndDuplicate()
     CHECK(r.Ok && r.Target && !r.Target->Favourite && !l2.t.IsPinned(r.Target->Id));
 }
 
+// Chains, schedule chains and scheduled macros as favourites, next to the library's macros and folders
+// (docs/design.md, "Favourite chains and scheduled macros").
+namespace
+{
+    struct Events
+    {
+        Tree  t;
+        Node* macro     = t.AddMacro(nullptr, "Macro").Target;
+        Node* chains    = t.AddFolder(&t.Chains(), "Metas").Target;
+        Node* chain     = t.AddChain(chains, "Chain").Target;
+        Node* step1     = t.AddMacro(chain, "Step 1").Target;
+        Node* step2     = t.AddMacro(chain, "Step 2").Target;
+        Node* series    = t.AddSeries(nullptr, "Series").Target;
+        Node* stage     = t.AddMacro(series, "Stage").Target;
+        Node* folder    = t.AddFolder(&t.Scheduled(), "Folder").Target;
+        Node* scheduled = t.AddMacro(folder, "Scheduled").Target;
+    };
+}
+
+static void TestEventItems()
+{
+    Events e;
+    for (Node* n : {e.macro, e.chain, e.series, e.scheduled}) { CHECK(CanBeFavourite(*n)); n->Favourite = true; }
+    for (const Node* n : {e.chains, e.step1, e.stage, e.folder}) CHECK(!CanBeFavourite(*n));
+    for (const Node* n : {&e.t.Root(), &e.t.Chains(), &e.t.Scheduled(), &e.t.ScheduleChains()}) CHECK(!CanBeFavourite(*n));
+    CHECK(CountFavourites(e.t) == 4);
+
+    // Not pinned: the library, Chains, Schedule Chains, Scheduled. Pinned: in the order you chose.
+    Lists ls = Build(e.t, Recent(), 5, nullptr);
+    CHECK(Items(ls) == std::vector<const Node*>({e.macro, e.chain, e.series, e.scheduled}));
+    CHECK(e.t.Pin(e.scheduled->Id) && e.t.Pin(e.chain->Id));
+    ls = Build(e.t, Recent(), 5, nullptr);
+    CHECK(Items(ls) == std::vector<const Node*>({e.scheduled, e.chain, e.macro, e.series}));
+    CHECK(ls.Favourites[0].Pinned && ls.Favourites[1].Pinned && !ls.Favourites[2].Pinned);
+
+    // A chain is active while any of its steps is. An empty one is still listed.
+    ls = Build(e.t, Recent(), 5, [&](const Node& n) { return &n == e.step2; });
+    CHECK(ls.Favourites[1].Item == e.chain && ls.Favourites[1].Active && !ls.Favourites[0].Active && !ls.Favourites[3].Active);
+    Node* empty = e.t.AddChain(nullptr, "Empty").Target;
+    empty->Favourite = true;
+    ls = Build(e.t, Recent(), 5, nullptr);
+    CHECK(ls.Favourites.size() == 5 && ls.Favourites[3].Item == empty && !ls.Favourites[3].Active);
+
+    // A mark that got onto a step, a stage or a folder there is never listed or counted.
+    e.step1->Favourite = e.stage->Favourite = e.folder->Favourite = e.chains->Favourite = true;
+    CHECK(CountFavourites(e.t) == 5 && Build(e.t, Recent(), 5, nullptr).Favourites.size() == 5);
+    Tree back;
+    CHECK(back.FromJson(e.t.ToJson()) && CountFavourites(back) == 5 && !back.Find(e.step1->Id)->Favourite);
+    CHECK(back.Pinned() == e.t.Pinned());
+
+    // The 10 places are shared by all four.
+    for (int i = 0; i < kMaxFavourites - 5; i++) e.t.AddMacro(nullptr, "M" + std::to_string(i)).Target->Favourite = true;
+    Node* eleventh = e.t.AddChain(nullptr, "Eleventh").Target;
+    CHECK(!CanAddFavourite(e.t) && !CanPin(e.t, *eleventh) && CanPin(e.t, *e.series));
+    // Gone with the chain: its pin.
+    CHECK(e.t.Delete(*e.chain).Ok && e.t.Pinned() == std::vector<uint64_t>({e.scheduled->Id}) && CanAddFavourite(e.t));
+}
+
+static void TestRecentLibraryOnly()
+{
+    // Ids from before 2027 can be a step's, a stage's or a scheduled macro's: skipped, and the list is still filled.
+    Events e;
+    Node* two   = e.t.AddMacro(nullptr, "Two").Target;
+    Node* three = e.t.AddMacro(nullptr, "Three").Target;
+    Recent r;
+    for (const Node* n : {three, two, e.step1, e.stage, e.macro, e.scheduled, e.chain}) r.Sent(n->Id);
+    CHECK(Build(e.t, r, 3, nullptr).Recent == std::vector<const Node*>({e.macro, two, three}));
+    // Moved out of the library since: no longer listed.
+    CHECK(e.t.Move(*two, e.t.Scheduled(), EDrop::Into).Ok && e.t.Move(*three, *e.chain, EDrop::Into).Ok);
+    CHECK(Build(e.t, r, 3, nullptr).Recent == std::vector<const Node*>({e.macro}));
+}
+
+static void TestEventItemsExported()
+{
+    Events e;
+    for (Node* n : {e.chain, e.series, e.scheduled})
+    {
+        n->Favourite = true;
+        e.t.Pin(n->Id);
+        for (const Exchange::Package& p : {Exchange::FromJsonText(Exchange::ExportJson({n}).dump()), Exchange::FromShareCode(Exchange::ShareCodeText(*n))})
+        {
+            CHECK(p.Ok());
+            Tree mine;
+            Exchange::Options o;
+            Exchange::Apply(mine, mine.Root(), Exchange::BuildPlan(mine, mine.Root(), p.Items, o), o);
+            CHECK(CountFavourites(mine) == 0 && mine.Pinned().empty() && (mine.HasChains() || mine.HasScheduled() || mine.HasScheduleChains()));
+        }
+        CHECK(Exchange::ExportJson({n}).dump().find("favourite") == std::string::npos);
+    }
+    // A file made by hand can't bring one in either.
+    const Exchange::Package p = Exchange::FromJsonText(R"({"format":2,"kind":"export","pinned":["0000000000000001"],"root":{"children":[]},
+        "chains":{"children":[{"type":"chain","id":"0000000000000001","name":"R","favourite":true,"children":[]}]}})");
+    Tree mine;
+    Exchange::Options o;
+    Exchange::Apply(mine, mine.Root(), Exchange::BuildPlan(mine, mine.Root(), p.Items, o), o);
+    CHECK(mine.Chains().Children.size() == 1 && CountFavourites(mine) == 0 && mine.Pinned().empty());
+}
+
+static void TestEventItemsSample()
+{
+    std::ifstream f("tests/samples/schema/good/favourites.json", std::ios::binary);
+    const nlohmann::json j = nlohmann::json::parse(std::string(std::istreambuf_iterator<char>(f), {}), nullptr, false);
+    Tree t;
+    std::vector<std::string> w;
+    CHECK(!j.is_discarded() && t.FromJson(j, &w) && w.empty());
+    CHECK(Items(Build(t, Recent(), 5, nullptr)) ==
+          std::vector<const Node*>({t.Find(0xd2), t.Find(0xa1), t.Find(0xc2), t.Find(0xb2), t.Find(0xa2)}));
+    CHECK(t.ToJson()["pinned"] == j["pinned"] && t.Format() == 4);
+}
+
 void RunQuickListsTests()
 {
+    TestEventItems();
+    TestRecentLibraryOnly();
+    TestEventItemsExported();
+    TestEventItemsSample();
     TestPinOrder();
     TestPinNeedsFavourite();
     TestPinLimit();

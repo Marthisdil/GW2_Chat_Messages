@@ -57,7 +57,7 @@ namespace
             if (n.IsSeries() && (s != ESection::ScheduleChains || n.IsChain() || n.IsPlainFolder() || n.Children.size() > ScheduleChain::kMaxStages)) ok = false;
             if (!n.IsSeries() && (n.Start.Kind != EStart::None || n.SeriesSound.Use != Sound::EUse::AsGeneral)) ok = false;
             if (!stage && (n.Stage.Set || n.SameMessage)) ok = false;
-            if (s == ESection::ScheduleChains && (n.IsChain() || n.Favourite || n.Pack || !n.Hotkey.Empty() || n.CooldownSec != 0 || n.Schedule.Kind != EKind::NotSet)) ok = false;
+            if (s == ESection::ScheduleChains && (n.IsChain() || (n.Favourite && !n.IsSeries()) || n.Pack || !n.Hotkey.Empty() || n.CooldownSec != 0 || n.Schedule.Kind != EKind::NotSet)) ok = false;
             if (stage && (!n.Parent->IsSeries() || SeriesOf(n) != n.Parent)) ok = false;
             if (n.SameMessage && (n.Parent->Children.front().get() == &n || !n.Lines.empty() || !n.LinkFile.empty() || n.RandomLine)) ok = false;
             if (n.IsFolder() && n.Parent && n.Parent->IsSeries()) ok = false;
@@ -179,7 +179,10 @@ namespace
         CHECK(l.t.Move(*l.ready, *l.first, EDrop::After).Ok && Order(*l.rally) == "Form Up, 1st Hour, Ready, 2nd Hour");
         CHECK(Timer(*l.ready) == "10x6" && l.ready->RandomLine && l.ready->Note == "Before each boss" && l.ready->LinkFile == "ready.txt" && Clean(l.t));
         CHECK(!l.t.IsPinned(l.ready->Id));
+        l.often->Favourite = true; // a scheduled macro's mark and pin go too
+        l.t.Pin(l.often->Id);
         CHECK(l.t.Move(*l.often, *l.form, EDrop::Before).Ok && Timer(*l.often) == "10x6" && Clean(l.t));
+        CHECK(!l.often->Favourite && !l.t.IsPinned(l.often->Id));
         CHECK(l.t.Move(*l.every, *l.rally, EDrop::Into).Ok && Timer(*l.every) == "10x4" && Clean(l.t));
         CHECK(l.t.Move(*l.meeting, *l.often, EDrop::Before).Ok && Timer(*l.meeting) == "15x4" && Clean(l.t)); // first: the default
         CHECK(l.t.Move(*l.step, *l.form, EDrop::After).Ok && Timer(*l.step) == "3x6" && Clean(l.t));
@@ -372,7 +375,7 @@ namespace
         CHECK(t.Root().Children.size() == 2 && t.Root().Children[0]->Id != kScheduleChainsNodeId && t.Find(kScheduleChainsNodeId) == &t.ScheduleChains());
         CHECK(Order(t.ScheduleChains()) == "Takes Examples, Bad start, No start" && t.ScheduleChains().Children[0]->Id != kReservedExamplesId);
         const Node* bad = t.Find(0x10);
-        CHECK(bad && bad->Start.Kind == EStart::NotSet && t.Find(0x14)->Start.Kind == EStart::NotSet && Order(*bad) == "First, Ticked, Not a tick");
+        CHECK(bad && bad->Start.Kind == EStart::NotSet && bad->Favourite && !t.Find(0x11)->Favourite && t.Find(0x14)->Start.Kind == EStart::NotSet && Order(*bad) == "First, Ticked, Not a tick");
         CHECK(t.Find(0x11)->Lines.size() == 1 && !t.Find(0x11)->SameMessage && Timer(*t.Find(0x11)) == "not set");
         CHECK(t.Find(0x12)->SameMessage && Timer(*t.Find(0x12)) == "not set" && !t.Find(0x13)->SameMessage && t.Find(0x13)->Lines.size() == 1);
         // Saved again it's clean, and a start time that couldn't be read never becomes "no start time".

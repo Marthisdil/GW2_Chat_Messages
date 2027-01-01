@@ -453,12 +453,12 @@ namespace MacroTree
                 // only tells where the folder came from.
                 if (const auto pack = jc.find("pack"); pack != jc.end() && node->IsPlainFolder() && Section != ESection::ScheduleChains)
                     node->Pack = PackMark::FromJson(*pack);
+                if (!CanBeFavourite(Section, *node)) node->Favourite = false; // only a hand-edited file has it there
                 ParseSchedule(jc, *node);
                 ParseSeries(jc, *node, aFolder.Children.empty());
                 if (Section == ESection::Scheduled)
                 {
-                    // The same for a scheduled macro, but it may pick one line at random.
-                    node->Favourite = false;
+                    // The same for a scheduled macro, but it may pick one line at random and be a favourite.
                     if (node->IsMacro() && !node->Hotkey.Empty() && !WarnedScheduledHotkey)
                     {
                         Warn(Localization::Fmt(TR("Macro \"%s\" is in the Scheduled section, so its hotkey was removed "
@@ -470,10 +470,8 @@ namespace MacroTree
                 }
                 if (Section == ESection::Chains)
                 {
-                    // Nothing in the Chains tree is a favourite, and a chain's macro has no hotkey
-                    // or cooldown (only a hand-edited file has them) and sends every line (a file
-                    // from before 2026-12-22 can say "random_line").
-                    node->Favourite = false;
+                    // A chain's macro has no hotkey or cooldown (only a hand-edited file has them) and
+                    // sends every line (a file from before 2026-12-22 can say "random_line").
                     if (node->IsMacro() && !node->Hotkey.Empty() && !WarnedChainHotkey)
                     {
                         Warn(Localization::Fmt(TR("Macro \"%s\" is in a chain, so its hotkey was removed (chains have no hotkeys)."),
@@ -484,7 +482,6 @@ namespace MacroTree
                 }
                 if (Section == ESection::ScheduleChains)
                 {
-                    node->Favourite = false;
                     if (node->IsMacro() && !node->Hotkey.Empty() && !WarnedStageHotkey)
                     {
                         Warn(Localization::Fmt(TR("Macro \"%s\" is in a schedule chain, so its hotkey was removed (schedule chains have no hotkeys)."),
@@ -945,6 +942,20 @@ namespace MacroTree
              : n->Id == kScheduleChainsNodeId ? ESection::ScheduleChains : ESection::Library;
     }
 
+    bool CanBeFavourite(ESection aSection, const Node& aNode)
+    {
+        switch (aSection)
+        {
+        case ESection::Library:        return true;
+        case ESection::Chains:         return aNode.IsChain();
+        case ESection::Scheduled:      return aNode.IsMacro();
+        case ESection::ScheduleChains: return aNode.IsSeries();
+        }
+        return false;
+    }
+
+    bool CanBeFavourite(const Node& aNode) { return aNode.Parent && CanBeFavourite(SectionOf(aNode), aNode); }
+
     bool InChains(const Node& aNode) { return SectionOf(aNode) == ESection::Chains; }
 
     bool InScheduled(const Node& aNode) { return SectionOf(aNode) == ESection::Scheduled; }
@@ -1107,7 +1118,6 @@ namespace MacroTree
     {
         aMacro.Hotkey      = Hotkey::Combo();
         aMacro.CooldownSec = 0;
-        aMacro.Favourite   = false;
         StripStage(aMacro);
     }
 
@@ -1526,8 +1536,8 @@ namespace MacroTree
         copy->Schedule   = InScheduled(aMacro) ? aMacro.Schedule : Schedule::Default();
         copy->Colour     = aMacro.Colour; // a newer version's, kept
         copy->Extra      = aMacro.Extra;
-        // Left out: Hotkey, CooldownSec and Favourite (StripForScheduled), and LinkFile (one file,
-        // one macro).
+        // Left out: Hotkey and CooldownSec (StripForScheduled), Favourite (your choice, as in Duplicate), and
+        // LinkFile (one file, one macro).
         Result r;
         if (copy->Name != aMacro.Name)
             r.Note = Localization::Fmt(TR("There was already a macro called \"%s\" there, so the copy is called \"%s\"."),
@@ -1791,14 +1801,14 @@ namespace MacroTree
             if (aDrop == EDrop::After) at++;
         }
         moving->Parent = dest;
-        // Into a chain: no hotkey, cooldown, favourite mark or random line; into Scheduled no hotkey,
-        // cooldown or favourite mark, and a new schedule; out of it no schedule (the UI asks first). Into
-        // a schedule chain as into Scheduled, with a timer instead.
+        // Into a chain: no hotkey, cooldown, favourite mark or random line; into Scheduled no hotkey or
+        // cooldown, and a new schedule; out of it no schedule (the UI asks first). Into a schedule chain no
+        // hotkey, cooldown or favourite mark, and a timer.
         // Coming out, nothing comes back.
         if (moving->IsMacro())
         {
             FitSection(*moving, *dest, fromSection, at);
-            if (SectionOf(*dest) != ESection::Library) Unpin(moving->Id);
+            if (!CanBeFavourite(*moving)) Unpin(moving->Id);
         }
         Result r;
         r.Target = moving.get();

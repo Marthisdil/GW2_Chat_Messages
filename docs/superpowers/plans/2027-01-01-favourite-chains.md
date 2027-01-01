@@ -18,7 +18,7 @@
 1. **The pin icon of a chain's row is faded as its row is:** when its current step can't be sent here, also while another step could.
 2. **The settings' list** shows an event item's folders with its section ("Meta formups  (Chains > Meta trains)"), since the name alone doesn't say what it is.
 3. **The screenshot mode's library doesn't change.** A new favourite there would change every picture of the quick menu. The new picture's script pins its items itself.
-4. **A new sample file,** `tests/samples/macros_favourites.json`, instead of a change to `macros_format4.json`, which shows what that version saved.
+4. **A new sample file,** `tests/samples/schema/good/favourites.json`, instead of a change to `macros_format4.json`, which shows what that version saved.
 
 ## Global Constraints
 
@@ -45,7 +45,7 @@
 
 ### Task 1: What can be a favourite
 
-**Files:** Modify `src/MacroTree.h`, `src/MacroTree.cpp`, `docs/macros.schema.json`. Create `tests/samples/macros_favourites.json`. Test `tests/ChainTests.cpp`, `tests/ScheduledTests.cpp`, `tests/SeriesTests.cpp`, `tests/ExchangeTests.cpp`, `tests/QuickListsTests.cpp`; `tools/check_schema.ps1` if it lists its samples by name.
+**Files:** Modify `src/MacroTree.h`, `src/MacroTree.cpp`, `docs/macros.schema.json`. Create `tests/samples/schema/good/favourites.json`. Test `tests/ChainTests.cpp`, `tests/ScheduledTests.cpp`, `tests/SeriesTests.cpp`, `tests/ExchangeTests.cpp`, `tests/QuickListsTests.cpp`.
 
 **Interfaces (produces):**
 ```cpp
@@ -60,7 +60,7 @@ Library: every folder and macro. Chains: `IsChain()`. Scheduled: `IsMacro()`. Sc
   - `ScheduledTests`: `Clean` now only forbids the mark on a folder there. `TestMoves`: `ready` keeps `Favourite` and `IsPinned` going in, and back out; then into a chain both are false. `TestCopies`: copies and duplicates of a favourite have no mark. `TestHostile`: "Loaded" is a favourite and pinned, "Takes Examples" isn't; `CountFavourites(t) == 1`.
   - `SeriesTests`: `Clean` allows the mark on `IsSeries()` only. "Bad start" keeps it, "First" and the folder don't. A favourite scheduled macro moved into a series loses mark and pin.
   - `ExchangeTests`: the export and the share code of a favourite chain and schedule chain don't contain `favourite`, and importing them gives `!Favourite`. A file made by hand with the mark on a chain imports without it.
-  - `QuickListsTests`: `macros_favourites.json` is read without a warning and written back with the same `"pinned"`.
+  - `QuickListsTests`: `favourites.json` is read without a warning and written back with the same `"pinned"`.
 - [ ] **Step 2: Run the tests.** Expected: the new checks fail.
 - [ ] **Step 3: Implement.** The three `node->Favourite = false` in the parser become one `if (!CanBeFavourite(Section, *node)) node->Favourite = false;`. `StripForScheduled` no longer clears the mark. `Tree::Move` unpins when `!CanBeFavourite(*moving)` instead of outside the library. Schema: the texts of `favourite`, `pinned` and `scheduledMacro`.
 - [ ] **Step 4: Run the tests.** Expected: pass, the schema check too.

@@ -1302,7 +1302,7 @@ namespace
     // anywhere count, but only hotkeys wait: Send now and the quick menu always send.
     Cooldown::Tracker s_Cooldowns;
 
-    // The macros sent last, from anywhere, for the quick menu's "Recently sent" (QuickLists.h).
+    // The library's macros sent last, from anywhere, for the quick menu's "Recently sent" (QuickLists.h).
     QuickLists::Recent s_Recent;
     int                s_RecentCount = QuickLists::kDefaultRecent;
 
@@ -1701,8 +1701,11 @@ namespace
             s_SendWaitedSec = aWaitedSec;
             if (!held) s_BoxSend = {}; // a box's click: ApplyBoxAct sets it after this
             s_Cooldowns.Started(aMacro.Id, ImGui::GetTime());
-            s_Recent.Sent(aMacro.Id);
-            SaveRecent();
+            if (SectionOf(aMacro) == ESection::Library) // never a chain's step, a stage or a scheduled macro
+            {
+                s_Recent.Sent(aMacro.Id);
+                SaveRecent();
+            }
             s_SendAlertOnFail = alert;
             s_SendAction      = action;
             return true;
@@ -2102,12 +2105,12 @@ namespace
         }
     }
 
-    // Marks or unmarks a folder or macro as a favourite. Marking one more than
+    // Marks or unmarks a favourite (MacroTree::CanBeFavourite says what can be one). Marking one more than
     // QuickLists::kMaxFavourites is refused, with the reason (nothing is dropped quietly).
     void SetFavourite(Node& aNode, bool aOn, const char* aAction)
     {
         if (aOn == aNode.Favourite) return;
-        if (aOn && SectionOf(aNode) != ESection::Library) return; // chained and scheduled macros never are
+        if (aOn && !CanBeFavourite(aNode)) return;
         if (aOn && !QuickLists::CanAddFavourite(s_Tree))
         {
             ShowError(aAction, Localization::Fmt(TR("You can have up to %d favourites. Untick one first, then mark \"%s\"."),
@@ -2121,14 +2124,14 @@ namespace
         MarkDirty();
     }
 
-    // Pins a folder or macro to the top of the quick menu's Favourites (pinning also ticks Favourite),
+    // Pins an item to the top of the quick menu's Favourites (pinning also ticks Favourite),
     // or unpins it (it stays a favourite). Pinning needs room for one more favourite when it
     // isn't one yet: refused, with the reason, like SetFavourite.
     void SetPinned(Node& aNode, bool aOn, const char* aAction)
     {
         const bool pinned = aNode.Favourite && s_Tree.IsPinned(aNode.Id);
         if (aOn == pinned) return;
-        if (aOn && SectionOf(aNode) != ESection::Library) return; // pinning makes a favourite: see SetFavourite
+        if (aOn && !CanBeFavourite(aNode)) return; // pinning makes a favourite: see SetFavourite
         if (!aOn)
         {
             s_Tree.Unpin(aNode.Id);
@@ -2161,7 +2164,8 @@ namespace
 
     // Favourite: listed at the top of the quick menu, wherever you are. Pin to Favourites: at the
     // top of that list, in the order you choose (greyed out while all the places are taken).
-    // Show a button on the screen: the on-screen button for it (docs/design.md, "On-screen buttons").
+    // Show a button on the screen: the on-screen button for it (docs/design.md, "On-screen buttons"); a
+    // scheduled macro and a schedule chain have a box instead. Only for what CanBeFavourite.
     void DrawFavouriteRow(Node& aNode)
     {
         UiFont::Row row;
@@ -2169,7 +2173,8 @@ namespace
         if (ImGui::Checkbox(T("Favourite"), &fav)) SetFavourite(aNode, fav, T("Ticked Favourite"));
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Favourites are listed at the top of the quick menu on every map (faded where\n"
-                              "they're not active), and marked with * in the library. Up to %d folders and macros."),
+                              "they're not active), and marked with * in the library. Up to %d in all: macros, folders,\n"
+                              "chains, scheduled macros and schedule chains."),
                               QuickLists::kMaxFavourites);
 
         row.Next(UiFont::CheckboxWidth(T("Pin to Favourites")));
@@ -2192,6 +2197,7 @@ namespace
                                               "also ticks Favourite. Change the order with Move up and Move down in the\n"
                                               "quick menu's right-click menu, or in the settings.")
                                            : T("All the favourite places are taken: untick a favourite or unpin one first."));
+        if (const ESection s = SectionOf(aNode); s == ESection::Scheduled || s == ESection::ScheduleChains) return;
         row.Next(UiFont::CheckboxWidth(T("Show a button on the screen")));
         DrawScreenButtonBox(aNode);
     }
@@ -2727,24 +2733,29 @@ namespace
     size_t ChainCount(); // with the Chains node, below
     size_t SeriesCount(); // with the Schedule Chains node, below
 
+    // Whether it's a favourite (or pinned) and can't be one in aTo.
+    bool LosesFavourite(const Node& aNode, ESection aTo)
+    {
+        return (aNode.Favourite || s_Tree.IsPinned(aNode.Id)) && !CanBeFavourite(aTo, aNode);
+    }
+
     // Whether moving this macro to aDest (a folder or a chain) takes something away: into a chain or
-    // Scheduled its hotkey, cooldown, favourite mark (and pin), on-screen button and squares, into a chain
-    // also "Send one line at random", out of Scheduled its schedule and squares (a square that always opened a
+    // Scheduled its hotkey, cooldown, on-screen button and squares, into a chain or schedule chain also its
+    // favourite mark (and pin), into a chain "Send one line at random", out of Scheduled its schedule and squares (a square that always opened a
     // box mustn't send at the next click), and out of a schedule chain its timer. A schedule of only minutes and a count, with General's sound, goes into a schedule chain
     // whole (FitSection). Only when something is lost the move asks first.
     bool LosesOnMove(const Node& aNode, const Node& aDest)
     {
         const ESection from = SectionOf(aNode), to = SectionOf(aDest);
         if (!aNode.IsMacro() || from == to) return false;
-        if (HasSquares(aNode.Id)) return true;
+        if (HasSquares(aNode.Id) || LosesFavourite(aNode, to)) return true;
         const Schedule::Setting& s = aNode.Schedule;
         if (from == ESection::Scheduled && to == ESection::ScheduleChains && s.Kind == Schedule::EKind::Every && !s.Hours && s.Times > 0)
             return s.Sound.Use != Sound::EUse::AsGeneral;
         if (from == ESection::Scheduled && s.Kind != Schedule::EKind::NotSet) return true;
         if (from == ESection::ScheduleChains && aNode.Stage.Set) return true;
         if (to == ESection::Chains && MessageOf(aNode).RandomLine) return true;
-        return to != ESection::Library && (!aNode.Hotkey.Empty() || aNode.CooldownSec > 0 || aNode.Favourite ||
-                                           s_Tree.IsPinned(aNode.Id) || HasScreenButton(aNode.Id));
+        return to != ESection::Library && (!aNode.Hotkey.Empty() || aNode.CooldownSec > 0 || HasScreenButton(aNode.Id));
     }
 
     // What it loses, one sentence each, for the pop-up and the Move to window (only when
@@ -2756,6 +2767,8 @@ namespace
         const bool allLines = to == ESection::Chains && MessageOf(aNode).RandomLine;
         const char* const allLinesText = T("It no longer sends one line at random: in a chain, all its lines are sent.");
         const char* const squaresText  = T("Its squares in button boxes are removed.");
+        const bool mark = LosesFavourite(aNode, to);
+        const char* const markText     = T("It's no longer a favourite.");
         if (from == ESection::Scheduled && to == ESection::ScheduleChains)
         {
             const Schedule::Setting& s = aNode.Schedule;
@@ -2769,6 +2782,7 @@ namespace
             else if (s.Kind != Schedule::EKind::NotSet) out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(s, s_12Hours).c_str()));
             if (s.Sound.Use != Sound::EUse::AsGeneral)
                 out.push_back(T("Its own sound is removed: a schedule chain has one sound for all its stages."));
+            if (mark) out.push_back(markText);
             if (HasSquares(aNode.Id)) out.push_back(squaresText);
             return out;
         }
@@ -2776,6 +2790,7 @@ namespace
         {
             const bool set = aNode.Schedule.Kind != Schedule::EKind::NotSet;
             if (set) out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(aNode.Schedule, s_12Hours).c_str()));
+            if (mark) out.push_back(markText);
             if (HasSquares(aNode.Id)) out.push_back(squaresText);
             if (allLines) out.push_back(allLinesText);
             if (set) out.push_back(T("Moving it back to Scheduled later starts a new schedule."));
@@ -2795,7 +2810,7 @@ namespace
                                   : T("Its hotkey, %s, is removed: macros in a chain have no hotkeys, so they're never sent out of order."),
                               Hotkey::Display(aNode.Hotkey).c_str()));
         if (aNode.CooldownSec > 0) out.push_back(Fmt(T("Its cooldown of %d s is removed."), aNode.CooldownSec));
-        if (aNode.Favourite || s_Tree.IsPinned(aNode.Id)) out.push_back(T("It's no longer a favourite."));
+        if (mark) out.push_back(markText);
         if (HasScreenButton(aNode.Id)) out.push_back(T("Its on-screen button is hidden."));
         if (HasSquares(aNode.Id)) out.push_back(squaresText);
         if (allLines) out.push_back(allLinesText);
@@ -3280,13 +3295,13 @@ namespace
                 ImGui::SetTooltip("%s", stage     ? T("Makes a copy right below it, with the same timer, lines, filters and note.\n"
                                                       "The copy isn't linked to a file.")
                                       : scheduled ? T("Makes a copy right below it, with the same schedule, lines, filters and note.\n"
-                                                      "The copy isn't linked to a file.")
+                                                      "The copy isn't a favourite and isn't linked to a file.")
                                                   : T("Makes a copy right below it, with the same lines, filters and note.\n"
                                                       "The copy has no hotkey, isn't a favourite and isn't linked to a file."));
         }
-        // Chains, their macros and scheduled macros are never favourites (docs/design.md, "Chained
-        // macros", "Scheduled macros").
-        if (section == ESection::Library)
+        // Not for a chain's macros, stages and the folders beside them (docs/design.md, "Favourite chains and
+        // scheduled macros").
+        if (CanBeFavourite(aNode))
         {
             if (ImGui::MenuItem(T("Favourite"), nullptr, aNode.Favourite)) s_Pending = {EAction::Favourite, aNode.Id};
             if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Favourites are listed at the top of the quick menu, on every map."));
@@ -7939,6 +7954,7 @@ namespace
             ImGui::SetTooltip("%s", full ? SeriesFullText().c_str() : T("A new last stage, with the timer of the one before it."));
         ImGui::TextDisabled("%s", T("Click a stage in the tree to change its text and timer. Drag stages, or use Move up and Move "
                                     "down, to change the order."));
+        DrawFavouriteRow(aSeries);
         DrawFolderColourRow(aSeries);
         DrawFilters(aSeries);
         DrawNoteSection(aSeries);
@@ -8118,9 +8134,12 @@ namespace
         ImGui::BeginGroup();
         DrawFilters(aMacro);
 
-        const bool library = section == ESection::Library; // only there a hotkey, a favourite and a button
+        const bool library = section == ESection::Library; // only there a hotkey and a button
         if (section == ESection::Scheduled)
-            ImGui::TextDisabled("%s", T("In Scheduled: no hotkey, cooldown, favourite or on-screen button."));
+        {
+            DrawFavouriteRow(aMacro);
+            ImGui::TextDisabled("%s", T("In Scheduled: no hotkey, cooldown or on-screen button."));
+        }
         else if (section == ESection::Chains)
             ImGui::TextDisabled("%s", T("In a chain: no hotkey, cooldown, favourite or on-screen button. A chain's macros are "
                                         "sent from the chain, one after another."));
@@ -8297,7 +8316,7 @@ namespace
             ImGui::AlignTextToFramePadding();
             ImGui::TextDisabled("%s", stepText.c_str());
         }
-        DrawScreenButtonBox(aChain);
+        DrawFavouriteRow(aChain);
         DrawFolderColourRow(aChain);
         DrawFilters(aChain);
         DrawNoteSection(aChain);
@@ -8314,7 +8333,7 @@ namespace
         ImGui::TextWrapped("%s", T("A scheduled macro has times: every 15 minutes, say, or 7:15 pm on Thursdays. When one comes, a small "
                                    "box on the screen reminds you with a Send button. Nothing is sent without your click."));
         ImGui::TextWrapped("%s", T("Make a new one here, or drag a macro in from the library (or use Move to Scheduled... or Copy to "
-                                   "Scheduled... in its right-click menu). Scheduled macros have no hotkeys and aren't favourites."));
+                                   "Scheduled... in its right-click menu). Scheduled macros have no hotkeys."));
         ImGui::Separator();
         ImGui::TextDisabled(T("Contains %zu scheduled macro(s) and %zu schedule chain(s)"), ScheduledCount(), SeriesCount());
         ImGui::Spacing();
@@ -8430,8 +8449,7 @@ namespace
                 size_t folders = 0, macros = 0;
                 Tree::CountDescendants(*node, &folders, &macros);
                 ImGui::TextDisabled(T("Contains %zu folder(s) and %zu macro(s)"), folders, macros);
-                // Only the library's folders can be favourites or on-screen buttons.
-                if (SectionOf(*node) == ESection::Library) DrawFavouriteRow(*node);
+                if (CanBeFavourite(*node)) DrawFavouriteRow(*node); // not a folder in Scheduled
             }
             DrawFolderColourRow(*node);
             if (node->Pack) DrawPackCredit(*node->Pack);
@@ -8621,7 +8639,7 @@ namespace
     {
         ImGuiWindow* window = ImGui::GetCurrentWindow();
         if (window->SkipItems) return;
-        if (SectionOf(n) != ESection::Library) return; // a chained or scheduled macro (recently sent) is never a favourite
+        if (!CanBeFavourite(n)) return;
         const ImGuiID id = window->GetID("##pinctx");
         // In our windows over the game (the quick menu window, a folder button's window), a right-drag
         // on the game (turning the camera) that ends over a row doesn't open it: the press must begin
@@ -8838,7 +8856,8 @@ namespace
     // Quick Access menu) with the folders of chains and every chain that has a macro active here.
     // A chain's row reads "Meta formups: 2/4 Formup: Tangled Depths"; a click sends the current
     // step (never moving the chain). Its step can't be sent here (not set for this map, or
-    // blocked): the row is faded and does nothing. Chains are never favourites, so no pin menu.
+    // blocked): the row is faded and does nothing. The same row in Favourites, where a chain without macros
+    // is listed too.
 
     void ChainTooltip(const Node& aChain, int aShow, int aCurrent, OnScreenButtons::EState aState, const char* aClick, const char* aMore);
 
@@ -8861,7 +8880,12 @@ namespace
     bool DrawMenuChain(const Node& aChain, const Here& aHere, bool aBusy)
     {
         const Node* cur = ChainCurrent(aChain);
-        if (!cur) return false;
+        if (!cur)
+        {
+            ImGui::MenuItem(LabelText::Label(Fmt(T("%s: %s"), aChain.Name.c_str(), T("No macros yet"))).c_str(), nullptr, false, false);
+            DrawPinContext(aChain);
+            return false;
+        }
         const int step = ChainStep(aChain);
         const OnScreenButtons::EState state = ChainStateHere(aChain, aHere);
         const bool can = OnScreenButtons::Acts(state);
@@ -8875,6 +8899,7 @@ namespace
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ChainTooltip(aChain, step, step, state, can ? T("Click to send this step. It doesn't move the chain: use its on-screen window's Next.")
                                                          : nullptr, nullptr);
+        DrawPinContext(aChain);
         if (!clicked || !SendMacro(*cur, s_MenuFrom)) return false;
         s_MenuSent = true;
         return true;
@@ -9040,7 +9065,7 @@ namespace
         }
     }
 
-    // A scheduled macro's or a schedule chain's row.
+    // A scheduled macro's or a schedule chain's row, here and in Favourites.
     void DrawMenuScheduledItem(const Node& n, const Here& aHere)
     {
         const bool series = n.IsSeries();
@@ -9069,6 +9094,7 @@ namespace
             ImGui::PopTextWrapPos();
             ImGui::EndTooltip();
         }
+        DrawPinContext(n);
         if (!clicked) return;
         OpenBox(n, series ? T("Clicked a schedule chain in the quick menu") : T("Clicked a scheduled macro in the quick menu"));
         s_MenuSent = true; // done with the menu: its window closes
@@ -9341,20 +9367,52 @@ namespace
         dl->AddCircleFilled(head, u * 0.42f, col, 10);
     }
 
+    // Favourites and Recently sent, worked out again only when where you are, the library or what was sent
+    // last changes (at least every kCacheRefreshSec), never every frame.
+    struct MenuLists
+    {
+        bool                  Valid = false;
+        uint8_t               Mode  = 0;
+        uint32_t              MapId = 0;
+        uint64_t              Gen   = ~0ull;
+        double                At    = 0.0;
+        int                   Count = 0;
+        std::vector<uint64_t> Recent;
+        QuickLists::Lists     Lists; // its nodes are valid while s_TreeGen is unchanged
+    };
+    MenuLists s_MenuLists;
+
+    const QuickLists::Lists& MenuListsOf(const Here& aHere)
+    {
+        MenuLists& c = s_MenuLists;
+        const double now = ImGui::GetTime();
+        if (!(c.Valid && c.Mode == aHere.Mode && c.MapId == aHere.MapId && c.Gen == s_TreeGen && c.Count == s_RecentCount &&
+              c.Recent == s_Recent.Ids() && now >= c.At && now - c.At < kCacheRefreshSec))
+        {
+            c.Valid  = true;
+            c.Mode   = aHere.Mode;
+            c.MapId  = aHere.MapId;
+            c.Gen    = s_TreeGen;
+            c.At     = now;
+            c.Count  = s_RecentCount;
+            c.Recent = s_Recent.Ids();
+            c.Lists  = QuickLists::Build(s_Tree, s_Recent, s_RecentCount, [&](const Node& n) { return IsActiveHere(n, aHere); });
+        }
+        return c.Lists;
+    }
+
     // Above the folders: the favourites (on every map; faded where they're not active) and the
     // recently sent macros that are active here. aInPlace (the quick menu window): a favourite
-    // folder opens in place instead of as a sub-menu.
+    // folder opens in place instead of as a sub-menu. A chain, a schedule chain and a scheduled macro
+    // have the row they have lower in the menu, with the same click.
     void DrawQuickLists(const Here& aHere, FolderList* aInPlace)
     {
-        const QuickLists::Lists ls = QuickLists::Build(s_Tree, s_Recent, s_RecentCount,
-                                                       [&](const Node& n) { return IsActiveHere(n, aHere); });
+        const QuickLists::Lists& ls = MenuListsOf(aHere);
         if (ls.Favourites.empty() && ls.Recent.empty()) return;
         const bool busy = Sender::IsBusy();
         const auto label = [](const Node& n)
         {
-            // Recently sent: a chain's macro as "Chain: macro" (docs/design.md, "Chained macros"), a stage too.
-            if (const Node* chain = ChainOrSeriesOf(n)) return Fmt(T("%s: %s"), chain->Name.c_str(), n.Name.c_str());
-            const std::string path = InScheduled(n) ? FoldersAbove(n) : MenuPath(n); // a scheduled one's starts with "Scheduled"
+            const std::string path = MenuPath(n);
             return path.empty() ? n.Name : n.Name + "  (" + path + ")";
         };
         if (!ls.Favourites.empty())
@@ -9373,10 +9431,13 @@ namespace
                 ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32)));
                 if (pinW > 0.0f)
                 {
-                    if (f.Pinned) DrawPinIcon(ImGui::GetCursorScreenPos(), pinW, ImGui::GetTextLineHeight(), f.Active);
+                    const bool bright = n.IsChain() ? OnScreenButtons::Acts(ChainStateHere(n, aHere)) : f.Active; // as its row
+                    if (f.Pinned) DrawPinIcon(ImGui::GetCursorScreenPos(), pinW, ImGui::GetTextLineHeight(), bright);
                     ImGui::Indent(pinW);
                 }
-                if (n.IsMacro()) DrawMenuMacro(n, label(n).c_str(), busy, !f.Active);
+                if (n.IsChain()) DrawMenuChain(n, aHere, busy);
+                else if (n.IsSeries() || InScheduled(n)) DrawMenuScheduledItem(n, aHere);
+                else if (n.IsMacro()) DrawMenuMacro(n, label(n).c_str(), busy, !f.Active);
                 else if (aInPlace)
                 {
                     if (FolderRow(n, label(n).c_str(), !f.Active, *aInPlace)) // with its own pin menu
@@ -9458,7 +9519,7 @@ namespace
         const Here here = WhereAmI();
         // Favourites show on every map, so the menu has something to list whenever one is marked.
         if (!HasActiveMacros(s_Tree.Root(), here) && !HasActiveMacros(s_Tree.Chains(), here) && ScheduledCount() == 0 &&
-            SeriesCount() == 0 && QuickLists::CountFavourites(s_Tree) == 0)
+            SeriesCount() == 0 && MenuListsOf(here).Favourites.empty())
             ImGui::TextDisabled("%s", s_Tree.Root().Children.empty() ? T("No macros yet: open the library to make one.")
                                                                       : T("No macros for this map."));
         else
@@ -19547,7 +19608,8 @@ namespace
             for (const QuickLists::Favourite& f : ls.Favourites)
             {
                 if (!f.Pinned) continue;
-                const std::string path = MenuPath(*f.Item);
+                // An item outside the library says so: "Meta formups  (Chains > Meta trains)".
+                const std::string path = SectionOf(*f.Item) == ESection::Library ? MenuPath(*f.Item) : FoldersAbove(*f.Item);
                 s_PinnedRows.push_back({f.Item->Id, path.empty() ? f.Item->Name : f.Item->Name + "  (" + path + ")"});
             }
         }
@@ -19786,8 +19848,8 @@ namespace
                 }
             }
             HelpMarker(T("How many of the macros you sent last are listed at the top of the quick menu, under your "
-                         "favourites (0 to 10; 0 = none). Mark a favourite in the macro's editor, or right-click it "
-                         "in the library."));
+                         "favourites (0 to 10; 0 = none). What you send from a chain or a schedule isn't in it. Mark a "
+                         "favourite in the macro's editor, or right-click it in the library."));
             if (!s_Recent.Ids().empty())
             {
                 ImGui::SameLine();
