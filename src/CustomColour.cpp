@@ -81,6 +81,8 @@ namespace CustomColour
         return ReadDigits(aText.data() + first, count, aOut);
     }
 
+    Rgb FromUnit(float aR, float aG, float aB) { return {Byte(aR), Byte(aG), Byte(aB)}; }
+
     Hsv ToHsv(const Rgb& aColour)
     {
         const float r = aColour.R / 255.0f, g = aColour.G / 255.0f, b = aColour.B / 255.0f;
@@ -113,7 +115,7 @@ namespace CustomColour
             case 5: r = v;    g = low;  b = down; break;
             default: break;
         }
-        return {Byte(r), Byte(g), Byte(b)};
+        return FromUnit(r, g, b);
     }
 
     // --- Contrast -----------------------------------------------------------------------------------

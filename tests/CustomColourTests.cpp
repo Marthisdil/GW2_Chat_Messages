@@ -70,6 +70,7 @@ static void TestHsv()
                 CHECK(ToRgb(ToHsv(c)) == c);
             }
     for (int v = 0; v <= 255; v++) CHECK(ToRgb(ToHsv(Make(v, v, v))) == Make(v, v, v));
+    CHECK(FromUnit(0.48f, 0.68f, 0.99f) == Rgb{122, 173, 252} && FromUnit(-1.0f, 2.0f, NAN) == Rgb{0, 255, 0});
     CHECK(ToRgb({1.0f, 1.0f, 1.0f}) == Rgb{255, 0, 0});            // 360 degrees is 0
     CHECK(ToRgb({-5.0f, 9.0f, NAN}) == ToRgb({0.0f, 1.0f, 0.0f})); // never undefined
 }

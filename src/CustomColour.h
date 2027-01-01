@@ -34,6 +34,7 @@ namespace CustomColour
     // aFinished (Enter, or the box was left), as it's also the start of a long one. False: aOut is left alone.
     bool        FromHex(const std::string& aText, bool aFinished, Rgb& aOut);
 
+    Rgb FromUnit(float aR, float aG, float aB); // from 0..1 each; rounded, out of range is clamped
     Hsv ToHsv(const Rgb& aColour);
     Rgb ToRgb(const Hsv& aColour); // rounded; out of range is clamped
 
