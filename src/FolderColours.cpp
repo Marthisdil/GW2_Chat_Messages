@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #include "FolderColours.h"
 
+#include "CustomColour.h"
 #include "Localization.h"
 
 namespace FolderColours
 {
     namespace
     {
-        // Keys are saved: never rename or reuse one. A new colour gets a new key at the end.
+        // Keys are saved: never rename or reuse one. A new colour gets a new key at the end, never
+        // one that begins with "rgb-": those are custom colours (CustomColour).
         constexpr Entry kPalette[] = {
             {"red",    TX("Red"),    0.95f, 0.45f, 0.45f},
             {"orange", TX("Orange"), 0.97f, 0.63f, 0.32f},
@@ -29,5 +31,22 @@ namespace FolderColours
         for (const Entry& e : kPalette)
             if (aKey == e.Key) return &e;
         return nullptr;
+    }
+
+    bool ColourOf(const std::string& aKey, float& aR, float& aG, float& aB)
+    {
+        if (const Entry* e = Find(aKey))
+        {
+            aR = e->R;
+            aG = e->G;
+            aB = e->B;
+            return true;
+        }
+        CustomColour::Rgb own;
+        if (!CustomColour::FromKey(aKey, own)) return false;
+        aR = static_cast<float>(own.R) / 255.0f;
+        aG = static_cast<float>(own.G) / 255.0f;
+        aB = static_cast<float>(own.B) / 255.0f;
+        return true;
     }
 }

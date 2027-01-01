@@ -86,6 +86,11 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    - **The button boxes' symbols** (since 2026-12-31, `"button_box_symbols"` in `settings.json`, `BoxSymbols::Saved::FromJson`): check
      that at most 10 recent symbols are kept, only ones in the list and each once, and a folded group only by a key the list has. A
      private character (U+E000 on) in a saved label is drawn only when it's in the list, else the default label is.
+   - **Custom colours** (since 2027-01-01, `src/CustomColour.*`; in every `"colour"` and `"symbol_colour"`, so in `macros.json`, exports,
+     share codes, packs and `settings.json`, and `"recent_colours"` in `settings.json`): check that only `rgb-` and exactly six of
+     `0-9a-f` is read as a colour (`FromKey`), never part of a longer, shorter or capital one; that `CustomColour::Recent` keeps at
+     most 8, each once; that a pasted code (`FromHex`) is only ever three bytes; and that no key is drawn as text. The open picker finds its item
+     again by its ids, never by a pointer.
    - **Text boxes and undo** (SEC-092): ImGui keeps the last text box's undo steps and never checks them. A text box whose text
      the addon changes itself must call `ForgetOldUndo` right before it, or have no undo when its callback changes the text.
    - **Sounds** (since 2026-12-27, `src/Sound.*`; `"sound"` in a schedule, so in `macros.json`, exports,

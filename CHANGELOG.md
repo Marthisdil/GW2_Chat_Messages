@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Any colour you like, not only one of eight.** The colour wheel at the end of a folder's, chain's or schedule chain's
+  **Colour:** row opens a picker: drag on the wheel, or type a **hex**, **RGB** or **HSV** code.
+  - The new colour shows at once. **OK** or a click elsewhere keeps it, **Cancel** puts the old one back.
+  - Your last 8 colours are at the bottom, to use again. A yellow line tells you when a name is hard to read in a colour.
+  - It goes along in exports, share codes and packs. An older version of the addon shows the usual colour instead, and keeps yours.
+  - A square in a button box can have any colour too, and so can its symbol (**Change look...**).
 - **Brazilian Portuguese (Português Brasileiro).** Pick it in the **Language** dropdown, or leave **Follow Nexus** on. It's a
   machine translation that no native speaker has checked yet: corrections are very welcome. What the game shows on its own
   screen (channel names, game modes, the names of its settings) stays in English, and so do map names.
@@ -20,8 +26,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     for WvW, skulls and shields for raids, animals, food, arrows, numbers and more. Search them by name, point at one to see it
     on the square, and click to pick it. The icons are from [game-icons.net](https://game-icons.net).
   - **Messages and announcements** is a group of its own in that list: horns, bells, envelopes, notes, microphones and more.
-  - **Symbol colour** in the same window makes a square's symbol or letters **White** or **Black**. **Automatic** picks
-    whichever is easier to read.
+  - **Symbol colour** in the same window makes a square's symbol or letters **White**, **Black** or a colour of your own.
+    **Automatic** picks black or white, whichever is easier to read.
   - Drag a square to another place, onto another box, or off the box to make it a normal button again.
   - Right-click the box to rename, lock, hide or remove it, and to choose how many squares are next to each other and how big
     they are. You can have up to 10 boxes.

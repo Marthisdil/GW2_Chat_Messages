@@ -10,6 +10,7 @@
 #include <nlohmann/json.hpp>
 
 #include "ButtonBoxes.h"
+#include "CustomColour.h"
 #include "FolderColours.h"
 #include "OnScreenButtons.h"
 #include "TestCheck.h"
@@ -137,6 +138,10 @@ static void TestLabels()
     l.FromJson(json::parse(R"([{"id": "0000000000000001", "squares": [{"id": "00000000000000a1", "label": "ABCDE", "colour": "mauve", "symbol_colour": "gold"}]}])"));
     CHECK(l.Boxes()[0].Squares[0].Label == "ABC" && l.ToJson()[0]["squares"][0]["colour"] == "mauve");
     CHECK(l.ToJson()[0]["squares"][0]["symbol_colour"] == "gold"); // nor a symbol colour
+    // Custom colours.
+    l.FromJson(json::parse(R"([{"id": "0000000000000001", "squares": [{"id": "00000000000000a1", "colour": "rgb-3fa9f5", "symbol_colour": "rgb-112233"}]}])"));
+    const json square = l.ToJson()[0]["squares"][0];
+    CHECK(square["colour"] == "rgb-3fa9f5" && square["symbol_colour"] == "rgb-112233");
 }
 
 static void TestNames()
@@ -279,12 +284,15 @@ static void TestTextOnColours()
 
 static void TestSymbolColour()
 {
+    const CustomColour::Rgb black{0, 0, 0}, white{255, 255, 255}, blue{0x3F, 0xA9, 0xF5};
     for (const float v : {0.0f, 1.0f})
     {
-        CHECK(!DarkLabel(kInkWhite, true, v, v, v) && DarkLabel(kInkBlack, true, v, v, v));
-        // Automatic, a newer version's key, and a gold or greyed square: what reads better.
-        for (const char* ink : {"", "gold"}) CHECK(DarkLabel(ink, true, v, v, v) == (v == 1.0f));
-        for (const char* ink : {"", kInkWhite, kInkBlack}) CHECK(DarkLabel(ink, false, v, v, v) == (v == 1.0f));
+        const CustomColour::Rgb best = v == 1.0f ? black : white;
+        CHECK(LabelColour(kInkWhite, true, v, v, v) == white && LabelColour(kInkBlack, true, v, v, v) == black);
+        CHECK(LabelColour("rgb-3fa9f5", true, v, v, v) == blue);
+        // Automatic, a key that means nothing here, and a gold or greyed square: what reads better.
+        for (const char* ink : {"", "gold", "blue", "rgb-12"}) CHECK(LabelColour(ink, true, v, v, v) == best);
+        for (const char* ink : {"", kInkWhite, kInkBlack, "rgb-3fa9f5"}) CHECK(LabelColour(ink, false, v, v, v) == best);
     }
     List l = Abc();
     const uint64_t gen = l.Gen();

@@ -51,6 +51,7 @@
 #include "ChatWait.h"
 #include "CodePage.h"
 #include "Cooldown.h"
+#include "CustomColour.h"
 #include "EditorLayout.h"
 #include "ErrorReport.h"
 #include "Examples.h"
@@ -151,12 +152,58 @@ namespace
     const ImVec4 kChainsColor{0.70f, 0.82f, 0.95f, 1.0f}; // the Chains node's name
     const ImVec4 kScheduledColor{0.74f, 0.93f, 0.82f, 1.0f}; // the Scheduled node's name
 
-    // A folder's name colour: its palette colour, or the default folder colour (also for a key a
-    // newer version added). Eight string compares at most: cheap enough per drawn row.
+    ImVec4 RgbVec(const CustomColour::Rgb& aColour, float aAlpha = 1.0f)
+    {
+        return ImVec4(static_cast<float>(aColour.R) / 255.0f, static_cast<float>(aColour.G) / 255.0f, static_cast<float>(aColour.B) / 255.0f, aAlpha);
+    }
+
+    // How a saved colour key looks. False when it gives no colour: "" and a key a newer version added.
+    // Eight string compares and reading ten characters at most: cheap enough per drawn row.
+    bool KeyColour(const std::string& aKey, ImVec4& aOut)
+    {
+        ImVec4 c(0.0f, 0.0f, 0.0f, 1.0f);
+        if (!FolderColours::ColourOf(aKey, c.x, c.y, c.z)) return false;
+        aOut = c;
+        return true;
+    }
+
+    // The colour picker (docs/design.md, "Custom colours"): whose colour it's about, by ids only, as the item
+    // may be gone when it closes.
+    enum class EPick { None, Item, Square, SquareInk }; // a folder, chain or schedule chain; a square's two colours
+    struct PickTarget
+    {
+        EPick    What = EPick::None;
+        uint64_t Id   = 0;
+        uint64_t Box  = 0; // the square's button box; 0 for an item
+        bool operator==(const PickTarget& aOther) const { return What == aOther.What && Id == aOther.Id && Box == aOther.Box; }
+    };
+    struct ColourPicker
+    {
+        PickTarget               Target; // What is None: closed
+        CustomColour::Draft      Draft;  // the library and the button boxes change only when the picker closes
+        std::vector<std::string> Recent; // as they were when it opened
+        std::string              Hex;    // the box's text while it's typed in
+        bool                     HexActive   = false;
+        bool                     OpenRequest = false;
+        bool                     Cancelled   = false;
+        int                      DrawnFrame  = -1; // ImGui::GetFrameCount() when it was last drawn
+    };
+    ColourPicker         s_ColourPick;
+    CustomColour::Recent s_RecentColours; // settings.json "recent_colours"
+
+    // The new colour of the open picker, when it's about this. False when it isn't, and while nothing is changed.
+    bool Drafted(const PickTarget& aTarget, ImVec4& aOut)
+    {
+        if (!(s_ColourPick.Target == aTarget) || s_ColourPick.Cancelled || !s_ColourPick.Draft.Changed()) return false;
+        aOut = RgbVec(s_ColourPick.Draft.Now());
+        return true;
+    }
+
+    // A folder's name colour: its own (the picker's while it's open), or the default folder colour.
     ImVec4 FolderColourVec(const MacroTree::Node& aFolder)
     {
-        const FolderColours::Entry* e = FolderColours::Find(aFolder.Colour);
-        return e ? ImVec4(e->R, e->G, e->B, 1.0f) : kFolderColor;
+        ImVec4 own;
+        return Drafted({EPick::Item, aFolder.Id, 0}, own) || KeyColour(aFolder.Colour, own) ? own : kFolderColor;
     }
     const ImVec4 kCountNearColor {1.00f, 0.92f, 0.15f, 1.0f}; // character counter, 150+: yellow
     // The first-run colour: the tour's outline around the part a step is about, and the border of
@@ -2202,14 +2249,59 @@ namespace
         DrawScreenButtonBox(aNode);
     }
 
-    // Default (drawn as aDefault), then the palette's swatches, in a row that wraps. The chosen one has a
-    // frame. True when another one was clicked: aKey is then its key ("" for Default).
-    bool DrawColourSwatches(std::string& aKey, const ImVec4& aDefault)
+    // Around the swatch or wheel button that was just drawn: it's the chosen one.
+    void FrameChosen()
+    {
+        const float  pad = Px(2.0f);
+        const ImVec2 lo = ImGui::GetItemRectMin(), hi = ImGui::GetItemRectMax();
+        ImGui::GetWindowDrawList()->AddRect(ImVec2(lo.x - pad, lo.y - pad), ImVec2(hi.x + pad, hi.y + pad), ImGui::GetColorU32(ImGuiCol_Text),
+                                            0.0f, 0, pad);
+    }
+
+    // The button after the colours, as big as a swatch, that opens the colour picker: a ring of hues, its
+    // middle filled with the custom colour in use. aShown: how aKey looks now, which the picker starts with.
+    void WheelButton(const PickTarget& aTarget, const std::string& aKey, const ImVec4& aShown)
+    {
+        const float size = ImGui::GetFrameHeight();
+        CustomColour::Rgb own;
+        const bool custom = CustomColour::FromKey(aKey, own), open = s_ColourPick.Target == aTarget;
+        ImGui::PushID(static_cast<int>(aTarget.What));
+        if (ImGui::InvisibleButton("##colour_wheel", ImVec2(size, size)))
+        {
+            s_ColourPick = {};
+            s_ColourPick.Target = aTarget;
+            s_ColourPick.Draft.Start(aKey, CustomColour::FromUnit(aShown.x, aShown.y, aShown.z));
+            s_ColourPick.Recent      = s_RecentColours.Keys();
+            s_ColourPick.OpenRequest = true;
+            s_ColourPick.DrawnFrame  = ImGui::GetFrameCount();
+        }
+        ImGui::PopID();
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Custom colour..."));
+        if (custom) FrameChosen();
+        if (!ImGui::IsItemVisible()) return;
+        ImDrawList*  dl = ImGui::GetWindowDrawList();
+        const ImVec2 lo = ImGui::GetItemRectMin(), hi = ImGui::GetItemRectMax();
+        const ImVec2 middle((lo.x + hi.x) * 0.5f, (lo.y + hi.y) * 0.5f);
+        dl->AddRectFilled(lo, hi, ImGui::GetColorU32(ImGui::IsItemActive() ? ImGuiCol_FrameBgActive : ImGui::IsItemHovered() ? ImGuiCol_FrameBgHovered : ImGuiCol_FrameBg));
+        constexpr int   kSegments = 12;
+        constexpr float kTurn     = 6.2831853f / static_cast<float>(kSegments);
+        const float outer = size * 0.46f, thick = size * 0.16f;
+        for (int i = 0; i < kSegments; i++)
+        {
+            const float from = (static_cast<float>(i) - 0.5f) * kTurn;
+            dl->PathArcTo(middle, outer - thick * 0.5f, from, from + kTurn * 1.06f, 3); // a little over the next one: no gaps
+            dl->PathStroke(ImGui::GetColorU32(static_cast<ImVec4>(ImColor::HSV(static_cast<float>(i) / static_cast<float>(kSegments), 1.0f, 1.0f))), false, thick);
+        }
+        if (custom || open) dl->AddCircleFilled(middle, outer - thick - std::max(1.0f, size * 0.03f), ImGui::GetColorU32(open ? RgbVec(s_ColourPick.Draft.Now()) : aShown), 16);
+    }
+
+    // Default (drawn as aDefault), then the palette's swatches and the wheel button, in a row that wraps. The
+    // chosen one has a frame. True when another one was clicked: aKey is then its key ("" for Default).
+    bool DrawColourSwatches(std::string& aKey, const ImVec4& aDefault, const PickTarget& aTarget)
     {
         const float size = ImGui::GetFrameHeight();
         const ImVec2 swatch(size, size);
         const ImGuiColorEditFlags flags = ImGuiColorEditFlags_NoTooltip | ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoDragDrop;
-        const ImU32 frame = ImGui::GetColorU32(ImGuiCol_Text);
         bool picked = false;
         UiFont::Row row;
         ImGui::AlignTextToFramePadding();
@@ -2222,12 +2314,7 @@ namespace
                 picked = true;
             }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", aTip);
-            if (aKey == aThis)
-            {
-                const float pad = Px(2.0f);
-                const ImVec2 lo = ImGui::GetItemRectMin(), hi = ImGui::GetItemRectMax();
-                ImGui::GetWindowDrawList()->AddRect(ImVec2(lo.x - pad, lo.y - pad), ImVec2(hi.x + pad, hi.y + pad), frame, 0.0f, 0, pad);
-            }
+            if (aKey == aThis) FrameChosen();
         };
         pick("##colour_default", aDefault, T("Default"), std::string());
         for (size_t i = 0; i < FolderColours::Count(); i++)
@@ -2237,14 +2324,18 @@ namespace
             pick("##colour", ImVec4(e.R, e.G, e.B, 1.0f), Localization::Lookup(e.Label), e.Key);
             ImGui::PopID();
         }
+        ImVec4 shown = aDefault;
+        KeyColour(aKey, shown);
+        row.Next(size);
+        WheelButton(aTarget, aKey, shown);
         return picked;
     }
 
     // A folder's colour (docs/design.md, "Folder colours"). Only the name's colour; macros keep theirs.
     void DrawFolderColourRow(Node& aFolder)
     {
-        if (DrawColourSwatches(aFolder.Colour, kFolderColor)) MarkDirty();
-        if (!aFolder.Colour.empty() && !FolderColours::Find(aFolder.Colour))
+        if (DrawColourSwatches(aFolder.Colour, kFolderColor, {EPick::Item, aFolder.Id, 0})) MarkDirty();
+        if (ImVec4 own; !aFolder.Colour.empty() && !KeyColour(aFolder.Colour, own))
             ImGui::TextDisabled(T("Its colour is from a newer version of this addon, so it's shown in the default colour here."));
     }
 
@@ -5000,6 +5091,146 @@ namespace
         ForgetOldUndo(aLabel, aStr);
         return ImGui::InputTextMultiline(aLabel, aStr.data(), aStr.capacity() + 1, aSize,
                                          ImGuiInputTextFlags_CallbackResize, StringResizeCallback, &aStr);
+    }
+
+    // --- The colour picker (docs/design.md, "Custom colours") -----------------------------------------
+
+    // Hex:, RGB: and HSV:, under each other. aFromWheel: the wheel was just used, so a text box that's left by
+    // that press doesn't put its colour back over the wheel's.
+    void DrawColourCodes(bool aFromWheel)
+    {
+        CustomColour::Draft& draft = s_ColourPick.Draft;
+        const ImGuiStyle&    style = ImGui::GetStyle();
+        const char* const    hex = T("Hex:"), *const rgb = T("RGB:"), *const hsv = T("HSV:");
+        const float boxes  = style.WindowPadding.x + std::max({UiFont::TextWidth(hex), UiFont::TextWidth(rgb), UiFont::TextWidth(hsv)}) + style.ItemSpacing.x;
+        const float number = UiFont::TextWidth("0000") + style.FramePadding.x * 2.0f; // three digits and the caret
+        const auto  label  = [&](const char* aText) {
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(aText);
+            ImGui::SameLine(boxes);
+        };
+
+        label(hex);
+        if (!s_ColourPick.HexActive) s_ColourPick.Hex = CustomColour::HexOf(draft.Now());
+        ImGui::SetNextItemWidth(std::max(number * 2.0f + style.ItemSpacing.x, UiFont::TextWidth("#DDDDDDD") + style.FramePadding.x * 2.0f));
+        CustomColour::Rgb typed;
+        if (InputString("##hex", "", s_ColourPick.Hex) && CustomColour::FromHex(s_ColourPick.Hex, false, typed)) draft.SetRgb(typed);
+        s_ColourPick.HexActive = ImGui::IsItemActive();
+        // Enter, or the box was left: the short form counts now.
+        if (ImGui::IsItemDeactivatedAfterEdit() && !aFromWheel && CustomColour::FromHex(s_ColourPick.Hex, true, typed)) draft.SetRgb(typed);
+
+        const auto numbers = [&](const char* aLabel, const int (&aNow)[3], const char* const (&aTips)[3], auto&& aSet) {
+            label(aLabel);
+            ImGui::PushID(aLabel);
+            for (int i = 0; i < 3; i++)
+            {
+                if (i > 0) ImGui::SameLine();
+                ImGui::PushID(i);
+                ImGui::SetNextItemWidth(number);
+                int value = aNow[i];
+                if (InputNumber("##part", &value, 0, 0) && value != aNow[i]) aSet(i, value);
+                if (ImGui::IsItemHovered() && !ImGui::IsItemActive()) ImGui::SetTooltip("%s", aTips[i]);
+                ImGui::PopID();
+            }
+            ImGui::PopID();
+        };
+        const CustomColour::Rgb c = draft.Now();
+        numbers(rgb, {c.R, c.G, c.B}, {T("Red"), T("Green"), T("Blue")}, [&](int aPart, int aValue) { draft.SetRgbPart(aPart, aValue); });
+        const CustomColour::Hsv h = draft.NowHsv();
+        numbers(hsv, {static_cast<int>(std::lround(h.H * 360.0f)), static_cast<int>(std::lround(h.S * 100.0f)), static_cast<int>(std::lround(h.V * 100.0f))},
+                {T("Hue"), T("Saturation"), T("Brightness")}, [&](int aPart, int aValue) { draft.SetHsvPart(aPart, aValue); });
+    }
+
+    // The picker itself, a pop-up. Called at the ID level it opens on: the library window's for an item, and
+    // Change look...'s for a square (aSquares). It only changes the draft: StepColourPicker does the rest.
+    void DrawColourPicker(bool aSquares)
+    {
+        ColourPicker& p = s_ColourPick;
+        if (p.Target.What == EPick::None || (p.Target.What != EPick::Item) != aSquares) return;
+        if (p.OpenRequest)
+        {
+            p.OpenRequest = false;
+            ImGui::OpenPopup("##colour_picker");
+        }
+        ImGui::SetNextWindowBgAlpha(1.0f);
+        if (!ImGui::BeginPopup("##colour_picker")) return;
+        p.DrawnFrame = ImGui::GetFrameCount();
+        CustomColour::Draft& draft = p.Draft;
+        const ImGuiStyle&    style = ImGui::GetStyle();
+        constexpr ImGuiColorEditFlags kSwatch = ImGuiColorEditFlags_NoTooltip | ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoDragDrop;
+
+        // The wheel gets smaller when the screen is too low for everything under it. Every choice is passed in:
+        // ImGui's own defaults for its pickers are shared with every other addon.
+        const float rows  = p.Recent.empty() ? 4.0f : 5.0f; // Hex, RGB, HSV, Recent and the buttons
+        const float under = rows * ImGui::GetFrameHeightWithSpacing() + ImGui::GetTextLineHeightWithSpacing() + style.ItemSpacing.y + style.WindowPadding.y * 2.0f;
+        const float bar   = ImGui::GetFrameHeight() + style.ItemInnerSpacing.x; // ImGui's picker is this much wider than it's high
+        ImGui::SetNextItemWidth(std::max(Px(100.0f), std::min(Px(200.0f), ImGui::GetIO().DisplaySize.y * 0.97f - under + bar)));
+        const CustomColour::Hsv now = draft.NowHsv();
+        float hsv[3] = {now.H, now.S, now.V};
+        const bool turned = ImGui::ColorPicker3("##wheel", hsv,
+            ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_InputHSV | ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_Uint8 |
+            ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_NoSidePreview | ImGuiColorEditFlags_NoSmallPreview |
+            ImGuiColorEditFlags_NoLabel | ImGuiColorEditFlags_NoTooltip | ImGuiColorEditFlags_NoOptions | ImGuiColorEditFlags_NoDragDrop);
+        if (turned) draft.SetHsv({hsv[0], hsv[1], hsv[2]});
+
+        const char* const fresh = T("New"), *const before = T("Before");
+        const ImVec2 big(std::max({ImGui::GetFrameHeight() * 2.0f, UiFont::TextWidth(fresh), UiFont::TextWidth(before)}), ImGui::GetFrameHeight() * 2.0f);
+        ImGui::SameLine();
+        const ImVec2 beside = ImGui::GetCursorPos();
+        const auto sample = [&](int aPlace, const char* aId, const char* aWord, const CustomColour::Rgb& aColour) {
+            // Placed by hand: SameLine would put the second word on the first one's swatch's text line, a little lower.
+            ImGui::SetCursorPos(ImVec2(beside.x + static_cast<float>(aPlace) * (big.x + style.ItemSpacing.x), beside.y));
+            ImGui::BeginGroup();
+            ImGui::TextUnformatted(aWord);
+            const bool clicked = ImGui::ColorButton(aId, RgbVec(aColour), kSwatch, big);
+            ImGui::EndGroup();
+            return clicked;
+        };
+        const float below = std::max(ImGui::GetItemRectMax().y - ImGui::GetWindowPos().y + ImGui::GetScrollY() + style.ItemSpacing.y, 0.0f);
+        sample(0, "##new", fresh, draft.Now());
+        if (sample(1, "##before", before, draft.Before())) draft.UseBefore();
+        ImGui::SetCursorPos(ImVec2(ImGui::GetCursorStartPos().x, std::max(below, ImGui::GetCursorPosY())));
+
+        DrawColourCodes(turned);
+
+        // Its place is always kept, or the window would jump while a colour is dragged.
+        const char* const hard = T("Hard to read on this background.");
+        const ImVec4      back = ImGui::GetStyleColorVec4(ImGuiCol_WindowBg);
+        const ImVec4      name = RgbVec(draft.Now());
+        CustomColour::Rgb own;
+        if (p.Target.What == EPick::Item && CustomColour::FromKey(draft.Key(), own) &&
+            CustomColour::Contrast(CustomColour::Luminance(name.x, name.y, name.z), CustomColour::Luminance(back.x, back.y, back.z)) < CustomColour::kReadable)
+        {
+            ImGui::PushTextWrapPos(-1.0f); // the window is made wide enough for it
+            ImGui::TextColored(kWarnColor, "%s", hard);
+            ImGui::PopTextWrapPos();
+        }
+        else if (p.Target.What == EPick::Item) ImGui::Dummy(ImVec2(UiFont::TextWidth(hard), ImGui::GetTextLineHeight()));
+
+        if (!p.Recent.empty())
+        {
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(T("Recent:"));
+            const ImVec2 swatch(ImGui::GetFrameHeight(), ImGui::GetFrameHeight());
+            for (size_t i = 0; i < p.Recent.size(); i++)
+            {
+                if (!CustomColour::FromKey(p.Recent[i], own)) continue;
+                ImGui::SameLine();
+                ImGui::PushID(static_cast<int>(i));
+                if (ImGui::ColorButton("##recent", RgbVec(own), kSwatch, swatch)) draft.SetRgb(own);
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", CustomColour::HexOf(own).c_str());
+                ImGui::PopID();
+            }
+        }
+
+        if (ImGui::Button(T("OK"), Px(90.0f, 0.0f))) ImGui::CloseCurrentPopup();
+        ImGui::SameLine();
+        if (ImGui::Button(T("Cancel"), Px(90.0f, 0.0f)))
+        {
+            p.Cancelled = true;
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndPopup();
     }
 
     // --- Reports from the game (ReportForm.h; docs/design.md, "Reports from the game") ----------
@@ -11234,17 +11465,26 @@ namespace
     }
 
     // A square's colour: the chosen one, else its item's: a folder's or chain's own, else the channel
-    // colour of the first line (a chain or schedule chain: of its first macro).
-    ImVec4 SquareColour(const ButtonBoxes::Square& aSquare, const Node* aItem)
+    // colour of the first line (a chain or schedule chain: of its first macro). While the picker is open for it,
+    // the new one: aBox is its button box (0: without that), as an item can have a square in two of them.
+    ImVec4 SquareColour(const ButtonBoxes::Square& aSquare, const Node* aItem, uint64_t aBox)
     {
-        if (const FolderColours::Entry* e = FolderColours::Find(aSquare.Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
+        ImVec4 own;
+        if (Drafted({EPick::Square, aSquare.Id, aBox}, own) || KeyColour(aSquare.Colour, own)) return own;
         if (!aItem) return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
         if (aItem->IsChain() || aItem->IsSeries())
         {
-            if (const FolderColours::Entry* e = FolderColours::Find(aItem->Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
+            if (Drafted({EPick::Item, aItem->Id, 0}, own) || KeyColour(aItem->Colour, own)) return own;
             return ChannelColorVec(aItem->Children.empty() ? EChannel::Current : FirstChannel(*aItem->Children.front()));
         }
         return aItem->IsFolder() ? FolderColourVec(*aItem) : ChannelColorVec(FirstChannel(*aItem));
+    }
+
+    // A square's symbol colour: the saved key, or the open picker's.
+    const std::string& InkOf(uint64_t aBox, const ButtonBoxes::Square& aSquare)
+    {
+        const bool open = s_ColourPick.Target == PickTarget{EPick::SquareInk, aSquare.Id, aBox} && !s_ColourPick.Cancelled;
+        return open ? s_ColourPick.Draft.Key() : aSquare.Ink;
     }
 
     struct SquareState
@@ -11258,7 +11498,7 @@ namespace
         bool BrightMark = false; // the mark isn't dimmed with the square
         bool Gold       = false; // a turn waits for the player
         const std::string* Countdown = nullptr; // at the bottom left
-        const std::string* Ink       = nullptr; // the square's Ink; nullptr: Automatic
+        const std::string* Ink       = nullptr; // the square's (InkOf); nullptr: Automatic
     };
 
     void DrawSquare(ImDrawList* aList, const ImVec2& aPos, const SquareLook& aLook, ImVec4 aColour, const SquareState& aState)
@@ -11273,12 +11513,12 @@ namespace
             aColour.y *= 0.8f;
             aColour.z *= 0.8f;
         }
+        static const std::string kAutomatic;
         const bool  own   = !aState.Greyed && !aState.Gold;
-        const bool  dark  = aState.Ink ? ButtonBoxes::DarkLabel(*aState.Ink, own, aColour.x, aColour.y, aColour.z)
-                                       : ButtonBoxes::DarkText(aColour.x, aColour.y, aColour.z);
+        const CustomColour::Rgb label = ButtonBoxes::LabelColour(aState.Ink ? *aState.Ink : kAutomatic, own, aColour.x, aColour.y, aColour.z);
         const float alpha = aState.Greyed || aState.Dimmed ? kDimAlpha : 1.0f;
         aColour.w = alpha;
-        const ImVec4 textVec = dark ? ImVec4(0.0f, 0.0f, 0.0f, alpha) : ImVec4(1.0f, 1.0f, 1.0f, alpha);
+        const ImVec4 textVec = RgbVec(label, alpha);
         const ImU32  text = ImGui::GetColorU32(textVec);
         const ImVec2 max(aPos.x + px, aPos.y + px);
         aList->AddRectFilled(aPos, max, ImGui::GetColorU32(aColour), round);
@@ -11672,7 +11912,7 @@ namespace
         return picked;
     }
 
-    // "Symbol colour:" in Change look...: Automatic, White or Black (ButtonBoxes::DarkLabel).
+    // "Symbol colour:" in Change look...: Automatic, White, Black or a custom one (ButtonBoxes::LabelColour).
     struct InkChoice
     {
         const char* Key;
@@ -11684,13 +11924,14 @@ namespace
     {
         float wide = UiFont::TextWidth(T("Symbol colour:"));
         for (const InkChoice& c : kInkChoices) wide += ImGui::GetStyle().ItemSpacing.x + UiFont::CheckboxWidth(Localization::Lookup(c.Label));
-        return wide;
+        return wide + ImGui::GetStyle().ItemSpacing.x + ImGui::GetFrameHeight(); // and the wheel button
     }
 
-    // True when another one was picked. A newer version's key has none of them ticked, and is kept.
+    // True when another one was picked. A custom colour or a newer version's key has none of them ticked, and is
+    // kept. aShown: what the label is drawn in now, which the picker starts with.
     // aOneLine: the screen has room for the row, and the window is made wide enough. It's told, not measured:
     // a pop-up that opens has no width yet, and wrapped then it would be measured too tall and open too high.
-    bool DrawInkRow(std::string& aInk, bool aOneLine)
+    bool DrawInkRow(std::string& aInk, bool aOneLine, const PickTarget& aTarget, const ImVec4& aShown)
     {
         bool picked = false;
         UiFont::Row row;
@@ -11709,6 +11950,9 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("The colour of the symbol or letters on the square.\nAutomatic: black or white, whichever is easier to read."));
         }
+        if (aOneLine) ImGui::SameLine();
+        else row.Next(ImGui::GetFrameHeight());
+        WheelButton(aTarget, aInk, aShown);
         return picked;
     }
 
@@ -11735,13 +11979,14 @@ namespace
         UpdateSquareLook(s_BoxEdit.Look, preview, item->Name, px);
         SquareState st;
         st.Mark = item->IsFolder() || ButtonRefOf(s_BoxEdit.Item).Timed; // a chain is a folder too
-        st.Ink  = &q->Ink;
-        DrawSquare(ImGui::GetWindowDrawList(), at, s_BoxEdit.Look, SquareColour(*q, item), st);
+        st.Ink  = &InkOf(aBox.Id, *q);
+        const ImVec4 back = SquareColour(*q, item, aBox.Id);
+        DrawSquare(ImGui::GetWindowDrawList(), at, s_BoxEdit.Look, back, st);
         // The name beside it, and at least as wide as the colours in one row: the pop-up takes its width from this.
         const std::string name  = FitName(item->Name);
         const ImVec2      words = ImGui::CalcTextSize(name.c_str());
         const float       gap   = ImGui::GetStyle().ItemSpacing.x;
-        const float swatches = static_cast<float>(FolderColours::Count() + 1) * (ImGui::GetFrameHeight() + gap);
+        const float swatches = static_cast<float>(FolderColours::Count() + 2) * (ImGui::GetFrameHeight() + gap);
         const ImGuiStyle& style = ImGui::GetStyle();
         const ImVec2      screen = ImGui::GetIO().DisplaySize;
         // The symbols: ten next to each other, more when the rest is wider, fewer on a screen too small for that.
@@ -11757,8 +12002,9 @@ namespace
 
         ButtonBoxes::Square plain;
         plain.Id = q->Id;
-        bool changed = DrawColourSwatches(colour, SquareColour(plain, item));
-        changed = DrawInkRow(ink, inkRow <= inkRoom) || changed;
+        bool changed = DrawColourSwatches(colour, SquareColour(plain, item, 0), {EPick::Square, q->Id, aBox.Id});
+        const ImVec4 letters = RgbVec(ButtonBoxes::LabelColour(*st.Ink, true, back.x, back.y, back.z));
+        changed = DrawInkRow(ink, inkRow <= inkRoom, {EPick::SquareInk, q->Id, aBox.Id}, letters) || changed;
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T("Letters:"));
         const float boxes = ImGui::GetStyle().WindowPadding.x + std::max(ImGui::CalcTextSize(T("Letters:")).x, ImGui::CalcTextSize(T("Symbol:")).x) + gap;
@@ -11808,7 +12054,45 @@ namespace
         ImGui::SameLine();
         if (ImGui::Button(T("Close"))) ImGui::CloseCurrentPopup();
         if (changed && s_ButtonBoxes.SetLook(aBox.Id, s_BoxEdit.Item, label, colour, ink)) SaveButtonBoxes(); // q isn't used after this
+        DrawColourPicker(true);
         ImGui::EndPopup();
+    }
+
+    // The new colour goes to what the picker was about. False when that's gone.
+    bool KeepPicked(const PickTarget& aTarget, const std::string& aKey)
+    {
+        if (aTarget.What == EPick::Item)
+        {
+            Node* n = s_Tree.Find(aTarget.Id);
+            if (!n || n->IsMacro()) return false;
+            n->Colour = aKey;
+            MarkDirty();
+            return true;
+        }
+        const ButtonBoxes::Square* q = s_ButtonBoxes.FindSquare(aTarget.Box, aTarget.Id);
+        if (!q) return false;
+        const ButtonBoxes::Square look = *q; // SetLook changes the one in the list
+        const bool ink = aTarget.What == EPick::SquareInk;
+        if (s_ButtonBoxes.SetLook(aTarget.Box, aTarget.Id, look.Label, ink ? look.Colour : aKey, ink ? aKey : look.Ink)) SaveButtonBoxes();
+        return true;
+    }
+
+    // Once a frame, after every window. The first frame the picker isn't drawn, for whatever reason, it has closed,
+    // and the new colour is kept unless Cancel was clicked: the only change to the library or the button box, so
+    // dragging a colour never makes the library's caches again.
+    void StepColourPicker()
+    {
+        ColourPicker& p = s_ColourPick;
+        if (p.Target.What == EPick::None || p.DrawnFrame == ImGui::GetFrameCount()) return;
+        // A click elsewhere also left the code box, which wasn't drawn any more to see it.
+        CustomColour::Rgb typed;
+        if (p.HexActive && CustomColour::FromHex(p.Hex, true, typed)) p.Draft.SetRgb(typed);
+        if (!p.Cancelled && p.Draft.Changed() && KeepPicked(p.Target, p.Draft.Key()))
+        {
+            s_RecentColours.Picked(p.Draft.Key());
+            if (!Storage::SaveSetting(CustomColour::kRecentSetting, s_RecentColours.ToJson())) LogF(LOGL_WARNING, "The recent colours couldn't be saved.");
+        }
+        p = {};
     }
 
     // The grip and the name, or the grip alone at the left of the squares. True while either is dragged.
@@ -11887,10 +12171,10 @@ namespace
             if (s_BoxDrag.Item == q.Id && s_BoxDrag.FromBox == aBox.Id) st.Dimmed = true;
             st.Hovered = hovered;
             st.Held    = held;
-            st.Ink     = &q.Ink;
+            st.Ink     = &InkOf(aBox.Id, q);
             SquareLook& look = aView.Looks[q.Id];
             UpdateSquareLook(look, q, ref.Any() ? ref.Any()->Name : ref.InTrash ? ref.TrashName : kNoName, aView.Grid.Square, st.Countdown != nullptr);
-            DrawSquare(dl, at, look, SquareColour(q, ref.Any()), st);
+            DrawSquare(dl, at, look, SquareColour(q, ref.Any(), aBox.Id), st);
             const float round = std::floor(look.Square * 0.12f), line = std::max(2.0f, std::floor(Px(3.0f)));
             if (aView.PulseItem == q.Id && ImGui::GetTime() < aView.PulseUntil)
                 dl->AddRect(at, ImVec2(at.x + look.Square, at.y + look.Square), PulseColour(), round, ImDrawCornerFlags_All, line);
@@ -12298,8 +12582,8 @@ namespace
                 st.Mark   = n && n->IsFolder();
                 st.Greyed = !n;
             }
-            st.Ink = &q->Ink;
-            DrawSquare(ImGui::GetForegroundDrawList(), ImVec2(std::floor(at.X), std::floor(at.Y)), s_BoxViews[from->Id].Looks[q->Id], SquareColour(*q, n), st);
+            st.Ink = &InkOf(from->Id, *q);
+            DrawSquare(ImGui::GetForegroundDrawList(), ImVec2(std::floor(at.X), std::floor(at.Y)), s_BoxViews[from->Id].Looks[q->Id], SquareColour(*q, n, from->Id), st);
             return;
         }
         const BoxDrag d = s_BoxDrag;
@@ -16339,9 +16623,9 @@ namespace
                 {
                     const float in = Px(16.0f) * static_cast<float>(r.Depth);
                     if (in > 0.0f) ImGui::Indent(in);
-                    const FolderColours::Entry* e = FolderColours::Find(r.Colour);
-                    ImGui::TextColored(e ? ImVec4(e->R, e->G, e->B, kDimAlpha) : ImVec4(kFolderColor.x, kFolderColor.y, kFolderColor.z, kDimAlpha),
-                                       "%s", r.Name.c_str());
+                    ImVec4 colour = kFolderColor;
+                    KeyColour(r.Colour, colour);
+                    ImGui::TextColored(ImVec4(colour.x, colour.y, colour.z, kDimAlpha), "%s", r.Name.c_str());
                     if (in > 0.0f) ImGui::Unindent(in);
                     continue;
                 }
@@ -16380,8 +16664,9 @@ namespace
                 }
                 if (r.Folder || r.Chain || r.Series)
                 {
-                    const FolderColours::Entry* e = FolderColours::Find(r.Colour);
-                    ImGui::TextColored(e ? ImVec4(e->R, e->G, e->B, 1.0f) : kFolderColor, "%s", r.Name.c_str());
+                    ImVec4 colour = kFolderColor;
+                    KeyColour(r.Colour, colour);
+                    ImGui::TextColored(colour, "%s", r.Name.c_str());
                     if (r.Chain || r.Series)
                     {
                         ImGui::SameLine(0.0f, st.ItemSpacing.x * 2.0f);
@@ -16831,6 +17116,7 @@ namespace
         DrawDeletePopup();
         DrawRestorePopup();
         DrawPurgePopup();
+        DrawColourPicker(false);
         DrawCancelBoxesPopup();
         HandleExamplesRequest();
         DrawExamplesReplacePopup();
@@ -20036,6 +20322,8 @@ namespace
         s_ButtonBoxesUnsaved = false;
         const auto boxSymbols = aSettings.find(BoxSymbols::kSetting); // untrusted: only symbols of the list are taken
         s_BoxSymbols.FromJson(boxSymbols != aSettings.end() ? *boxSymbols : nlohmann::json());
+        const auto recentColours = aSettings.find(CustomColour::kRecentSetting); // untrusted: only custom colours' keys are taken
+        s_RecentColours.FromJson(recentColours != aSettings.end() ? *recentColours : nlohmann::json());
         s_Sound           = Sound::FromSettings(aSettings); // off by default; the open boxes: LoadBoxes
         s_ChainPos = ChainSteps::Positions{};
         if (const auto c = aSettings.find(ChainSteps::kSetting); c != aSettings.end()) s_ChainPos.FromJson(*c);
@@ -20595,6 +20883,8 @@ void Ui::Shutdown()
     FlushButtonBoxes(true); // Storage writes the settings after this
     s_ButtonBoxes = ButtonBoxes::List{};
     s_BoxSymbols = BoxSymbols::Saved{};
+    s_RecentColours = {};
+    s_ColourPick = {}; // an open one's colour is dropped
     ResetButtonBoxWindows();
     s_ButtonsAllShown = true;
     s_ButtonsToggleRequest = false;
@@ -20751,6 +21041,7 @@ void Ui::Render()
         DrawErrorWindow();
         DrawReportWindow(); // after the error window, so it's in front of it
     }
+    StepColourPicker(); // after every window: whether it's still open is known now
     GameCursor::Pop();
     PopPieTheme();
     UiFont::Pop();

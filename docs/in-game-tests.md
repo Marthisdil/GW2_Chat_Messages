@@ -69,7 +69,7 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 181 checks that are left, across the sessions: rounds, the
+order to run the 185 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
 ### Before the next release: 16 checks
@@ -86,7 +86,7 @@ All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule 
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### After the release: 165 checks
+### After the release: 169 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -95,8 +95,8 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 |---|---|---|---|
 | **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV6 to AV8, AV10 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
-| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
-| **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
+| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, J17, AA5, AA6, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. J17: release 2027.01.01.0000's DLL. AA6: a build made on your own PC. |
+| **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12, BA21 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17, BA17 to BA20 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14, AY17 and BA19: the `Short` chain from session AY. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, AL12, AL13, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
@@ -205,7 +205,7 @@ current build.
 | 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV2, AV4 and AV16 passed (`2802f3b`, 2026-12-30), AV12, AV26 and AV27 (`233e5e4`), AV30 (`71e8bd9`), all in Done. AV1 and AV3 to run again (2026-12-31: button boxes). The rest not run yet | Before (AV1, AV3) |
 | 2 | AY. Schedule chains | 1 | AY14 and AY17: a party or squad (or your own guild chat), the `Short` chain from the session's setup, `Advert` and the trash bin on. | AY1 to AY13, AY15 and AY16 passed (`2802f3b`, 2026-12-30, in Done). AY14 skipped, not run yet. AY17 new (2026-12-30) | Can wait |
 | 3 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
-| 4 | BA. Button boxes | 1 | A3 (`Say`, `Two`, `Test`), AP2's chain `Meta` and one more chain, a key for **Show/hide on-screen buttons**, the trash bin on. BA4 and BA5: a waypoint to another map. BA9: Advanced options on, and session K's linked macro (or skip that part). BA10 and BA13: session M's text sizes. BA10: the game in a window. BA12, BA18 and BA20: the game restarted once. BA14 to BA18 and BA20: session AU's `Advert`. BA19: session AY's `Short`. All new (2026-12-31). | Not run yet | Before (BA1 to BA8, BA14 to BA16) |
+| 4 | BA. Button boxes | 1 | A3 (`Say`, `Two`, `Test`), AP2's chain `Meta` and one more chain, a key for **Show/hide on-screen buttons**, the trash bin on. BA4 and BA5: a waypoint to another map. BA9: Advanced options on, and session K's linked macro (or skip that part). BA10 and BA13: session M's text sizes. BA10: the game in a window. BA12, BA18, BA20 and BA21: the game restarted once. BA14 to BA18, BA20 and BA21: session AU's `Advert`. BA19: session AY's `Short`. All new (2026-12-31). | Not run yet | Before (BA1 to BA8, BA14 to BA16) |
 | 5 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
 | 6 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
 | 7 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
@@ -225,7 +225,7 @@ current build.
 | 21 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AP17 new (2026-12-26). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R4, R6 and R8 passed (`2ca43dd`, in Done). R5 is due again (2026-12-27): an open library comes in front after a restore. R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
-| 24 | J. Import and export | 2 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. J16 (lines in the preview) is new (2026-12-26). | Can wait |
+| 24 | J. Import and export | 2 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. J17: release 2027.01.01.0000's DLL and a copy of the addon's folder. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. J16 (lines in the preview) is new (2026-12-26). | Can wait |
 | 25 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W2 to W5 passed (`b07d110`, `2ca43dd`, `8f37fc8`), in Done. W1 to re-test (2026-12-28): the welcome has a new line about the **Get packs** button. | Can wait |
 | 26 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V11 (new, 2026-12-26): a macro with a `★`. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V11 not run yet. V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 27 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
@@ -249,7 +249,7 @@ current build.
 | 45 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 46 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
 | 47 | AZ. Brazilian Portuguese | 4 | Nexus' language set to Portuguese (Brazil) for AZ3, your home instance, a Western PC (Windows-1252). AZ1: a new library (a copy of the addon's folder first). AZ2: session M's text sizes; Advanced options off, then on. All new (2026-12-31). | Not run yet | Can wait |
-| 48 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
+| 48 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. AA5: a chain. AA6: a local build, the sample library (X7). All new (2026-12-04; AA5 and AA6 2027-01-01). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. AA5 and AA6 (new, 2027-01-01: colours of your own) not run yet. | Can wait |
 | 49 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC6: a macro; Advanced options off, then on. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17, AC6 new 2026-12-23. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 needs a re-test** with any build from `e88c452` on (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). The fail noted with `8f37fc8` was that same `05e35d1` mark, repeated in the later report: AC4 hasn't been run since the fix. It must also show the dates on one line on Nexus' options page (fixed 2026-12-27). AC5 and AC6 not run yet. | Can wait |
 | 50 | X. Frame recorder and test checklists | 4 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). To do: X19 (new, 2026-12-24: old notes in the In-game tests window). | Can wait |
 | 51 | AG. Pasted characters (by hand) | 4 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
@@ -572,6 +572,12 @@ folded as you left them.
 colour**: the symbol in the box is white at once. Do the same with **Black** for a folder's square: its corner mark is black too. With BA14's
 `Advert` on **White**: the countdown is white, and when it's due the symbol on the gold square is black. Close the game and start it again: the
 colours are as you left them.
+
+**BA21. [P3] Any colour on a square.** *(new, 2027-01-01)* Put `Test` in two button boxes. In one, right-click its square > **Change look...**, and click the
+colour wheel at the end of **Colour:**. Drag on the ring: the square changes at once, and the one in the other box doesn't. Click **Cancel**: the
+old colour is back. Pick one again and click **OK**. Click the wheel at the end of **Symbol colour:** and pick another: the letters and the corner mark have it. Click
+outside both windows: both close, and the colours stay. Give BA14's `Advert` a symbol colour of your own too: its countdown has it, and when it's due
+the symbol on the gold square is black. Restart the game: the colours are as you left them. **Default look** puts everything back. Nothing is sent.
 
 **BA13. [P4] The text size changes while the list is open.** With **Change look...** open, change the addon's **Text size** on its options
 page, then Nexus' own font or font size. The squares may show letters for a moment. Then the symbols are back, sharp, in the list and on
@@ -1094,6 +1100,10 @@ imported.
 preview: its lines show with their channels, its note, and for a long one "...and N more line(s)". A macro that
 sends one line at random says so. The tick box beside it keeps its own tooltip. The same in a preview from Blish HUD
 and from a share code.
+
+**J17. [P3] A colour of your own in an older version.** *(new, 2027-01-01)* Needs release 2027.01.01.0000's DLL and a copy of the addon's folder. In this
+build give `Test` a colour of your own and export it. Put the release's DLL in, start the game and import the file: the preview marks
+`Test` **NEWER VERSION**, and it's the usual pale yellow in the library. Close the game, put this build back and start it: both have your colour.
 
 ### W. First-run welcome, tour and What's new
 
@@ -1957,6 +1967,20 @@ Keybinds** and the icon's tooltip. Set Nexus back afterwards.
 New, 2026-12-04. AA1 and AA2 passed with `44fe326` (2026-12-13, in Done). For
 AA2, Pie UI isn't installed (or is turned off in Nexus' addon list); AA3 and AA4 need it.
 
+**AA5. [P3] A colour of your own.** *(new, 2027-01-01)* Select `Test`, and click the colour wheel at the end of its **Colour:** row.
+Drag on the ring and in the triangle: the name in the library changes while you drag, and your character and camera don't move. Click
+**Cancel**: the old colour is back. Open it again, type `#3FA9F5` in **Hex**: the name is blue, and your keys don't move your character.
+Click **OK**. Open it again, type 255, 136 and 0 in the **RGB** boxes, then click somewhere else in the library: the orange stays. Do the same with
+another colour and close the library instead: it stays too. Type `#101010`: the yellow line about reading shows. Click **Before**, then **OK**.
+Give `Test` the blue square, open the picker, type `#FF0000` in **Hex** and press Esc: the code is blue's again.
+Click **OK**: the blue square is still the framed one.
+The colours you kept are at **Recent**, the newest first; a click uses one. Give a chain a colour the same way.
+Restart the game: the names have their colours, and **Recent** is the same.
+
+**AA6. [P3] Dragging in a big library.** *(new, 2027-01-01)* A build made on your own PC, with the sample library of session X (X7) and **Advanced
+options** on. Open the library with all folders open, and a folder's colour picker. Record ten seconds with the frame recorder without touching
+it, then ten seconds while you drag round the ring. The second has no more milliseconds a frame than the first.
+
 **AA3. [P4] With Pie UI.** Install Pie UI and pick a theme in it (a colourful one shows it best).
 Restart the game. The grey "isn't loaded" line is gone. Tick the box: the library, the quick menu,
 the Settings window, the send log, Import, Export and the error window (as in N1) take Pie UI's
@@ -2075,13 +2099,13 @@ Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system) 
 AV1  AV3 (did anything go out?):  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
 AY14  AY17 (did a message cover the list, or leave the screen?):
 AN11
-BA1 (was anything sent that you didn't click?):  BA2  BA3 (did a drag ever send or open something?):  BA4  BA5  BA6  BA7  BA8  BA9  BA14 (was anything sent without your click?):  BA15 (did a click land on Send, or the camera stop?):  BA16  BA17 (did the schedule ever turn off?):  BA18  BA19  BA10 (text size and window size):  BA11  BA12  BA20  BA13 (text size and Nexus font):
+BA1 (was anything sent that you didn't click?):  BA2  BA3 (did a drag ever send or open something?):  BA4  BA5  BA6  BA7  BA8  BA9  BA14 (was anything sent without your click?):  BA15 (did a click land on Send, or the camera stop?):  BA16  BA17 (did the schedule ever turn off?):  BA18  BA19  BA10 (text size and window size):  BA11  BA12  BA20  BA21  BA13 (text size and Nexus font):
 AQ20 (did a step key send anything?):  AQ12
 AK6 (which box, if one crashed or changed?):
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP15 (was the note ever sent?):  AP5  AP7  AP8  AP9  AP10  AP11  AP4  AP6  AP12  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):  AP13  AP14
 R5  R7
-J9  J14  J15 (did a cut-off code ever list anything?):  J16
+J9  J14  J15 (did a cut-off code ever list anything?):  J16  J17 (what did the older version show?):
 W1
 V10 (any Alt code giving another character?):  V11 (at which width did a bar show?):
 G3 (where did it appear?):  G7 (did the names show in full?):
@@ -2102,7 +2126,7 @@ S1  S2  S3
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):  AS7 (did any letter arrive wrong?):
 Q6  Q7  Q9   Translations that read oddly:
 AZ1  AZ2  AZ3   Portuguese that reads oddly or is cut off:
-AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
+AA5 (did a colour ever change back by itself?):  AA6 (milliseconds a frame, untouched and dragging):  AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
 AC4  AC5  AC6
 X19
 AG6 (what each Alt code gave):

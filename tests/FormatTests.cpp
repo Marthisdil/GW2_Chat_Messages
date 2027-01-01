@@ -373,6 +373,37 @@ namespace
         const Exchange::Plan planB = Exchange::BuildPlan(empty, empty.Root(), pb.Items, o);
         CHECK(planB.Items.size() == 1 && planB.Items[0].FromNewer);
     }
+
+    // A custom colour (2027-01-01) is an ordinary key: a folder's, a chain's and a schedule chain's goes
+    // through an export and an import, as a new item and over an existing one, and isn't newer data.
+    void TestCustomColours()
+    {
+        const auto fill = [](Tree& aTree, const char* aColour) {
+            for (const Result& r : {aTree.AddFolder(nullptr, "Folder"), aTree.AddChain(nullptr, "Chain"), aTree.AddSeries(nullptr, "Series")})
+            {
+                CHECK(r.Ok);
+                if (r.Ok) r.Target->Colour = aColour;
+            }
+        };
+        const auto all = [](const Tree& aTree) {
+            return std::vector<const Node*>{Child(aTree.Root(), "Folder"), Child(aTree.Chains(), "Chain"), Child(aTree.ScheduleChains(), "Series")};
+        };
+        Tree from;
+        fill(from, "rgb-3fa9f5");
+        for (const Node* n : all(from)) CHECK(n && !HasNewerData(*n));
+        const Exchange::Package p = Exchange::FromJsonText(Exchange::ExportJson(all(from)).dump());
+        CHECK(p.Ok() && p.Warnings.empty());
+        for (const bool there : {false, true})
+        {
+            Tree to;
+            if (there) fill(to, "blue");
+            Exchange::Options o;
+            o.FolderConflict = Exchange::EChoice::Replace;
+            Exchange::Apply(to, to.Root(), Exchange::BuildPlan(to, to.Root(), p.Items, o), o);
+            CHECK(to.Root().Children.size() == 1 && to.Chains().Children.size() == 1 && to.ScheduleChains().Children.size() == 1);
+            for (const Node* n : all(to)) CHECK(n && n->Colour == "rgb-3fa9f5");
+        }
+    }
 }
 
 namespace
@@ -423,4 +454,5 @@ void RunFormatTests()
     TestExports();
     TestMoreKept();
     TestFolderColoursAdditive();
+    TestCustomColours();
 }

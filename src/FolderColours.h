@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // Folder colours (docs/design.md, "Folder colours"): the palette a folder's name can be drawn in.
-// A folder saves the palette's key ("blue") in macros.json, never RGB, so a later version can
-// retune a colour without touching anyone's file. A key this version doesn't know (a newer
-// version's colour) is kept by MacroTree and drawn in the default folder colour.
+// A folder saves the palette's key ("blue") in macros.json, not the colour itself, so a later version
+// can retune it without touching anyone's file. A custom colour has a key of its own ("rgb-3fa9f5",
+// CustomColour), and ColourOf answers for both. A key this version doesn't know (a newer version's
+// colour) is kept by MacroTree and drawn in the default folder colour.
 // No Nexus or ImGui dependency. Tested by tests/MacroTreeTests.cpp.
 
 #include <cstddef>
@@ -22,7 +23,11 @@ namespace FolderColours
     const Entry* Palette();
     size_t Count();
 
-    // The entry for a saved key; nullptr for "" (the default colour) and for a key this version
-    // doesn't know.
+    // The palette's entry for a saved key; nullptr for "" (the default colour), a custom colour and a
+    // key this version doesn't know. What draws asks ColourOf.
     const Entry* Find(const std::string& aKey);
+
+    // How a saved key looks (0..1): one of the eight or a custom colour. False, and nothing set, for ""
+    // and for a key this version doesn't know: draw the default.
+    bool ColourOf(const std::string& aKey, float& aR, float& aG, float& aB);
 }

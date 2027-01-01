@@ -8,8 +8,9 @@
 inline int g_TestFailures = 0;
 inline int g_TestChecks   = 0;
 
-#define CHECK(cond)                                                                              \
+// Variadic, so a condition may hold a braced list with commas.
+#define CHECK(...)                                                                               \
     do {                                                                                         \
         g_TestChecks++;                                                                          \
-        if (!(cond)) { g_TestFailures++; std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); } \
+        if (!(__VA_ARGS__)) { g_TestFailures++; std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #__VA_ARGS__); } \
     } while (0)

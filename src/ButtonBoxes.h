@@ -17,6 +17,7 @@
 
 #include <nlohmann/json_fwd.hpp>
 
+#include "CustomColour.h"
 #include "QuickWindow.h"
 
 namespace ButtonBoxes
@@ -37,8 +38,8 @@ namespace ButtonBoxes
     {
         uint64_t    Id = 0;
         std::string Label;  // 1 to kMaxLabel characters; empty: Default (made from the name)
-        std::string Colour; // a FolderColours key, also one this version doesn't know; empty: Default
-        std::string Ink;    // kInkWhite, kInkBlack or a newer version's key; empty: Automatic (DarkLabel)
+        std::string Colour; // a FolderColours or CustomColour key, also one this version doesn't know; empty: Default
+        std::string Ink;    // kInkWhite, kInkBlack, a CustomColour key or a newer version's; empty: Automatic (LabelColour)
     };
 
     struct Box
@@ -141,10 +142,11 @@ namespace ButtonBoxes
     // corner mark are drawn in.
     constexpr const char* kInkWhite = "white";
     constexpr const char* kInkBlack = "black";
-    // Black, or else white, on this colour: the one that was chosen, and with any other key the one that
-    // reads better. aOwnColour: the square has its own colour now, so it isn't gold or greyed. On those it's
-    // always the one that reads better: a turn that waits must never be hard to see.
-    bool DarkLabel(const std::string& aInk, bool aOwnColour, float aR, float aG, float aB);
+    // What they're drawn in on this colour: white, black or the custom colour that was chosen, and with any
+    // other key black or white, the one that reads better. aOwnColour: the square has its own colour now, so
+    // it isn't gold or greyed. On those it's always the one that reads better: a turn that waits must never
+    // be hard to see.
+    CustomColour::Rgb LabelColour(const std::string& aInk, bool aOwnColour, float aR, float aG, float aB);
 
     // --- A schedule's square ------------------------------------------------------------------------
     // The open box of a scheduled macro or schedule chain (ScheduleBoxes) that has a square in a shown

@@ -250,12 +250,15 @@ namespace
         macro["lines"][0]["from_line"] = "x";
         json folder = Folder("Test pack", One(macro));
         folder["expanded"]    = false;
-        folder["colour"]      = "blue";
+        folder["colour"]      = "rgb-3fa9f5";
         folder["game_modes"]  = {"wvw"};
         folder["from_folder"] = {{"deep", 1}};
         json inner = Folder("Inner", One(Hello()));
         inner["colour"] = "no-such-colour";
         folder["children"].push_back(inner);
+        json broken = Folder("Broken", One(Hello()));
+        broken["colour"] = "rgb-12";
+        folder["children"].push_back(broken);
         json due = Hello();
         due["schedule"] = {{"kind", "every"}, {"every_min", 20}, {"from_schedule", "x"}};
         json chain = Chain("Meta");
@@ -267,13 +270,13 @@ namespace
         const Checked once = Run(Text(all), kName, 3);
         CHECK(once.Ok());
         for (const char* gone : {"\"id\"", "\"hotkey\"", "\"favourite\"", "\"expanded\"", "\"saved_by\"", "link_file", "secret",
-                                 "from_", "no-such-colour"})
+                                 "from_", "no-such-colour", "rgb-12"})
             CHECK(once.PackJson.find(gone) == std::string::npos);
         for (const char* kept : {"What it's for", "A chain's note", "\"cooldown_sec\": 5", "\"random_line\": true", "1422",
-                                 "\"blue\"", "\"wvw\"", "\"every_min\": 20", "\"kind\": \"export\""})
+                                 "\"rgb-3fa9f5\"", "\"wvw\"", "\"every_min\": 20", "\"kind\": \"export\""})
             CHECK(once.PackJson.find(kept) != std::string::npos);
         CHECK(Holds(once.Cleaned, "1 hotkey was") && Holds(once.Cleaned, "1 favourite mark was"));
-        CHECK(Holds(once.Cleaned, "4 details") && Holds(once.Cleaned, "1 folder colour was"));
+        CHECK(Holds(once.Cleaned, "4 details") && Holds(once.Cleaned, "2 folder colours were"));
 
         CHECK(!once.PackJson.empty() && once.PackJson.back() == '\n');
         const Checked again = Run(once.PackJson, kName, 3);
