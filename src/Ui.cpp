@@ -11405,7 +11405,7 @@ namespace
         else
         {
             ImGui::TextDisabled("%s", T("What happens to its squares? What they're for stays in your library either way."));
-            const char* const goesOn = T("A schedule that's on goes on, in a box of its own on the screen.");
+            const char* const goesOn = T("A schedule that's on keeps running, in a box of its own on the screen.");
             if (ImGui::Button(T("Turn them into buttons"))) act = EBoxDo::RemoveToButtons;
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s\n%s", T("Each gets a button of its own, near where the box is.\nOne that has a button already keeps that one."), goesOn);
