@@ -1536,6 +1536,101 @@ coming, we decide again.
     they never move focus out of it. A mouse click still sends the clicked entry. Not behind
     Advanced options: plain menu keys.
 
+## Favourite chains and scheduled macros (designed 2027-01-01)
+
+The owner's two requests of 2027-01-01, for the next release: chain steps shouldn't fill **Recently sent**, and a chain
+should be pinned to the quick menu like any other macro or folder. What it's for: a short quick menu, where your
+everyday macros stay put and an event's chain is one click away. An *event item* here is a chain, a schedule chain or
+a scheduled macro. **Advanced options: no** for both parts: everyday features, and nothing is sent without a click.
+
+It replaces these older decisions: chains, schedule chains and scheduled macros are never favourites or pinned, and
+**Recently sent** lists a step as "Chain: macro" ("Chained macros", decision 4; "Scheduled macros"; "Schedule chains").
+
+### Decisions (owner, 2027-01-01)
+
+1. Chain steps and schedule chain stages aren't listed in **Recently sent**.
+2. A whole chain or schedule chain can be a favourite and be pinned.
+3. Scheduled macros are included in both.
+4. Today's favourites are extended (A below).
+
+### Approaches (owner, 2027-01-01: A)
+
+| | Approach | Verdict |
+|---|---|---|
+| **A** | **The favourite mark and the pinned list that exist, for event items too** | Picked. One list in any order, the same boxes and menus. The 10 places are shared |
+| B | Pin only, without a favourite mark | Dropped: breaks "pinned means favourite", so two sets of rules in the menu and the settings |
+| C | A "Pinned events" list of its own, with its own limit | Dropped: a longer menu, no mixed order, and a new saved list |
+
+### Recently sent
+
+- Only macros in the library itself are listed. A send of a step, a stage or a scheduled macro isn't remembered, wherever
+  it starts: an on-screen window, a box, the quick menu, **Send now**.
+- Ids already saved from before are skipped when the list is built, and so is a macro that was moved out of the library since.
+- The send log, the cooldown and the 1-second guard don't change: they still know every send.
+
+### Favourites and pinning
+
+```
+Favourites
+ (pin) Squad greeting
+ (pin) Battle in Tarir: 2/6 Pylons: split up       a click sends this step; the chain stays on it
+ (pin) WvW rally                       7:30 pm     a click opens its box; nothing is sent
+       Guild reminder          every 15 min        the same, for a scheduled macro
+```
+
+- **The row is the one the item has lower in the menu** (`DrawMenuChain`, `DrawMenuScheduledItem`), with the same text,
+  colour, tooltip and click. It isn't followed by its folders, since the row is long already.
+- **Where you set it:** **Favourite** and **Pin to Favourites** in the details of a chain and a schedule chain and in a
+  scheduled macro's editor; **Favourite** in the library's right-click menu; **Pin to Favourites**, **Unpin**, **Move up**
+  and **Move down** in the quick menu's, on every row of an event item (also in its search results). The library shows ` *`
+  after the name, and the settings' list of pinned favourites has them too.
+- **Not for** a chain's steps, a schedule chain's stages, or folders in Chains, Scheduled and Schedule Chains.
+- **10 places in all**, shared with macros and folders. Pinned ones come first, in your order. The others follow the
+  library's order: its macros and folders, then Chains, Schedule Chains and Scheduled.
+- **On every map**, as all favourites. A chain with no step active here is faded. Its click follows the chain's own rule:
+  nothing happens when the current step isn't set for this map or is blocked. A faded scheduled macro or schedule chain still
+  opens its box, as it does lower in the menu.
+- **Nothing to click yet:** a chain without macros is listed, greyed, as "Name: No macros yet". A scheduled macro without a
+  schedule, or a schedule chain that can't start, is greyed as it is lower in the menu, and its tooltip says why.
+- **The menu's search** still hides Favourites, and Enter still never sends a chain or opens a box.
+
+### Moving, deleting, copying
+
+- **Library to Scheduled, or back:** the macro keeps its mark and its pin. In Scheduled a click opens its box instead of
+  sending. The question before the move no longer says "It's no longer a favourite." there.
+- **Into a chain or a schedule chain,** from the library or from Scheduled: both go, and the question says so. That's new for
+  a macro from Scheduled.
+- **To the bin:** it's unpinned, as today. Restored, it's a favourite again but not pinned.
+- **Copies** (Duplicate, Copy to..., a chain made from a folder), **exports, share codes and imports** never carry the mark.
+  A pack's update keeps yours.
+
+### Saved files
+
+**Additive**, so no `kFormatVersion` change. `"favourite": true` may now be on a chain, a schedule chain and a scheduled
+macro in `macros.json`, and the top-level `"pinned"` list may hold their ids. An older build that knows these sections
+drops the mark without a warning, and leaves the id out when it saves: nothing else is lost. `"recently_sent"` keeps its form.
+A mark on a step, a stage or a folder in those sections is still dropped when reading.
+
+### Rules for the build
+
+- **One function decides what can be a favourite** (`MacroTree`, by section and kind). Reading a file, `SetFavourite`,
+  `SetPinned`, the boxes and the menus all ask it. `StripForScheduled` stops clearing the mark; `StripForChain` and
+  `StripForSeries` keep doing it.
+- `QuickLists`: `CountFavourites` and `Build` cover all four trees, and `Build` lists library macros only in `Recent`. For a
+  chain, active means that any step is active here.
+- **Sending isn't touched.** A chain's row sends only through `SendMacro`; a scheduled item's row only opens its box through
+  `OpenBox`. The press must still begin on the row (SEC-071). A right-click on a row never sends.
+- **Render-thread budget:** the favourites walk now covers all four trees while the menu is open. It runs every frame
+  there today, so its result is cached on `s_TreeGen`, the map and the game mode (at most `kCacheRefreshSec` old); nothing runs
+  while the menu is closed.
+- **Tests:** `QuickListsTests` (all four trees, order, limit, old ids skipped), `ChainTests`, `ScheduledTests`, `SeriesTests`
+  (the mark kept, dropped, moved, binned), `ExchangeTests` (never exported or imported), and `docs/macros.schema.json` with a sample.
+- **One PR**, with the texts in all four languages and these wiki pages: Sending macros, Chained macros, Scheduled macros,
+  Schedule chains, The macro library and Editing macros. In-game checks that say these are never favourites, or that a step
+  is in **Recently sent**, are rewritten, and marked as re-tests where they had passed.
+- **Pictures:** a new one of Favourites with a pinned chain and a schedule chain, and the details pages that get the two
+  boxes taken again. **Clip: none needed**, since a still picture shows it.
+
 ## Quick menu window
 
 Built 2026-12-16 from the todo list (section 7, item d: "Keep the quick menu open until a
