@@ -11688,7 +11688,9 @@ namespace
     }
 
     // True when another one was picked. A newer version's key has none of them ticked, and is kept.
-    bool DrawInkRow(std::string& aInk)
+    // aOneLine: the screen has room for the row, and the window is made wide enough. It's told, not measured:
+    // a pop-up that opens has no width yet, and wrapped then it would be measured too tall and open too high.
+    bool DrawInkRow(std::string& aInk, bool aOneLine)
     {
         bool picked = false;
         UiFont::Row row;
@@ -11697,8 +11699,7 @@ namespace
         for (const InkChoice& c : kInkChoices)
         {
             const char* const label = Localization::Lookup(c.Label);
-            // A pop-up that opens has no width yet: wrapped now, it would be measured too tall and open too high.
-            if (ImGui::IsWindowAppearing()) ImGui::SameLine();
+            if (aOneLine) ImGui::SameLine();
             else row.Next(UiFont::CheckboxWidth(label));
             if (ImGui::RadioButton(label, aInk == c.Key) && aInk != c.Key)
             {
@@ -11746,16 +11747,18 @@ namespace
         // The symbols: ten next to each other, more when the rest is wider, fewer on a screen too small for that.
         const float side    = std::floor(ImGui::GetFontSize() * 1.75f);
         const float around  = style.ScrollbarSize + style.WindowPadding.x * 2.0f;
-        const float wide    = std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, InkRowWidth(), side * 10.0f + style.ScrollbarSize});
+        const float inkRow  = InkRowWidth(), inkRoom = screen.x * 0.95f - style.WindowPadding.x * 2.0f; // wraps when it's wider
+        const float inkWide = std::min(inkRow, inkRoom);
+        const float wide    = std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, inkWide, side * 10.0f + style.ScrollbarSize});
         const int   columns = std::max(4, static_cast<int>((std::min(wide + style.WindowPadding.x * 2.0f, screen.x * 0.95f) - around) / side));
         ImGui::GetWindowDrawList()->AddText(ImVec2(at.x + px + gap, at.y + std::floor((px - words.y) * 0.5f)),
                                             ImGui::GetColorU32(ImGuiCol_Text), name.c_str());
-        ImGui::Dummy(ImVec2(std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, InkRowWidth()}), px + Px(2.0f)));
+        ImGui::Dummy(ImVec2(std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, inkWide}), px + Px(2.0f)));
 
         ButtonBoxes::Square plain;
         plain.Id = q->Id;
         bool changed = DrawColourSwatches(colour, SquareColour(plain, item));
-        changed = DrawInkRow(ink) || changed;
+        changed = DrawInkRow(ink, inkRow <= inkRoom) || changed;
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T("Letters:"));
         const float boxes = ImGui::GetStyle().WindowPadding.x + std::max(ImGui::CalcTextSize(T("Letters:")).x, ImGui::CalcTextSize(T("Symbol:")).x) + gap;
