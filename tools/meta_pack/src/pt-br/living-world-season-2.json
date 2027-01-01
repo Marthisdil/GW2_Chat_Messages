@@ -1,0 +1,139 @@
+{
+  "pack": "living-world-season-2",
+  "language": "pt-br",
+  "folder": "Living World Season 2 (PT-BR)",
+  "chains": [
+    {
+      "map": "dt",
+      "name": "Dry Top: Crash Site e Sandstorm",
+      "pages": [
+        "Crash Site (meta event)",
+        "Sandstorm!"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Crash Site"
+        },
+        {
+          "segment": 1,
+          "label": "Sandstorm"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Dry Top Crash Site: entrem no squad! Ajudem os Zephyrites a subir o Favor antes da tempestade de areia. Encontro em Prosperity <<wp:Prosperity Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Favor",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Façam os eventos em Dry Top: cada sucesso aumenta o Favor of the Zephyrites (até o tier 6) antes que a tempestade chegue."
+            }
+          ]
+        },
+        {
+          "name": "Sandstorm",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tempestade de areia! Escoltem Haze, explodam os destroços do desabamento, parem os skritt e matem os champions raros."
+            }
+          ]
+        },
+        {
+          "name": "Baús trancados",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A tempestade revela baús trancados enterrados: usem lockpicks Zephyrite."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A tempestade de areia acabou. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "The Silverwastes: Breach e Vinewrath",
+      "pages": [
+        "Foothold",
+        "The Breach",
+        "Mordrem Vinewrath",
+        "Time Out (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Train de Silverwastes! Entrem no squad, waypoint Camp Resolve <<wp:Camp Resolve Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fortes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tomem os quatro fortes (Red Rock, Indigo, Blue Oasis, Amber) e escoltem suprimentos. Defendam-nos e reparem as muralhas para encher a barra do Pact."
+            }
+          ]
+        },
+        {
+          "name": "Breach",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Breach: cinco champions, 5 minutos! Pulem nos buracos dos fortes: Copper, Iron, Silver e Gold, Platinum."
+            }
+          ]
+        },
+        {
+          "name": "Vinewrath",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vinewrath: dividam-se por igual nas três lanes e protejam os transportes de cerco e a munição. A lane aberta (porta vermelha) cai primeiro."
+            }
+          ]
+        },
+        {
+          "name": "Time Out",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Time Out: pausa de 18 minutos. Matem os champions e abram os nightmare pods em Tangled Labyrinth."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Valeu por virem no train, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

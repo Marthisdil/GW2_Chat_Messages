@@ -1,16 +1,17 @@
 # Meta chain packs: the scripts
 
-These scripts make the importable chain packs for GW2 meta events, in English, German, French and
-Spanish (`docs/design.md`, "Chain packs in four languages"). **Keep them and extend them in place for new packs. Never rewrite them from scratch**
+These scripts make the importable chain packs for GW2 meta events, in English, German, French,
+Spanish and Brazilian Portuguese (`docs/design.md`, "Chain packs in four languages" and "Brazilian Portuguese", step 4). **Keep them and extend them in place for new packs. Never rewrite them from scratch**
 (owner, 2026-12-19).
 
 | File | What it is |
 |---|---|
 | `tools/meta_pack/src/en/<pack>.json` | The English source: the maps to read (`maps`), names to look up (`names`) and the chains with their messages (`chains`). Written by hand. |
-| `tools/meta_pack/src/<lang>/<pack>.json` | The same pack in German (`de`), French (`fr`) or Spanish (`es`): see [Translated packs](#translated-packs). |
+| `tools/meta_pack/src/<lang>/<pack>.json` | The same pack in German (`de`), French (`fr`), Spanish (`es`) or Brazilian Portuguese (`pt-br`): see [Translated packs](#translated-packs). |
 | `private/meta_pack_facts/<pack>.facts.json` | The facts, written by `Get-MetaFacts.ps1`. **Only on the owner's PC, never committed**, so nobody downloads them by mistake. |
 | `build/meta_packs/en/<pack>.json`, `build/meta_packs/<lang>/<pack>_<lang>.json` | The packs, written by `Build-MetaPack.ps1` (not committed). Players get them from the [macro pack library](#into-the-macro-pack-library). |
-| `tools/meta_pack/languages.json` | Per language: the letters allowed, the folder's mark and the note's sentences. |
+| `tools/meta_pack/languages.json` | Per language: the letters allowed, the folder's mark and the note's sentences, and whether its maps keep their English names (`english_map_names`). |
+| `tools/meta_pack/words_pt-br.md` | The word list for Brazilian Portuguese. Use it for every new or changed message. |
 | `tools/meta_pack/MetaCommon.ps1` | What the scripts share. |
 | `tools/meta_pack/Test-MetaPack.ps1` | The scripts' tests, on the made-up pack in `tests/samples/meta_pack/` (no network, no `private/`). `tools\run_tests.ps1` runs them. |
 | `build/meta_pack_cache/` | The raw wikitext of every page read, to write the messages from (not committed). |
@@ -102,18 +103,21 @@ FDL 1.3, and names and game content are ArenaNet's.
 
 ## Translated packs
 
-**An English fix is made in all four languages. Nothing checks the wording**, only the structure
-(below), so look at the other three whenever an English message changes.
+**An English fix is made in all five languages. Nothing checks the wording**, only the structure
+(below), so look at the other four whenever an English message changes.
 
 - A translated source has `"language"`, the same `pack`, and the same chains and steps in the same
   order, with the same `map`, `pages`, `schedule` segments, channels and waypoints. It has no `maps`
-  and no `names`. The `folder` ends in ` (DE)`, ` (FR)` or ` (ES)`.
+  and no `names`. The `folder` ends in ` (DE)`, ` (FR)`, ` (ES)` or ` (PT-BR)`.
 - Translated: the names of chains and steps, the schedule's labels and the messages.
   `<<wp:...>>` keeps the English waypoint name: the code is the same in every language.
 - Boss, map, event and place names are the official ones from the facts' `names`. One that's `null`
   stays English. Never translate a name yourself: ArenaNet's terms don't allow translating their content.
+- **Brazilian Portuguese:** the game has no Portuguese, so every such name stays English, and the facts have no
+  Portuguese ones. The terms and the wording rules are in `words_pt-br.md`.
 - The messages speak to the whole squad: "ihr" in German, "vous" in French, and neutral Spanish
-  without "vosotros" or "ustedes" ("Hay que dividirse en cuatro grupos").
+  without "vosotros" or "ustedes" ("Hay que dividirse en cuatro grupos"), and the plural imperative in Portuguese
+  ("Dividam-se em quatro grupos").
 - Accented letters are real ones. Plain spaces, quotes and apostrophes only.
 
 ## Checks
@@ -129,7 +133,7 @@ FDL 1.3, and names and game content are ArenaNet's.
   limits;
 - the file name and the folder's mark fit the language;
 - a translated pack has the English source's structure (above), and the facts have the official name
-  of each chain's map. A step may have more lines than the English one, when a message is too long.
+  of each chain's map (not asked of Brazilian Portuguese, which uses the English one). A step may have more lines than the English one, when a message is too long.
 
 The import adds its "Imported ... from" line to the macros, not to a chain's note.
 

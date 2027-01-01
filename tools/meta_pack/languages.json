@@ -34,5 +34,15 @@
     "revisions": "Revisiones de la wiki: {0}.",
     "timer": "datos del temporizador de eventos {0}",
     "built": "Creado el {0} con tools/meta_pack (datos leídos el {1})."
+  },
+  "pt-br": {
+    "mark": " (PT-BR)",
+    "letters": "ÁÂÃÀÇÉÊÍÓÔÕÚáâãàçéêíóôõú",
+    "english_map_names": true,
+    "header": "Pacote {0}: {1} ({2}, mapa {3}).",
+    "credit": "Dados da Guild Wars 2 Wiki (wiki.guildwars2.com) e da API do GW2; textos escritos para este pacote, não copiados. Tradução automática.",
+    "revisions": "Revisões da wiki: {0}.",
+    "timer": "dados do temporizador de eventos {0}",
+    "built": "Criado em {0} com tools/meta_pack (dados lidos em {1})."
   }
 }

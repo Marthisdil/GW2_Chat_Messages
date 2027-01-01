@@ -1,0 +1,497 @@
+{
+  "pack": "icebrood-saga",
+  "language": "pt-br",
+  "folder": "The Icebrood Saga (PT-BR)",
+  "chains": [
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: Ceremony of the Sacred Flame",
+      "pages": [
+        "Ceremony of the Sacred Flame"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ceremony of the Sacred Flame em breve em Grothmar Valley! Entrem no squad na efígie em Flame Legion Camp, waypoint Dalada Forest <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Elemental",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Causem dano no elemental de fogo champion para a Flame Legion sugar o poder dele. Um CC forte no começo (desmonte do springer) ajuda."
+            }
+          ]
+        },
+        {
+          "name": "Tochas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Levem a chama: acendam sua tocha no braseiro e joguem à frente antes que apague; o próximo acende a dele no fogo."
+            }
+          ]
+        },
+        {
+          "name": "Efígie",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Acendam a efígie antes do nascer do sol!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A efígie está queimando. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: Haunting of Doomlore Shrine",
+      "pages": [
+        "The Haunting of Doomlore Shrine"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Doomlore Shrine em breve em Grothmar Valley! Entrem no squad, waypoint Dalada Forest <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Escolta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltem o xamã até Doomlore Shrine."
+            }
+          ]
+        },
+        {
+          "name": "Invocação",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defendam o xamã da Flame Legion enquanto ele invoca Murakai, Doomlore's Bane."
+            }
+          ]
+        },
+        {
+          "name": "Murakai",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem Murakai!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Doomlore Shrine está a salvo por enquanto. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: Ooze Pit Trials",
+      "pages": [
+        "The Ooze Pit Trials"
+      ],
+      "schedule": [
+        {
+          "segment": 3,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ooze Pit Trials em breve! Entrem no squad, waypoint Wardowns <<wp:Wardowns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Juramento",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Façam o juramento a uma lane (Ash, Blood ou Iron) com o capitão ou soldado na entrada da lane."
+            }
+          ]
+        },
+        {
+          "name": "Testes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Terminem os dois testes da lane: pontos de controle e poços de veneno, encher o respiro de óleo, ou limpar oozes e obstruções."
+            }
+          ]
+        },
+        {
+          "name": "Champion",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem o grand champion ooze (aparece outro inimigo se alguma legião falhou)."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Testes concluídos. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: A Concert for the Ages",
+      "pages": [
+        "A Concert for the Ages"
+      ],
+      "schedule": [
+        {
+          "segment": 4,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Concert for the Ages em breve no Crag, a leste de Wardowns <<wp:Wardowns Waypoint>> Entrem no squad e curtam o show!"
+            }
+          ]
+        },
+        {
+          "name": "Mini eventos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Mantenham o público no show: façam os mini eventos que surgirem e matem os Crazed Fans antes que derrubem a banda."
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Parem o final descontrolado do show e deem um jeito em Pyrotorrick!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Que show! Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Bjora Marches: Champion of the Ice Dragon",
+      "pages": [
+        "Champion of the Ice Dragon"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drakkar em breve em Bjora Marches! Entrem no squad, waypoint Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Covil",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sigam Jhavi até o covil de Drakkar."
+            }
+          ]
+        },
+        {
+          "name": "Drakkar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Lutem contra Drakkar e matem os champions de Eagle, Ox e Wolverine. Tempo limite de 35 minutos."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os sussurros se calaram. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Bjora Marches: Storms of Winter",
+      "pages": [
+        "Storms of Winter"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Jora's Keep"
+        },
+        {
+          "segment": 3,
+          "label": "Fragmentos"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Storms of Winter em breve em Jora's Keep! Entrem no squad, waypoint Jora's Keep <<wp:Jora's Keep Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Preparação",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montem as defesas do forte: fogueiras limpam stacks de congelamento e arrow carts acertam inimigos."
+            }
+          ]
+        },
+        {
+          "name": "Santuários",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Afastem inimigos dos santuários do Raven para Weibe carregar. Matem quem captura, fechem os portais e ignorem os bombers."
+            }
+          ]
+        },
+        {
+          "name": "Fragmentos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se entre norte, sul e oeste: destruam os três fragmentos corrompidos e todas as nove balistas Svanir."
+            }
+          ]
+        },
+        {
+          "name": "Construto",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Atrasem o construto icebrood que desce a estrada, puxem as correntes e matem os champions."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A nevasca passou e Raven protege o forte. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Drizzlewood Coast: sul (Battle Cry)",
+      "pages": [
+        "Battle Cry",
+        "Vloxen Mine (meta event)",
+        "Fort Defiance (meta event)",
+        "Leadfoot Village (meta event)",
+        "Petraj Overlook (meta event)",
+        "Port Cascadia (meta event)",
+        "Lighthouse Point (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drizzlewood sul (Battle Cry)! Entrem no squad e escolham um lado: oeste (Vloxen Mine) ou leste (Petraj Overlook). Base Camp <<wp:Base Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Oeste",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Oeste: Vloxen Mine, depois Fort Defiance, depois Leadfoot Village. Subam o moral das tropas com eventos e então ataquem."
+            }
+          ]
+        },
+        {
+          "name": "Leste",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Leste: Petraj Overlook, depois Port Cascadia, depois Lighthouse Point. Subam o moral das tropas e então ataquem."
+            }
+          ]
+        },
+        {
+          "name": "Defesa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bases tomadas serão cercadas: defendam até a Dominion recuar para Wolf's Crossing."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os dois lados se encontram na ponte de Wolf's Crossing: avancem! Valeu, pessoal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Drizzlewood Coast: norte",
+      "pages": [
+        "Alluring Sabotage",
+        "Assault on the Frost Citadel"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drizzlewood norte! Entrem no squad, waypoint Forward Camp <<wp:Forward Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Tribunos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Avancem por Wolf's Crossing, depois atraiam e matem os quatro tribunos da Dominion para tomar as regiões deles."
+            }
+          ]
+        },
+        {
+          "name": "Cidadela",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Frost Citadel: capturem os locais de pouso, construam as armas de cerco e atirem até o portão abrir."
+            }
+          ]
+        },
+        {
+          "name": "Hangar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruam o Ruinbringer no hangar, depois as máquinas na câmara de conversão."
+            }
+          ]
+        },
+        {
+          "name": "Fuga",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ajudem os aliados a fugir antes que a cidadela desmorone!"
+            }
+          ]
+        },
+        {
+          "name": "Claw of Jormag",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Claw of Jormag: 20 minutos para expulsá-la do pináculo, depois finalizem no cânion."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A Claw caiu. Peguem as recompensas antes da tempestade. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

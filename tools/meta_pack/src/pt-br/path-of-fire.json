@@ -1,0 +1,404 @@
+{
+  "pack": "path-of-fire",
+  "language": "pt-br",
+  "folder": "Path of Fire (PT-BR)",
+  "chains": [
+    {
+      "map": "co",
+      "name": "Crystal Oasis: Casino Blitz",
+      "pages": [
+        "Casino Blitz"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Casino Blitz em breve em volta de Amnoon! Entrem no squad, waypoint Amnoon <<wp:Amnoon Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Moedas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Três rodadas, 20 minutos: juntem o máximo de moedas do cassino e derrotem os encrenqueiros para recuperar as moedas roubadas."
+            }
+          ]
+        },
+        {
+          "name": "Pinata",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Detenham a Choya Pinata antes que fuja! Ela cai perto de Amnoon."
+            }
+          ]
+        },
+        {
+          "name": "Caixa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Troquem as moedas com um caixa de recompensas no Grand Sahil Casino."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bom jogo. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dh",
+      "name": "Desert Highlands: Buried Treasure",
+      "pages": [
+        "The Search for Buried Treasure"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Buried Treasure em breve em Desert Highlands! Entrem no squad, waypoint Makali Outpost <<wp:Makali Outpost Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Escavação",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Façam os eventos para ganhar Treasure Hunting Kits e usem os kits para achar baús. 20 minutos."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tesouro encontrado. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "er",
+      "name": "Elon Riverlands: Path to Ascension",
+      "pages": [
+        "The Path to Ascension"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Augury Rock"
+        },
+        {
+          "segment": 2,
+          "label": "Doppelganger"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Path to Ascension em breve em Elon Riverlands! Entrem no squad, waypoint Augury's Shadow <<wp:Augury's Shadow Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kaidenna",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ajudem Kaidenna a obter magia Forgotten, segurem Second Camp contra os Branded e levem a magia ao teleportador de Augury."
+            }
+          ]
+        },
+        {
+          "name": "Josso",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem Branded Josso Essher na Ascension Chamber para abrir Augury Rock."
+            }
+          ]
+        },
+        {
+          "name": "Magia selvagem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dispersem a magia selvagem que escapa de Augury Rock."
+            }
+          ]
+        },
+        {
+          "name": "Doppelganger",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Atravessem para além da realidade para lutar contra o doppelganger enlouquecido."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Augury Rock está calmo de novo. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "The Desolation: Maws of Torment",
+      "pages": [
+        "Maws of Torment"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Maws of Torment em breve! Entrem no squad, waypoint The Darklands <<wp:The Darklands Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Enfraquecimento",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Enfraqueçam as defesas de West, North e East Maw."
+            }
+          ]
+        },
+        {
+          "name": "Demolidores",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltem os três ao mesmo tempo: Sola ao portal oeste, Afia ao norte, Folke ao leste. Dividam-se em três grupos."
+            }
+          ]
+        },
+        {
+          "name": "Demolisher",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem o Legendary Forged Demolisher do lado de fora de Torment's Watch!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os portais foram fechados. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "The Desolation: Junundu Rising",
+      "pages": [
+        "Junundu Rising"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Junundu Rising em breve! Entrem no squad, waypoint Lair of the Forgotten <<wp:Lair of the Forgotten Waypoint>> e ouçam o plano dos fantasmas em Wayward Watch."
+            }
+          ]
+        },
+        {
+          "name": "Cristais",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Coletem cristais de enxofre para as iscas de junundu de Chessa, Kane e Larano."
+            }
+          ]
+        },
+        {
+          "name": "Wurms",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montem os junundu para destruir os trebuchets Awakened e os canhões Forged. Protejam o último wurm."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Wayward Watch está a salvo. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Domain of Vabbi: Forged with Fire",
+      "pages": [
+        "Forged with Fire"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Forged with Fire em breve na Foundry! Entrem no squad, waypoint Vehjin Palace <<wp:Vehjin Palace Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Baterias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem os Priests of Balthazar que alimentam as baterias de canhões e depois destruam as baterias."
+            }
+          ]
+        },
+        {
+          "name": "Comandante",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem o Forged Commander champion."
+            }
+          ]
+        },
+        {
+          "name": "Cães",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem os cães legendary Temar e Tegon!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A Foundry é nossa por enquanto. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Domain of Vabbi: Serpents' Ire",
+      "pages": [
+        "Serpents' Ire"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Serpents' Ire em breve na Brand! Entrem no squad, waypoint Market Ruins <<wp:Market Ruins Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Zelotes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem Branded veteran ou acima para atrair os cinco zelotes (30 minutos). Depois derrotem todos na Grand Court of Sebelkeh. CC é importante."
+            }
+          ]
+        },
+        {
+          "name": "Bosses",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ysshi Hessani primeiro (revive Pek Rakt Grag). Troquem melee/à distância quando resistirem; matem as faíscas quando ficarem imunes."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A Brand está calma. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

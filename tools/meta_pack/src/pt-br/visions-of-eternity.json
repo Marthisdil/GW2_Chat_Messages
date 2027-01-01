@@ -1,0 +1,256 @@
+{
+  "pack": "visions-of-eternity",
+  "language": "pt-br",
+  "folder": "Visions of Eternity (PT-BR)",
+  "chains": [
+    {
+      "map": "ss",
+      "name": "Shipwreck Strand: Hammerhart Rumble",
+      "pages": [
+        "Hammerhart Rumble!"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Hammerhart Rumble em breve em Twisting Hollows! Entrem no squad em Pub Canach <<wp:Pub Canach Waypoint>> O teleportador \"Found\" no depósito do pub leva vocês lá rápido."
+            }
+          ]
+        },
+        {
+          "name": "Polaridade",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jessica e Jimmy dividem a mesma vida. Vejam sua carga magnética (positiva ou negativa) e usem o teleportador correspondente: a carga errada não causa dano."
+            }
+          ]
+        },
+        {
+          "name": "Trocas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A carga muda a cada 25%: troquem de arena e quebrem as breakbars nos dois domos de conduíte do meio."
+            }
+          ]
+        },
+        {
+          "name": "Última resistência",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Em 25% os dois bosses voltam à arena do meio. Olho no timer: quando acabar, pulem na água antes que a máquina exploda."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os Hammerharts caíram! Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Starlit Weald: Secrets of the Weald",
+      "pages": [
+        "Secrets of the Weald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Secrets of the Weald em breve em Cloister of Stars! Entrem no squad em Priory Expedition <<wp:Priory Expedition Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Escavadeiras",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se entre as escavadeiras norte, leste e sul. Fiquem no campo azul giratório para causar dano. Quebrem a breakbar em 50%, matem os golems em 75% e 25%."
+            }
+          ]
+        },
+        {
+          "name": "Timing das escavadeiras",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "As três escavadeiras têm que morrer em até 30 segundos após a primeira, ou se consertam. Deixem com pouca vida e matem todas juntas."
+            }
+          ]
+        },
+        {
+          "name": "Seneschal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllian: se virarem coelho, pulem para pegar as esferas flutuantes e depois quebrem a breakbar dela."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Secrets of the Weald concluído! Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "eg",
+      "name": "Eternity's Garden: Shackles of the Ancients",
+      "pages": [
+        "Shackles of the Ancients"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Shackles of the Ancients em breve em Eternity's Garden! Entrem no squad, encontro em Pilgrim's Rest <<wp:Pilgrim's Rest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "A Forja",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se nas câmaras oeste, norte e leste: capturem e segurem as três e matem os champions Inquest."
+            }
+          ]
+        },
+        {
+          "name": "Reparos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Consertem os conduítes oeste, sul e leste, depois juntem-se no meio da forja e destruam as correntes do All Seer."
+            }
+          ]
+        },
+        {
+          "name": "All Seer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Libertem almas dos relicários e matem as criaturas aprimoradas para cortar as seis correntes."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "O All Seer foi contido. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lh",
+      "name": "Leyspring Hollows: Depths of Cruelty",
+      "pages": [
+        "Depths of Cruelty"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Depths of Cruelty em breve em Leyspring Hollows! Entrem no squad em Hall of Assemblage <<wp:Hall of Assemblage Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fendas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se em 3: Doyen's Adytum <<wp:Doyen's Adytum Waypoint>>, Auguratorium e Ley Distributary. Capturem as três zonas do seu local."
+            }
+          ]
+        },
+        {
+          "name": "Golem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Segurem a sua fenda enquanto outros enfrentam o golem em Navarium Core. Ele expulsa da arena em 75% e 50%: revezem. Todos entram em 25%."
+            }
+          ]
+        },
+        {
+          "name": "Experimentos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se em 2 nas plataformas do meio: Project 5388 e Subject Gamma. Depois salvem os cativos."
+            }
+          ]
+        },
+        {
+          "name": "Kuda",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vão à plataforma de cima enfrentar Kuda e a criação dela!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kuda foi derrotada! O mapa fecha em breve: peguem o loot e saiam. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
