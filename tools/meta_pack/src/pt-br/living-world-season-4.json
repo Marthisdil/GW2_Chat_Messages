@@ -1,0 +1,585 @@
+{
+  "pack": "living-world-season-4",
+  "language": "pt-br",
+  "folder": "Living World Season 4 (PT-BR)",
+  "chains": [
+    {
+      "map": "di",
+      "name": "Istan: Palawadan",
+      "pages": [
+        "Palawadan, Jewel of Istan (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Palawadan em breve em Istan! Entrem no squad, waypoint Chalon Docks <<wp:Chalon Docks Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Brecha",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem os champions de Joko para abrir o caminho até Palawadan."
+            }
+          ]
+        },
+        {
+          "name": "Ataque",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Limpem as forças Awakened ao norte e ao sul, matem os líderes lealistas e derrubem a estátua de Joko."
+            }
+          ]
+        },
+        {
+          "name": "Docas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Afundem os navios que trazem reforços corsários."
+            }
+          ]
+        },
+        {
+          "name": "Iberu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem Awakened Archon Iberu!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Peguem suprimentos enquanto podem. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "di",
+      "name": "Istan: Sunspear Uprising",
+      "pages": [
+        "Sunspear Uprising"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sunspear Uprising em Istan: entrem no squad! Interceptem as caravanas de cadáveres e enfrentem as forças de Joko. Champion's Dawn <<wp:Champion's Dawn Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Portão",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Great Hall: rompam o portão principal, limpem o pátio e matem o Mordant Crescent Captain (15 minutos)."
+            }
+          ]
+        },
+        {
+          "name": "Warden",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruam as fontes hipnotizantes de Joko e derrotem Warden Amala!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Peguem os estoques de suprimentos. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "si",
+      "name": "Sandswept Isles: Gathering Storms",
+      "pages": [
+        "Gathering Storms"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Gathering Storms nas Sandswept Isles! Entrem no squad, waypoint Anniogel Encampment <<wp:Anniogel Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Elementais",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem os elementais e destruam os ecos de stormcaller."
+            }
+          ]
+        },
+        {
+          "name": "Rhona",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ajudem Elder Rhona a rastrear a origem da tempestade."
+            }
+          ]
+        },
+        {
+          "name": "Zohaqan",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Derrotem Zohaqan na enseada dele!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "O tempo se acalmou. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "si",
+      "name": "Sandswept Isles: The Specimen Chamber",
+      "pages": [
+        "The Specimen Chamber"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Specimen Chamber nas Sandswept Isles! Entrem no squad, waypoint Atholma <<wp:Atholma Waypoint>> A entrada é pelo Tunnel Access Epsilon."
+            }
+          ]
+        },
+        {
+          "name": "Defesa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Portais em volta de Rata Primus: segurem a porta do cofre até os lasers ficarem sem energia (7 minutos)."
+            }
+          ]
+        },
+        {
+          "name": "Simulacros",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Lá dentro: derrotem dois bosses simulacro aleatórios, um depois do outro (15 minutos)."
+            }
+          ]
+        },
+        {
+          "name": "Os dois",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os dois bosses voltam juntos: a vida é compartilhada, então batam em qualquer um."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "As cobaias caíram. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dk",
+      "name": "Domain of Kourna: Scarab Plague",
+      "pages": [
+        "Containing the Scarab Plague"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Containing the Scarab Plague em Kourna! Entrem no squad, waypoint Allied Encampment <<wp:Allied Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Preparação",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Coletem peças de reposição dos Awakened e Inquest e destruam os pylons de controle norte, sudeste e sudoeste."
+            }
+          ]
+        },
+        {
+          "name": "Canhões",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protejam os sabotadores e assegurem os canhões oeste, norte e leste, depois reprogramem os canhões para atirar na instalação."
+            }
+          ]
+        },
+        {
+          "name": "Experimentos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Acabem com os experimentos da praga antes que o campo necrótico volte."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Muito bem. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "jb",
+      "name": "Jahai Bluffs: Death-Branded Shatterer",
+      "pages": [
+        "Dangerous Prey"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Escoltas"
+        },
+        {
+          "segment": 2,
+          "label": "Shatterer"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Death-Branded Shatterer em breve em Jahai Bluffs! Entrem no squad, waypoint Soul's Vendetta <<wp:Soul's Vendetta Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Preparação",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alimentem os Awakened da guarnição, protejam o junundu e escoltem os DERVs até Shatterer Trenches."
+            }
+          ]
+        },
+        {
+          "name": "Shatterer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruam o Death-Branded Shatterer! Venta Pass <<wp:Venta Pass Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "O Shatterer caiu. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "jb",
+      "name": "Jahai Bluffs: Hunt the Hunter",
+      "pages": [
+        "Hunt the Hunter"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Hunt the Hunter em Jahai Bluffs! Entrem no squad, waypoint Yatendi Village <<wp:Yatendi Village Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Suprimentos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Levem os suprimentos perdidos para Second Spears Koja e Nimani."
+            }
+          ]
+        },
+        {
+          "name": "Isca",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Juntem carne de dolyak como isca para a hidra Branded."
+            }
+          ]
+        },
+        {
+          "name": "Hidra",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem a hidra Branded champion!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "As rotas de suprimento estão seguras. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tp",
+      "name": "Thunderhead Peaks: Thunderhead Keep",
+      "pages": [
+        "Thunderhead Keep (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Thunderhead Keep em breve! Entrem no squad, waypoint History's End <<wp:History's End Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Limpeza",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Limpem os Branded do forte, depois reparem as defesas e coloquem minas."
+            }
+          ]
+        },
+        {
+          "name": "Cristal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem invasores perto dos cristais em carga para encher o cristal de ressonância. Matem os riftstalkers a oeste e leste."
+            }
+          ]
+        },
+        {
+          "name": "Wrathbringer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem o Wrathbringer antes que a Brandstorm chegue (20 minutos)!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "De volta à Forge! Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tp",
+      "name": "Thunderhead Peaks: The Oil Floes",
+      "pages": [
+        "The Oil Floes"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Oil Floes em breve em Thunderhead Peaks! Entrem no squad, waypoint Revolution's Heart <<wp:Revolution's Heart Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Perfuratrizes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protejam Miner Mikhail e as perfuratrizes de óleo."
+            }
+          ]
+        },
+        {
+          "name": "Vazamentos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Limpem os três vazamentos de óleo com as bombas de recuperação."
+            }
+          ]
+        },
+        {
+          "name": "Sulypix",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem Sulypix antes que drene o óleo recuperado (15 minutos)."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "As perfuratrizes estão funcionando. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "df",
+      "name": "Dragonfall: Break the Crystal Dragon",
+      "pages": [
+        "The Battle of Dragonfall",
+        "Olmakhan Camp Operations",
+        "Crystal Bloom Camp Operations",
+        "Mist Warden Camp Operations",
+        "Break the Crystal Dragon"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta de Dragonfall! Entrem no squad, waypoint Pact Command <<wp:Pact Command Waypoint>> Os três acampamentos precisam chegar ao tier 4."
+            }
+          ]
+        },
+        {
+          "name": "Acampamentos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltem até um acampamento: Mist Wardens (sudeste), Olmakhan (sudoeste, Underworld) ou Crystal Bloom (noroeste, Burning Forest)."
+            }
+          ]
+        },
+        {
+          "name": "Influência",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Subam a influência do acampamento: façam eventos próximos e revivam aliados caídos. Tiers altos trazem eventos de coleta e teste de campo."
+            }
+          ]
+        },
+        {
+          "name": "Linhas ley",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Acampamentos no tier 4: protejam os engenheiros dos refletores ley nas três áreas e construam os disruptores de Brandstorm."
+            }
+          ]
+        },
+        {
+          "name": "Kralkatorrik",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A tempestade caiu: enfrentem Kralkatorrik!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Boa luta. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

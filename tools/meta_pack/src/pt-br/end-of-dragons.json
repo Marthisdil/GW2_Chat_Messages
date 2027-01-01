@@ -1,0 +1,440 @@
+{
+  "pack": "end-of-dragons",
+  "language": "pt-br",
+  "folder": "End of Dragons (PT-BR)",
+  "chains": [
+    {
+      "map": "sp",
+      "name": "Seitung Province: Aetherblade Assault",
+      "pages": [
+        "Aetherblade Assault"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Aetherblade Assault em breve em Seitung Province! Entrem no squad, waypoint Daigo Ward <<wp:Daigo Ward Waypoint>> O canhão Jade logo a noroeste leva às lutas."
+            }
+          ]
+        },
+        {
+          "name": "Três frentes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se: Shinota Shore, Haiju Plains e Haiju Lagoon. Parem o saque, destruam os canhões no local da queda e matem o líder."
+            }
+          ]
+        },
+        {
+          "name": "Renyak",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Todos ao esconderijo Aetherblade: derrotem Renyak em até 10 minutos!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os Aetherblades foram derrotados. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "nkc",
+      "name": "New Kaineng City: Kaineng Blackout",
+      "pages": [
+        "Kaineng Blackout"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Kaineng Blackout em breve! Entrem no squad, waypoint Ministry Ward <<wp:Ministry Ward Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Zonas de energia",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "10 minutos para estabilizar todas as 7 zonas de energia: espalhem-se e façam os eventos de cada distrito."
+            }
+          ]
+        },
+        {
+          "name": "Laboratórios",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se nos dois laboratórios: defendam os técnicos ao norte, parem o roubo de baterias ao sul."
+            }
+          ]
+        },
+        {
+          "name": "Disjuntores",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Yao e Mizuki levam a corrupção às subestações: dividam-se, escoltem os dois e capturem e segurem as caixas de disjuntores (16 minutos)."
+            }
+          ]
+        },
+        {
+          "name": "Usina",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Purguem a corrupção na usina antes que ela escape (15 minutos)!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A energia da cidade voltou. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ew",
+      "name": "The Echovald Wilds: Gang War",
+      "pages": [
+        "The Gang War of Echovald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Gang War of Echovald em breve! Entrem no squad, waypoint Kropa <<wp:Kropa Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Postos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Libertem Kropa Village, depois dividam-se em Teleri, Karstadt e Goa. Todos os postos em até 20 minutos."
+            }
+          ]
+        },
+        {
+          "name": "Ferro-velho",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Todos ao Xunlai Jade Junkyard: impeçam as duas gangues de tomar o local e matem os tenentes delas."
+            }
+          ]
+        },
+        {
+          "name": "Prototype XJ-1",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem Prototype XJ-1 (15 minutos). Antes que ele bata palmas, escondam-se atrás de uma pilha de sucata: as palmas matam."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Echovald está em paz por enquanto. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ew",
+      "name": "The Echovald Wilds: Aspenwood",
+      "pages": [
+        "Use the siege turtles to destroy the shield generators as you fight through the fort"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Aspenwood em breve (no início da noite de Cantha)! Entrem no squad, waypoint Jade Gate <<wp:Jade Gate Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Turtles",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Avancem pelo forte com as siege turtles: três pares de geradores de escudo, 15 minutos até o kill switch."
+            }
+          ]
+        },
+        {
+          "name": "Exterior",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruam os dois geradores externos."
+            }
+          ]
+        },
+        {
+          "name": "Pátio e interior",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Depois os dois geradores do pátio e, em seguida, os dois de dentro."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Aspenwood concluído. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "de",
+      "name": "Dragon's End: The Battle for the Jade Sea",
+      "pages": [
+        "Preparations: North",
+        "The Battle for the Jade Sea"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Preparação"
+        },
+        {
+          "segment": 3,
+          "label": "Jade Sea"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Jade Sea em breve em Dragon's End! Entrem no squad agora e façam os eventos de preparação no norte, centro e sul: cada um dá um stack para os baús finais."
+            }
+          ]
+        },
+        {
+          "name": "Reunião",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Encontro em Jade Quarry <<wp:Jade Quarry Waypoint>> Dividam-se em times: leste, centro e oeste (pelo menos 5 por líder). Tragam alacrity, might e quickness."
+            }
+          ]
+        },
+        {
+          "name": "Escoltas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltem seu time até o posto, matem o Void e o saltspray dragon e destruam os escudos Void (siege turtles ajudam). Quebrem as breakbars!"
+            }
+          ]
+        },
+        {
+          "name": "Outbreaks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Limpem os Void outbreaks: leste e oeste, dividam-se; depois todos em Branded Rise. Joguem a magia Void nos cristais prismáticos."
+            }
+          ]
+        },
+        {
+          "name": "Cristais",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Recarreguem os cinco cristais no Harvest Temple com até um minuto entre eles. A plataforma de cima pega; a de baixo mata e arremessa."
+            }
+          ]
+        },
+        {
+          "name": "Soo-Won",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Subam de tirolesa o Harvest Temple e lutem contra Soo-Won. Boa sorte!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jade Sea está em paz. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gd",
+      "name": "Gyala Delve: The Jade Crisis",
+      "pages": [
+        "The Jade Crisis"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Jade Crisis em Gyala Delve! Entrem no squad e juntem-se para ouvir o pedido de Chul-Moo, waypoint Jadepillar Point <<wp:Jadepillar Point Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Jadepillar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Capturem a base de Jadepillar Point e derrotem o capitão enfurecido."
+            }
+          ]
+        },
+        {
+          "name": "Cavernas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se: escoltem Yao (Mal-Chin) e escoltem Rama e Gorrik para capturar Behemoth's Gap."
+            }
+          ]
+        },
+        {
+          "name": "Jade Pools",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matem o oni blasfemo, escoltem Rama e capturem Luxon Terminus."
+            }
+          ]
+        },
+        {
+          "name": "The Deep",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Desçam mais fundo na mina e matem o ravenous wanderer!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Limpem as últimas ameaças em the Deep antes que o mapa feche. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ar",
+      "name": "Arborstone: Club Canach",
+      "pages": [
+        "Club Canach (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Jogos do Club Canach em Arborstone! Entrem no squad, waypoint Club Canach <<wp:Club Canach Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Corrida de moas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Adivinhem qual mini moa vence e torçam por ele!"
+            }
+          ]
+        },
+        {
+          "name": "Moedas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Coletem o máximo de moedas antes que o tempo acabe!"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bom jogo! Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

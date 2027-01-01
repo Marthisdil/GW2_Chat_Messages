@@ -1,0 +1,318 @@
+{
+  "pack": "heart-of-thorns",
+  "language": "pt-br",
+  "folder": "Heart of Thorns (PT-BR)",
+  "chains": [
+    {
+      "map": "vb",
+      "name": "Verdant Brink: bosses noturnos",
+      "pages": [
+        "Night and the Enemy"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começo da noite"
+        },
+        {
+          "segment": 2,
+          "label": "Bosses da copa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta noturno de Verdant Brink em breve! Entrem no squad, encontro em Pact Encampment <<wp:Pact Encampment Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Noite: pontos de encontro",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Anoiteceu: espalhem-se em grupos pequenos. Segurem e melhorem os pontos de encontro, escoltem soldados, tragam Pact Supplies e retomem os pontos que os Mordrem tomarem."
+            }
+          ]
+        },
+        {
+          "name": "Bosses: divisão",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Os helicópteros chegaram! Dividam-se, um grupo por boss da copa. Peguem o Pact Chopper num ponto de encontro nosso."
+            }
+          ]
+        },
+        {
+          "name": "Bosses: waypoints",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllion: Faren's Flyer <<wp:Faren's Flyer Waypoint>> | Cotoni e Huetzi: Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Tetrad: Mellaggan's Valor <<wp:Mellaggan's Valor Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Wyvern Matriarch: Pact Encampment <<wp:Pact Encampment Waypoint>> | Wyvern Patriarch: Shipwreck Peak <<wp:Shipwreck Peak Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Todos os bosses da copa caíram! Fiquem no mapa até o amanhecer para pegar as recompensas. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ab",
+      "name": "Auric Basin: Tarir",
+      "pages": [
+        "Defending Tarir",
+        "Battle in Tarir"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Começo dos pylons"
+        },
+        {
+          "segment": 2,
+          "label": "Octovine"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta de Auric Basin (Tarir) em breve! Entrem no squad, encontro em Forgotten City <<wp:Forgotten City Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Pylons: postos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pylons: espalhem-se e ajudem os quatro postos a carregar os pylons. Norte <<wp:Northwatch Waypoint>> Leste <<wp:Eastwatch Waypoint>> Sul <<wp:Southwatch Waypoint>> Oeste <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Desafios",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pylons prontos! Façam os desafios Enchanted Armor nos postos, depois vão para o seu portão."
+            }
+          ]
+        },
+        {
+          "name": "Octovine: portões",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Octovine: escolham um portão e fiquem nele. Norte <<wp:Northwatch Waypoint>> Leste <<wp:Eastwatch Waypoint>> Sul <<wp:Southwatch Waypoint>> Oeste <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Octovine: dicas dos portões",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Norte: sprays de herbicida e torretas. Leste: planem e soltem Exalted Bombs. Sul: movam os Exalted Explosives com knockback, launch ou pull. Oeste: virem um Sporeling."
+            }
+          ]
+        },
+        {
+          "name": "Timer de abate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "O primeiro octovine caiu! Os outros três precisam morrer em até 2 minutos, ou se curam."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tarir está a salvo! Valeu por virem, pessoal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "Tangled Depths: Chak Gerent",
+      "pages": [
+        "Against the Chak Gerent",
+        "Rata Novus Lane",
+        "Nuhoch Lane",
+        "Ogre Lane",
+        "SCAR Lane"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Chak Gerent"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Chak Gerent de Tangled Depths em breve! Entrem no squad: quatro lanes (Rata Novus, Nuhoch, Ogre, SCAR), cerca de 15 pessoas cada."
+            }
+          ]
+        },
+        {
+          "name": "Lanes: divisão",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se nas quatro lanes, cerca de 15 em cada. Waypoint central: Ley-Line Confluence <<wp:Ley-Line Confluence Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Lanes: Rata Novus <<wp:Rata Novus Waypoint>> Nuhoch <<wp:Teku Nuhoch Waypoint>> Ogre <<wp:Ogre Camp Waypoint>> SCAR <<wp:SCAR Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Atrair o Gerent",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Atraiam o Gerent: Ogre quebra ovos, Nuhoch pisa nos nódulos, Rata Novus energiza os golems, SCAR defende o Megathumper. Alguns por lane param os chak que correm para o canhão."
+            }
+          ]
+        },
+        {
+          "name": "Todo o dano",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "O Gerent fica exposto por 3 minutos: todo o dano nele! Cuidado com os knockbacks e fiquem fora das nuvens roxas."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Chak Gerent caiu! O portal para Dragon's Stand perto de Ley-Line Confluence abre por um tempo. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ds",
+      "name": "Dragon's Stand",
+      "pages": [
+        "Advancing on the Blighting Towers",
+        "Dragon's Stand (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Começa"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta de Dragon's Stand em breve! Entrem no squad em Pact Base Camp <<wp:Pact Base Camp Waypoint>>. Três lanes precisam de 5+ pessoas cada para começar."
+            }
+          ]
+        },
+        {
+          "name": "Lanes: divisão",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividam-se em 3 lanes, 5+ em cada estrategista: norte Jazmei, centro Dutch, sul Ranara. Façam os eventos de apoio, depois escoltem as tropas."
+            },
+            {
+              "channel": "squad",
+              "text": "Norte: Pact Base Camp <<wp:Pact Base Camp Waypoint>> Centro e sul: Pact Base Camp Southern <<wp:Pact Base Camp Southern Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lanes: escolta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltem as tropas até o próximo acampamento e matem o Mordrem Spitfire lá. Quando o comandante da lane vier, matem-no antes que ele chegue às tropas."
+            }
+          ]
+        },
+        {
+          "name": "Torres",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nas Blighting Towers: grupo pequeno no boss; o resto circula a torre e mantém os 3 Ley Energy Collectors derrubados. O boss fica imune se um estiver de pé."
+            }
+          ]
+        },
+        {
+          "name": "Mouth: ilhas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Mouth of Mordremoth! Espalhem-se pelas ilhas: quebrem os Disruption Pods e as vinhas, acertem a cabeça e o corpo."
+            }
+          ]
+        },
+        {
+          "name": "Mouth: morteiros",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Está mordendo uma plataforma! Um grupo atordoa; o resto pega os morteiros do helicóptero caído e bombardeia de cima."
+            }
+          ]
+        },
+        {
+          "name": "Mouth: ilhas presas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ela se enrolou em duas ilhas! Matem rápido os champions lá dentro: eles ficam mais fortes se forem deixados vivos."
+            }
+          ]
+        },
+        {
+          "name": "Valeu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "A Mouth of Mordremoth caiu! Peguem os baús, o mapa fecha em 25 minutos. Valeu, pessoal!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

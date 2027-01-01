@@ -1300,7 +1300,13 @@ reviewer is a native Brazilian Portuguese speaker who plays the game.
   `docs/nexus-library-listing.md` with its HTML copy, `CLAUDE.md`, and `CHANGELOG.md`. The rows in
   `docs/screenshots.md` that show the language dropdown change with it.
 
-### Step 4: the chain packs
+### Step 4: the chain packs (made 2027-01-01, not in the library yet)
+
+**As made:** the 12 sources are in `tools/meta_pack/src/pt-br/`, written on Sonnet and checked on Opus against the
+English. The words used are in `tools/meta_pack/words_pt-br.md`; the messages speak to the squad in the plural
+imperative ("Dividam-se"). The map in a chain's note keeps its English name (`english_map_names` in
+`languages.json`); German, French and Spanish still need the official one. **Left:** the import into the
+macro pack library, a pull request there, after the addon's release and the pin update.
 
 Its own PR, after "Chain packs in four languages" is merged and after step 3, following that design:
 sources in `tools/meta_pack/src/pt-br/`, files ending in `_pt-br`, folders marked **(PT-BR)**. They
@@ -4552,7 +4558,8 @@ to the sending code, waiting for the review of the English packs.
 
 ### Decisions (owner, 2026-12-24)
 
-1. All three languages in one go. A later English fix is made in all four languages.
+1. All three languages in one go. A later English fix is made in all four languages
+   (five since 2027-01-01, with Brazilian Portuguese).
 2. `packs/en/`, `packs/de/`, `packs/fr/`, `packs/es/`. The translations' files end in the language
    (`packs/de/heart-of-thorns_de.json`); English keeps `heart-of-thorns.json`.
 3. The facts files move to `private/meta_pack_facts/` (the owner's PC only, never committed).
