@@ -37,7 +37,7 @@ One English word is always the same Portuguese one, in all 12 packs and as in
 | Starts (label) | Começa |
 | meet at / near | encontro em / perto de |
 | everyone | todos |
-| commander | commander |
+| commander (the squad's); an enemy commander | commander; comandante |
 | waypoint | waypoint (o) |
 | group; small group | grupo; grupo pequeno |
 | split up; as a step name | dividam-se; divisão |
