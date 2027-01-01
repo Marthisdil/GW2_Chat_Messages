@@ -33,7 +33,7 @@ static void EachSymbol(const std::function<void(const Group&, const Part&, const
 
 static void TestTable()
 {
-    const std::vector<std::string> keys = {"calls",    "wvw",         "pvp",      "pve",   "raids",
+    const std::vector<std::string> keys = {"calls",    "messages", "wvw",         "pvp",      "pve",   "raids",
                                            "fractals", "roleplaying", "fighting", "other", "shapes"};
     CHECK(BoxSymbols::GroupCount() == keys.size());
     size_t game = 0, other = 0, shapes = 0;
@@ -41,21 +41,20 @@ static void TestTable()
     {
         const Group& group = BoxSymbols::Groups()[g];
         CHECK(group.Key == keys[g]);
-        CHECK(group.StartsFolded == (g >= 8));
-        CHECK(group.Count == (g == 8 ? 7u : 1u));
+        CHECK(group.StartsFolded == (g >= 9));
+        CHECK(group.Count == (g == 9 ? 7u : g == 1 ? 4u : 1u));
         size_t n = 0;
         for (size_t p = 0; p < group.Count; p++)
         {
             n += group.Parts[p].Count;
-            CHECK((group.Parts[p].Label != nullptr) == (g == 8));
+            CHECK((group.Parts[p].Label != nullptr) == (g == 1 || g == 9));
         }
-        (g < 8 ? game : g == 8 ? other : shapes) += n;
+        (g < 9 ? game : g == 9 ? other : shapes) += n;
     }
-    CHECK(game == 111);
-    CHECK(other == 138);
+    CHECK(game == 157);
+    CHECK(other == 132);
     CHECK(shapes == 49);
 
-    uint32_t              next = 0xE000;
     std::set<uint32_t>    numbers;
     std::set<std::string> names, icons;
     EachSymbol([&](const Group& g, const Part&, const Symbol& s) {
@@ -69,11 +68,11 @@ static void TestTable()
         CHECK((s.Artist == nullptr) == shape);
         CHECK(BoxSymbols::IsIcon(s.Cp) == !shape);
         if (shape) return;
-        CHECK(s.Cp == next++);
+        CHECK(s.Cp >= 0xE000 && s.Cp < 0xE121);
         CHECK(icons.insert(std::string(s.Artist) + "/" + s.Icon).second); // two artists drew a "fairy"
     });
-    CHECK(next == 0xE0F9);
-    CHECK(!BoxSymbols::Find('A') && !BoxSymbols::Find(0xE0F9) && !BoxSymbols::Find(0) && !BoxSymbols::IsIcon(0xE0F9));
+    CHECK(icons.size() == 0xE121 - 0xE000); // no number is left out
+    CHECK(!BoxSymbols::Find('A') && !BoxSymbols::Find(0xE121) && !BoxSymbols::Find(0) && !BoxSymbols::IsIcon(0xE121));
 }
 
 // Saved labels hold these numbers: a change of any breaks them.
@@ -87,6 +86,9 @@ static void TestPinned()
     CHECK(is(0xE00C, "Castle"));
     CHECK(is(0xE06F, "Wolf"));
     CHECK(is(0xE0F8, "Exit"));
+    CHECK(is(0xE0B9, "Bell")); // moved to another group with its number
+    CHECK(is(0xE0F9, "Speech"));
+    CHECK(is(0xE120, "Vote"));
 }
 
 // The reference list and the table say the same, in the same order.
@@ -120,7 +122,7 @@ static void TestMatchesTheList()
             list.push_back(line);
         }
     }
-    CHECK(list.size() == 249 + 9 + 7);
+    CHECK(list.size() == 289 + 10 + 4 + 7);
     CHECK(list == table);
 }
 
@@ -131,7 +133,7 @@ static void TestFonts()
     const std::string shapes = ReadFont("resources/fonts/symbols.ttf");
     CHECK(icons.size() > 10000);
     CHECK(!FontHas(icons, 'A'));
-    CHECK(!FontHas(icons, 0xE0F9));
+    CHECK(!FontHas(icons, 0xE121));
     EachSymbol([&](const Group&, const Part&, const Symbol& s) {
         CHECK(FontHas(s.Icon ? icons : shapes, s.Cp));
         // Never offered for chat.
@@ -147,7 +149,7 @@ static void TestSymbolOf()
     CHECK(BoxSymbols::SymbolOf("A") == 0);
     CHECK(BoxSymbols::SymbolOf("\xE2\x98\x85\xE2\x98\x85") == 0);
     CHECK(BoxSymbols::SymbolOf("A\xE2\x98\x85") == 0);
-    CHECK(BoxSymbols::SymbolOf("\xEE\x83\xB9") == 0); // U+E0F9: after the last icon
+    CHECK(BoxSymbols::SymbolOf("\xEE\x84\xA1") == 0); // U+E121: after the last icon
     CHECK(BoxSymbols::SymbolOf("\xE2\x98") == 0);     // cut off
 }
 
@@ -219,7 +221,7 @@ static void TestReadsUntrusted()
         CHECK(s.Recent().empty() && Folds(s) == "other shapes ");
     }
     Saved s;
-    s.FromJson(nlohmann::json::parse("{\"recent\": [7, \"\", \"A\", \"\xE2\x98\x85\xE2\x98\x85\", \"\xEE\x83\xB9\", null, [\"\xE2\x98\x85\"], \"\xE2\x98\x85\", "
+    s.FromJson(nlohmann::json::parse("{\"recent\": [7, \"\", \"A\", \"\xE2\x98\x85\xE2\x98\x85\", \"\xEE\x84\xA1\", null, [\"\xE2\x98\x85\"], \"\xE2\x98\x85\", "
                                      "\"\xE2\x98\x85\", \"\xEE\x80\x80\"], \"folded\": [\"mauve\", 3, null, \"pve\", \"pve\"]}"));
     CHECK((s.Recent() == std::vector<uint32_t>{0x2605, 0xE000}));
     CHECK(Folds(s) == "pve ");
@@ -267,18 +269,18 @@ static void TestSearches()
     for (const char* none : {"", "   "})
     {
         const auto view = BoxSymbols::Build(none, s);
-        CHECK(view.size() == 10);
+        CHECK(view.size() == 11);
         size_t n = 0;
         for (size_t g = 0; g < view.size(); g++)
         {
-            CHECK(view[g].What == &BoxSymbols::Groups()[g] && view[g].Open == (g < 8) && view[g].Parts.empty() == (g >= 8));
+            CHECK(view[g].What == &BoxSymbols::Groups()[g] && view[g].Open == (g < 9) && view[g].Parts.empty() == (g >= 9));
             for (const auto& p : view[g].Parts) n += p.Symbols.size();
         }
-        CHECK(n == 111);
+        CHECK(n == 157);
     }
     s.SetFolded("other", false);
     const auto open = BoxSymbols::Build("", s);
-    CHECK(open.size() == 10 && open[8].Open && open[8].Parts.size() == 7);
+    CHECK(open.size() == 11 && open[9].Open && open[9].Parts.size() == 7);
 }
 
 void RunBoxSymbolsTests()

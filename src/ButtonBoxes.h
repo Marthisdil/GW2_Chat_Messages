@@ -38,6 +38,7 @@ namespace ButtonBoxes
         uint64_t    Id = 0;
         std::string Label;  // 1 to kMaxLabel characters; empty: Default (made from the name)
         std::string Colour; // a FolderColours key, also one this version doesn't know; empty: Default
+        std::string Ink;    // kInkWhite, kInkBlack or a newer version's key; empty: Automatic (DarkLabel)
     };
 
     struct Box
@@ -102,7 +103,7 @@ namespace ButtonBoxes
         bool RemoveItem(uint64_t aItem);                       // from every box, locked or not
 
         // Each is false when nothing changed.
-        bool SetLook(uint64_t aBox, uint64_t aItem, const std::string& aLabel, const std::string& aColour);
+        bool SetLook(uint64_t aBox, uint64_t aItem, const std::string& aLabel, const std::string& aColour, const std::string& aInk);
         bool Rename(uint64_t aBox, const std::string& aName);
         bool SetShown(uint64_t aBox, bool aOn);
         bool SetLocked(uint64_t aBox, bool aOn);
@@ -135,6 +136,15 @@ namespace ButtonBoxes
     std::string LabelOf(const Square& aSquare, const std::string& aName, const CanDraw& aCanDraw);
     // Black reads better than white on this colour (0..1; WCAG's contrast).
     bool DarkText(float aR, float aG, float aB);
+
+    // "Symbol colour" (Square::Ink, saved as "symbol_colour"): what a square's symbol, letters, countdown and
+    // corner mark are drawn in.
+    constexpr const char* kInkWhite = "white";
+    constexpr const char* kInkBlack = "black";
+    // Black, or else white, on this colour: the one that was chosen, and with any other key the one that
+    // reads better. aOwnColour: the square has its own colour now, so it isn't gold or greyed. On those it's
+    // always the one that reads better: a turn that waits must never be hard to see.
+    bool DarkLabel(const std::string& aInk, bool aOwnColour, float aR, float aG, float aB);
 
     // --- A schedule's square ------------------------------------------------------------------------
     // The open box of a scheduled macro or schedule chain (ScheduleBoxes) that has a square in a shown

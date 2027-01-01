@@ -21,7 +21,7 @@ paths:
 
 Whenever something needs an icon (a new feature, a button, a wiki page), look at
 **[game-icons.net](https://game-icons.net)** first (owner, 2026-12-30): over 4,200 icons in one colour and one style,
-made for games. Button boxes use 249 of them (`docs/reference/button-box-symbols.md`).
+made for games. Button boxes use 289 of them (`docs/reference/button-box-symbols.md`).
 
 - **Licence:** [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), a few CC0. Each artist has a folder, and
   `license.txt` in the repository says who they are. Use an icon only when its artist is listed there.

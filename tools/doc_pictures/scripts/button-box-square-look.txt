@@ -94,6 +94,8 @@ type "Megaphone"
 wait 300
 click "Calls" in "##symbols" left by -18 29
 wait 200
+click "White"
+wait 200
 click "Close"
 wait 200
 rightclick at 594 297
@@ -194,4 +196,4 @@ click "Colour:" partly right by 148 0
 wait 200
 park
 wait 300
-shot button-box-square-look.png at 495 200 620 600
+shot button-box-square-look.png at 495 170 640 610

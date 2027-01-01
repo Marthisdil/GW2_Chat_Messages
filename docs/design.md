@@ -1883,6 +1883,7 @@ folder, chain, scheduled macro or schedule chain a square stands for.
 |---|---|---|
 | 1a | Button boxes, squares, dragging, **Add...**, colours and letters, for macros, folders and chains | built 2026-12-31 |
 | 1b | The 298 symbols: the icon font, the symbol list, the credits | built 2026-12-31 |
+| after 2 | **Messages and announcements** (338 symbols now) and **Symbol colour** | built 2027-01-01 |
 | 2 | Scheduled macros and schedule chains, and the clip | built 2026-12-31 |
 
 **Decided for 1a** (owner, 2026-12-31, with its plan):
@@ -2018,7 +2019,8 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
 - **Its settings,** in a small pop-up with live effect (right-click > **Look...**): **Columns** (1 to 10, starts at
   4), **Square size** (28 to 56 px at the base text size, starts at 40, follows the text size setting) and **Show the
   name** (on). When the columns don't fit on the screen, fewer are drawn.
-- **A square** is filled with its colour, with its label in black or white, whichever reads better on it.
+- **A square** is filled with its colour, with its label in black or white, whichever reads better on it, or the one picked
+  with **Symbol colour**.
   - **Colour:** the eight folder colours, or **Default**: a folder's or chain's own colour, else the first line's
     channel colour (a schedule chain: its first stage's).
   - **Label:** 1 to 3 characters, or one symbol from **Change look...**. **Default** is
@@ -2026,6 +2028,12 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
     single word. It follows a rename. Characters that neither font can draw are left out. With none left, a chosen
     label falls back to the default one, and the default one to a dot. A label too wide for its square is drawn
     smaller.
+  - **Symbol colour** (owner, 2027-01-01): **Automatic** (the start value: whichever reads better, black on all eight
+    colours), **White** or **Black**, for each square. It's also the letters', countdown's and corner mark's colour, so a square
+    never mixes the two. White is faint on yellow, green and teal; it's allowed, since the square in the window shows it. A gold
+    or greyed square is always **Automatic**: a turn that waits must be easy to see (`ButtonBoxes::DarkLabel`). Not behind
+    **Advanced options**: a plain choice of looks. Saved as `"symbol_colour"`; a key this version doesn't know is drawn as
+    **Automatic** and kept.
 - **The corner mark** (a small triangle, bottom right) is on every square whose click opens something. A square
   without it sends at once.
 - **Changing them:** right-click > **Change look...** opens a pop-up with the colours, a text box for the letters, and
@@ -2036,9 +2044,11 @@ draw one colour only); a player's own picture files (a new untrusted input, and 
 *(Owner, 2026-12-30: first a group of 30 to 40, then this longer list in place of the character picker's 350.)* A
 square's symbol is only drawn on our window, never sent, so it needn't be one the game's chat can show.
 
-- **298 symbols, one colour:** 111 in eight game groups (**Calls**, **World vs World**, **Player vs Player**, **Player
-  vs Environment**, **Raids**, **Fractals**, **Roleplaying**, **Fighting and elements**), 138 in **Other** (animals,
+- **338 symbols, one colour:** 157 in nine game groups (**Calls**, **Messages and announcements**, **World vs World**,
+  **Player vs Player**, **Player vs Environment**, **Raids**, **Fractals**, **Roleplaying**, **Fighting and elements**), 132 in **Other** (animals,
   creatures, nature, food and drink, things, armour, people and signs), and 49 in **Shapes, arrows and numbers**.
+- **Messages and announcements** (owner, 2027-01-01) has four parts with a small heading each: announcements, talking, letters and
+  notes, signals and signs. Of its 46 icons 40 are new, and 6 moved there from **Other** with their numbers.
 - **The list,** with each icon's name and artist: `docs/reference/button-box-symbols.md`.
 - **Shapes, arrows and numbers** come from the character picker's font: ■ □ ▲ △ ▼ ▽ ◀ ▶ ◆ ◇ ● ○, ← ↑ → ↓ ↖ ↗ ↘ ↙ ↺ ↻,
   ★ ☆ ♥ ♡ ♠ ♣ ♦ and ① to ⑳. The picker's other symbols aren't offered, but one pasted into the letters box is drawn.
@@ -2051,8 +2061,8 @@ square's symbol is only drawn on our window, never sent, so it needn't be one th
 - **A font of their own,** `resources/fonts/game-icons.ttf` ("Chat Game Icons"), made by `tools/build_icon_font.py` (fontTools) from the
   icons' files at the commit in the list, with the black background left out. They can't go into `symbols.ttf`: the SIL
   Open Font License wants a changed font to stay under that licence as a whole.
-- **Numbers:** ImGui's characters are 16 bits here, so each icon gets a place in the private range, U+E000 on, in the
-  list's order. That number is saved in `"label"`: it's never changed or used again, and new icons go at the end.
+- **Numbers:** ImGui's characters are 16 bits here, so each icon gets a place in the private range, U+E000 on. That
+  number is saved in `"label"`: it's never changed or used again, and a new icon gets the next free one, whatever its group.
 - **Loading:** `src/IconFont.*`, as `SymbolFont` does (`src/EmbeddedFont.*` has what they share), and Nexus gets one text with
   all of them, or a released Nexus leaves them out. Icons are drawn at any square size from one size.
 - **Adding one later:** the steps, the tools and where they come from are in `docs/reference/button-box-symbols.md`, "Adding an
@@ -2079,6 +2089,7 @@ background). Nothing may suggest that the artists endorse the addon.
 │  WP  │ Waypoint        the square as it will be
 └──────┘
 Colour:   [■][■][■][■][■][■][■][■][■]
+Symbol colour: (•) Automatic ( ) White ( ) Black
 Letters:  [WP ]
 Symbol:   [Search                                 ]
 ┌─────────────────────────────────────────────────┐
@@ -2095,7 +2106,7 @@ Icons from game-icons.net
 ```
 
 - **One scrolling list,** the game groups first and open, **Other** and **Shapes, arrows and numbers** after them and
-  folded. **Other** has a small heading for each of its parts. Which ones are folded is remembered.
+  folded. **Messages and announcements** and **Other** have a small heading for each of their parts. Which ones are folded is remembered.
 - **Hovering** over a symbol shows its name and previews it on the square. A click picks it, and the window stays open
   to try another. Picking a symbol empties the letters box, and typing letters drops the symbol.
 - **Search** matches names in every group, folded or not, and shows what fits under its group's heading. Folding isn't
@@ -2225,7 +2236,7 @@ what a click on **Send** does are unchanged.
   ```json
   {"id": "<16 hex digits>", "name": "WvW", "shown": true, "locked": false, "show_name": true,
    "columns": 4, "square": 40, "x": 1200, "y": 300, "screen_w": 2560, "screen_h": 1440,
-   "squares": [{"id": "<16 hex digits>", "label": "WP", "colour": "blue"}, {"id": "<16 hex digits>"}]}
+   "squares": [{"id": "<16 hex digits>", "label": "WP", "colour": "blue", "symbol_colour": "white"}, {"id": "<16 hex digits>"}]}
   ```
 
   `label` and `colour` are left out for **Default**. `x` to `screen_h` are written once it was moved, as for a button.

@@ -1,7 +1,8 @@
 # The symbols for button boxes
 
-The list behind "Game symbols" in [design.md](../design.md) ("Button boxes"): 249 icons from
-[game-icons.net](https://game-icons.net), 111 in the game groups and 138 in **Other**. Picked with the owner 2026-12-30.
+The list behind "Game symbols" in [design.md](../design.md) ("Button boxes"): 289 icons from
+[game-icons.net](https://game-icons.net), 157 in the game groups and 132 in **Other**. Picked with the owner 2026-12-30, and 2027-01-01
+(**Messages and announcements**: 40 new ones, and 6 moved there from **Other**).
 `src/BoxSymbolTable.cpp` is the same list for the addon, and `tests/BoxSymbolsTests.cpp` checks that the two are equal.
 
 - **Source:** the [game-icons/icons](https://github.com/game-icons/icons) repository at commit `82d948812bfe3f269ef8f731dcdb07b08160edc4`. An icon's file is
@@ -9,7 +10,7 @@ The list behind "Game symbols" in [design.md](../design.md) ("Button boxes"): 24
   hyphens, except HeavenlyDog's: `heavenly-dog` (`FOLDERS` in `tools/build_icon_font.py`).
 - **Licence:** [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (its
   [license.txt](https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/license.txt), read 2026-12-30).
-- **Artists:** Lorc (130), Delapouite (96), Skoll (10), Sbed (6), Caro Asercion (2), HeavenlyDog (1), John Colburn (1), DarkZaitzev (1), Carl Olsen (1), Aussiesim (1).
+- **Artists:** Lorc (140), Delapouite (122), Skoll (13), Sbed (7), Caro Asercion (2), HeavenlyDog (1), John Colburn (1), DarkZaitzev (1), Carl Olsen (1), Aussiesim (1).
 - The order here is the order in the picker. **Name** is what the player sees and searches.
 - **Number** is the icon's place in the font, and what's saved in a square's label. It's never changed or used for another icon.
 - The 49 characters of **Shapes, arrows and numbers** aren't icons. They come from `resources/fonts/symbols.ttf`.
@@ -26,10 +27,10 @@ with (2026-12-31), neither of them part of the addon or the repository:
 
 1. **Pick it** as `.claude/rules/resources.md`, "Finding a new icon", says: search the names, look at the drawing, check the artist in
    `license.txt`.
-2. **Add its row here,** in the group where it belongs, with **the next free number: U+E0F9**. Say the new next one here. The
+2. **Add its row here,** in the group where it belongs, with **the next free number: U+E121**. Say the new next one here. The
    numbers of the others stay, so a group's numbers needn't be in order after that.
-3. **Add the same row** to `src/BoxSymbolTable.cpp`. In `tests/BoxSymbolsTests.cpp`, change the counts, and in `TestTable` the check
-   that the numbers go up by one.
+3. **Add the same row** to `src/BoxSymbolTable.cpp`. In `tests/BoxSymbolsTests.cpp`, change the counts and the next free
+   number (also as UTF-8 bytes in `TestSymbolOf` and `TestReadsUntrusted`), and in `tests/LicencesTests.cpp` the count.
 4. **Get the two tools** into `build\` (git ignores it) and make the font, from the repository's folder:
    ```powershell
    py -m venv build\venv
@@ -63,6 +64,74 @@ with (2026-12-31), neither of them part of the addon or the repository:
 | U+E009 | Gather here | `convergence-target` | Delapouite |
 | U+E00A | Megaphone | `megaphone` | Delapouite |
 | U+E00B | Crown | `crown` | Lorc |
+
+## Messages and announcements
+
+### Announcements
+
+| Number | Name | Icon | Artist |
+|---|---|---|---|
+| U+E0F9 | Speech | `public-speaker` | Delapouite |
+| U+E0FA | Bugle | `bugle-call` | Lorc |
+| U+E0FB | Hunting horn | `hunting-horn` | Lorc |
+| U+E0FC | Herald | `trumpet-flag` | Delapouite |
+| U+E0FD | Gong | `gong` | Delapouite |
+| U+E0B9 | Bell | `ringing-bell` | Lorc |
+| U+E0FE | Whistle | `whistle` | Delapouite |
+| U+E0FF | Alarm bell | `ringing-alarm` | Delapouite |
+| U+E100 | Siren | `siren` | Skoll |
+| U+E101 | Rally | `rally-the-troops` | Lorc |
+| U+E102 | Shouting | `shouting` | Lorc |
+
+### Talking
+
+| Number | Name | Icon | Artist |
+|---|---|---|---|
+| U+E0E6 | Chat bubble | `chat-bubble` | Delapouite |
+| U+E0E7 | Conversation | `conversation` | Lorc |
+| U+E103 | Discussion | `discussion` | Delapouite |
+| U+E104 | Messages | `talk` | Skoll |
+| U+E105 | Singing | `sing` | Lorc |
+| U+E106 | Lips | `lips` | Lorc |
+| U+E107 | Listen | `human-ear` | Delapouite |
+| U+E108 | Not listening | `hearing-disabled` | Skoll |
+| U+E0E9 | Silence | `mute` | Delapouite |
+| U+E109 | Team plan | `team-idea` | Delapouite |
+
+### Letters and notes
+
+| Number | Name | Icon | Artist |
+|---|---|---|---|
+| U+E10A | Envelope | `envelope` | Lorc |
+| U+E10B | Mailbox | `mailbox` | Delapouite |
+| U+E10C | Post office | `post-office` | Delapouite |
+| U+E10D | Stamp | `post-stamp` | Delapouite |
+| U+E10E | Dove | `dove` | Lorc |
+| U+E10F | Tied scroll | `tied-scroll` | Lorc |
+| U+E110 | Scroll and quill | `scroll-quill` | Delapouite |
+| U+E111 | Pinned note | `stabbed-note` | Delapouite |
+| U+E112 | Hanging sign | `hanging-sign` | Delapouite |
+| U+E113 | Newspaper | `newspaper` | Delapouite |
+| U+E114 | Notebook | `notebook` | Delapouite |
+| U+E115 | Pencil | `pencil` | Delapouite |
+
+### Signals and signs
+
+| Number | Name | Icon | Artist |
+|---|---|---|---|
+| U+E116 | Microphone | `microphone` | Delapouite |
+| U+E117 | Studio microphone | `old-microphone` | Delapouite |
+| U+E118 | Radio tower | `radio-tower` | Delapouite |
+| U+E119 | Signal | `aerial-signal` | Lorc |
+| U+E11A | Radio | `pocket-radio` | Delapouite |
+| U+E11B | Walkie-talkies | `walkie-talkie` | Delapouite |
+| U+E11C | Headphones | `headphones` | Delapouite |
+| U+E0F6 | Sound on | `sound-on` | Delapouite |
+| U+E0F7 | Sound off | `sound-off` | Delapouite |
+| U+E11D | Phone | `phone` | Delapouite |
+| U+E11E | Info | `info` | Delapouite |
+| U+E11F | Question | `help` | Sbed |
+| U+E120 | Vote | `vote` | Delapouite |
 
 ## World vs World
 
@@ -298,7 +367,6 @@ with (2026-12-31), neither of them part of the addon or the repository:
 |---|---|---|---|
 | U+E0B7 | Torch | `torch` | Delapouite |
 | U+E0B8 | Lantern | `lantern` | Lorc |
-| U+E0B9 | Bell | `ringing-bell` | Lorc |
 | U+E0BA | Magnifying glass | `magnifying-glass` | Lorc |
 | U+E0BB | Binoculars | `binoculars` | Delapouite |
 | U+E0BC | Umbrella | `umbrella` | Lorc |
@@ -353,10 +421,7 @@ with (2026-12-31), neither of them part of the addon or the repository:
 | U+E0E3 | Pointing | `pointing` | Lorc |
 | U+E0E4 | High five | `high-five` | Lorc |
 | U+E0E5 | Strong | `strong` | Lorc |
-| U+E0E6 | Chat bubble | `chat-bubble` | Delapouite |
-| U+E0E7 | Conversation | `conversation` | Lorc |
 | U+E0E8 | Thinking | `think` | Delapouite |
-| U+E0E9 | Silence | `mute` | Delapouite |
 | U+E0EA | Surprised | `surprised` | Lorc |
 | U+E0EB | Shrug | `shrug` | Delapouite |
 | U+E0EC | Sleepy | `sleepy` | Lorc |
@@ -369,6 +434,4 @@ with (2026-12-31), neither of them part of the addon or the repository:
 | U+E0F3 | Walk | `walk` | Delapouite |
 | U+E0F4 | Upgrade | `upgrade` | Delapouite |
 | U+E0F5 | Target | `targeting` | Lorc |
-| U+E0F6 | Sound on | `sound-on` | Delapouite |
-| U+E0F7 | Sound off | `sound-off` | Delapouite |
 | U+E0F8 | Exit | `exit-door` | Delapouite |
