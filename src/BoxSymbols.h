@@ -13,6 +13,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <vector>
+
+#include <nlohmann/json_fwd.hpp>
 
 namespace BoxSymbols
 {
@@ -48,4 +51,48 @@ namespace BoxSymbols
     bool IsIcon(uint32_t aCp);
     // The symbol a label is: exactly one character, and one of the list. Else 0.
     uint32_t SymbolOf(const std::string& aLabel);
+
+    // --- What's saved ---------------------------------------------------------------------------
+
+    constexpr const char* kSetting   = "button_box_symbols"; // settings.json: {"recent": ["\u2605"], "folded": ["other", "shapes"]}
+    constexpr size_t      kMaxRecent = 10;
+
+    // The last symbols picked, and which groups are folded.
+    class Saved
+    {
+    public:
+        Saved();
+        void Picked(uint32_t aCp); // to the front, once; one that isn't in the list is ignored
+        const std::vector<uint32_t>& Recent() const { return m_Recent; } // newest first
+
+        bool Folded(const char* aKey) const;
+        void SetFolded(const char* aKey, bool aOn); // an unknown group: ignored
+
+        // Untrusted: what isn't a symbol of the list or a group's key is skipped. Without a readable
+        // "folded" the groups are as at the start.
+        void FromJson(const nlohmann::json& aJson);
+        nlohmann::json ToJson() const;
+
+    private:
+        std::vector<uint32_t> m_Recent;
+        std::vector<bool>     m_Folded; // one a group
+    };
+
+    // --- What the list shows --------------------------------------------------------------------
+
+    struct ViewPart
+    {
+        const char*                Label = nullptr;
+        std::vector<const Symbol*> Symbols; // never empty
+    };
+    struct ViewGroup
+    {
+        const Group*          What = nullptr;
+        bool                  Open = false;
+        std::vector<ViewPart> Parts; // none when it's folded
+    };
+    // Without a search every group, the folded ones closed. With one, only the symbols with it in their
+    // name (case and accents ignored), in every group, folded or not; empty: there's none.
+    // Built when the search or a fold changes, never per frame.
+    std::vector<ViewGroup> Build(const std::string& aSearch, const Saved& aSaved);
 }

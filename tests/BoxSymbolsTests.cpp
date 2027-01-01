@@ -12,12 +12,15 @@
 #include <string>
 #include <vector>
 
+#include <nlohmann/json.hpp>
+
 #include "CharPicker.h"
 #include "FontFile.h"
 #include "TestCheck.h"
 
 using BoxSymbols::Group;
 using BoxSymbols::Part;
+using BoxSymbols::Saved;
 using BoxSymbols::Symbol;
 
 static void EachSymbol(const std::function<void(const Group&, const Part&, const Symbol&)>& aDo)
@@ -154,6 +157,136 @@ static void TestSymbolOf()
     CHECK(BoxSymbols::SymbolOf("\xE2\x98") == 0);     // cut off
 }
 
+static void TestRecents()
+{
+    Saved s;
+    CHECK(s.Recent().empty());
+    s.Picked(0x41); // not in the list
+    CHECK(s.Recent().empty());
+    for (uint32_t i = 0; i < 11; i++) s.Picked(0xE000 + i);
+    CHECK(s.Recent().size() == BoxSymbols::kMaxRecent);
+    if (s.Recent().size() != BoxSymbols::kMaxRecent) return;
+    CHECK(s.Recent().front() == 0xE00A && s.Recent().back() == 0xE001);
+    s.Picked(0xE005);
+    CHECK(s.Recent().size() == BoxSymbols::kMaxRecent && s.Recent()[0] == 0xE005 && s.Recent()[1] == 0xE00A);
+    s.Picked(0x2605);
+    CHECK(s.Recent().front() == 0x2605 && s.Recent().back() == 0xE002);
+}
+
+// The folded groups' keys, in order.
+static std::string Folds(const Saved& aSaved)
+{
+    std::string out;
+    for (size_t g = 0; g < BoxSymbols::GroupCount(); g++)
+        if (aSaved.Folded(BoxSymbols::Groups()[g].Key)) out += std::string(BoxSymbols::Groups()[g].Key) + " ";
+    return out;
+}
+
+static void TestFolds()
+{
+    Saved s;
+    CHECK(Folds(s) == "other shapes ");
+    s.SetFolded("mauve", true);
+    s.SetFolded("mauve", false);
+    CHECK(Folds(s) == "other shapes " && !s.Folded("mauve"));
+    s.SetFolded("other", false);
+    s.SetFolded("wvw", true);
+    CHECK(Folds(s) == "wvw shapes ");
+}
+
+static void TestRoundTrip()
+{
+    const nlohmann::json j = nlohmann::json::parse("{\"recent\": [\"\xE2\x98\x85\"], \"folded\": [\"other\", \"shapes\"]}");
+    Saved s;
+    s.FromJson(j);
+    CHECK(s.Recent() == std::vector<uint32_t>{0x2605});
+    CHECK(s.ToJson() == j);
+
+    Saved a;
+    a.Picked(0xE0F8);
+    a.Picked(0x2460);
+    a.SetFolded("other", false);
+    a.SetFolded("shapes", false);
+    a.SetFolded("calls", true);
+    Saved b;
+    b.FromJson(nlohmann::json::parse(a.ToJson().dump())); // as it's read from the file
+    CHECK(b.Recent() == a.Recent() && Folds(b) == "calls ");
+    CHECK(Saved().ToJson() == nlohmann::json::parse(R"({"recent": [], "folded": ["other", "shapes"]})"));
+}
+
+static void TestReadsUntrusted()
+{
+    for (const char* text : {"null", "5", "[]", "{}", "\"other\"", R"({"recent": 5, "folded": {}})", R"({"recent": {"a": 1}, "folded": "other"})"})
+    {
+        Saved s;
+        s.Picked(0xE000);
+        s.SetFolded("calls", true);
+        s.FromJson(nlohmann::json::parse(text)); // what was there before is gone
+        CHECK(s.Recent().empty() && Folds(s) == "other shapes ");
+    }
+    Saved s;
+    s.FromJson(nlohmann::json::parse("{\"recent\": [7, \"\", \"A\", \"\xE2\x98\x85\xE2\x98\x85\", \"\xEE\x83\xB9\", null, [\"\xE2\x98\x85\"], \"\xE2\x98\x85\", "
+                                     "\"\xE2\x98\x85\", \"\xEE\x80\x80\"], \"folded\": [\"mauve\", 3, null, \"pve\", \"pve\"]}"));
+    CHECK((s.Recent() == std::vector<uint32_t>{0x2605, 0xE000}));
+    CHECK(Folds(s) == "pve ");
+    s.FromJson(nlohmann::json::parse(R"({"folded": []})"));
+    CHECK(Folds(s).empty());
+
+    nlohmann::json many = {{"recent", nlohmann::json::array()}, {"folded", nlohmann::json::array()}};
+    for (int i = 0; i < 1000; i++)
+    {
+        many["recent"].push_back(CharPicker::Utf8(0xE000 + i % 0xF9));
+        many["folded"].push_back("mauve");
+    }
+    many["folded"].push_back("wvw");
+    s.FromJson(many);
+    CHECK(s.Recent().size() == BoxSymbols::kMaxRecent && s.Recent()[0] == 0xE000 && s.Recent()[9] == 0xE009);
+}
+
+// "Crossed swords (pvp), ...": what a search shows, with its group.
+static std::string Shown(const std::string& aSearch, const Saved& aSaved)
+{
+    std::string out;
+    for (const BoxSymbols::ViewGroup& g : BoxSymbols::Build(aSearch, aSaved))
+    {
+        CHECK(g.Open && !g.Parts.empty());
+        for (const BoxSymbols::ViewPart& p : g.Parts)
+        {
+            CHECK(!p.Symbols.empty());
+            for (const Symbol* s : p.Symbols) out += std::string(s->Name) + " (" + g.What->Key + (p.Label ? std::string(", ") + p.Label : "") + "), ";
+        }
+    }
+    return out;
+}
+
+static void TestSearches()
+{
+    Saved s;
+    CHECK(Shown("sword", s) == "Crossed swords (pvp), Sword (fighting), ");
+    CHECK(Shown("  WOLF ", s) == "Wolf (other, Animals), Werewolf (other, Creatures), "); // folded, and case ignored
+    CHECK(Folds(s) == "other shapes ");
+    CHECK(Shown("digit seven", s) == "Circled digit seven (shapes), ");
+    CHECK(Shown("fairy", s) == "Fairy (other, Creatures), "); // by the name, not the icon's (Butterfly's is "fairy" too)
+    CHECK(BoxSymbols::Build("zzz", s).empty());
+    CHECK(BoxSymbols::Build(std::string(5000, 'a'), s).empty());
+
+    for (const char* none : {"", "   "})
+    {
+        const auto view = BoxSymbols::Build(none, s);
+        CHECK(view.size() == 10);
+        size_t n = 0;
+        for (size_t g = 0; g < view.size(); g++)
+        {
+            CHECK(view[g].What == &BoxSymbols::Groups()[g] && view[g].Open == (g < 8) && view[g].Parts.empty() == (g >= 8));
+            for (const auto& p : view[g].Parts) n += p.Symbols.size();
+        }
+        CHECK(n == 111);
+    }
+    s.SetFolded("other", false);
+    const auto open = BoxSymbols::Build("", s);
+    CHECK(open.size() == 10 && open[8].Open && open[8].Parts.size() == 7);
+}
+
 void RunBoxSymbolsTests()
 {
     TestTable();
@@ -161,4 +294,9 @@ void RunBoxSymbolsTests()
     TestMatchesTheList();
     TestFonts();
     TestSymbolOf();
+    TestRecents();
+    TestFolds();
+    TestRoundTrip();
+    TestReadsUntrusted();
+    TestSearches();
 }
