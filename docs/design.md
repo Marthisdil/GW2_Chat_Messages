@@ -696,7 +696,8 @@ colour of its own, so *Raids*, *WvW* or *Guild* stand out in a big tree.
 - **Palette, not free colours:** `src/FolderColours.*` has eight entries (red, orange, yellow,
   green, teal, blue, purple, pink), each a saved key, a `TX` label and an RGB light enough to
   read on Nexus' and Pie UI's dark backgrounds. Free RGB was left out: it would allow colours
-  that can't be read on a dark theme.
+  that can't be read on a dark theme. (Since 2027-01-01 there's a design for it: "Custom
+  colours" below.)
 - **Saved:** `"colour": "<key>"` on the folder in `macros.json` and exports (left out for the
   default). Additive: `kFormatVersion` stays 1. Keys are 1 to 24 of `a-z`, `0-9`, `_`, `-`
   (`MacroTree::ValidColourKey`); anything else is dropped on load with a warning. A key this
@@ -717,6 +718,143 @@ colour of its own, so *Raids*, *WvW* or *Guild* stand out in a big tree.
 - **Advanced options:** no. It only changes how a folder looks, for everyone.
 - **Render-thread budget:** per drawn folder row, at most eight string compares; nothing cached
   or written per frame. A change marks the library dirty like any edit.
+
+## Custom colours (designed 2027-01-01, not built)
+
+From the owner (2027-01-01): a small colour wheel button to the right of the colour buttons opens a window with a
+wheel and boxes for colour codes, so a folder or square can have any colour, not only one of eight. The owner agreed
+to: hex, RGB and HSV codes; any colour allowed, with a warning when a name is hard to read; the same for **Symbol
+colour**; the last colours remembered.
+
+**Goals:** any colour in a few clicks; an exact colour from a code; the same colour again on another folder.
+**Not in it:** CMYK (it describes ink: without a printer's profile the numbers wouldn't match other programs),
+Pantone (its data needs a licence; a player can look up the hex code), transparency, picking a colour from the
+screen, and colours for things that have none today (single on-screen buttons, macro names: theirs shows the channel).
+**It fails if** a colour in someone's files changes or gets lost, the game loses frames while a colour is dragged, or
+the eight colours take more clicks than before.
+
+### Approaches to the picker
+
+1. **ImGui's wheel, our own boxes around it (chosen by the owner).** `ColorPicker3` draws the wheel. We draw the
+   codes, **New** and **Before**, the recent colours and the buttons, so every text can be translated and we decide
+   which codes fit.
+2. **ImGui's whole picker.** Least work, but its texts are English only, and the recent colours and the warning
+   would still need a place.
+3. **A filled colour disc of our own.** Looks more like other programs, for much more drawing code and no new ability.
+
+### What the player sees in the picker
+
+```
+Colour: [■][■][■][■][■][■][■][■][■] (o)        (o) = the wheel button, last in the row
+
+┌─────────────────────────────────────┐
+│    ring for the hue,     New  Before│
+│    triangle inside it    [■]  [■]   │
+│                                     │
+│ Hex: [#3FA9F5 ]                     │
+│ RGB: [ 63] [169] [245]              │
+│ HSV: [205] [ 74] [ 96]              │
+│ Hard to read on this background.    │
+│ Recent: [■][■][■][■]                │
+│ [OK] [Cancel]                       │
+└─────────────────────────────────────┘
+```
+
+- **Where:** the **Colour:** row of a folder, chain and schedule chain, and **Colour:** and **Symbol colour:** in
+  **Change look...** of a button box's square. In **Symbol colour:** it comes after **Black**.
+- **The wheel button** is as big as a swatch, with a small ring of hues drawn in code (no picture, nothing to
+  credit). Tooltip: "Custom colour...". While a custom colour is in use, the ring's middle is filled with it and the
+  button has the frame of a chosen swatch. Otherwise its middle is empty.
+- **It opens with the colour in use:** the custom one, one of the eight, or what **Default** or **Automatic** gives
+  now. Opening and closing it without a change saves nothing, so a folder on **Blue** or **Default** stays on it.
+- **The colour shows at once** on that folder or square while it's dragged or typed.
+- **Only Cancel puts the old colour back.** **OK**, a click elsewhere, closing the library and a loading screen all
+  keep the new one. A click on **Before** goes back to the old colour with the window still open.
+- **Hex:** `#3FA9F5` or `3FA9F5`, capitals or not, spaces around it ignored. The short form `#3AF` counts only
+  after Enter or on leaving the box, as it's also the start of a long one. Anything else changes nothing, and the box
+  shows the colour in use again when it's left. Always shown as `#3FA9F5`. Ctrl+C and Ctrl+V work as in our other
+  text boxes.
+- **RGB** is 0 to 255; **HSV** is 0 to 360, 0 to 100 and 0 to 100. A number too high becomes the highest. Each box
+  has its name as a tooltip (Red, Green, Blue, Hue, Saturation, Brightness).
+- **Hard to read:** a yellow line (`kWarnColor`) for a folder's, chain's or schedule chain's colour when it's custom
+  and its contrast with the window's background (its transparency ignored) is under 3 to 1. It only warns. Its place
+  is always kept free, so the window doesn't jump. Squares don't have it: **Automatic** picks black or white by
+  itself, and a faint **White** was already allowed, as the square in the window shows it.
+- **Recent:** the last 8 custom colours kept, newest first, shared by every picker. A click uses one. The row isn't
+  there until there's one, and it doesn't change while the window is open.
+- **Symbol colour:** with a custom one, none of **Automatic**, **White** and **Black** is ticked. A gold or greyed
+  square is still always **Automatic**. **Default look** clears custom colours too.
+- **Advanced options:** no. It's an optional choice of looks, like the eight colours, which stay the quickest way.
+
+### How custom colours are saved
+
+- **Additive, everywhere.** A custom colour is a key of its own in the fields there already are:
+  `"colour": "rgb-3fa9f5"` (`macros.json`, exports, share codes, packs, and a square in `"button_boxes"`) and
+  `"symbol_colour": "rgb-3fa9f5"`. Always `rgb-` and exactly six of `0-9a-f`. No key of the palette may ever start
+  with `rgb-`. `kFormatVersion` stays as it is.
+- **Why in the same field:** every version with folder colours lets such a key through (`MacroTree::ValidColourKey`),
+  keeps it, saves it and draws the default colour. Its import preview marks the item **NEWER VERSION**. A second
+  field could disagree with the first, and older versions would show an old colour as if it were current.
+- **A broken one** (`rgb-12`, `rgb-3fa9fg`) is what it is today: a key this version doesn't know, kept and drawn in
+  the default colour.
+- **`"recent_colours"`** in `settings.json`, new: `["rgb-3fa9f5", "rgb-112233"]`. Untrusted: anything but a list is
+  ignored, and what isn't a valid custom key, repeats one or comes after the 8th is skipped. Never exported.
+- **The JSON Schema's** pattern fits already; its description ("never RGB") and examples change.
+
+### Rules for building the picker
+
+- **`src/CustomColour.*`** (new; no Nexus or ImGui; `tests/CustomColourTests.cpp`): the key to and from three bytes,
+  reading a typed hex code, RGB to and from HSV, the contrast of two colours, and `Recent` with its JSON.
+  `ButtonBoxes::DarkText` uses the same brightness sum, so that moves here and is shared.
+- **`FolderColours::ColourOf(key, r, g, b)`** answers for the eight and for a custom key; false means "draw the
+  default". Every place that draws from `Find` uses it: `FolderColourVec`, `SquareColour` (twice), the **New** >
+  **Button** picker's rows (twice) and the "newer version" line in `DrawFolderColourRow`. So does
+  `MacroTree::HasUnknownColour`, so a custom colour isn't marked **NEWER VERSION** and the pack check doesn't take it
+  out. `Find` stays for the palette alone.
+- **`ButtonBoxes::DarkLabel`** becomes a function that gives the label's colour: the custom one, black or white. The
+  countdown and the corner mark follow it, as now.
+- **A draft, not edits:** while the picker is open, the new colour is only in the picker's state, with the item's id,
+  for a square also its box's id, and which of its two colours it is. `FolderColourVec` and `SquareColour` use the
+  draft when the ids match. `SquareColour` has to be told the box for that: an item can be in two boxes with two
+  looks. The **Default** swatch is drawn without the draft.
+- **One change at the end:** the library or the button box changes once, when the picker closes. Changing it while
+  dragging would raise `s_TreeGen` every frame and rebuild every cache of the library. **Cancel** just drops the draft.
+- **Closing:** the first frame the picker isn't drawn, for whatever reason, keeps the draft, unless **Cancel** was
+  clicked, nothing changed or the item is gone. The item is found again by its id, never by a pointer. This runs
+  outside the picker's own drawing, as **Change look...** may have closed with it. On unload an open draft is dropped.
+- **The exact bytes count:** a typed code is saved as typed, never through HSV and back. The draft also keeps its own
+  hue and saturation, or grey and black would lose them and the ring would jump to red. Changing one HSV box leaves
+  the other two as they were, not as their rounded numbers.
+- **ImGui's picker:** `ColorPicker3` with the hue wheel, HSV in and out, and without its inputs, previews, alpha,
+  label, tooltip, drag and drop and right-click options (English only). Every choice is passed in, as the defaults
+  (`ColorEditOptions`) are shared with every other addon.
+- **The window** is an ImGui pop-up: inside **Change look...** for a square, at the library window's ID level for a
+  folder (never from the details' child window). Sizes with `Px()`; the wheel gets smaller when the screen is too low
+  for all of it. **Change look...** counts the wheel button in the width of both rows.
+- **Input safety:** the input path isn't touched. The boxes are ordinary text fields of ours, and the wheel only
+  follows a press that began on it.
+- **Render-thread budget:** reading one short key for each drawn folder row, and the ring's few shapes for each wheel
+  button. Nothing is written while dragging. The recent colours go through the writer thread, as the recent symbols do.
+- **Texts** in all four languages in the same PR.
+
+### Tests, docs and release for custom colours
+
+- **Unit tests:** keys (good, broken, capitals refused); every form of hex; RGB through HSV and back, with all greys
+  and the corner colours; the contrast at both ends, and all eight colours readable on a near-black background;
+  `Recent` with bad JSON; a custom colour kept through save, load, export and import and not marked newer; **Symbol
+  colour** on own, gold and greyed squares.
+- **In game:** dragging a colour in a big library with the frame recorder; each way of closing; typing and pasting
+  codes; both colours of a square; an export with a custom colour opened in the released version.
+- **Docs:** *The Macro Library* and *Button Boxes* in the wiki, `CHANGELOG.md`, "Folder colours" and "Button boxes"
+  here, `docs/macros.schema.json`, `docs/security-review.md`, area A in `docs/security-audit.md` (the new module), and
+  the rule files `library.md` and `ui.md`.
+- **Pictures:** a new one of the picker, and again every picture that shows one of the colour rows. **Clip:** none
+  needed: it's one window, and a picture shows it.
+- **Pack check:** `tools/pack_check/build.ps1` gets the new file. The packs repository keeps custom colours only once
+  it uses a check built from this; until then it takes them out and says so.
+- **Release:** it changes what an import takes as a known colour, so the release with it is a **major** one
+  (`docs/security-audit.md`): the full audit, changes only.
+- **One PR,** after the symbol colour row's fix (#476) is in `main`, as it changes the same row.
 
 ## Pie UI theme (built 2026-12-04)
 
