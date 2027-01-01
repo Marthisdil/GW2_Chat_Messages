@@ -84,6 +84,18 @@ rightclick at 840 413
 wait 200
 click "Hide this button"
 wait 300
+rightclick at 541 297
+wait 200
+click "Change look..."
+wait 300
+click "Symbol:" partly right by 80 0
+wait 100
+type "Megaphone"
+wait 300
+click "Calls" in "##symbols" left by -18 29
+wait 200
+click "Close"
+wait 200
 rightclick at 594 297
 wait 200
 click "Change look..."
@@ -94,13 +106,27 @@ type "GO"
 wait 200
 click "Close"
 wait 200
+rightclick at 647 297
+wait 200
+click "Change look..."
+wait 300
+click "Symbol:" partly right by 80 0
+wait 100
+type "Ram"
+wait 300
+click "World vs World" in "##symbols" left by -18 29
+wait 200
+click "Close"
+wait 200
 rightclick at 700 297
 wait 200
 click "Change look..."
 wait 300
-click "Letters:" partly right by 60 0
-wait 200
-type "RDY"
+click "Symbol:" partly right by 80 0
+wait 100
+type "Check mark"
+wait 300
+click "Calls" in "##symbols" left by -18 29
 wait 200
 click "Close"
 wait 200
@@ -108,8 +134,19 @@ rightclick at 541 350
 wait 200
 click "Change look..."
 wait 300
-wait 100
 click "Colour:" partly right by 176 0
+wait 200
+click "Close"
+wait 200
+rightclick at 541 350
+wait 200
+click "Change look..."
+wait 300
+click "Symbol:" partly right by 80 0
+wait 100
+type "Banner"
+wait 300
+click "World vs World" in "##symbols" left by -18 29
 wait 200
 click "Close"
 wait 200
@@ -123,6 +160,18 @@ type "BT"
 wait 200
 click "Close"
 wait 200
+rightclick at 647 350
+wait 200
+click "Change look..."
+wait 300
+click "Symbol:" partly right by 80 0
+wait 100
+type "Burning skull"
+wait 300
+click "Raids" in "##symbols" left by -18 29
+wait 200
+click "Close"
+wait 200
 rightclick at 840 602
 wait 200
 click "Hide this button"
@@ -131,13 +180,18 @@ rightclick at 840 343
 wait 200
 click "Hide this button"
 wait 300
+click at 705 651
+wait 300
+rightclick at 840 203
+wait 200
+click "Hide this button"
+wait 300
 rightclick at 700 297
 wait 200
 click "Change look..."
 wait 300
-wait 100
 click "Colour:" partly right by 148 0
 wait 200
 park
-wait 200
-shot button-box-square-look.png at 495 225 590 255
+wait 300
+shot button-box-square-look.png at 495 200 620 600

@@ -4,6 +4,7 @@ paths:
   - "resources/**"
   - "/THIRD-PARTY-NOTICES.txt"
   - "tools/{draw_chat_icon,draw_gear_icon}.ps1"
+  - "tools/{build_icon_font,build_symbol_font}.py"
   - "tests/LicencesTests.cpp"
 ---
 
@@ -31,5 +32,8 @@ made for games. Button boxes use 249 of them (`docs/reference/button-box-symbols
   `<artist>/<name>.svg`: a black square (leave it out) and one white shape.
 - **Look at it before picking it:** a name doesn't always say what's drawn (13 of the first picks for button boxes had to
   be changed). Draw the candidates at the size they'll have, and show the owner the picture.
-- **Drawn as text** they need a font of their own: the SIL Open Font License of `symbols.ttf` doesn't allow mixing them in.
+- **Drawn as text** they need a font of their own: the SIL Open Font License of `symbols.ttf` doesn't allow mixing them in. Button
+  boxes have one, `resources/fonts/game-icons.ttf` (type `TTF`), made by `tools/build_icon_font.py` with **fontTools** from a clone of the
+  icons' repository. **Adding more icons to it, with both tools' versions and sources, step by step:**
+  `docs/reference/button-box-symbols.md`, "Adding an icon".
 - Leave out political and religious symbols, and never use ArenaNet's own icons.

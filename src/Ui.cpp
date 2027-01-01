@@ -38,6 +38,7 @@
 #include "Advanced.h"
 #include "AlertText.h"
 #include "Backups.h"
+#include "BoxSymbols.h"
 #include "ButtonBoxes.h"
 #include "ButtonPicker.h"
 #include "ChainSteps.h"
@@ -102,6 +103,7 @@
 #include "CharLabUi.h"
 #endif
 #include "Storage.h"
+#include "IconFont.h"
 #include "SymbolFont.h"
 #include "UiFont.h"
 #include "Welcome.h"
@@ -5710,6 +5712,7 @@ namespace
     }
 
     void DrawLink(const char* aLabel, const char* aUrl);
+    bool LinkText(const char* aLabel, const char* aTooltip);
     constexpr const char* kPasteHelpUrl = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Editing-Macros#pasted-lines";
 
     // Lines whose "Replace characters that can't be sent with a space?" got No: macro id and message
@@ -9725,6 +9728,7 @@ namespace
     // squares. Rules in ButtonBoxes.*; drawn by DrawButtonBoxes.
     ButtonBoxes::List     s_ButtonBoxes;
     bool                  s_ButtonBoxesUnsaved = false; // FlushButtonBoxes saves them, once a drag or a slider is let go of
+    BoxSymbols::Saved     s_BoxSymbols; // the symbols picked last and the folded groups (settings.json "button_box_symbols")
     bool                  s_ButtonsAllShown      = true;  // "Show/hide on-screen buttons" (settings.json "screen_buttons_shown")
     bool                  s_ButtonsToggleRequest = false; // its keybind was pressed (entry.cpp)
     // The "Chained macros: previous/next step" keybinds (entry.cpp): they move the chain window last
@@ -10878,17 +10882,24 @@ namespace
     // kCacheRefreshSec: another text font can lack a character).
     struct SquareLook
     {
+        enum class EFont
+        {
+            Text,
+            Symbol, // SymbolFont: the text font lacks it
+            Icon,   // IconFont: one of BoxSymbols' icons, whatever the text font has under its number
+        };
         struct Glyph
         {
-            std::string Text;           // one character
-            bool        Symbol = false; // drawn in SymbolFont: the text font lacks it
-            float       Width  = 0.0f;
+            std::string Text; // one character
+            EFont       Font  = EFont::Text;
+            float       Width = 0.0f;
         };
         std::string        Name, Chosen;
         float              Square  = 0.0f;
         float              Font    = 0.0f;
-        unsigned           FontGen = 0;
+        unsigned           FontGen = 0, IconGen = 0;
         double             At      = -1.0;
+        uint32_t           Symbol  = 0; // the label is this one symbol: drawn big (DrawSymbol), not as Glyphs
         std::vector<Glyph> Glyphs;
         float              TextPx = 0.0f;
         float              Width  = 0.0f;
@@ -10925,6 +10936,13 @@ namespace
         int         Focus = 0;
         char        Letters[64] = {}; // Change look...
         SquareLook  Look;             // the square as Change look... shows it
+        // Change look...'s symbols:
+        std::string                        Search;
+        std::vector<uint32_t>              Recent;      // the row as shown: it stays as it was while this is open
+        uint32_t                           Hovered = 0; // the symbol under the pointer in the last frame, previewed on the square
+        std::vector<BoxSymbols::ViewGroup> View;        // built again only when the search or a fold changes
+        bool                               ViewOld = true;
+        std::string                        Credits; // the tooltip of the line under them
     };
     BoxEdit  s_BoxEdit;
     uint64_t s_PickedBox = 0, s_PickedItem = 0; // picked under a button box's Add..., until the boxes are drawn
@@ -11038,15 +11056,47 @@ namespace
     {
         return aCp <= 0xFFFF && ImGui::GetFont()->FindGlyphNoFallback(static_cast<ImWchar>(aCp)) != nullptr;
     }
-    // Private characters (U+E000 on) are the game symbols of a later version: drawn as the default label.
-    bool SquareCanDraw(uint32_t aCp) { return !(aCp >= 0xE000 && aCp <= 0xF8FF) && (TextFontHas(aCp) || SymbolFont::Has(aCp)); }
+    SquareLook::EFont SquareFont(uint32_t aCp)
+    {
+        if (BoxSymbols::IsIcon(aCp)) return SquareLook::EFont::Icon;
+        return TextFontHas(aCp) ? SquareLook::EFont::Text : SquareLook::EFont::Symbol;
+    }
+    // Any other private character (U+E000 on) is an icon of a later version: drawn as the default label.
+    bool SquareCanDraw(uint32_t aCp)
+    {
+        if (aCp >= 0xE000 && aCp <= 0xF8FF) return BoxSymbols::IsIcon(aCp) && IconFont::Has(aCp);
+        return TextFontHas(aCp) || SymbolFont::Has(aCp);
+    }
+
+    // One of BoxSymbols' symbols, about aSize big with its middle at aMiddle: an icon's drawing is that
+    // size, a shape (the character picker's font has them at all sizes and heights) is fitted into a
+    // little less, by what's seen of it.
+    void DrawSymbol(ImDrawList* aList, const ImVec2& aMiddle, float aSize, ImU32 aColour, uint32_t aCp)
+    {
+        const std::string text = CharPicker::Utf8(aCp);
+        if (BoxSymbols::IsIcon(aCp))
+        {
+            if (!IconFont::Has(aCp)) return;
+            const float size = std::floor(aSize);
+            IconFont::Draw(aList, ImVec2(std::floor(aMiddle.x - size * 0.5f), std::floor(aMiddle.y - size * 0.5f)), size, aColour, text.c_str());
+            return;
+        }
+        const ImFont*      font  = SymbolFont::Get();
+        const ImFontGlyph* glyph = font ? font->FindGlyphNoFallback(static_cast<ImWchar>(aCp)) : nullptr;
+        if (!glyph) return;
+        const float seen = std::max(glyph->X1 - glyph->X0, glyph->Y1 - glyph->Y0);
+        if (seen <= 0.0f) return;
+        const float scale = aSize * 0.8f / seen;
+        SymbolFont::Draw(aList, ImVec2(std::floor(aMiddle.x - (glyph->X0 + glyph->X1) * 0.5f * scale), std::floor(aMiddle.y - (glyph->Y0 + glyph->Y1) * 0.5f * scale)),
+                         font->FontSize * scale, aColour, text.c_str());
+    }
 
     void UpdateSquareLook(SquareLook& aLook, const ButtonBoxes::Square& aSquare, const std::string& aName, float aSquarePx)
     {
         const float  font = ImGui::GetFontSize();
         const double now  = ImGui::GetTime();
         if (aLook.Name == aName && aLook.Chosen == aSquare.Label && aLook.Square == aSquarePx && aLook.Font == font &&
-            aLook.FontGen == SymbolFont::Gen() && now >= aLook.At && now - aLook.At < kCacheRefreshSec)
+            aLook.FontGen == SymbolFont::Gen() && aLook.IconGen == IconFont::Gen() && now >= aLook.At && now - aLook.At < kCacheRefreshSec)
             return;
         aLook = SquareLook{};
         aLook.Name    = aName;
@@ -11054,15 +11104,23 @@ namespace
         aLook.Square  = aSquarePx;
         aLook.Font    = font;
         aLook.FontGen = SymbolFont::Gen();
+        aLook.IconGen = IconFont::Gen();
         aLook.At      = now;
         const std::string label = ButtonBoxes::LabelOf(aSquare, aName, SquareCanDraw);
+        const uint32_t symbol = BoxSymbols::SymbolOf(label);
+        if (BoxSymbols::IsIcon(symbol) || SymbolFont::Has(symbol))
+        {
+            aLook.Symbol = symbol;
+            return;
+        }
         const auto measure = [&aLook](float aPx) {
             aLook.TextPx = aPx;
             aLook.Width  = 0.0f;
             for (SquareLook::Glyph& g : aLook.Glyphs)
             {
-                g.Width = g.Symbol ? SymbolFont::Measure(aPx, g.Text.c_str()).x
-                                   : ImGui::GetFont()->CalcTextSizeA(aPx, FLT_MAX, 0.0f, g.Text.c_str()).x;
+                g.Width = g.Font == SquareLook::EFont::Icon     ? IconFont::Measure(aPx, g.Text.c_str()).x
+                          : g.Font == SquareLook::EFont::Symbol ? SymbolFont::Measure(aPx, g.Text.c_str()).x
+                                                                : ImGui::GetFont()->CalcTextSizeA(aPx, FLT_MAX, 0.0f, g.Text.c_str()).x;
                 aLook.Width += g.Width;
             }
         };
@@ -11070,7 +11128,7 @@ namespace
         {
             unsigned int cp = 0;
             const int bytes = std::max(1, ImTextCharFromUtf8(&cp, p, nullptr));
-            aLook.Glyphs.push_back({std::string(p, static_cast<size_t>(bytes)), !TextFontHas(cp), 0.0f});
+            aLook.Glyphs.push_back({std::string(p, static_cast<size_t>(bytes)), SquareFont(cp), 0.0f});
             p += bytes;
         }
         // The text size, or what a small square has room for; smaller again when the label is too wide.
@@ -11126,11 +11184,18 @@ namespace
             const ImVec2 corner(max.x - in, max.y - in);
             aList->AddTriangleFilled(ImVec2(corner.x, corner.y - side), corner, ImVec2(corner.x - side, corner.y), text);
         }
+        if (aLook.Symbol)
+        {
+            // It fills most of the square; a little smaller and away from the corner mark.
+            const float middle = px * (aState.Mark ? 0.44f : 0.5f);
+            DrawSymbol(aList, ImVec2(aPos.x + middle, aPos.y + middle), px * (aState.Mark ? 0.66f : 0.78f), text, aLook.Symbol);
+        }
         float x = std::floor(aPos.x + (px - aLook.Width) * 0.5f);
         const float y = std::floor(aPos.y + (px - aLook.TextPx) * 0.5f);
         for (const SquareLook::Glyph& g : aLook.Glyphs)
         {
-            if (g.Symbol) SymbolFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
+            if (g.Font == SquareLook::EFont::Icon) IconFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
+            else if (g.Font == SquareLook::EFont::Symbol) SymbolFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
             else aList->AddText(ImGui::GetFont(), aLook.TextPx, ImVec2(x, y), text, g.Text.c_str());
             x += g.Width;
         }
@@ -11198,7 +11263,7 @@ namespace
             }
             if (ImGui::MenuItem(T("Open in the library"), nullptr, false, item != nullptr)) act = EBoxDo::OpenInLibrary;
             if (ImGui::MenuItem(T("Change look..."), nullptr, false, item != nullptr)) act = EBoxDo::ChangeLook;
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("The square's colour and letters."));
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("The square's colour, and its letters or a symbol."));
             if (ImGui::MenuItem(T("Take out of the box"), nullptr, false, item && !aBox.Locked)) act = EBoxDo::TakeOut;
             greyTip(T("Makes it a button of its own again, beside the box."));
             if (ImGui::MenuItem(T("Remove from the box"), nullptr, false, !aBox.Locked)) act = EBoxDo::RemoveSquare;
@@ -11304,11 +11369,132 @@ namespace
         return 0;
     }
 
-    // "Change look...": a square's colour and letters, with effect at once. It's about the box and the item,
-    // so it closes when the square goes. Saved on a colour's click, and once the letters box is left
-    // (FlushButtonBoxes).
+    // Who made the icons: their licence asks for it (THIRD-PARTY-NOTICES.txt has every icon's name).
+    std::string IconCredits()
+    {
+        std::vector<std::string> artists;
+        for (size_t g = 0; g < BoxSymbols::GroupCount(); g++)
+            for (size_t p = 0; p < BoxSymbols::Groups()[g].Count; p++)
+                for (size_t s = 0; s < BoxSymbols::Groups()[g].Parts[p].Count; s++)
+                    if (const char* artist = BoxSymbols::Groups()[g].Parts[p].Symbols[s].Artist;
+                        artist && std::find(artists.begin(), artists.end(), artist) == artists.end())
+                        artists.push_back(artist);
+        std::string names;
+        for (const std::string& a : artists) names += (names.empty() ? "" : ", ") + a;
+        return Fmt(T("Icons made by %s.\nLicence: CC BY 3.0. Changed: made into a font, without the black background.\nA click opens game-icons.net."),
+                   names.c_str());
+    }
+
+    void OpenSquareLook(const ButtonBoxes::Square& aSquare)
+    {
+        // A symbol alone is shown in the list, not as letters.
+        std::snprintf(s_BoxEdit.Letters, sizeof(s_BoxEdit.Letters), "%s", BoxSymbols::SymbolOf(aSquare.Label) ? "" : aSquare.Label.c_str());
+        s_BoxEdit.Search.clear();
+        s_BoxEdit.Recent  = s_BoxSymbols.Recent();
+        s_BoxEdit.Hovered = 0;
+        s_BoxEdit.ViewOld = true;
+        s_BoxEdit.Credits = IconCredits();
+        ImGui::OpenPopup("##square_look");
+    }
+
+    void SaveBoxSymbols()
+    {
+        if (!Storage::SaveSetting(BoxSymbols::kSetting, s_BoxSymbols.ToJson())) LogF(LOGL_WARNING, "The recent symbols couldn't be saved.");
+    }
+
+    // One symbol of the list; true when it was clicked (the press has to start on it too). aChosen: it's the square's.
+    bool SymbolCell(const BoxSymbols::Symbol& aSymbol, float aSide, bool aChosen)
+    {
+        ImGui::PushID(static_cast<int>(aSymbol.Cp));
+        const bool clicked = ImGui::InvisibleButton("##s", ImVec2(aSide, aSide));
+        if (ImGui::IsItemVisible())
+        {
+            const ImVec2 min = ImGui::GetItemRectMin(), max = ImGui::GetItemRectMax();
+            const bool   hovered = ImGui::IsItemHovered();
+            ImDrawList*  dl = ImGui::GetWindowDrawList();
+            const ImU32  back = !(hovered || ImGui::IsItemActive()) ? ImGui::GetColorU32(ImGuiCol_FrameBg, 0.35f)
+                                : ImGui::GetColorU32(ImGui::IsItemActive() ? ImGuiCol_ButtonActive : ImGuiCol_ButtonHovered);
+            const ImVec2 lo(min.x + 1.0f, min.y + 1.0f), hi(max.x - 1.0f, max.y - 1.0f);
+            dl->AddRectFilled(lo, hi, back, ImGui::GetStyle().FrameRounding);
+            DrawSymbol(dl, ImVec2((min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f), aSide * 0.72f, ImGui::GetColorU32(ImGuiCol_Text), aSymbol.Cp);
+            if (aChosen)
+                dl->AddRect(lo, hi, ImGui::GetColorU32(ImGuiCol_Text), ImGui::GetStyle().FrameRounding, ImDrawCornerFlags_All,
+                            std::max(1.0f, std::floor(Px(2.0f))));
+            if (hovered)
+            {
+                s_BoxEdit.Hovered = aSymbol.Cp;
+                ImGui::SetTooltip("%s", aSymbol.Name);
+            }
+        }
+        ImGui::PopID();
+        return clicked;
+    }
+
+    // The symbols a square can have (docs/design.md, "The symbol list"), in a scrolling list. The one that
+    // was clicked; 0: none. aChosen: the square's own.
+    uint32_t DrawSymbolList(const ImVec2& aSize, int aColumns, float aSide, uint32_t aChosen)
+    {
+        BoxEdit& e = s_BoxEdit;
+        e.Hovered = 0;
+        if (e.ViewOld)
+        {
+            e.View    = BoxSymbols::Build(e.Search, s_BoxSymbols);
+            e.ViewOld = false;
+        }
+        uint32_t   picked    = 0;
+        const bool searching = !Search::Trim(e.Search).empty();
+        const auto cells = [&](const auto& aSymbols, const auto& aSymbolOf) {
+            ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.0f, 0.0f));
+            int at = 0;
+            for (const auto& s : aSymbols)
+            {
+                const BoxSymbols::Symbol* symbol = aSymbolOf(s);
+                if (!symbol) continue;
+                if (at++ % aColumns != 0) ImGui::SameLine();
+                if (SymbolCell(*symbol, aSide, symbol->Cp == aChosen)) picked = symbol->Cp;
+            }
+            ImGui::PopStyleVar();
+        };
+        ImGui::BeginChild("##symbols", aSize, false, ImGuiWindowFlags_NoNav);
+        if (!IconFont::Get()) ImGui::TextWrapped("%s", T("The symbols can't be shown: their font didn't load."));
+        else
+        {
+            if (!searching && !e.Recent.empty())
+            {
+                ImGui::PushID("recent");
+                ImGui::TextDisabled("%s", T("Recent"));
+                cells(e.Recent, [](uint32_t aCp) { return BoxSymbols::Find(aCp); });
+                ImGui::PopID();
+            }
+            if (e.View.empty()) ImGui::TextWrapped("%s", T("No symbol with this name."));
+            for (const BoxSymbols::ViewGroup& g : e.View)
+            {
+                ImGui::SetNextItemOpen(g.Open, ImGuiCond_Always);
+                const bool open = ImGui::CollapsingHeader((std::string(Localization::Lookup(g.What->Label)) + "###" + g.What->Key).c_str());
+                // A search opens every group it finds something in, and leaves the folds alone.
+                if (open != g.Open && !searching)
+                {
+                    s_BoxSymbols.SetFolded(g.What->Key, !open);
+                    SaveBoxSymbols();
+                    e.ViewOld = true;
+                }
+                for (const BoxSymbols::ViewPart& p : g.Parts)
+                {
+                    if (p.Label) ImGui::TextDisabled("%s", Localization::Lookup(p.Label));
+                    cells(p.Symbols, [](const BoxSymbols::Symbol* aSymbol) { return aSymbol; });
+                }
+            }
+        }
+        ImGui::EndChild();
+        return picked;
+    }
+
+    // "Change look...": a square's colour, letters and symbol, with effect at once. It's about the box and the
+    // item, so it closes when the square goes. Saved on a click on a colour or symbol, and once the letters
+    // box is left (FlushButtonBoxes).
     void DrawSquareLook(const ButtonBoxes::Box& aBox)
     {
+        ImGui::SetNextWindowBgAlpha(1.0f); // what's behind it would show through between the symbols
         if (!ImGui::BeginPopup("##square_look")) return;
         const ButtonBoxes::Square* q = s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item);
         const Node* item = ButtonRefOf(s_BoxEdit.Item).Item;
@@ -11321,7 +11507,9 @@ namespace
         std::string label = q->Label, colour = q->Colour;
         const float  px = std::floor(Px(static_cast<float>(aBox.SquarePx)));
         const ImVec2 at = ImGui::GetCursorScreenPos();
-        UpdateSquareLook(s_BoxEdit.Look, *q, item->Name, px);
+        ButtonBoxes::Square preview = *q; // with the symbol under the pointer: only shown, never saved
+        if (s_BoxEdit.Hovered) preview.Label = CharPicker::Utf8(s_BoxEdit.Hovered);
+        UpdateSquareLook(s_BoxEdit.Look, preview, item->Name, px);
         SquareState st;
         st.Mark = item->IsFolder(); // a chain is one too
         DrawSquare(ImGui::GetWindowDrawList(), at, s_BoxEdit.Look, SquareColour(*q, item), st);
@@ -11330,6 +11518,13 @@ namespace
         const ImVec2      words = ImGui::CalcTextSize(name.c_str());
         const float       gap   = ImGui::GetStyle().ItemSpacing.x;
         const float swatches = static_cast<float>(FolderColours::Count() + 1) * (ImGui::GetFrameHeight() + gap);
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const ImVec2      screen = ImGui::GetIO().DisplaySize;
+        // The symbols: ten next to each other, more when the rest is wider, fewer on a screen too small for that.
+        const float side    = std::floor(ImGui::GetFontSize() * 1.75f);
+        const float around  = style.ScrollbarSize + style.WindowPadding.x * 2.0f;
+        const float wide    = std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, side * 10.0f + style.ScrollbarSize});
+        const int   columns = std::max(4, static_cast<int>((std::min(wide + style.WindowPadding.x * 2.0f, screen.x * 0.95f) - around) / side));
         ImGui::GetWindowDrawList()->AddText(ImVec2(at.x + px + gap, at.y + std::floor((px - words.y) * 0.5f)),
                                             ImGui::GetColorU32(ImGuiCol_Text), name.c_str());
         ImGui::Dummy(ImVec2(std::max(px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches), px + Px(2.0f)));
@@ -11339,7 +11534,8 @@ namespace
         bool changed = DrawColourSwatches(colour, SquareColour(plain, item));
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T("Letters:"));
-        ImGui::SameLine();
+        const float boxes = ImGui::GetStyle().WindowPadding.x + std::max(ImGui::CalcTextSize(T("Letters:")).x, ImGui::CalcTextSize(T("Symbol:")).x) + gap;
+        ImGui::SameLine(boxes);
         ImGui::SetNextItemWidth(Px(70.0f));
         // No undo: ImGui's undo steps don't know what LettersCallback and "Default look" change (SEC-092).
         if (ImGui::InputTextWithHint("##letters", ButtonBoxes::DefaultLabel(item->Name, SquareCanDraw).c_str(), s_BoxEdit.Letters,
@@ -11349,7 +11545,27 @@ namespace
             changed = true;
         }
         if (ImGui::IsItemHovered() && !ImGui::IsItemActive())
-            ImGui::SetTooltip(T("Up to %d letters, digits or signs. Empty: the first letters of its name."), static_cast<int>(ButtonBoxes::kMaxLabel));
+            ImGui::SetTooltip(T("Up to %d letters, digits or signs. Empty: the symbol you picked, or the first letters of its name."), static_cast<int>(ButtonBoxes::kMaxLabel));
+
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Symbol:"));
+        ImGui::SameLine(boxes);
+        const float listWide = side * static_cast<float>(columns) + style.ScrollbarSize;
+        ImGui::SetNextItemWidth(std::max(Px(70.0f), listWide + style.WindowPadding.x - boxes));
+        if (InputString("##symbol_search", T("Search"), s_BoxEdit.Search)) s_BoxEdit.ViewOld = true;
+        // The list is lower where the screen has no room for all of this; what's under it always shows.
+        const float under = ImGui::GetTextLineHeightWithSpacing() + ImGui::GetFrameHeight() + style.ItemSpacing.y + style.WindowPadding.y;
+        const float listTall = std::max(side * 2.0f, std::min(Px(300.0f), screen.y * 0.97f - ImGui::GetCursorPosY() - under));
+        if (const uint32_t symbol = DrawSymbolList(ImVec2(listWide, listTall), columns, side, BoxSymbols::SymbolOf(q->Label)))
+        {
+            label = CharPicker::Utf8(symbol);
+            s_BoxEdit.Letters[0] = 0;
+            s_BoxSymbols.Picked(symbol);
+            SaveBoxSymbols();
+            changed = true;
+        }
+        if (LinkText(T("Icons from game-icons.net"), s_BoxEdit.Credits.c_str())) OpenWebPageOrError("https://game-icons.net", "game-icons.net");
+
         const bool can = !label.empty() || !colour.empty();
         if (!can) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
         if (ImGui::Button(T("Default look")) && can)
@@ -11535,9 +11751,7 @@ namespace
             case EBoxDo::None: break;
             case EBoxDo::Add: OpenButtonPicker(aBox.Id); break;
             case EBoxDo::ChangeLook:
-                if (const ButtonBoxes::Square* q = s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item))
-                    std::snprintf(s_BoxEdit.Letters, sizeof(s_BoxEdit.Letters), "%s", q->Label.c_str());
-                ImGui::OpenPopup("##square_look");
+                if (const ButtonBoxes::Square* q = s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item)) OpenSquareLook(*q);
                 break;
             case EBoxDo::Rename:
                 s_BoxEdit.Name  = aBox.Name;
@@ -19278,6 +19492,8 @@ namespace
         const auto buttonBoxes = aSettings.find(ButtonBoxes::kSetting);
         s_ButtonBoxes.FromJson(buttonBoxes != aSettings.end() ? *buttonBoxes : nlohmann::json());
         s_ButtonBoxesUnsaved = false;
+        const auto boxSymbols = aSettings.find(BoxSymbols::kSetting); // untrusted: only symbols of the list are taken
+        s_BoxSymbols.FromJson(boxSymbols != aSettings.end() ? *boxSymbols : nlohmann::json());
         s_Sound           = Sound::FromSettings(aSettings); // off by default; the open boxes: LoadBoxes
         s_ChainPos = ChainSteps::Positions{};
         if (const auto c = aSettings.find(ChainSteps::kSetting); c != aSettings.end()) s_ChainPos.FromJson(*c);
@@ -19836,6 +20052,7 @@ void Ui::Shutdown()
     s_Buttons = OnScreenButtons::List{};
     FlushButtonBoxes(true); // Storage writes the settings after this
     s_ButtonBoxes = ButtonBoxes::List{};
+    s_BoxSymbols = BoxSymbols::Saved{};
     ResetButtonBoxWindows();
     s_ButtonsAllShown = true;
     s_ButtonsToggleRequest = false;

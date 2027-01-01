@@ -29,6 +29,7 @@
 #include "Sender.h"
 #include "SoundPlayer.h"
 #include "Storage.h"
+#include "IconFont.h"
 #include "SymbolFont.h"
 #include "TextInput.h"
 #include "Ui.h"
@@ -138,6 +139,7 @@ namespace
         GameCursor::Init(); // looks at the game's cursor on its own thread (tooltips clear of it)
         PieUi::Init();   // Pie UI's theme, if it's loaded: its handlers only copy the checked payload
         SymbolFont::Init(); // the special character picker's font, through Nexus' font API
+        IconFont::Init();   // the button boxes' icons, the same way
 
         // Quick Access textures must exist before the shortcut is added.
         g_Api->Textures_LoadFromResource(kIconId, IDB_ICON, s_Module, nullptr);
@@ -191,6 +193,7 @@ namespace
         g_Api->InputBinds_Deregister(kToggleKeybind);
         PieUi::Shutdown(); // no Pie UI event reaches us after this
         SymbolFont::Shutdown(); // nothing draws any more
+        IconFont::Shutdown();
 
         PerfRec::Shutdown(); // a recording stops (its last rows go to the writer thread)
         TextInput::Shutdown(); // first: nothing more is taken from the game's messages

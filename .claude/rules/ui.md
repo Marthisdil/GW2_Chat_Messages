@@ -1,8 +1,8 @@
 ---
 paths:
-  - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,SavedPlace,ButtonPicker,Advanced,CharPicker,CharTable}.*"
-  - "src/{SymbolFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,AlertText,CursorSize,GameCursor,PieTheme,PieUi}.*"
-  - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,ButtonPicker,Advanced,CharPicker}Tests.cpp"
+  - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,BoxSymbols,BoxSymbolTable,SavedPlace,ButtonPicker,Advanced,CharPicker,CharTable}.*"
+  - "src/{SymbolFont,IconFont,EmbeddedFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,AlertText,CursorSize,GameCursor,PieTheme,PieUi}.*"
+  - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonBoxes,BoxSymbols,ButtonPicker,Advanced,CharPicker}Tests.cpp"
   - "tests/{EditorLayout,Welcome,TextSize,AlertText,CursorSize,PieTheme}Tests.cpp"
   - "tools/build_symbol_font.py"
 ---
@@ -36,6 +36,10 @@ paths:
   the 50 places shared with the buttons, labels, the grid, windows beside a box, and drags. It can't
   open or send anything. `SavedPlace.h` is shared with `OnScreenButtons.cpp`. Tested by
   `tests/ButtonBoxesTests.cpp`.
+- `src/BoxSymbols.*` and `src/BoxSymbolTable.cpp`: the symbols a square can show (`docs/design.md`, "Game symbols", "The symbol list"): the
+  list, equal to `docs/reference/button-box-symbols.md` (which says how to add an icon), what a label's symbol is (`SymbolOf`), the search
+  (`Build`) and the `"button_box_symbols"` setting (`Saved`, untrusted). **An icon's number is saved: never change or reuse one.** Never
+  for chat. No Nexus or ImGui dependency. Tested by `tests/BoxSymbolsTests.cpp`, also against the fonts.
 - `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
   New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
   trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or
@@ -54,7 +58,8 @@ paths:
   shows (`Build`), the `"recent_characters"` setting (`Recent`) and where a click puts it (`Caret`,
   `Snap`, `Insert`). No Nexus or ImGui dependency. Tested by `tests/CharPickerTests.cpp`, also
   against the font: a new character needs `tools/build_symbol_font.py` run again (its docstring
-  says how). `src/SymbolFont.*`: the built-in font (`resources/fonts/symbols.ttf`, resource type
+  says how). `src/EmbeddedFont.*`: what the two built-in fonts share (Nexus loads them, and gets a text with their characters);
+  `src/IconFont.*`: the button boxes' icons (`resources/fonts/game-icons.ttf`). `src/SymbolFont.*`: the built-in font (`resources/fonts/symbols.ttf`, resource type
   `TTF`, SIL OFL 1.1, licences beside it), loaded through Nexus; its `ImFont*` lives only between
   Nexus' callbacks. `Ui.cpp` draws the window (`DrawCharPicker`, `###chatmsg_charpicker`), the
   message box (`MessageInput`) and the "In chat:" line (`SymbolLine`).

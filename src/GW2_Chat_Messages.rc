@@ -24,6 +24,9 @@ IDR_CHANGELOG   NOTES  "..\\CHANGELOG.md"
 // The special character picker's font (src/SymbolFont.cpp).
 IDR_SYMBOL_FONT TTF    "..\\resources\\fonts\\symbols.ttf"
 
+// The button boxes' icons (src/IconFont.cpp).
+IDR_ICON_FONT   TTF    "..\\resources\\fonts\\game-icons.ttf"
+
 // The licence notices of what's built in (docs/design.md, "Licence notices in the DLL").
 IDR_NOTICES       LICENCE "..\\THIRD-PARTY-NOTICES.txt"
 IDR_OFL_JULIAMONO LICENCE "..\\resources\\fonts\\LICENSE-JuliaMono.txt"

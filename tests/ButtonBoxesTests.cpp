@@ -242,6 +242,10 @@ static void TestDefaultLabels()
     CHECK(DefaultLabel("Example: (Tarir)", Latin) == "ET" && DefaultLabel("- Heal -", Latin) == "He"); // letters before signs
     CHECK(DefaultLabel("++", Latin) == "++");                                                         // but signs before a dot
     CHECK(DefaultLabel("Heal", Nothing) == "."); // not even the dot
+    // A game symbol's number in a name is never drawn as the symbol, whatever the fonts have.
+    const auto everything = [](uint32_t) { return true; };
+    CHECK(DefaultLabel("\uE005 Rally", everything) == "Ra" && DefaultLabel("\uE005", everything) == kDot);
+    CHECK(DefaultLabel("\uF8FF\uE000x", everything) == "x");
 }
 
 static void TestChosenLabels()

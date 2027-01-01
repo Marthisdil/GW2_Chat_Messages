@@ -86,7 +86,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 184; 150 to 159, 178 and 179 were never given).
+  next one (the last given is 185; 150 to 159, 178 and 179 were never given).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -366,8 +366,9 @@ its row goes back to **Needed** in the list above.
 | 161 | `pack-share-notes.png` | With **Advanced options** off: the same window for a folder with two notes, two hotkeys and a whisper to a name (demo library: `Raids`): **Include the notes** ticked, the notes shown under it, the grey line about what's left out and the yellow one about the whisper. | Share a pack | Captured (2026-12-29) |
 | 162 | `pack-share-too-big.png` | With **Advanced options** off: the same window for a folder that's too long to paste with its notes (the picture tool's `Guild library`): the notes ticked, the yellow text, and the button **Save the file and open GitHub's form**. | Share a pack | Captured (2026-12-29) |
 | 164 | `pack-rating.png` | With **Advanced options** off (the same with it on): the **Get packs** window sorted by **Best rated**, with made-up packs and numbers. The selected one is in the library: its average, **Read comments (5)** and four of five stars at **Your rating**. | Get packs | Captured (2026-12-29) |
-| 180 | `button-box.png` | With **Advanced options** off (the same with it on): two button boxes on the screen. One with its name (`WvW`) and two rows of squares: macros without a mark, a faded one, a folder and a chain with the small mark in the corner, some with letters of their own. One without its name, the grip at the left of its squares. | Button boxes | Captured (2026-12-31) |
+| 180 | `button-box.png` | With **Advanced options** off (the same with it on): two button boxes on the screen. One with its name (`WvW`) and two rows of squares: macros without a mark, a faded one, a folder and a chain with the small mark in the corner, some with letters of their own, some with a symbol. One without its name, the grip at the left of its squares. | Button boxes | Captured (2026-12-31) |
 | 181 | `button-box-new.png` | **New** > **Button box...**: the pop-up with the name box, **Create**, the grey explanation, and two button boxes with **Shown** and **Remove...**. Crop to the pop-up. | Button boxes | Captured (2026-12-31) |
 | 182 | `button-box-chain.png` | A click on a chain's square: the chain's window open beside the button box, without a grip. Crop to both. | Button boxes | Captured (2026-12-31) |
-| 183 | `button-box-square-look.png` | **Change look...** for a square: the square as it will be with its name, the colours in one row with one picked, **Letters:**, **Default look** and **Close**, the button box beside it. Taken again when the symbols come (part 1b). | Button boxes | Captured (2026-12-31) |
+| 183 | `button-box-square-look.png` | **Change look...** for a square: the square as it will be with its name, the colours in one row with one picked, **Letters:**, **Symbol:** with the search box, the list with its **Recent** row and the first groups, the credit line, **Default look** and **Close**, the button box beside it. | Button boxes | Captured (2026-12-31) |
+| 185 | `button-box-symbols.png` | **Change look...** for a square with `heart` in the search box: the groups it finds something in, the mouse on a symbol with its name, and that symbol on the square at the top. The button box beside it. | Button boxes | Captured (2026-12-31) |
 | 184 | `button-box-look.png` | **Look...** for a button box: **Columns**, **Square size**, **Show the name** and **Close**, over the box. | Button boxes | Captured (2026-12-31) |

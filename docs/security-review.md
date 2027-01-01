@@ -80,6 +80,9 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      nothing in it opens a window or sends. **A square sends only through `SendMacro` with `ESendFrom::Button`,** for a click that
      passed `OnScreenButtons::PressStartedIn` on a square that still stands for the same item: report any path from a drag, a drop,
      **Add...**, a restart, a map or library change or a setting to `SendMacro`.
+   - **The button boxes' symbols** (since 2026-12-31, `"button_box_symbols"` in `settings.json`, `BoxSymbols::Saved::FromJson`): check
+     that at most 10 recent symbols are kept, only ones in the list and each once, and a folded group only by a key the list has. A
+     private character (U+E000 on) in a saved label is drawn only when it's in the list, else the default label is.
    - **Text boxes and undo** (SEC-092): ImGui keeps the last text box's undo steps and never checks them. A text box whose text
      the addon changes itself must call `ForgetOldUndo` right before it, or have no undo when its callback changes the text.
    - **Sounds** (since 2026-12-27, `src/Sound.*`; `"sound"` in a schedule, so in `macros.json`, exports,

@@ -121,8 +121,8 @@ namespace ButtonBoxes
     using CanDraw = std::function<bool(uint32_t)>; // a font has this character
 
     // Made from the name: the first letters of its first two words ("WvW Rally": "WR"), or the first
-    // two characters of a single word ("Heal": "He"). What can't be drawn is left out; with nothing
-    // left, a dot.
+    // two characters of a single word ("Heal": "He"). What can't be drawn is left out, and so is a game
+    // symbol's number, which means nothing in a name; with nothing left, a dot.
     std::string DefaultLabel(const std::string& aName, const CanDraw& aCanDraw);
     // The chosen label's characters that can be drawn, else the default one.
     std::string LabelOf(const Square& aSquare, const std::string& aName, const CanDraw& aCanDraw);

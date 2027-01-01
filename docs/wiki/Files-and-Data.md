@@ -30,7 +30,8 @@ when it loads.
   and its spot);
 - the on-screen buttons (which macros, folders and chains have one, where, locked or not, and
   whether they're all shown), and which step each [chain](Chained-Macros) is on;
-- your [button boxes](Button-Boxes): their names, squares, colours and letters, place, size, and whether they're shown or locked;
+- your [button boxes](Button-Boxes): their names, squares, colours, letters and symbols, place, size, and whether they're shown or
+  locked; and the last 10 symbols you picked and which groups of symbols are folded;
 - the open boxes of [scheduled macros](Scheduled-Macros) and [schedule chains](Schedule-Chains) (which, where, locked or hidden
   until due, the day each is for, its count, and the stage a schedule chain is at), and whether a sound plays when one is due, which
   one and how loud;

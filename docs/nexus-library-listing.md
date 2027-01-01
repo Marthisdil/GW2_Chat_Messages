@@ -240,7 +240,8 @@ your own risk.
 ### Thanks
 
 Modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), the Blish HUD module by
-Nekres. Thank you to Delta and the Raidcore team for Nexus.
+Nekres. Thank you to Delta and the Raidcore team for Nexus. The button boxes' icons are from
+[game-icons.net](https://game-icons.net), made by its artists (CC BY 3.0).
 
 ---
 
