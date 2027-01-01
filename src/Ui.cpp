@@ -11215,6 +11215,13 @@ namespace
         const ImU32  text = ImGui::GetColorU32(textVec);
         const ImVec2 max(aPos.x + px, aPos.y + px);
         aList->AddRectFilled(aPos, max, ImGui::GetColorU32(aColour), round);
+        if (aState.Gold && !aState.Greyed)
+        {
+            // A gold border, set off by a dark line: the guild channel's squares are nearly this gold too.
+            const float edge = std::max(2.0f, std::floor(px * 0.07f)), line = std::max(1.0f, std::floor(px * 0.04f));
+            aList->AddRect(ImVec2(aPos.x + edge, aPos.y + edge), ImVec2(max.x - edge, max.y - edge), IM_COL32(0, 0, 0, 255),
+                           std::max(0.0f, round - edge), ImDrawCornerFlags_All, line);
+        }
         const float side = std::floor(px * 0.26f), in = std::max(1.0f, std::floor(px * 0.06f)); // the corner mark's
         if (aState.Mark)
         {
