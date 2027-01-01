@@ -154,7 +154,7 @@ Past flags are listed below.
 
 ## Past flags
 
-### 2027.01.01.0000: Microsoft, `Trojan:Win32/Wacatac.B!ml` (waiting for Microsoft's answer)
+### 2027.01.01.0000: Microsoft, `Trojan:Win32/Wacatac.B!ml` (cleared: false positive)
 
 - **Flag:** 1 of 63 engines, at the release on 2027-01-01. DLL SHA-256
   `1dac640706c0f31606f3ded6769a09bdc41c4026a25c628286f865a9dbb4a57f`. The release before it
@@ -162,8 +162,10 @@ Past flags are listed below.
   in the addon's code.
 - **What I did:** kept it a full release with a note in the release text, and reported the file to
   Microsoft (submission `71065140-2f44-4513-a685-480900d3e258`, submitted 2027-01-01 UTC).
-- **Outcome:** none yet. When Microsoft answers: **Reanalyze** on the report, then update the
-  release note and this entry.
+- **Outcome:** answered the same day, with the same text as for 2026.12.26.0130 (below): the file
+  doesn't meet their criteria for malware or potentially unwanted applications, and the detection
+  has been removed. **Reanalyze** on VirusTotal the same day: 0 of 64 engines. The release note was
+  updated on 2027-01-01; the DLL wasn't changed.
 
 ### 2026.12.26.0130: Microsoft, `Trojan:Win32/Wacatac.B!ml` (cleared: false positive)
 
