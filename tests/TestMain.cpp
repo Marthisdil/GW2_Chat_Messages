@@ -72,6 +72,7 @@ void RunShareCodeTests();
 void RunLicencesTests();
 void RunScreenshotModeTests();
 void RunCharPickerTests();
+void RunBoxSymbolsTests();
 void RunChatLookTests();
 void RunPackFetchTests();
 void RunPackLibraryTests();
@@ -151,6 +152,7 @@ int main()
     RunLicencesTests();
     RunScreenshotModeTests();
     RunCharPickerTests();
+    RunBoxSymbolsTests();
     RunChatLookTests();
     RunPackFetchTests();
     RunPackLibraryTests();

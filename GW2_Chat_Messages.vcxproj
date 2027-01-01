@@ -160,6 +160,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\ChatLook.cpp" />
     <ClCompile Include="src\CharPicker.cpp" />
     <ClCompile Include="src\CharTable.cpp" />
+    <ClCompile Include="src\BoxSymbols.cpp" />
+    <ClCompile Include="src\BoxSymbolTable.cpp" />
     <ClCompile Include="src\SymbolFont.cpp" />
     <ClCompile Include="src\PasteRules.cpp" />
     <ClCompile Include="src\ChatWait.cpp" />
@@ -250,6 +252,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\CodePage.h" />
     <ClInclude Include="src\ChatLook.h" />
     <ClInclude Include="src\CharPicker.h" />
+    <ClInclude Include="src\BoxSymbols.h" />
     <ClInclude Include="src\SymbolFont.h" />
     <ClInclude Include="src\PasteRules.h" />
     <ClInclude Include="src\ChatWait.h" />
