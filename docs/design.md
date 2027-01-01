@@ -850,11 +850,16 @@ Colour: [■][■][■][■][■][■][■][■][■] (o)        (o) = the wheel
   the rule files `library.md` and `ui.md`.
 - **Pictures:** a new one of the picker, and again every picture that shows one of the colour rows. **Clip:** none
   needed: it's one window, and a picture shows it.
-- **Pack check:** `tools/pack_check/build.ps1` gets the new file. The packs repository keeps custom colours only once
-  it uses a check built from this; until then it takes them out and says so.
+- **Pack check, in this PR:** `PackCheck.exe` is built from the addon's own code, so it learns custom colours from
+  `FolderColours::ColourOf`. `tools/pack_check/build.ps1` needs the new file, and `tests/PackCheckTests.cpp` checks that
+  a custom colour stays in a pack and that a broken key is still taken out.
+- **Pack check, in the packs repository, after the release:** only its usual step after each Rel release, moving
+  `scripts/pack_check_pin.json` to that release's commit. Until then a pack sent in loses its custom colours and the
+  check says so. It isn't moved earlier, as it follows what the released addon reads. No `min_addon`: an older addon
+  reads such a pack and draws the default colour.
 - **Release:** it changes what an import takes as a known colour, so the release with it is a **major** one
   (`docs/security-audit.md`): the full audit, changes only.
-- **One PR,** after the symbol colour row's fix (#476) is in `main`, as it changes the same row.
+- **One PR.** The symbol colour row's fix (#476), which changes the same row, is in `main` since 2027-01-01.
 
 ## Pie UI theme (built 2026-12-04)
 
