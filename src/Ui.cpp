@@ -9752,9 +9752,14 @@ namespace
     // the library per frame). The pointers are only used while s_TreeGen is unchanged.
     struct ButtonRef
     {
-        const Node* Item    = nullptr; // in the library
+        const Node* Item    = nullptr; // in the library or under Chains: what a click can send or open
+        // A scheduled macro or a schedule chain: only its box sends. Kept apart, so nothing that sends a
+        // button's macro can reach one, whatever settings.json says.
+        const Node* Timed   = nullptr;
         bool        InTrash = false;
         std::string TrashName;         // its name while in the trash bin
+
+        const Node* Any() const { return Item ? Item : Timed; }
     };
     std::unordered_map<uint64_t, ButtonRef> s_ButtonRefs;
     uint64_t                                s_ButtonRefsTree = ~0ull;
@@ -9787,6 +9792,15 @@ namespace
                         if (c->IsFolder()) todo.push_back(c.get());
                     }
                 }
+                todo = {&s_Tree.Scheduled(), &s_Tree.ScheduleChains()};
+                while (!todo.empty())
+                {
+                    const Node* n = todo.back();
+                    todo.pop_back();
+                    for (const auto& c : n->Children)
+                        if (c->IsPlainFolder()) todo.push_back(c.get()); // a folder there has no square, nor has a stage
+                        else if (const auto it = s_ButtonRefs.find(c->Id); it != s_ButtonRefs.end()) it->second.Timed = c.get();
+                }
                 for (const MacroTree::TrashItem& t : s_Tree.Trash()) // what's in the bin, at any depth
                 {
                     std::vector<const Node*> bin{t.Item.get()};
@@ -9796,7 +9810,7 @@ namespace
                         bin.pop_back();
                         if (!n) continue;
                         const auto it = s_ButtonRefs.find(n->Id);
-                        if (it != s_ButtonRefs.end() && !it->second.Item)
+                        if (it != s_ButtonRefs.end() && !it->second.Any())
                         {
                             it->second.InTrash   = true;
                             it->second.TrashName = n->Name;
@@ -9855,9 +9869,16 @@ namespace
         return std::any_of(boxes.begin(), boxes.end(), [](const ButtonBoxes::Box& b) { return b.Shown; });
     }
 
-    // The places (OnScreenButtons::kMaxButtons) taken by anything but squares: shown buttons and
-    // scheduled macros' open boxes.
-    size_t PlacesOutside() { return s_Buttons.CountShown() + s_Boxes.Boxes().size(); }
+    // The places (OnScreenButtons::kMaxButtons) taken by the open boxes of scheduled macros and schedule
+    // chains: one that has a square in a button box takes none of its own.
+    size_t OpenBoxPlaces()
+    {
+        std::vector<uint64_t> open;
+        for (const ScheduleBoxes::Box& b : s_Boxes.Boxes()) open.push_back(b.Id);
+        return s_ButtonBoxes.CountWithout(open);
+    }
+    // The places taken by anything but squares: these and the shown buttons.
+    size_t PlacesOutside() { return s_Buttons.CountShown() + OpenBoxPlaces(); }
 
     void ShowPlacesFull(const char* aWhat, const std::string& aName)
     {
@@ -9897,7 +9918,7 @@ namespace
     bool SetScreenButton(const Node& aNode, bool aOn, const char* aWhat, bool aMoved = false)
     {
         // The open boxes and the squares in button boxes take places too.
-        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn, aMoved ? 0 : s_Boxes.Boxes().size() + s_ButtonBoxes.CountSquares());
+        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn, aMoved ? 0 : OpenBoxPlaces() + s_ButtonBoxes.CountSquares());
         if (r == OnScreenButtons::ESet::Full)
         {
             ShowPlacesFull(aWhat, aNode.Name);
@@ -10899,6 +10920,7 @@ namespace
         float              Font    = 0.0f;
         unsigned           FontGen = 0, IconGen = 0;
         double             At      = -1.0;
+        bool               Countdown = false; // there's a countdown under it: it's smaller
         uint32_t           Symbol  = 0; // the label is this one symbol: drawn big (DrawSymbol), not as Glyphs
         std::vector<Glyph> Glyphs;
         float              TextPx = 0.0f;
@@ -11091,11 +11113,11 @@ namespace
                          font->FontSize * scale, aColour, text.c_str());
     }
 
-    void UpdateSquareLook(SquareLook& aLook, const ButtonBoxes::Square& aSquare, const std::string& aName, float aSquarePx)
+    void UpdateSquareLook(SquareLook& aLook, const ButtonBoxes::Square& aSquare, const std::string& aName, float aSquarePx, bool aCountdown = false)
     {
         const float  font = ImGui::GetFontSize();
         const double now  = ImGui::GetTime();
-        if (aLook.Name == aName && aLook.Chosen == aSquare.Label && aLook.Square == aSquarePx && aLook.Font == font &&
+        if (aLook.Name == aName && aLook.Chosen == aSquare.Label && aLook.Square == aSquarePx && aLook.Font == font && aLook.Countdown == aCountdown &&
             aLook.FontGen == SymbolFont::Gen() && aLook.IconGen == IconFont::Gen() && now >= aLook.At && now - aLook.At < kCacheRefreshSec)
             return;
         aLook = SquareLook{};
@@ -11103,6 +11125,7 @@ namespace
         aLook.Chosen  = aSquare.Label;
         aLook.Square  = aSquarePx;
         aLook.Font    = font;
+        aLook.Countdown = aCountdown;
         aLook.FontGen = SymbolFont::Gen();
         aLook.IconGen = IconFont::Gen();
         aLook.At      = now;
@@ -11132,18 +11155,18 @@ namespace
             p += bytes;
         }
         // The text size, or what a small square has room for; smaller again when the label is too wide.
-        measure(std::min(font, std::floor(aSquarePx * 0.7f)));
+        measure(std::min(font, std::floor(aSquarePx * (aCountdown ? 0.5f : 0.7f))));
         const float room = aSquarePx - Px(4.0f);
         if (aLook.Width > room && aLook.Width > 0.0f) measure(std::max(1.0f, std::floor(aLook.TextPx * room / aLook.Width)));
     }
 
     // A square's colour: the chosen one, else its item's: a folder's or chain's own, else the channel
-    // colour of the first line (a chain: of its first macro).
+    // colour of the first line (a chain or schedule chain: of its first macro).
     ImVec4 SquareColour(const ButtonBoxes::Square& aSquare, const Node* aItem)
     {
         if (const FolderColours::Entry* e = FolderColours::Find(aSquare.Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
         if (!aItem) return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
-        if (aItem->IsChain())
+        if (aItem->IsChain() || aItem->IsSeries())
         {
             if (const FolderColours::Entry* e = FolderColours::Find(aItem->Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
             return ChannelColorVec(aItem->Children.empty() ? EChannel::Current : FirstChannel(*aItem->Children.front()));
@@ -11158,6 +11181,10 @@ namespace
         bool Dimmed  = false;
         bool Hovered = false;
         bool Held    = false;
+        // A scheduled macro's or schedule chain's (ButtonBoxes::LookOf):
+        bool BrightMark = false; // the mark isn't dimmed with the square
+        bool Gold       = false; // a turn waits for the player
+        const std::string* Countdown = nullptr; // at the bottom left
     };
 
     void DrawSquare(ImDrawList* aList, const ImVec2& aPos, const SquareLook& aLook, ImVec4 aColour, const SquareState& aState)
@@ -11165,6 +11192,7 @@ namespace
         const float px = aLook.Square;
         const float round = std::floor(px * 0.12f);
         if (aState.Greyed) aColour = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+        else if (aState.Gold) aColour = ImGui::ColorConvertU32ToFloat4(kTourColor);
         if (aState.Held && !aState.Greyed)
         {
             aColour.x *= 0.8f;
@@ -11178,20 +11206,36 @@ namespace
         const ImU32  text = ImGui::GetColorU32(textVec);
         const ImVec2 max(aPos.x + px, aPos.y + px);
         aList->AddRectFilled(aPos, max, ImGui::GetColorU32(aColour), round);
+        const float side = std::floor(px * 0.26f), in = std::max(1.0f, std::floor(px * 0.06f)); // the corner mark's
         if (aState.Mark)
         {
-            const float side = std::floor(px * 0.26f), in = std::max(1.0f, std::floor(px * 0.06f));
             const ImVec2 corner(max.x - in, max.y - in);
-            aList->AddTriangleFilled(ImVec2(corner.x, corner.y - side), corner, ImVec2(corner.x - side, corner.y), text);
+            aList->AddTriangleFilled(ImVec2(corner.x, corner.y - side), corner, ImVec2(corner.x - side, corner.y),
+                                     aState.BrightMark ? ImGui::GetColorU32(ImVec4(textVec.x, textVec.y, textVec.z, 1.0f)) : text);
+        }
+        float room = px; // the height the label has
+        if (aLook.Countdown)
+        {
+            // Left of the corner mark, as big as fits there, and no bigger than the text.
+            float size = std::min(ImGui::GetFontSize(), std::floor(px * 0.36f));
+            room = px - size;
+            if (aState.Countdown)
+            {
+                const char* const text0 = aState.Countdown->c_str();
+                const float wide = px - side - in * 2.0f, is = ImGui::GetFont()->CalcTextSizeA(size, FLT_MAX, 0.0f, text0).x;
+                const float fits = is > wide ? std::max(1.0f, std::floor(size * wide / is)) : size;
+                aList->AddText(ImGui::GetFont(), fits, ImVec2(aPos.x + in, std::floor(max.y - in - fits)), text, text0);
+            }
         }
         if (aLook.Symbol)
         {
-            // It fills most of the square; a little smaller and away from the corner mark.
+            // It fills most of the square; a little smaller and away from the corner mark, or above the countdown.
             const float middle = px * (aState.Mark ? 0.44f : 0.5f);
-            DrawSymbol(aList, ImVec2(aPos.x + middle, aPos.y + middle), px * (aState.Mark ? 0.66f : 0.78f), text, aLook.Symbol);
+            if (aLook.Countdown) DrawSymbol(aList, ImVec2(aPos.x + px * 0.5f, aPos.y + room * 0.52f), room * 0.9f, text, aLook.Symbol);
+            else DrawSymbol(aList, ImVec2(aPos.x + middle, aPos.y + middle), px * (aState.Mark ? 0.66f : 0.78f), text, aLook.Symbol);
         }
         float x = std::floor(aPos.x + (px - aLook.Width) * 0.5f);
-        const float y = std::floor(aPos.y + (px - aLook.TextPx) * 0.5f);
+        const float y = std::floor(aPos.y + (room - aLook.TextPx) * 0.5f);
         for (const SquareLook::Glyph& g : aLook.Glyphs)
         {
             if (g.Font == SquareLook::EFont::Icon) IconFont::Draw(aList, ImVec2(x, y), aLook.TextPx, text, g.Text.c_str());
@@ -11209,6 +11253,7 @@ namespace
         None,
         Click, // the square itself
         StartOver,
+        GoToStage, // a schedule chain's, picked in its menu (BoxWin::GoTo)
         OpenInLibrary,
         TakeOut,
         RemoveSquare,
@@ -11243,6 +11288,40 @@ namespace
         return aView.Drawn.Min.Y;
     }
 
+    // The square of a scheduled macro or schedule chain: what's drawn and asked of its box, which is below.
+    const std::string& BoxCountdown(const ScheduleBoxes::Box& aBox); // below
+    bool BoxPulses(uint64_t aItem); // below
+    bool DrawSquareStages(const Node& aSeries); // below
+    void TimedTooltip(const Node& aItem, const ButtonBoxes::Box& aBox); // below
+
+    SquareState TimedState(const Node& aItem, const ScheduleBoxes::Box* aOpen, int aSquarePx)
+    {
+        ButtonBoxes::ScheduleFacts f;
+        f.Exists  = true;
+        f.On      = aOpen != nullptr;
+        f.CanOpen = f.On || CanOpenBox(aItem);
+        f.Awaits  = aOpen && ScheduleBoxes::Awaits(*aOpen);
+        f.Waiting = aOpen && aOpen->State == ScheduleBoxes::EState::Waiting;
+        const ButtonBoxes::ScheduleLook look = ButtonBoxes::LookOf(f, aSquarePx);
+        SquareState st;
+        st.Mark       = true;
+        st.Greyed     = look.Greyed;
+        st.Dimmed     = look.Dimmed;
+        st.BrightMark = look.BrightMark;
+        st.Gold       = look.Gold;
+        if (look.Countdown && aOpen) st.Countdown = &BoxCountdown(*aOpen);
+        return st;
+    }
+
+    // Shown in another button box than aBox too: then its open box belongs to that one when this square goes.
+    bool InAnotherShown(uint64_t aBox, uint64_t aItem)
+    {
+        const auto& boxes = s_ButtonBoxes.Boxes();
+        return std::any_of(boxes.begin(), boxes.end(), [&](const ButtonBoxes::Box& b) {
+            return b.Shown && b.Id != aBox && s_ButtonBoxes.FindSquare(b.Id, aItem);
+        });
+    }
+
     // The right-click menu: the square's part when it's on one, then the button box's.
     EBoxDo DrawBoxMenu(const ButtonBoxes::Box& aBox)
     {
@@ -11254,7 +11333,11 @@ namespace
         };
         if (s_BoxEdit.Item && s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item))
         {
-            const Node* item = ButtonRefOf(s_BoxEdit.Item).Item;
+            const ButtonRef&  ref  = ButtonRefOf(s_BoxEdit.Item);
+            const Node* const item = ref.Any();
+            const bool on    = ref.Timed && s_Boxes.Find(s_BoxEdit.Item);
+            const bool other = on && InAnotherShown(aBox.Id, s_BoxEdit.Item);
+            if (ref.Timed && ref.Timed->IsSeries() && DrawSquareStages(*ref.Timed)) act = EBoxDo::GoToStage;
             if (item && item->IsChain())
             {
                 if (ImGui::MenuItem(T("Start over"), nullptr, false, ChainStep(*item) > 0)) act = EBoxDo::StartOver;
@@ -11265,13 +11348,18 @@ namespace
             if (ImGui::MenuItem(T("Change look..."), nullptr, false, item != nullptr)) act = EBoxDo::ChangeLook;
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("The square's colour, and its letters or a symbol."));
             if (ImGui::MenuItem(T("Take out of the box"), nullptr, false, item && !aBox.Locked)) act = EBoxDo::TakeOut;
-            greyTip(T("Makes it a button of its own again, beside the box."));
+            greyTip(!ref.Timed ? T("Makes it a button of its own again, beside the box.")
+                    : !on      ? T("Only the square goes, as its schedule is off. What it's for stays in your library.")
+                    : other    ? T("Only the square goes. Its schedule goes on, beside the other button box that has it.")
+                               : T("Puts its box on the screen by itself, beside this button box. Its schedule goes on."));
             if (ImGui::MenuItem(T("Remove from the box"), nullptr, false, !aBox.Locked)) act = EBoxDo::RemoveSquare;
-            greyTip(T("Only the square goes. What it's for stays in your library."));
+            greyTip(!on     ? T("Only the square goes. What it's for stays in your library.")
+                    : other ? T("Only the square goes. Its schedule goes on, beside the other button box that has it.")
+                            : T("Only the square goes. Its schedule goes on, in a box of its own on the screen."));
             ImGui::Separator();
         }
         if (ImGui::MenuItem(T("Add..."), nullptr, false, !aBox.Locked)) act = EBoxDo::Add;
-        greyTip(T("Pick a macro, a folder or a chain. It gets a square here."));
+        greyTip(T("Pick a macro, a folder or a chain, also a scheduled macro or a schedule chain.\nIt gets a square here."));
         if (ImGui::MenuItem(T("Rename..."))) act = EBoxDo::Rename;
         if (ImGui::MenuItem(T("Look..."))) act = EBoxDo::Look;
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Its columns, how big the squares are, and its name."));
@@ -11497,7 +11585,7 @@ namespace
         ImGui::SetNextWindowBgAlpha(1.0f); // what's behind it would show through between the symbols
         if (!ImGui::BeginPopup("##square_look")) return;
         const ButtonBoxes::Square* q = s_ButtonBoxes.FindSquare(aBox.Id, s_BoxEdit.Item);
-        const Node* item = ButtonRefOf(s_BoxEdit.Item).Item;
+        const Node* item = ButtonRefOf(s_BoxEdit.Item).Any();
         if (!q || !item)
         {
             ImGui::CloseCurrentPopup();
@@ -11511,7 +11599,7 @@ namespace
         if (s_BoxEdit.Hovered) preview.Label = CharPicker::Utf8(s_BoxEdit.Hovered);
         UpdateSquareLook(s_BoxEdit.Look, preview, item->Name, px);
         SquareState st;
-        st.Mark = item->IsFolder(); // a chain is one too
+        st.Mark = item->IsFolder() || ButtonRefOf(s_BoxEdit.Item).Timed; // a chain is a folder too
         DrawSquare(ImGui::GetWindowDrawList(), at, s_BoxEdit.Look, SquareColour(*q, item), st);
         // The name beside it, and at least as wide as the colours in one row: the pop-up takes its width from this.
         const std::string name  = FitName(item->Name);
@@ -11648,20 +11736,29 @@ namespace
             }
 
             static const std::string kNoName;
-            SquareLook& look = aView.Looks[q.Id];
-            UpdateSquareLook(look, q, ref.Item ? ref.Item->Name : ref.InTrash ? ref.TrashName : kNoName, aView.Grid.Square);
             SquareState st;
-            st.Mark    = ref.Item && ref.Item->IsFolder(); // a chain is one too
-            st.Greyed  = OnScreenButtons::Greyed(state);
-            st.Dimmed  = OnScreenButtons::Dimmed(state) || (aBusy && !st.Mark) || (s_BoxDrag.Item == q.Id && s_BoxDrag.FromBox == aBox.Id);
+            if (ref.Timed) st = TimedState(*ref.Timed, s_Boxes.Find(q.Id), aBox.SquarePx);
+            else
+            {
+                st.Mark   = ref.Item && ref.Item->IsFolder(); // a chain is one too
+                st.Greyed = OnScreenButtons::Greyed(state);
+                st.Dimmed = OnScreenButtons::Dimmed(state) || (aBusy && !st.Mark);
+            }
+            if (s_BoxDrag.Item == q.Id && s_BoxDrag.FromBox == aBox.Id) st.Dimmed = true;
             st.Hovered = hovered;
             st.Held    = held;
-            DrawSquare(dl, at, look, SquareColour(q, ref.Item), st);
+            SquareLook& look = aView.Looks[q.Id];
+            UpdateSquareLook(look, q, ref.Any() ? ref.Any()->Name : ref.InTrash ? ref.TrashName : kNoName, aView.Grid.Square, st.Countdown != nullptr);
+            DrawSquare(dl, at, look, SquareColour(q, ref.Any()), st);
+            const float round = std::floor(look.Square * 0.12f), line = std::max(2.0f, std::floor(Px(3.0f)));
             if (aView.PulseItem == q.Id && ImGui::GetTime() < aView.PulseUntil)
-                dl->AddRect(at, ImVec2(at.x + look.Square, at.y + look.Square), PulseColour(), std::floor(look.Square * 0.12f),
-                            ImDrawCornerFlags_All, std::max(2.0f, std::floor(Px(3.0f))));
+                dl->AddRect(at, ImVec2(at.x + look.Square, at.y + look.Square), PulseColour(), round, ImDrawCornerFlags_All, line);
+            else if (st.Gold && BoxPulses(q.Id)) // around it: on its own gold a border wouldn't be seen
+                dl->AddRect(ImVec2(at.x - 2.0f, at.y - 2.0f), ImVec2(at.x + look.Square + 2.0f, at.y + look.Square + 2.0f), PulseColour(), round,
+                            ImDrawCornerFlags_All, 2.0f);
             if (!hovered || held) continue;
-            if (ref.Item && ref.Item->IsChain())
+            if (ref.Timed) TimedTooltip(*ref.Timed, aBox);
+            else if (ref.Item && ref.Item->IsChain())
             {
                 const int step = ChainStep(*ref.Item);
                 ChainTooltip(*ref.Item, step, step, state, T("Click to open it."),
@@ -11992,12 +12089,17 @@ namespace
         }
         AimBoxDrag(0);
         const QuickWindow::Vec at{io.MousePos.x - s_BoxDrag.Grab.X, io.MousePos.y - s_BoxDrag.Grab.Y};
-        const Node* n = ButtonRefOf(s_BoxDrag.Item).Item;
+        const ButtonRef& ref = ButtonRefOf(s_BoxDrag.Item);
+        const Node* n = ref.Any();
         if (step == ButtonBoxes::EDrag::GoesOn)
         {
             SquareState st;
-            st.Mark   = n && n->IsFolder();
-            st.Greyed = !n;
+            if (ref.Timed) st = TimedState(*ref.Timed, s_Boxes.Find(s_BoxDrag.Item), from->SquarePx);
+            else
+            {
+                st.Mark   = n && n->IsFolder();
+                st.Greyed = !n;
+            }
             DrawSquare(ImGui::GetForegroundDrawList(), ImVec2(std::floor(at.X), std::floor(at.Y)), s_BoxViews[from->Id].Looks[q->Id], SquareColour(*q, n), st);
             return;
         }
@@ -12044,7 +12146,9 @@ namespace
     {
         const Node* n = s_Tree.Find(aItem);
         if (!n) return;
-        switch (s_ButtonBoxes.Add(aBox, aItem, SIZE_MAX, PlacesOutside()))
+        // An open schedule box hands its place to its first square.
+        const size_t own = s_Boxes.Find(aItem) && !s_ButtonBoxes.HasItem(aItem) ? 1 : 0;
+        switch (s_ButtonBoxes.Add(aBox, aItem, SIZE_MAX, PlacesOutside() - own))
         {
         case ButtonBoxes::EAdd::Added:        SaveButtonBoxes(); break;
         case ButtonBoxes::EAdd::AlreadyThere: PulseSquare(aBox, aItem); break;
@@ -12068,6 +12172,7 @@ namespace
         case EBoxDo::Rename:
         case EBoxDo::Look:
         case EBoxDo::AskRemove: break; // pop-ups, opened while it was drawn
+        case EBoxDo::GoToStage: break;
         case EBoxDo::Click: ClickSquare(aBox, aItem, aHere); break;
         case EBoxDo::StartOver:
             if (const Node* chain = ButtonRefOf(aItem).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
@@ -12142,12 +12247,14 @@ namespace
         ScheduleBoxes::PressGuard Guard;
         double      PulseUntil = 0.0;    // the border pulses until then
         bool        Revealed   = false;  // hidden until due, but shown because the player asked for it
+        ButtonBoxes::SquareBox Square;   // the button box it belongs to, and whether it's out beside that one
         size_t      Slot       = 0;      // a first place no other box has
         // Its texts, built again when the box changes, and each second while it counts down.
         uint64_t    TextGen  = 0;
         int64_t     TextAt   = -1;
         const void* TextLang = nullptr;
         std::string When, Count;
+        std::string Short;               // the countdown for its square, while it waits
         // Its width: that of its longest text so far, so it stays the same from state to state.
         uint64_t    WidthGen  = ~0ull;
         float       WidthFont = 0.0f;
@@ -12336,7 +12443,9 @@ namespace
 
     void OpenBox(const Node& aItem, const char* aWhat)
     {
-        const size_t others = s_Buttons.CountShown() + s_ButtonBoxes.CountSquares();
+        // What's taken besides the open boxes themselves. It needs no place when it has a square.
+        const size_t others = s_ButtonBoxes.HasItem(aItem.Id)
+                                  ? 0 : PlacesOutside() + s_ButtonBoxes.CountSquares() - s_Boxes.Boxes().size();
         ScheduleChain::Plan plan;
         ScheduleBoxes::EOpen opened;
         if (aItem.IsSeries())
@@ -12388,8 +12497,22 @@ namespace
             w.When     = ScheduleBoxes::When(s_Boxes, aBox, now, s_12Hours);
             const int turn = ScheduleBoxes::TurnShown(aBox);
             w.Count = turn > 0 ? ChainSteps::Counter(turn - 1, static_cast<size_t>(ScheduleBoxes::TurnsOf(aBox))) : std::string();
+            w.Short = aBox.State == ScheduleBoxes::EState::Waiting ? ScheduleBoxes::ShortCountdown(ScheduleBoxes::SecondsLeft(aBox, now))
+                                                                   : std::string();
         }
         return w.When;
+    }
+
+    const std::string& BoxCountdown(const ScheduleBoxes::Box& aBox)
+    {
+        BoxWhen(aBox);
+        return s_BoxWins[aBox.Id].Short;
+    }
+
+    bool BoxPulses(uint64_t aItem)
+    {
+        const auto w = s_BoxWins.find(aItem);
+        return w != s_BoxWins.end() && ImGui::GetTime() < w->second.PulseUntil;
     }
 
     // "Stage 2 of 3: 1st Hour".
@@ -12494,13 +12617,16 @@ namespace
         }
     }
 
-    void BoxTooltip(const ScheduleBoxes::Box& aBox, const BoxWin& aWin, bool aActive, bool aBlocked, bool aButton)
+    // aSquareIn: on its square in that button box: when it's due is said too, and what a click does there.
+    void BoxTooltip(const ScheduleBoxes::Box& aBox, const BoxWin& aWin, bool aActive, bool aBlocked, bool aButton,
+                    const ButtonBoxes::Box* aSquareIn = nullptr)
     {
         using ScheduleBoxes::EState;
         const Node& aMacro = *aWin.Sends;
         ImGui::BeginTooltip();
         UiFont::PushTooltipWrap();
         ImGui::TextUnformatted(aWin.Item->Name.c_str());
+        if (aSquareIn) ImGui::TextUnformatted(aWin.When.c_str());
         if (aBox.Series) ImGui::TextUnformatted(aWin.StageLine.c_str());
         if (aBlocked)
             ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off:\n"
@@ -12526,11 +12652,57 @@ namespace
             ImGui::TextDisabled("%s", ScheduleChain::StartWords(aBox.Plan.Begin, s_12Hours).c_str());
         }
         else ImGui::TextDisabled("%s", Schedule::Words(aBox.Times, s_12Hours).c_str());
-        if (aBox.Series)
+        if (aSquareIn)
+        {
+            ImGui::TextUnformatted(!aWin.Square.Out                   ? T("Click to open its box. Nothing is sent.")
+                                   : aWin.Square.Host == aSquareIn->Id ? T("Click to tuck its box away. Its schedule goes on.")
+                                                                       : T("Its box is beside another button box. Click to point it out."));
+            ImGui::TextDisabled("%s", aSquareIn->Locked ? T("Right-click for more.") : T("Drag it to move it. Right-click for more."));
+        }
+        else if (aBox.Series)
             ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more, and to see each stage's message.")
                                                   : T("Drag the grip or the title to move the box. Right-click for more, and to see each stage's message."));
         else
             ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more.") : T("Drag the grip or the title to move the box. Right-click for more."));
+        ImGui::PopTextWrapPos();
+        ImGui::EndTooltip();
+    }
+
+    // On the square of a scheduled macro or schedule chain. Built only while hovered.
+    void TimedTooltip(const Node& aItem, const ButtonBoxes::Box& aBox)
+    {
+        if (const ScheduleBoxes::Box* open = s_Boxes.Find(aItem.Id))
+        {
+            BoxWin& w = s_BoxWins[aItem.Id];
+            if (s_BoxItemsGen != s_TreeGen || !w.Item) return; // looked up before the next frame
+            BoxWhen(*open);
+            BoxStage(w, *open);
+            if (w.Sends) BoxTooltip(*open, w, IsActiveHere(*w.Sends, WhereAmI()), IsBlocked(*w.Sends), false, &aBox);
+            return;
+        }
+        ImGui::BeginTooltip();
+        UiFont::PushTooltipWrap();
+        ImGui::TextUnformatted(aItem.Name.c_str());
+        if (CanOpenBox(aItem)) ImGui::TextUnformatted(T("Off. A click opens its box, which turns the schedule on."));
+        else ImGui::TextColored(kWarnColor, "%s", OpenBoxHint(aItem));
+        if (aItem.IsSeries())
+        {
+            ImGui::Separator();
+            for (size_t i = 0; i < aItem.Children.size(); i++)
+            {
+                const Node& s = *aItem.Children[i];
+                const std::string line = std::to_string(i + 1) + ". " + s.Name + (s.Stage.Set ? "  " + ScheduleChain::StageWords(s.Stage, true) : std::string());
+                ImGui::TextDisabled("%s", line.c_str());
+            }
+            if (CanOpenBox(aItem)) ImGui::TextDisabled("%s", ScheduleChain::StartWords(aItem.Start, s_12Hours).c_str());
+        }
+        else
+        {
+            ButtonTipLines(aItem);
+            ImGui::Separator();
+            if (aItem.Schedule.IsSet()) ImGui::TextDisabled("%s", Schedule::Words(aItem.Schedule, s_12Hours).c_str());
+        }
+        ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more.") : T("Drag it to move it. Right-click for more."));
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
     }
@@ -12634,6 +12806,22 @@ namespace
         }
         ImGui::EndMenu();
         return act;
+    }
+
+    // Go to stage in the menu of a schedule chain's square: true when a stage was picked (BoxWin::GoTo).
+    bool DrawSquareStages(const Node& aSeries)
+    {
+        const ScheduleBoxes::Box* open = s_Boxes.Find(aSeries.Id);
+        BoxWin* const w = open ? &s_BoxWins[aSeries.Id] : nullptr;
+        if (!w || !w->Item || s_BoxItemsGen != s_TreeGen)
+        {
+            ImGui::MenuItem(T("Go to stage"), nullptr, false, false);
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", T("Its schedule is off: open its box first, with a click on the square."));
+            return false;
+        }
+        BoxStage(*w, *open);
+        return DrawGoToStage(*open, *w) == EBoxAct::GoToStage;
     }
 
     EBoxAct DrawBoxContext(const ScheduleBoxes::Box& aBox, BoxWin& aWin)
@@ -15719,7 +15907,7 @@ namespace
         RunSearch(p.Query, Search::Where{}, p.Found, true); // the chains too
         ButtonPicker::Build(s_Tree.Root(), p.Found, p.Rows);
         ButtonPicker::AddChains(s_Tree.Chains(), p.Found, p.Rows);
-        if (!p.Box) ButtonPicker::AddScheduled(s_Tree.Scheduled(), s_Tree.ScheduleChains(), p.Found, p.Rows);
+        ButtonPicker::AddScheduled(s_Tree.Scheduled(), s_Tree.ScheduleChains(), p.Found, p.Rows);
     }
 
     // A pick in the picker (after the list is drawn: never while drawing it).
@@ -15851,7 +16039,7 @@ namespace
                 if (has)
                 {
                     ImGui::SameLine(0.0f, st.ItemSpacing.x * 2.0f);
-                    ImGui::TextDisabled("(%s)", r.Scheduled ? T("box open") : hasButton);
+                    ImGui::TextDisabled("(%s)", r.Scheduled && !aBox ? T("box open") : hasButton);
                 }
                 if (indent > 0.0f) ImGui::Unindent(indent);
                 ImGui::PopID();
