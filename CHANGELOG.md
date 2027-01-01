@@ -13,7 +13,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   then drag your buttons into it, or right-click it > **Add...** to pick macros, folders and chains.
   - A square does what its button does: a macro's sends it, a folder's opens its list, and a chain's opens its window beside
     the box. **Nothing is ever sent without your click**, and dragging a square never sends.
-  - Right-click a square > **Change look...** for its colour and up to 3 letters.
+  - Right-click a square > **Change look...** for its colour and up to 3 letters, or one of **298 symbols**: castles and siege
+    for WvW, skulls and shields for raids, animals, food, arrows, numbers and more. Search them by name, point at one to see it
+    on the square, and click to pick it. The icons are from [game-icons.net](https://game-icons.net).
   - Drag a square to another place, onto another box, or off the box to make it a normal button again.
   - Right-click the box to rename, lock, hide or remove it, and to choose how many squares are next to each other and how big
     they are. You can have up to 10 boxes.

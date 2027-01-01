@@ -42,18 +42,36 @@ can't go in yet: they keep their own boxes on the screen.
 
 ![A chain's window open beside a button box](../images/button-box-chain.png)
 
-## Colour and letters
+## Colour, letters and symbols
 
-Right-click a square > **Change look...**.
+Right-click a square > **Change look...**. The square at the top shows how it will look.
 
 - **Colour:** one of eight, or **Default**: a folder's or chain's own colour, or the colour of the channel its first line
   goes to.
 - **Letters:** up to 3 letters, digits or signs. Leave it empty for the first letters of its name.
-- **Default look** puts both back.
+- **Symbol:** one of 298, in place of the letters. Point at one to see its name and how it looks on the square, and click it
+  to pick it. The window stays open, so you can try another.
+- **Default look** puts the colour and the first letters of its name back.
 
 The same item can look different in another box.
 
-![Change look... for a square: the square as it will be, the colours and the letters](../images/button-box-square-look.png)
+![Change look... for a square: the square as it will be, the colours, the letters and the list of symbols](../images/button-box-square-look.png)
+
+### Find a symbol
+
+- **The groups:** calls, World vs World, Player vs Player, Player vs Environment, raids, fractals, roleplaying, and fighting and
+  elements. Under them are **Other** (animals, creatures, nature, food, things, armour, people and signs) and **Shapes, arrows
+  and numbers**, which start folded. Click a heading to fold or unfold it. The addon remembers which ones are folded.
+- **Search:** type part of a name. It looks in every group, folded ones too. The names are in English only.
+- **Recent:** the last 10 symbols you picked, at the top of the list.
+
+Typing letters takes the symbol away, and picking a symbol empties the letters box.
+
+![A search for "heart" in the list of symbols, with the symbol under the mouse shown on the square](../images/button-box-symbols.png)
+
+The symbols are only for the squares: they can't be sent in chat. For those, see the
+[special character window](Editing-Macros#the-special-character-window). The icons come from
+[game-icons.net](https://game-icons.net) ([credits](#credits)).
 
 ## Move things around
 
@@ -93,3 +111,12 @@ You're asked first.
 
 Button boxes aren't an [advanced option](Advanced-Options): they work the same with **Advanced options** on or off.
 They're saved in `settings.json`, on this PC only, and aren't part of exports or share codes.
+
+## Credits
+
+The icons on the squares come from [game-icons.net](https://game-icons.net), under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Icons made by Lorc, Delapouite, Skoll, Sbed, Caro Asercion, Aussiesim,
+Carl Olsen, DarkZaitzev, HeavenlyDog and John Colburn. Changed: turned into a font, without their black background. Who made which
+icon is in the
+[third-party notices](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/THIRD-PARTY-NOTICES.txt), and in the addon under
+**Licences**. Thank you for sharing them.

@@ -111,6 +111,11 @@ from [JuliaMono](https://github.com/cormullion/juliamono) by [cormullion](https:
 and [M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p) by the M+ Project Authors,
 both under the [SIL Open Font License 1.1](https://openfontlicense.org). Thank you for sharing them.
 
+The icons on the [button boxes'](Button-Boxes) squares come from [game-icons.net](https://game-icons.net), under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Icons made by Lorc, Delapouite, Skoll, Sbed, Caro Asercion, Aussiesim,
+Carl Olsen, DarkZaitzev, HeavenlyDog and John Colburn. Changed: turned into a font, without their black background. Thank you for
+sharing them.
+
 ## Guild Wars 2
 
 This is an unofficial, fan-made addon. It isn't made, approved or endorsed by ArenaNet or NCSOFT.

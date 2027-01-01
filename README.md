@@ -61,7 +61,7 @@ chat for you, from a hotkey, a menu or a button.
     macro's button to send it, or a folder's to open a list of what's in it beside the button.
     Drag a button by its grip, lock it in place, and hide or show them all with a keybind.
   - **Button boxes:** many buttons as coloured squares in one small window. Make one with **New** > **Button box...**, drag
-    your buttons into it, and give each square its own colour and letters.
+    your buttons into it, and give each square its own colour, and letters or one of 298 symbols.
   - **Send now** in the library. **Preview**, next to it, shows how your lines will read
     in chat, in the game's colours, with what's typed for them underneath, without sending anything.
   - A **send log** lists your last sends and what happened to each (sent, or why not), so "did
@@ -260,6 +260,12 @@ for almost all of its characters, and
 Chinese, Japanese and Korean punctuation. Thank you for sharing them. Their copyright notices and
 licence are under [License](#license).
 
+The icons on the button boxes' squares come from [game-icons.net](https://game-icons.net). Icons made
+by Lorc, Delapouite, Skoll, Sbed, Caro Asercion, Aussiesim, Carl Olsen, DarkZaitzev, HeavenlyDog and
+John Colburn, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). I turned them into a
+font, without their black background. Thank you for sharing them. Who made which icon is in
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
 ### Guild Wars 2
 
 This is an unofficial, fan-made addon. It isn't made, approved or endorsed by ArenaNet or NCSOFT.
@@ -289,6 +295,11 @@ under the LGPL. It's a modified version of parts of two fonts and stays under th
   ([licence](resources/fonts/LICENSE-JuliaMono.txt));
 - M PLUS 1p: Copyright 2016 The M+ Project Authors
   ([licence](resources/fonts/LICENSE-MPLUS1p.txt)).
+
+The button boxes' icon font ("Chat Game Icons", `resources/fonts/game-icons.ttf`) isn't under the LGPL
+either. Its icons are from [game-icons.net](https://game-icons.net) and stay under
+[Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/) (CC BY 3.0). The
+artists and what was changed are under [Credits](#credits).
 
 ## AI Disclosure
 

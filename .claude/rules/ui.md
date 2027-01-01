@@ -58,7 +58,8 @@ paths:
   shows (`Build`), the `"recent_characters"` setting (`Recent`) and where a click puts it (`Caret`,
   `Snap`, `Insert`). No Nexus or ImGui dependency. Tested by `tests/CharPickerTests.cpp`, also
   against the font: a new character needs `tools/build_symbol_font.py` run again (its docstring
-  says how). `src/SymbolFont.*`: the built-in font (`resources/fonts/symbols.ttf`, resource type
+  says how). `src/EmbeddedFont.*`: what the two built-in fonts share (Nexus loads them, and gets a text with their characters);
+  `src/IconFont.*`: the button boxes' icons (`resources/fonts/game-icons.ttf`). `src/SymbolFont.*`: the built-in font (`resources/fonts/symbols.ttf`, resource type
   `TTF`, SIL OFL 1.1, licences beside it), loaded through Nexus; its `ImFont*` lives only between
   Nexus' callbacks. `Ui.cpp` draws the window (`DrawCharPicker`, `###chatmsg_charpicker`), the
   message box (`MessageInput`) and the "In chat:" line (`SymbolLine`).

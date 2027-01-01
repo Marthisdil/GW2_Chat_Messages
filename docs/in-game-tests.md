@@ -82,7 +82,7 @@ All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule 
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### After the release: 157 checks
+### After the release: 160 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -92,12 +92,12 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV6 to AV8, AV10 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
 | **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
-| **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
+| **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14 and AY17: the `Short` chain from session AY. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, BA9, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
-| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, BA10, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
+| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, BA10, BA13, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
 Outside the rounds:
 
@@ -200,7 +200,7 @@ current build.
 | 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). AV31: the game restarted once, new (2026-12-29). AV1 to AV4 and AV16 with a build that has the schedule chains' box (2026-12-29). | AV1 to AV4 and AV16 passed (`2802f3b`, 2026-12-30), AV12, AV26 and AV27 (`233e5e4`), AV30 (`71e8bd9`), all in Done. The rest not run yet | Can wait |
 | 2 | AY. Schedule chains | 1 | AY14 and AY17: a party or squad (or your own guild chat), the `Short` chain from the session's setup, `Advert` and the trash bin on. | AY1 to AY13, AY15 and AY16 passed (`2802f3b`, 2026-12-30, in Done). AY14 skipped, not run yet. AY17 new (2026-12-30) | Can wait |
 | 3 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
-| 4 | BA. Button boxes | 1 | A3 (`Say`, `Two`, `Test`), AP2's chain `Meta` and one more chain, a key for **Show/hide on-screen buttons**, the trash bin on. BA4 and BA5: a waypoint to another map. BA9: Advanced options on, and session K's linked macro (or skip that part). BA10: session M's text sizes, and the game in a window. All new (2026-12-31). | Not run yet | Before (BA1 to BA8) |
+| 4 | BA. Button boxes | 1 | A3 (`Say`, `Two`, `Test`), AP2's chain `Meta` and one more chain, a key for **Show/hide on-screen buttons**, the trash bin on. BA4 and BA5: a waypoint to another map. BA9: Advanced options on, and session K's linked macro (or skip that part). BA10 and BA13: session M's text sizes. BA10: the game in a window. BA12: the game restarted once. All new (2026-12-31). | Not run yet | Before (BA1 to BA8) |
 | 5 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
 | 6 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
 | 7 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
@@ -475,9 +475,10 @@ left side. Hide the box (right-click > **Hide this button box**): its windows go
 **Shown**. With `Meta` also shown as a normal window, a click on its square opens no second one: the normal one's border
 shines. Open `Test`'s list and use a waypoint to another map: the list is closed there.
 
-**BA6. [P3] Look, names and locks.** Right-click a square > **Change look...**: pick a colour, type three letters, then
-**Default look**. Each shows on the square at once. In the letters box, your movement keys type letters and don't move your
-character. Type `abc` there, press Backspace, click **Default look**, click the letters box again and press Ctrl+Z: nothing happens (this
+**BA6. [P3] Look, names and locks.** Right-click a square > **Change look...**: pick a colour, type three letters, click a symbol in the list, then
+**Default look**. Each shows on the square at once. The symbol empties the letters box, and the window stays open. In the letters box
+and the symbols' search box, your movement keys type letters and don't move your character, and the mouse wheel over the list
+scrolls it and doesn't zoom the camera. In the letters box, type `abc` there, press Backspace, click **Default look**, click the letters box again and press Ctrl+Z: nothing happens (this
 crashed the game before a fix). Right-click the box > **Look...**: change the number next to each other, the size, and untick the name. **Lock** it: the
 grip goes, squares can't be dragged, and clicks still work. **Rename...** it, open **Rename...** again and press Ctrl+Z in the name: no crash.
 
@@ -497,6 +498,22 @@ nothing.
 **Look...**, **Change look...** and the right-click menus aren't cut off. Give a box ten squares next to each other at the
 biggest size, and put it at the right edge. Change the game to a window and make it small: the whole box is still on the screen. Back at full
 size it's where it was, with ten next to each other.
+
+**BA11. [P3] Find and pick a symbol.** In **Change look...**, type `sword` in the search box: only symbols with that name are left,
+under their groups' headings. Point at one: its name shows, and the square at the top of the window shows it. Move away without a click: the
+square is as before. Click one: it's on the square in the box too. Press Ctrl+Z a few times in the search box, pick another symbol, click
+the letters box and press Ctrl+Z there: no crash, and the symbol stays. Empty the search box, fold **Calls** and unfold **Other**. Type
+a letter: it takes the symbol's place. Click the square in the box: it does what it did before. Point at **Icons from
+game-icons.net**: it names the artists, and a click opens the site in your web browser.
+
+**BA12. [P3] Symbols after a restart.** Give a macro's, a folder's and a chain's square a symbol each, with one from **Shapes, arrows and
+numbers** among them. Close the game and start it again: the squares have their symbols, and the small marks of the folder and the
+chain can be seen next to them. In **Change look...**, **Recent** has the ones you picked, the newest first, and the groups are
+folded as you left them.
+
+**BA13. [P4] The text size changes while the list is open.** With **Change look...** open, change the addon's **Text size** on its options
+page, then Nexus' own font or font size. The squares may show letters for a moment. Then the symbols are back, sharp, in the list and on
+the squares, and nothing crashes. At the biggest text size, **Default look** and **Close** are still on the screen.
 
 ### AQ. Chained macros: sending
 
@@ -1974,7 +1991,7 @@ Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system) 
 AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV31 (which place?):  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
 AY14  AY17 (did a message cover the list, or leave the screen?):
 AN11
-BA1 (was anything sent that you didn't click?):  BA2  BA3 (did a drag ever send or open something?):  BA4  BA5  BA6  BA7  BA8  BA9  BA10 (text size and window size):
+BA1 (was anything sent that you didn't click?):  BA2  BA3 (did a drag ever send or open something?):  BA4  BA5  BA6  BA7  BA8  BA9  BA10 (text size and window size):  BA11  BA12  BA13 (text size and Nexus font):
 AQ20 (did a step key send anything?):  AQ12
 AK6 (which box, if one crashed or changed?):
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13

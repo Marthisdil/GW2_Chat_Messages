@@ -1770,11 +1770,11 @@ folder, chain, scheduled macro or schedule chain a square stands for.
 | | Holds | State |
 |---|---|---|
 | 1a | Button boxes, squares, dragging, **Add...**, colours and letters, for macros, folders and chains | built 2026-12-31 |
-| 1b | The 298 symbols: the icon font, the symbol list, the credits | not built |
+| 1b | The 298 symbols: the icon font, the symbol list, the credits | built 2026-12-31 |
 | 2 | Scheduled macros and schedule chains, and the clip | not built |
 
-So "Game symbols", "The symbol list", "Schedules" and what the rest says about them isn't there yet: **Change look...** has the
-colours and letters only, a schedule's box can't be dragged in, and **Add...** doesn't list schedules.
+So "Schedules" and what the rest says about them isn't there yet: a schedule's box can't be dragged in, and **Add...** doesn't
+list schedules.
 
 **Decided for 1a** (owner, 2026-12-31, with its plan):
 
@@ -1786,8 +1786,8 @@ colours and letters only, a schedule's box can't be dragged in, and **Add...** d
    Deleting an item asks nothing new: its square stays, greyed, and works again after a restore.
 4. **A drop counts only on a button box the player can see at the pointer.** With another window in front of it there, it
    doesn't light up or take the drop.
-5. **The symbols' private characters** (U+E000 on) are already read and kept in a label. Until 1b they're drawn as the
-   default label.
+5. **The symbols' private characters** (U+E000 on) are read and kept in a label, also ones this version doesn't know: those
+   are drawn as the default label.
 
 **Settled while building 1a:**
 
@@ -1800,6 +1800,29 @@ colours and letters only, a schedule's box can't be dragged in, and **Add...** d
 - Moving works with more than 50 places taken too (a hand-edited file, or an older version that didn't count squares). Only a
   51st button or a 51st square is refused, and then the square or button stays where it was.
 - A drag ends without moving anything when ImGui no longer knows where the mouse is, as it may with another program in front.
+
+**Decided for 1b** (owner, 2026-12-31, with its plan):
+
+1. **The list has files of its own,** `src/BoxSymbols.*` and `src/BoxSymbolTable.cpp`, not `src/ButtonBoxes.*`.
+2. **One symbol alone is a symbol, however it got there.** With ♥ typed in the letters box, the next opening of **Change
+   look...** shows the box empty and ♥ marked in the list. Nothing extra is saved. Together with letters ("A♥") it's letters.
+3. **With a corner mark, the symbol is a little smaller** and sits higher, so the two don't run into each other. Letters stay
+   as they are.
+4. **While a search is typed,** the **Recent** row isn't shown, and a click on a heading does nothing.
+5. **A symbol's number in a macro's name** is never drawn as a symbol: default labels leave private characters out.
+6. **The icons are 48 px in Nexus' font texture.** The biggest square needs about 44 at the base text size.
+
+**Settled while building 1b:** a shape from the character picker's font (★) that stands alone is drawn as big as an icon, not as
+big as a letter, and **Change look...** has a solid background, since the screen behind it showed between the symbols.
+
+**Measured for 1b** (2026-12-31, in `tools/doc_pictures`, a Release build):
+
+| | Before | With the symbols |
+|---|---|---|
+| The DLL | 4,594,688 bytes | 4,742,656 bytes (the font is 113,780 of them) |
+| Nexus' font texture, text at 100% | 1024 x 2048 | 1024 x 2048 |
+| Nexus' font texture, text at 150% | 1024 x 2048 | 2048 x 2048 (8 MB more) |
+| The addon's part of a frame, usual and slowest 1% | 0.03 and 0.08 ms, no button box | 0.14 and 0.29 ms, 50 squares with icons; 0.24 and 0.47 ms, **Change look...** open over them with every group unfolded |
 
 ### Decisions (owner, 2026-12-29 and 2026-12-30)
 
@@ -1874,19 +1897,20 @@ square's symbol is only drawn on our window, never sent, so it needn't be one th
 - **Shapes, arrows and numbers** come from the character picker's font: ■ □ ▲ △ ▼ ▽ ◀ ▶ ◆ ◇ ● ○, ← ↑ → ↓ ↖ ↗ ↘ ↙ ↺ ↻,
   ★ ☆ ♥ ♡ ♠ ♣ ♦ and ① to ⑳. The picker's other symbols aren't offered, but one pasted into the letters box is drawn.
 - **Left out, as in the picker:** political and religious symbols. Nothing is copied from the game's own art.
-- **Not for chat:** the icons are a list of their own (`src/ButtonBoxes.*`), never in `src/CharTable.cpp`. The character
+- **Not for chat:** the icons are a list of their own (`src/BoxSymbols.*`), never in `src/CharTable.cpp`. The character
   picker doesn't show them, and a message or name box treats them as before.
 
 **The icons** are from [game-icons.net](https://game-icons.net), under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-- **A font of their own,** `resources/fonts/game-icons.ttf` ("Chat Game Icons"), made by a script in `tools/` from the
+- **A font of their own,** `resources/fonts/game-icons.ttf` ("Chat Game Icons"), made by `tools/build_icon_font.py` (fontTools) from the
   icons' files at the commit in the list, with the black background left out. They can't go into `symbols.ttf`: the SIL
   Open Font License wants a changed font to stay under that licence as a whole.
 - **Numbers:** ImGui's characters are 16 bits here, so each icon gets a place in the private range, U+E000 on, in the
   list's order. That number is saved in `"label"`: it's never changed or used again, and new icons go at the end.
-- **Loading:** as `SymbolFont` does, and Nexus gets one text with all of them, or a released Nexus leaves them out. The
-  build measures what the font adds to the DLL and to Nexus' font texture. Icons are drawn at any square size from one
-  size.
+- **Loading:** `src/IconFont.*`, as `SymbolFont` does (`src/EmbeddedFont.*` has what they share), and Nexus gets one text with
+  all of them, or a released Nexus leaves them out. Icons are drawn at any square size from one size.
+- **Adding one later:** the steps, the tools and where they come from are in `docs/reference/button-box-symbols.md`, "Adding an
+  icon".
 - **An older or newer version** that lacks a symbol draws the default label and keeps the saved one.
 
 **Credits, in the same pull request as the icons** ("Attribution" in `CLAUDE.md`). The licence asks for the artists'
@@ -1905,9 +1929,12 @@ background). Nothing may suggest that the artists endorse the addon.
 ### The symbol list
 
 ```
-Colour   [■][■][■][■][■][■][■][■]          ┌──────┐
-Letters  [WP ]                             │  WP  │  the square as it will be
-Symbol   [Search...            ]           └──────┘
+┌──────┐
+│  WP  │ Waypoint        the square as it will be
+└──────┘
+Colour:   [■][■][■][■][■][■][■][■][■]
+Letters:  [WP ]
+Symbol:   [Search                                 ]
 ┌─────────────────────────────────────────────────┐
 │ Recent                                          │
 │ [ ][ ][ ]                                       │
@@ -1918,7 +1945,7 @@ Symbol   [Search...            ]           └──────┘
 │ > Shapes, arrows and numbers                    │
 └─────────────────────────────────────────────────┘
 Icons from game-icons.net
-[Default look]                              [Close]
+[Default look] [Close]
 ```
 
 - **One scrolling list,** the game groups first and open, **Other** and **Shapes, arrows and numbers** after them and
@@ -2071,6 +2098,8 @@ what a click on **Send** does are unchanged.
 
 ### Rules for the build
 
+- **`src/BoxSymbols.*`** (no Nexus or ImGui; `tests/BoxSymbolsTests.cpp`): the symbols, the search, the recent ones, the
+  folded groups and their JSON.
 - **`src/ButtonBoxes.*`** (no Nexus or ImGui; `tests/ButtonBoxesTests.cpp`): the list and its JSON, the limits,
   adding, moving and taking out, the default label, black or white on a colour, the grid (which square or gap a point
   is on), where windows beside a button box go, and which button box shows an item's window. It can't send.

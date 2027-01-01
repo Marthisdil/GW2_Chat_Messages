@@ -34,6 +34,13 @@ FOLDERS = {
     "HeavenlyDog": "heavenly-dog", "John Colburn": "john-colburn", "DarkZaitzev": "darkzaitzev",
     "Carl Olsen": "carl-olsen", "Aussiesim": "aussiesim",
 }
+# Their addresses, from that commit's license.txt (the others give none).
+ADDRESSES = {
+    "Lorc": "http://lorcblog.blogspot.com", "Delapouite": "http://delapouite.com",
+    "Sbed": "http://opengameart.org/content/95-game-icons", "HeavenlyDog": "http://www.gnomosygoblins.blogspot.com",
+    "John Colburn": "http://ninmunanmu.com", "DarkZaitzev": "http://darkzaitzev.deviantart.com",
+    "Carl Olsen": "https://twitter.com/unstoppableCarl",
+}
 SIZE = 512    # an icon's drawing
 SCALE = 4
 UPEM = SIZE * SCALE
@@ -56,9 +63,10 @@ def credits_text(rows):
         by_artist.setdefault(artist, []).append(icon)
     lines = []
     for artist in sorted(by_artist, key=lambda a: (-len(by_artist[a]), a)):
-        lines += textwrap.wrap("%s: %s" % (artist, ", ".join(sorted(by_artist[artist]))), 100,
-                               initial_indent="  ", subsequent_indent="    ", break_on_hyphens=False)
-    return "\n".join(lines)
+        who = "%s (%s)" % (artist, ADDRESSES[artist]) if artist in ADDRESSES else artist
+        lines += textwrap.wrap("Icons made by %s: %s." % (who, ", ".join(sorted(by_artist[artist]))), 100,
+                               subsequent_indent="    ", break_on_hyphens=False) + [""]
+    return "\n".join(lines[:-1])
 
 
 def read_icons(clone, rows):

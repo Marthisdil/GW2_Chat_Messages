@@ -7,6 +7,7 @@
 #include <iterator>
 #include <string>
 
+#include "BoxSymbols.h"
 #include "TestCheck.h"
 
 namespace
@@ -65,4 +66,29 @@ void RunLicencesTests()
     CHECK(Has(notices, "JuliaMono") && Has(notices, "M PLUS 1p"));
     CHECK(Has(ReadAll("resources/fonts/LICENSE-JuliaMono.txt"), "SIL OPEN FONT LICENSE Version 1.1"));
     CHECK(Has(ReadAll("resources/fonts/LICENSE-MPLUS1p.txt"), "SIL OPEN FONT LICENSE Version 1.1"));
+
+    // The button boxes' icons (CC BY 3.0): every artist is named with each icon of theirs (tools/build_icon_font.py --credits).
+    for (const char* part : {"https://game-icons.net", "https://github.com/game-icons/icons", "https://creativecommons.org/licenses/by/3.0/"})
+        CHECK(Has(notices, part));
+    std::string flat; // one line, single spaces: the lists are wrapped
+    for (const char c : notices)
+        if (const char add = (c == '\r' || c == '\n') ? ' ' : c; add != ' ' || flat.empty() || flat.back() != ' ') flat += add;
+    size_t icons = 0, missing = 0;
+    for (size_t g = 0; g < BoxSymbols::GroupCount(); g++)
+        for (size_t p = 0; p < BoxSymbols::Groups()[g].Count; p++)
+            for (size_t s = 0; s < BoxSymbols::Groups()[g].Parts[p].Count; s++)
+            {
+                const BoxSymbols::Symbol& symbol = BoxSymbols::Groups()[g].Parts[p].Symbols[s];
+                if (!symbol.Artist) continue;
+                icons++;
+                // "Icons made by Lorc (address): acorn, ..., wyvern."
+                const size_t by   = flat.find("Icons made by " + std::string(symbol.Artist));
+                const size_t from = by == std::string::npos ? by : flat.find("): ", by) < flat.find(": ", by) ? flat.find("): ", by) + 1 : flat.find(": ", by);
+                const size_t to   = from == std::string::npos ? from : flat.find(". ", from);
+                if (to == std::string::npos) { missing++; continue; }
+                const std::string list = ", " + flat.substr(from + 2, to - from - 2) + ",";
+                if (!Has(list, ", " + std::string(symbol.Icon) + ",")) missing++;
+            }
+    CHECK(icons == 249);
+    CHECK(missing == 0);
 }
