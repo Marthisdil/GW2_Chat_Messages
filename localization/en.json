@@ -153,6 +153,7 @@
     "(can't be active anywhere)": "(can't be active anywhere)",
     "(not here)": "(not here)",
     "A folder's filter limits everything inside it, sub-folders too: a macro is active only where its own filter and every folder above it allow.": "A folder's filter limits everything inside it, sub-folders too: a macro is active only where its own filter and every folder above it allow.",
+    "It's always in the quick menu, and its box always opens. Where it isn't active, its row there is faded and its box says so. Send now here in the library always works.": "It's always in the quick menu, and its box always opens. Where it isn't active, its row there is faded and its box says so. Send now here in the library always works.",
     "Hotkeys, on-screen buttons and the quick menu only use a macro where it's active (a favourite is faded elsewhere, but still sends). Send now here in the library always works.": "Hotkeys, on-screen buttons and the quick menu only use a macro where it's active (a favourite is faded elsewhere, but still sends). Send now here in the library always works.",
     "Also limited by the folders above it: %s": "Also limited by the folders above it: %s",
     "Nothing in this folder can be active anywhere: its filter and the folders above it have no game mode or map in common.": "Nothing in this folder can be active anywhere: its filter and the folders above it have no game mode or map in common.",

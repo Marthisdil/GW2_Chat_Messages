@@ -2445,6 +2445,9 @@ namespace
         if (folder)
             ImGui::TextWrapped(T("A folder's filter limits everything inside it, sub-folders too: a macro is active "
                                "only where its own filter and every folder above it allow."));
+        else if (SectionOf(aNode) == ESection::Scheduled)
+            ImGui::TextWrapped("%s", T("It's always in the quick menu, and its box always opens. Where it isn't active, its row there is "
+                                       "faded and its box says so. Send now here in the library always works."));
         else
             ImGui::TextWrapped(T("Hotkeys, on-screen buttons and the quick menu only use a macro where it's active (a "
                                "favourite is faded elsewhere, but still sends). Send now here in the library always works."));

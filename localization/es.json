@@ -151,6 +151,7 @@
     "(can't be active anywhere)": "(no puede estar activa en ningún sitio)",
     "(not here)": "(aquí no)",
     "A folder's filter limits everything inside it, sub-folders too: a macro is active only where its own filter and every folder above it allow.": "El filtro de una carpeta limita todo lo que contiene, también las subcarpetas: una macro solo está activa donde lo permiten su propio filtro y cada carpeta por encima.",
+    "It's always in the quick menu, and its box always opens. Where it isn't active, its row there is faded and its box says so. Send now here in the library always works.": "Siempre está en el menú rápido y su cuadro siempre se abre. Donde no está activa, su fila se ve atenuada allí y su cuadro lo indica. Enviar ahora, aquí en la biblioteca, siempre funciona.",
     "Hotkeys, on-screen buttons and the quick menu only use a macro where it's active (a favourite is faded elsewhere, but still sends). Send now here in the library always works.": "Los atajos, los botones en pantalla y el menú rápido solo usan una macro donde está activa (en otros sitios, un favorito se ve atenuado, pero se envía igual). Enviar ahora, aquí en la biblioteca, siempre funciona.",
     "Also limited by the folders above it: %s": "También limitada por las carpetas de arriba: %s",
     "Nothing in this folder can be active anywhere: its filter and the folders above it have no game mode or map in common.": "Nada en esta carpeta puede estar activo en ningún sitio: su filtro y las carpetas de arriba no tienen ningún modo de juego o mapa en común.",
