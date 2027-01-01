@@ -2729,13 +2729,14 @@ namespace
 
     // Whether moving this macro to aDest (a folder or a chain) takes something away: into a chain or
     // Scheduled its hotkey, cooldown, favourite mark (and pin), on-screen button and squares, into a chain
-    // also "Send one line at random", out of Scheduled its schedule, and out of a schedule chain its
-    // timer. A schedule of only minutes and a count, with General's sound, goes into a schedule chain
+    // also "Send one line at random", out of Scheduled its schedule and squares (a square that always opened a
+    // box mustn't send at the next click), and out of a schedule chain its timer. A schedule of only minutes and a count, with General's sound, goes into a schedule chain
     // whole (FitSection). Only when something is lost the move asks first.
     bool LosesOnMove(const Node& aNode, const Node& aDest)
     {
         const ESection from = SectionOf(aNode), to = SectionOf(aDest);
         if (!aNode.IsMacro() || from == to) return false;
+        if (HasSquares(aNode.Id)) return true;
         const Schedule::Setting& s = aNode.Schedule;
         if (from == ESection::Scheduled && to == ESection::ScheduleChains && s.Kind == Schedule::EKind::Every && !s.Hours && s.Times > 0)
             return s.Sound.Use != Sound::EUse::AsGeneral;
@@ -2743,7 +2744,7 @@ namespace
         if (from == ESection::ScheduleChains && aNode.Stage.Set) return true;
         if (to == ESection::Chains && MessageOf(aNode).RandomLine) return true;
         return to != ESection::Library && (!aNode.Hotkey.Empty() || aNode.CooldownSec > 0 || aNode.Favourite ||
-                                           s_Tree.IsPinned(aNode.Id) || HasScreenButton(aNode.Id) || HasSquares(aNode.Id));
+                                           s_Tree.IsPinned(aNode.Id) || HasScreenButton(aNode.Id));
     }
 
     // What it loses, one sentence each, for the pop-up and the Move to window (only when
@@ -2754,6 +2755,7 @@ namespace
         const ESection from = SectionOf(aNode), to = SectionOf(aDest);
         const bool allLines = to == ESection::Chains && MessageOf(aNode).RandomLine;
         const char* const allLinesText = T("It no longer sends one line at random: in a chain, all its lines are sent.");
+        const char* const squaresText  = T("Its squares in button boxes are removed.");
         if (from == ESection::Scheduled && to == ESection::ScheduleChains)
         {
             const Schedule::Setting& s = aNode.Schedule;
@@ -2764,16 +2766,19 @@ namespace
                                   ScheduleChain::StageWords({true, s.EveryMin, times, nullptr}).c_str()));
                 if (s.Hours) out.push_back(T("Its hours and days are removed: a stage follows the one before it."));
             }
-            else out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(s, s_12Hours).c_str()));
+            else if (s.Kind != Schedule::EKind::NotSet) out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(s, s_12Hours).c_str()));
             if (s.Sound.Use != Sound::EUse::AsGeneral)
                 out.push_back(T("Its own sound is removed: a schedule chain has one sound for all its stages."));
+            if (HasSquares(aNode.Id)) out.push_back(squaresText);
             return out;
         }
         if (from == ESection::Scheduled)
         {
-            out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(aNode.Schedule, s_12Hours).c_str()));
+            const bool set = aNode.Schedule.Kind != Schedule::EKind::NotSet;
+            if (set) out.push_back(Fmt(T("Its schedule is removed: %s."), Schedule::Title(aNode.Schedule, s_12Hours).c_str()));
+            if (HasSquares(aNode.Id)) out.push_back(squaresText);
             if (allLines) out.push_back(allLinesText);
-            out.push_back(T("Moving it back to Scheduled later starts a new schedule."));
+            if (set) out.push_back(T("Moving it back to Scheduled later starts a new schedule."));
             return out;
         }
         if (from == ESection::ScheduleChains)
@@ -2792,7 +2797,7 @@ namespace
         if (aNode.CooldownSec > 0) out.push_back(Fmt(T("Its cooldown of %d s is removed."), aNode.CooldownSec));
         if (aNode.Favourite || s_Tree.IsPinned(aNode.Id)) out.push_back(T("It's no longer a favourite."));
         if (HasScreenButton(aNode.Id)) out.push_back(T("Its on-screen button is hidden."));
-        if (HasSquares(aNode.Id)) out.push_back(T("Its squares in button boxes are removed."));
+        if (HasSquares(aNode.Id)) out.push_back(squaresText);
         if (allLines) out.push_back(allLinesText);
         out.push_back(to == ESection::Scheduled ? T("Moving it out of Scheduled later doesn't bring these back.")
                                                 : T("Moving it out of the chain later doesn't bring these back."));
@@ -4297,9 +4302,10 @@ namespace
                 ImGui::OpenPopup(kSectionMovePopup);
                 break;
             }
-            // In a chain, Scheduled or a schedule chain a macro has no on-screen button, square or hotkey.
+            // In a chain, Scheduled or a schedule chain a macro has no on-screen button or hotkey, and a square
+            // never changes from sending to opening a box or back.
             const bool hadButton = crosses && SectionOf(*dest) != ESection::Library && HasScreenButton(node->Id);
-            const bool hadSquares = crosses && SectionOf(*dest) != ESection::Library && HasSquares(node->Id);
+            const bool hadSquares = crosses && node->IsMacro() && HasSquares(node->Id);
             if (crosses && s_CaptureFor == node->Id) CancelCapture();
             Result r = s_Tree.Move(*node, *target, a.Drop);
             if (r.Ok)
@@ -10329,23 +10335,23 @@ namespace
     }
 
     // What's being dragged to or from a button box (docs/design.md, "Button boxes"): a normal button by its
-    // grip, a chain's window also by its title, or a square. Nothing here can send.
+    // grip, a chain's window or a schedule's box also by its title, or a square. Nothing here can send.
     struct BoxDrag
     {
         uint64_t         Item    = 0; // 0: nothing is dragged
-        uint64_t         FromBox = 0; // the box its square is in; 0: it's a normal button
-        int              Frame   = 0; // a normal button: when its window was last drawn
+        uint64_t         FromBox = 0; // the box its square is in; 0: it's a normal button or a schedule's box
+        int              Frame   = 0; // a normal button or a schedule's box: when its window was last drawn
         uint64_t         Under   = 0; // the button box under the pointer, also a locked one
         uint64_t         Over    = 0; // the one that would take it
         size_t           Gap     = 0; // and between which of its squares
         QuickWindow::Vec Grab;        // a square: where on it the pointer took it
     };
     BoxDrag s_BoxDrag;
-    BoxDrag s_BoxDrop;              // a normal button that was let go of over a box, until the boxes are drawn
+    BoxDrag s_BoxDrop;              // a normal button or a schedule's box that was let go of over a box, until the boxes are drawn
     double  s_SquareDragPress = -1.0; // the press (io.MouseClickedTime) that dragged a square: its release never clicks
     void AimBoxDrag(ImGuiID aDraggedWindow); // below
 
-    // A normal button is dragged past the threshold: the button box under the pointer would take it.
+    // A normal button or a schedule's box is dragged past the threshold: the button box under the pointer would take it.
     void DragOverBoxes(uint64_t aItem, ImGuiID aWindow)
     {
         s_BoxDrag       = BoxDrag{};
@@ -11299,6 +11305,11 @@ namespace
     void ClickTimed(uint64_t aBox, const Node& aItem); // below
     void GoToPickedStage(uint64_t aBox, uint64_t aItem); // below
     void OpenBoxRects(uint64_t aItem, std::vector<ButtonBoxes::Rect>& aOut); // below
+    void PutBoxAt(uint64_t aItem, QuickWindow::Vec aPos); // below
+    bool BoxOutBeside(uint64_t aItem, uint64_t aBox, QuickWindow::Vec& aPos); // below
+
+    // Its schedule is on and no shown button box has it: its box is on the screen by itself.
+    bool OnByItself(uint64_t aItem) { return s_Boxes.Find(aItem) && s_ButtonBoxes.HostOf(aItem, 0) == 0; }
 
     SquareState TimedState(const Node& aItem, const ScheduleBoxes::Box* aOpen, int aSquarePx)
     {
@@ -11394,11 +11405,13 @@ namespace
         else
         {
             ImGui::TextDisabled("%s", T("What happens to its squares? What they're for stays in your library either way."));
+            const char* const goesOn = T("A schedule that's on goes on, in a box of its own on the screen.");
             if (ImGui::Button(T("Turn them into buttons"))) act = EBoxDo::RemoveToButtons;
             if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", T("Each gets a button of its own, near where the box is.\nOne that has a button already keeps that one."));
+                ImGui::SetTooltip("%s\n%s", T("Each gets a button of its own, near where the box is.\nOne that has a button already keeps that one."), goesOn);
             ImGui::SameLine();
             if (ImGui::Button(T("Take them off the screen"))) act = EBoxDo::RemoveAll;
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", T("The squares go with the box."), goesOn);
         }
         ImGui::SameLine();
         if (ImGui::Button(T("Cancel")) || act != EBoxDo::None) ImGui::CloseCurrentPopup();
@@ -11910,17 +11923,32 @@ namespace
     }
 
     // Removes a button box. aButtons: its squares become buttons, each a step from the last, from where
-    // the box was; an item that's gone, or has a button on the screen, gets none.
+    // the box was; an item that's gone, or has a button on the screen, gets none. The box of a schedule that's on
+    // goes into that row too. Without aButtons such a box is in its own place from now on. No schedule is turned off.
     void RemoveButtonBox(uint64_t aBox, bool aButtons)
     {
         const ButtonBoxes::Box* b = s_ButtonBoxes.Find(aBox);
         if (!b) return;
-        std::vector<const Node*> items;
+        struct Goes
+        {
+            uint64_t    Id     = 0;
+            const Node* Button = nullptr; // null: a schedule that's on
+        };
+        std::vector<Goes> items;
+        const Node* button = nullptr;
+        size_t      buttons = 0;
         if (aButtons)
             for (const ButtonBoxes::Square& q : b->Squares)
-                if (const Node* n = ButtonRefOf(q.Id).Item; n && !s_Buttons.IsShown(q.Id)) items.push_back(n);
+            {
+                const ButtonRef& ref = ButtonRefOf(q.Id);
+                if (ref.Timed && s_Boxes.Find(q.Id)) items.push_back({q.Id, nullptr});
+                if (!ref.Item || s_Buttons.IsShown(q.Id)) continue;
+                items.push_back({q.Id, ref.Item});
+                button = ref.Item;
+                buttons++;
+            }
         const char* const what = T("Turned a button box's squares into buttons");
-        if (!items.empty() && !RoomForButtons(items.size(), what, *items.front())) return;
+        if (button && !RoomForButtons(buttons, what, *button)) return;
         const auto v = s_BoxViews.find(aBox);
         const QuickWindow::Vec screen = ScreenSize();
         QuickWindow::Vec at = v != s_BoxViews.end() && v->second.Win.Size.X > 0.0f
@@ -11929,9 +11957,16 @@ namespace
         SaveButtonBoxes();
         if (v != s_BoxViews.end()) s_BoxViews.erase(v);
         const float step = Px(30.0f);
-        for (const Node* n : items)
+        bool room = true;
+        for (const Goes& g : items)
         {
-            if (!MakeButtonAt(*n, at, what)) break;
+            if (g.Button)
+            {
+                room = room && MakeButtonAt(*g.Button, at, what);
+                if (!room) continue;
+            }
+            else if (OnByItself(g.Id)) PutBoxAt(g.Id, at);
+            else continue; // another button box that's shown has it
             at = {at.X + step, at.Y + step};
         }
     }
@@ -12056,7 +12091,7 @@ namespace
     }
 
     // "Take out of the box": a button of its own again, beside the box and level with the square. One that
-    // has a button already keeps it, and only the square goes.
+    // has a button already keeps it, and only the square goes. A schedule that's on: its own box there.
     void TakeSquareOut(uint64_t aBox, uint64_t aItem)
     {
         const auto v = s_BoxViews.find(aBox);
@@ -12064,10 +12099,20 @@ namespace
         if (!b || v == s_BoxViews.end()) return;
         const float rowTop = SquareTop(*b, v->second, aItem);
         const Node* n = ButtonRefOf(aItem).Item;
+        const bool timed = ButtonRefOf(aItem).Timed != nullptr;
         const char* const what = T("Clicked Take out of the box");
         if (n && !s_Buttons.IsShown(aItem) && !RoomForButtons(1, what, *n)) return;
         if (!s_ButtonBoxes.Take(aBox, aItem)) return;
         SaveButtonBoxes();
+        if (timed)
+        {
+            QuickWindow::Vec pos;
+            if (!OnByItself(aItem)) return;
+            if (!BoxOutBeside(aItem, aBox, pos)) // it's out there: it stays where it is
+                pos = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, {Px(200.0f), Px(130.0f)}, {}, ScreenSize(), Px(6.0f)); // about a box's
+            PutBoxAt(aItem, pos);
+            return;
+        }
         if (!n || s_Buttons.IsShown(aItem)) return;
         const QuickWindow::Vec size{Px(200.0f), ImGui::GetFrameHeight() + Px(6.0f)}; // about a button's
         QuickWindow::Vec at = ButtonBoxes::BesidePos(v->second.Drawn, rowTop, size, {}, ScreenSize(), Px(6.0f));
@@ -12078,7 +12123,8 @@ namespace
 
     // A square that's being dragged: drawn at the pointer, and moved once it's let go of. In its own box:
     // another place in the row. On another one: over there, with its look. On a locked one: nothing. Anywhere
-    // else: a normal button there, or only gone from the box when it has one, or its item is gone.
+    // else: a normal button there, or only gone from the box when it has one, or its item is gone. A schedule
+    // that's on has its own box there instead, unless another button box that's shown has it too.
     void StepSquareDrag()
     {
         if (!s_BoxDrag.Item || !s_BoxDrag.FromBox) return;
@@ -12128,27 +12174,35 @@ namespace
         else if (!d.Under)
         {
             const char* const what = T("Dragged a square out of its button box");
-            const bool button = n && !s_Buttons.IsShown(d.Item);
+            const bool timed  = ref.Timed != nullptr; // ref isn't used once the square is gone
+            const bool button = ref.Item && !s_Buttons.IsShown(d.Item);
             if (button && !RoomForButtons(1, what, *n)) return;
             if (!s_ButtonBoxes.Take(d.FromBox, d.Item)) return;
             SaveButtonBoxes();
             if (button) MakeButtonAt(*n, at, what);
+            else if (timed && OnByItself(d.Item)) PutBoxAt(d.Item, at);
         }
     }
 
     // A normal button that was let go of over a button box: its square goes there and the button goes, its
-    // place kept as when its box is unticked. With a square there already, that one is pointed out.
+    // place kept as when its box is unticked. A schedule's box: its square goes there, and from now on its box is
+    // beside that one (ButtonBoxes::Follow). With a square there already, that one is pointed out.
     void ApplyBoxDrop()
     {
         if (!s_BoxDrop.Item) return;
         const BoxDrag d = s_BoxDrop;
         s_BoxDrop = BoxDrag{};
-        const ButtonBoxes::EAdd r = s_ButtonBoxes.Add(d.Over, d.Item, d.Gap, 0); // it takes the button's place, so only the squares count
+        // It takes the button's or the box's own place, so only the squares count. A schedule's box has none of its
+        // own while it has a square in a hidden button box.
+        const Node* const item = s_Tree.Find(d.Item);
+        const bool timed = item && (InScheduled(*item) || item->IsSeries());
+        const ButtonBoxes::EAdd r = s_ButtonBoxes.Add(d.Over, d.Item, d.Gap, timed && s_ButtonBoxes.HasItem(d.Item) ? PlacesOutside() : 0);
         if (r == ButtonBoxes::EAdd::AlreadyThere) PulseSquare(d.Over, d.Item);
-        if (const Node* n = ButtonRefOf(d.Item).Item; n && r == ButtonBoxes::EAdd::Full) ShowPlacesFull(T("Dragged a button into a button box"), n->Name);
+        if (item && r == ButtonBoxes::EAdd::Full)
+            ShowPlacesFull(timed ? T("Dragged a schedule's box into a button box") : T("Dragged a button into a button box"), item->Name);
         if (r != ButtonBoxes::EAdd::Added) return;
         SaveButtonBoxes();
-        HideScreenButton(d.Item);
+        if (!timed) HideScreenButton(d.Item);
     }
 
     // A pick under Add...: a square at the end. The item's normal button, if it has one, stays.
@@ -12203,7 +12257,8 @@ namespace
     void DrawButtonBoxes(const Here& aHere, bool aMarkTarget)
     {
         ApplyBoxDrop();
-        if (s_BoxDrag.Item && !s_BoxDrag.FromBox && s_BoxDrag.Frame != ImGui::GetFrameCount()) s_BoxDrag = BoxDrag{}; // that button isn't drawn any more
+        // That window isn't drawn any more. A schedule's box is drawn after the button boxes: its drag is from the last frame.
+        if (s_BoxDrag.Item && !s_BoxDrag.FromBox && s_BoxDrag.Frame + 1 < ImGui::GetFrameCount()) s_BoxDrag = BoxDrag{};
         uint64_t box = 0, item = 0;
         EBoxDo   act = EBoxDo::None;
         const bool busy = Sender::IsBusy();
@@ -12458,16 +12513,37 @@ namespace
     }
 
     // Out beside its button box, as if its square in aButtonBox had been clicked (that one, or the first that has
-    // it). True when it was out already, or has no square that's shown.
-    bool TakeBoxOut(uint64_t aItem, uint64_t aButtonBox)
+    // it). Nothing when it's out already, or has no square that's shown.
+    void TakeBoxOut(uint64_t aItem, uint64_t aButtonBox)
     {
         BoxWin& w = s_BoxWins[aItem];
         const ScheduleBoxes::Box* b = s_Boxes.Find(aItem);
         const uint64_t host = s_ButtonBoxes.HostOf(aItem, aButtonBox);
-        if (!b || !host || (w.Square.Out && s_ButtonBoxes.HostOf(aItem, w.Square.Host) == w.Square.Host)) return true;
+        if (!b || !host || (w.Square.Out && s_ButtonBoxes.HostOf(aItem, w.Square.Host) == w.Square.Host)) return;
         w.Square      = {host, true, b->Answered};
         w.Win.ToFront = true;
-        return false;
+    }
+
+    // Puts an open box on the screen by itself, as if it had been dragged there: its square was taken out. Also one
+    // that's hidden until due: it shows until it has been due again. Nothing for a schedule that's off.
+    void PutBoxAt(uint64_t aItem, QuickWindow::Vec aPos)
+    {
+        if (!s_Boxes.Find(aItem)) return;
+        BoxWin& w = s_BoxWins[aItem];
+        const QuickWindow::Vec screen = ScreenSize();
+        const QuickWindow::Vec size   = w.Win.Size.X > 0.0f ? w.Win.Size : QuickWindow::Vec{Px(180.0f), Px(110.0f)};
+        s_Boxes.SetPlace(aItem, QuickWindow::SpotFor(QuickWindow::Clamp(aPos, size, screen), screen));
+        w.Revealed = true;
+    }
+
+    // Where it's drawn beside aBox, while it's out there.
+    bool BoxOutBeside(uint64_t aItem, uint64_t aBox, QuickWindow::Vec& aPos)
+    {
+        const auto w = s_BoxWins.find(aItem);
+        if (w == s_BoxWins.end() || !w->second.Square.Out || w->second.Square.Host != aBox || w->second.BesideOf != aBox || w->second.Win.Size.X <= 0.0f)
+            return false;
+        aPos = w->second.Win.Pos;
+        return true;
     }
 
     void OpenBox(const Node& aItem, const char* aWhat, uint64_t aButtonBox)
@@ -13068,9 +13144,18 @@ namespace
                 OnScreenButtons::PressStartedIn({press.x, press.y}, {win->Pos.x, win->Pos.y}, {win->Pos.x + win->Size.x, win->Pos.y + win->Size.y}))
                 ImGui::OpenPopup("##boxctx");
             if (const EBoxAct menu = DrawBoxContext(aBox, bw); menu != EBoxAct::None) act = menu;
+            // Let go of over a button box it gets a square there, as a normal button does, and its own place stays
+            // the one from before. The schedule goes on as it is.
+            const bool held = dragged || (!aBox.Locked && w.TitleHeld);
+            const bool aims = !aBeside && (held || w.Dragging) && ImGui::IsMouseDragPastThreshold(ImGuiMouseButton_Left) && ButtonBoxesShown();
+            if (aims) DragOverBoxes(aBox.Id, win->ID);
             if (aBeside) w.Dragging = false;
-            else if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen))
-                s_Boxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
+            else if (DragButtonWindow(w, held, screen))
+            {
+                if (aims && s_BoxDrag.Over) s_BoxDrop = s_BoxDrag;
+                else s_Boxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
+                s_BoxDrag = BoxDrag{};
+            }
             else if (!hidden && !aBox.Place.Valid && !w.Dragging) // kept while it's open, so it stays put when another box closes
                 s_Boxes.SetFirstPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
             w.Size = {win->Size.x, win->Size.y};
