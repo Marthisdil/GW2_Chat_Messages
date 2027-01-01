@@ -115,11 +115,15 @@ namespace ScheduleBoxes
         double   RunStart     = 0.0;            // steady: the click on Start
         Window   Hours;                         // Day's
         int64_t  OffsetStart = 0, OffsetEnd = 0; // the zone's, when Hours was worked out
+        unsigned Answered = 0;                   // turns and runs that were offered (Ready, Due), then sent, skipped or missed
     };
 
     bool CanSend(const Box& aBox); // the main button does something: Ready or Due, and not being sent
     bool HasSkip(const Box& aBox); // Skip is there (nothing to skip to: before Start for Once or without hours)
     bool CanSkip(const Box& aBox); // ... and its macro isn't being sent
+    // A turn, or a run whose hours or start time have begun, waits for the player. Without hours or a start time
+    // a box is Ready whenever it isn't running, so that isn't one.
+    bool Awaits(const Box& aBox);
     // Whether a box that's hidden until due shows now.
     bool ShowsNow(const Box& aBox);
     // The turn in its title ("3/10"), 0 when the schedule has no "at most N times", and for a schedule chain before Start.
@@ -292,7 +296,9 @@ namespace ScheduleBoxes
     // The line that says when: "Starts 7:30 pm, every 15 min", "Until 10:00 pm, every 15 min",
     // "next in 14:58", "due 7:45 pm", "Done: 10 of 10".
     std::string When(const List& aList, const Box& aBox, const Now& aNow, bool a12Hours);
+    int64_t     SecondsLeft(const Box& aBox, const Now& aNow); // Waiting: until the coming turn
     std::string Countdown(int64_t aSeconds); // "14:58", "1:04:58"
+    std::string ShortCountdown(int64_t aSeconds); // for a small square: "2:14", from an hour up "1 h" (whole hours that are left)
     // A schedule chain's stages with their times in this run, for the tooltip.
     enum class EStageTime
     {

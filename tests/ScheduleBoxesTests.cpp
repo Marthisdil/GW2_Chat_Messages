@@ -936,6 +936,82 @@ namespace
         CHECK(std::string(ButtonWord(pc.B(), true)) == "Force Start");
     }
 
+    // Counts the turns and runs that were offered and then sent, skipped or missed: what tucks a box
+    // beside its button box away.
+    void TestAnswered()
+    {
+        Pc pc(5, 1, 19, 0);
+        pc.Open(1, Hours(15, k730pm, k10pm));
+        pc.Open(2, Every(60));
+        pc.Boxes.Skip(1, pc.T); // before its time: nothing was offered
+        CHECK(pc.B().Answered == 0);
+        pc.Boxes.Cancel(1, EWhy::ByUser, pc.T);
+        pc.Open(1, Hours(15, k730pm, k10pm));
+        pc.RunTo(5, 1, 19, 31);
+        CHECK(pc.State() == EState::Ready && pc.B().Answered == 0);
+        pc.Click(1, false); // refused
+        CHECK(pc.B().Answered == 0);
+        pc.Boxes.SendStarted(1, pc.T);
+        CHECK(pc.B().Answered == 0); // not before it was sent
+        pc.Boxes.SendEnded(1, true, pc.T);
+        CHECK(pc.State() == EState::Waiting && pc.B().Answered == 1);
+        pc.Boxes.Skip(1, pc.T); // the coming turn
+        CHECK(pc.State() == EState::Waiting && pc.B().Answered == 1);
+        pc.RunTo(5, 1, 20, 0);
+        CHECK(pc.State() == EState::Due && pc.B().Answered == 1);
+        pc.Click(1, false);
+        CHECK(pc.B().Answered == 1);
+        pc.Click(1);
+        CHECK(pc.B().Answered == 2);
+        pc.RunTo(5, 1, 20, 15);
+        pc.Boxes.Skip(1, pc.T);
+        CHECK(pc.B().Answered == 3);
+        pc.RunTo(5, 1, 20, 45); // 8:30 wasn't answered
+        CHECK(pc.State() == EState::Due && pc.B().Answered == 4);
+        pc.Boxes.Cancel(2, EWhy::ByUser, pc.T);
+        pc.Boxes.Restart(1, Hours(15, k730pm, k10pm), pc.T);
+        CHECK(pc.State() == EState::Ready && pc.B().Answered == 4);
+        pc.Boxes.Skip(1, pc.T); // today's run, before its Start
+        CHECK(pc.State() == EState::Before && pc.B().Answered == 5);
+        pc.RunTo(5, 2, 22, 0); // a whole run that was offered and never started
+        CHECK(pc.State() == EState::Before && pc.B().Answered == 6);
+        pc.Sleep(86400); // the whole run passed while the PC slept: nothing was offered
+        CHECK(pc.State() == EState::Before && pc.B().Answered == 6);
+        pc.Restart(5);
+        CHECK(pc.B().Answered == 0);
+    }
+
+    // A turn or a run that waits for the player. Every 15 minutes without hours is always Ready: that isn't one.
+    void TestAwaitsTurn()
+    {
+        Pc pc(5, 1, 19, 29);
+        pc.Open(1, Hours(15, k730pm, k10pm));
+        pc.Open(2, Every(1, 2));
+        pc.Open(3, AtTime(k730pm));
+        CHECK(pc.State() == EState::Before && !Awaits(pc.B()) && pc.State(2) == EState::Ready && !Awaits(pc.B(2)) && !Awaits(pc.B(3)));
+        pc.RunTo(5, 1, 19, 30);
+        CHECK(pc.State() == EState::Ready && Awaits(pc.B()) && pc.State(3) == EState::Due && Awaits(pc.B(3)));
+        pc.Click(1);
+        CHECK(pc.State() == EState::Waiting && !Awaits(pc.B()));
+        pc.Click(2);
+        pc.Run(60);
+        CHECK(pc.State(2) == EState::Due && Awaits(pc.B(2)));
+        pc.Click(2);
+        CHECK(pc.State(2) == EState::Ready && pc.B(2).Done == 2 && !Awaits(pc.B(2)));
+    }
+
+    void TestShortCountdowns()
+    {
+        CHECK(ShortCountdown(-5) == "0:00" && ShortCountdown(9) == "0:09" && ShortCountdown(134) == "2:14" && ShortCountdown(3599) == "59:59");
+        CHECK(ShortCountdown(3600) == "1 h" && ShortCountdown(7199) == "1 h" && ShortCountdown(86400) == "24 h");
+        Pc pc(5, 1, 19, 31); // on the PC's clock, and without hours on the steady one
+        pc.Open(1, Hours(15, k730pm, k10pm));
+        pc.Open(2, Every(90));
+        pc.Click(1);
+        pc.Click(2);
+        CHECK(ShortCountdown(SecondsLeft(pc.B(), pc.T)) == "13:58" && ShortCountdown(SecondsLeft(pc.B(2), pc.T)) == "1 h");
+    }
+
     // A press counts only on buttons that were there, unchanged, for half a second.
     void TestPressGuard()
     {
@@ -984,5 +1060,8 @@ void RunScheduleBoxesTests()
     TestSavedUntrusted();
     TestNothingWithoutClick();
     TestTexts();
+    TestAnswered();
+    TestAwaitsTurn();
+    TestShortCountdowns();
     TestPressGuard();
 }

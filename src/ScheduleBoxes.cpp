@@ -279,6 +279,8 @@ namespace ScheduleBoxes
 
     bool Dated(const Box& b) { return b.Series ? b.Plan.Begin.Kind == ScheduleChain::EStart::At : b.Times.UsesDays(); }
 
+    bool Awaits(const Box& b) { return b.State == EState::Due || (b.State == EState::Ready && Dated(b)); }
+
     bool ShowsNow(const Box& b)
     {
         return !b.HideUntilDue || b.Busy || b.State == EState::Ready || b.State == EState::Due;
@@ -588,6 +590,7 @@ namespace ScheduleBoxes
                 if (!Dated(b)) return true;
                 if (now >= static_cast<double>(b.Hours.End))
                 {
+                    b.Answered++;
                     AddRunEvent(b, EEvent::Missed, aNow);
                     if (!RunOver(b, aNow, b.Hours.End)) return false;
                     break;
@@ -632,6 +635,7 @@ namespace ScheduleBoxes
                 }
                 const double until = hasNext ? next : b.Turn + kLastTurnSec;
                 if (now < until) return true;
+                b.Answered++;
                 AddTurnEvent(b, EEvent::Missed, aNow);
                 if (!UseTurn(b, aNow, static_cast<int64_t>(until))) return false;
                 break;
@@ -776,6 +780,7 @@ namespace ScheduleBoxes
         bool open = true;
         if (b->State == EState::Waiting || b->State == EState::Due)
         {
+            if (b->State == EState::Due) b->Answered++;
             AddTurnEvent(*b, EEvent::Skipped, aNow);
             open = UseTurn(*b, aNow, aNow.Utc);
         }
@@ -783,6 +788,7 @@ namespace ScheduleBoxes
         {
             const int64_t next = NextDay(*b, b->Day, aNow);
             if (next > DayAt(aNow.Utc) + kMaxDaysAhead) return;
+            if (b->State == EState::Ready) b->Answered++;
             AddRunEvent(*b, EEvent::Skipped, aNow);
             b->DoneDay = b->Day;
             SetDay(*b, next);
@@ -813,6 +819,7 @@ namespace ScheduleBoxes
         Box* b = FindMutable(aId);
         if (!b || !b->Busy) return;
         b->Busy = false;
+        if (aSent) b->Answered++;
         Changed(false);
         bool open = true;
         if (aSent && b->Series)
@@ -1213,6 +1220,11 @@ namespace ScheduleBoxes
 
     // --- Texts ------------------------------------------------------------------------------------
 
+    int64_t SecondsLeft(const Box& b, const Now& aNow)
+    {
+        return static_cast<int64_t>(std::ceil(b.Turn - (Dated(b) ? static_cast<double>(aNow.Utc) : aNow.Steady)));
+    }
+
     std::string Countdown(int64_t aSeconds)
     {
         const long long s = std::max<int64_t>(aSeconds, 0);
@@ -1220,6 +1232,11 @@ namespace ScheduleBoxes
         if (s >= 3600) std::snprintf(buf, sizeof(buf), "%lld:%02lld:%02lld", s / 3600, s / 60 % 60, s % 60);
         else std::snprintf(buf, sizeof(buf), "%lld:%02lld", s / 60, s % 60);
         return buf;
+    }
+
+    std::string ShortCountdown(int64_t aSeconds)
+    {
+        return aSeconds < 3600 ? Countdown(aSeconds) : Localization::Fmt(TR("%d h"), static_cast<int>(aSeconds / 3600));
     }
 
     std::string When(const List& aList, const Box& b, const Now& aNow, bool a12Hours)
@@ -1261,11 +1278,7 @@ namespace ScheduleBoxes
                 return Dated(b) ? Fmt(TR("Until %s"), Schedule::Clock(aList.LastTurnMinute(b), a12Hours).c_str())
                                 : ScheduleChain::StageWords(b.Plan.Stages.front().Time, true);
             return b.Times.Hours ? Fmt(TR("Until %s, %s"), Schedule::Clock(b.Times.To, a12Hours).c_str(), every.c_str()) : every;
-        case EState::Waiting:
-        {
-            const double left = b.Turn - (Dated(b) ? static_cast<double>(aNow.Utc) : aNow.Steady);
-            return Fmt(TR("next in %s"), Countdown(static_cast<int64_t>(std::ceil(left))).c_str());
-        }
+        case EState::Waiting: return Fmt(TR("next in %s"), Countdown(SecondsLeft(b, aNow)).c_str());
         case EState::Due:
             aList.LocalTurn(b, aNow, day, minute);
             return Fmt(TR("due %s"), Schedule::Clock(minute, a12Hours).c_str());

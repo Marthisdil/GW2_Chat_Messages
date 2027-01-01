@@ -4,8 +4,10 @@
 // Button boxes (docs/design.md, "Button boxes"): a small window of ours on the screen that holds
 // many on-screen buttons as coloured squares. These are the rules: the saved list of boxes and their
 // squares ("button_boxes" in settings.json, an untrusted input), the limits, adding, moving and
-// taking out, a square's label, the grid, where a window beside a box goes, and when a drag ends. Ui.cpp draws them. A square is only an item's id and its look: nothing here opens,
-// sends or changes the item. No Nexus or ImGui dependency. Tested by tests/ButtonBoxesTests.cpp.
+// taking out, a square's label, the grid, where a window beside a box goes, when a schedule's box is out
+// beside it, and when a drag ends. Ui.cpp draws them. A square is only an item's id and its look: nothing
+// here opens, sends or changes the item, and nothing turns a schedule off. No Nexus or ImGui dependency.
+// Tested by tests/ButtonBoxesTests.cpp.
 
 #include <cstddef>
 #include <cstdint>
@@ -80,6 +82,11 @@ namespace ButtonBoxes
         const Square* FindSquare(uint64_t aBox, uint64_t aItem) const;
         size_t CountSquares() const; // hidden boxes' too
         bool   HasItem(uint64_t aItem) const;
+        // How many of them have no square in any box, hidden ones included: an open schedule box that has
+        // one takes no place of its own.
+        size_t CountWithout(const std::vector<uint64_t>& aItems) const;
+        // The shown box an item's schedule box is beside: aKeep while that one has it, else the first. 0: none.
+        uint64_t HostOf(uint64_t aItem, uint64_t aKeep) const;
 
         // False: kMaxBoxes already, an id that's 0 or taken, or a name with nothing in it.
         bool AddBox(uint64_t aNewId, const std::string& aName);
@@ -128,6 +135,54 @@ namespace ButtonBoxes
     std::string LabelOf(const Square& aSquare, const std::string& aName, const CanDraw& aCanDraw);
     // Black reads better than white on this colour (0..1; WCAG's contrast).
     bool DarkText(float aR, float aG, float aB);
+
+    // --- A schedule's square ------------------------------------------------------------------------
+    // The open box of a scheduled macro or schedule chain (ScheduleBoxes) that has a square in a shown
+    // button box is beside that one, and only while it's out. It goes on counting either way.
+
+    constexpr int kCountdownSquare = 36; // px at the base text size: from here up a countdown fits
+
+    struct TurnFacts
+    {
+        bool     Awaits   = false; // ScheduleBoxes::Awaits
+        bool     Alert    = false; // Box::Alert: a turn has just come
+        unsigned Answered = 0;     // Box::Answered
+    };
+    struct SquareBox // not saved
+    {
+        uint64_t Host     = 0; // the button box it belongs to; 0: none, it's on the screen by itself
+        bool     Out      = false;
+        unsigned Answered = 0;
+    };
+    // Once a frame for each open box: a turn that comes takes it out, and one that's answered, skipped or
+    // missed tucks it away. Seen for the first time it's out only when a turn is there.
+    void Follow(SquareBox& aState, const List& aList, uint64_t aItem, const TurnFacts& aFacts);
+
+    enum class EBoxClick
+    {
+        Out,      // it's out now, beside aBox
+        Tucked,   // it was out there
+        PointOut, // it's out beside another button box: nothing changed
+    };
+    EBoxClick Click(SquareBox& aState, uint64_t aBox, unsigned aAnswered); // on its square in aBox
+
+    struct ScheduleFacts
+    {
+        bool Exists  = false; // in the library, not in the bin
+        bool CanOpen = false; // its schedule is set
+        bool On      = false; // its box is open
+        bool Awaits  = false; // ScheduleBoxes::Awaits
+        bool Waiting = false; // for the next turn
+    };
+    struct ScheduleLook
+    {
+        bool Greyed     = false; // a click does nothing
+        bool Dimmed     = false; // off
+        bool BrightMark = false; // its corner mark stays bright while the square is dimmed
+        bool Gold       = false;
+        bool Countdown  = false;
+    };
+    ScheduleLook LookOf(const ScheduleFacts& aFacts, int aSquarePx);
 
     // --- The grid -----------------------------------------------------------------------------------
 
