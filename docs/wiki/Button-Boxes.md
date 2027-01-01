@@ -75,17 +75,20 @@ Right-click a square > **Change look...**. The square at the top shows how it wi
 - **Colour:** one of eight, or **Default**: a folder's or chain's own colour, or the colour of the channel its first line
   goes to.
 - **Letters:** up to 3 letters, digits or signs. Leave it empty for the first letters of its name.
-- **Symbol:** one of 298, in place of the letters. Point at one to see its name and how it looks on the square, and click it
+- **Symbol colour:** **White** or **Black** for the symbol or letters, with the countdown and the small corner mark.
+  **Automatic** picks whichever is easier to read on the square's colour. White is hard to see on the light colours: look at the
+  square at the top before you close the window. A gold or grey square always uses **Automatic**.
+- **Symbol:** one of 338, in place of the letters. Point at one to see its name and how it looks on the square, and click it
   to pick it. The window stays open, so you can try another.
-- **Default look** puts the colour and the first letters of its name back.
+- **Default look** puts the colour and the first letters of its name back, and the symbol colour on **Automatic**.
 
 The same item can look different in another box.
 
-![Change look... for a square: the square as it will be, the colours, the letters and the list of symbols](../images/button-box-square-look.png)
+![Change look... for a square: the square as it will be, the colours, the symbol colour, the letters and the list of symbols](../images/button-box-square-look.png)
 
 ### Find a symbol
 
-- **The groups:** calls, World vs World, Player vs Player, Player vs Environment, raids, fractals, roleplaying, and fighting and
+- **The groups:** calls, messages and announcements (horns and bells, talking, letters and notes, signals and signs), World vs World, Player vs Player, Player vs Environment, raids, fractals, roleplaying, and fighting and
   elements. Under them are **Other** (animals, creatures, nature, food, things, armour, people and signs) and **Shapes, arrows
   and numbers**, which start folded. Click a heading to fold or unfold it. The addon remembers which ones are folded.
 - **Search:** type part of a name. It looks in every group, folded ones too. The names are in English only.

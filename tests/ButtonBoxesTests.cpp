@@ -60,7 +60,7 @@ static void TestRoundTrip()
     const json saved = json::parse(R"([
         {"id": "00000000000000b1", "name": "WvW", "shown": true, "locked": false, "show_name": true,
          "columns": 4, "square": 40, "x": 1200.0, "y": 300.0, "screen_w": 2560.0, "screen_h": 1440.0,
-         "squares": [{"id": "00000000000000a1", "label": "WP", "colour": "blue"}, {"id": "00000000000000a2"}]},
+         "squares": [{"id": "00000000000000a1", "label": "WP", "colour": "blue", "symbol_colour": "white"}, {"id": "00000000000000a2"}]},
         {"id": "00000000000000b2", "name": "Raids", "shown": false, "locked": true, "show_name": false,
          "columns": 10, "square": 56, "squares": []}
     ])");
@@ -70,6 +70,7 @@ static void TestRoundTrip()
     CHECK(l.Boxes().size() == 2 && l.CountSquares() == 2 && l.HasItem(0xa2) && !l.HasItem(0xa3));
     const Box* b = l.Find(0xb1);
     CHECK(b && b->Place.Valid && b->Place.X == 1200.0f && b->Squares[0].Label == "WP" && b->Squares[1].Colour.empty());
+    CHECK(b && b->Squares[0].Ink == kInkWhite && b->Squares[1].Ink.empty());
 }
 
 static void TestWrongJson()
@@ -105,9 +106,10 @@ static void TestWrongSquares()
 {
     CHECK(ReadOne(R"("squares": {})").Squares.empty());
     CHECK(ReadOne(R"("squares": "x")").Squares.empty());
-    const Box b = ReadOne(R"("squares": [5, {}, {"id": "zz"}, {"id": "00000000000000a1", "label": 7, "colour": []},
-                             {"id": "00000000000000a1", "label": "X"}, {"id": "00000000000000a2", "colour": "NOT A KEY"}])");
+    const Box b = ReadOne(R"("squares": [5, {}, {"id": "zz"}, {"id": "00000000000000a1", "label": 7, "colour": [], "symbol_colour": 1},
+                             {"id": "00000000000000a1", "label": "X"}, {"id": "00000000000000a2", "colour": "NOT A KEY", "symbol_colour": "NOT A KEY"}])");
     CHECK(b.Squares.size() == 2 && b.Squares[0].Label.empty() && b.Squares[0].Colour.empty() && b.Squares[1].Colour.empty());
+    CHECK(b.Squares.size() == 2 && b.Squares[0].Ink.empty() && b.Squares[1].Ink.empty());
 
     json boxes = json::array();
     for (uint64_t box = 1; box <= 2; box++)
@@ -132,8 +134,9 @@ static void TestLabels()
     CHECK(CleanLabel("\xC3") == "" && CleanLabel("A\xFF\xE2\x82") == "A"); // broken UTF-8
     // A colour this version doesn't know is kept.
     List l;
-    l.FromJson(json::parse(R"([{"id": "0000000000000001", "squares": [{"id": "00000000000000a1", "label": "ABCDE", "colour": "mauve"}]}])"));
+    l.FromJson(json::parse(R"([{"id": "0000000000000001", "squares": [{"id": "00000000000000a1", "label": "ABCDE", "colour": "mauve", "symbol_colour": "gold"}]}])"));
     CHECK(l.Boxes()[0].Squares[0].Label == "ABC" && l.ToJson()[0]["squares"][0]["colour"] == "mauve");
+    CHECK(l.ToJson()[0]["squares"][0]["symbol_colour"] == "gold"); // nor a symbol colour
 }
 
 static void TestNames()
@@ -164,9 +167,9 @@ static void TestAddAndMove()
     List l = Abc();
     l.AddBox(2, "Raids");
     CHECK(l.Add(1, 0xA, 0, 0) == EAdd::AlreadyThere && Ids(l, 1) == (IdList{0xA, 0xB, 0xC}));
-    CHECK(l.Add(2, 0xA, 0, 0) == EAdd::Added && l.SetLook(2, 0xA, "WPxx", "blue"));
+    CHECK(l.Add(2, 0xA, 0, 0) == EAdd::Added && l.SetLook(2, 0xA, "WPxx", "blue", ""));
     CHECK(l.Find(1)->Squares[0].Label.empty() && l.Find(2)->Squares[0].Label == "WPx");
-    CHECK(!l.SetLook(2, 0xA, "WPx", "blue") && !l.SetLook(2, 0xF, "", "")); // nothing changed, no such square
+    CHECK(!l.SetLook(2, 0xA, "WPx", "blue", "") && !l.SetLook(2, 0xF, "", "", "")); // nothing changed, no such square
     CHECK(l.Add(1, 0xD, 1, 0) == EAdd::Added && Ids(l, 1) == (IdList{0xA, 0xD, 0xB, 0xC}));
     CHECK(l.Take(1, 0xD) && !l.Take(1, 0xD));
 
@@ -185,9 +188,9 @@ static void TestMoveToAnotherBox()
 {
     List l = Abc();
     l.AddBox(2, "Raids");
-    CHECK(l.Add(2, 0xF, 0, 0) == EAdd::Added && l.SetLook(1, 0xB, "WP", "blue"));
+    CHECK(l.Add(2, 0xF, 0, 0) == EAdd::Added && l.SetLook(1, 0xB, "WP", "blue", kInkWhite));
     CHECK(l.MoveTo(1, 0xB, 2, 0) == EAdd::Added && Ids(l, 1) == (IdList{0xA, 0xC}) && Ids(l, 2) == (IdList{0xB, 0xF}));
-    CHECK(l.Find(2)->Squares[0].Label == "WP" && l.Find(2)->Squares[0].Colour == "blue"); // it keeps its look
+    CHECK(l.Find(2)->Squares[0].Label == "WP" && l.Find(2)->Squares[0].Colour == "blue" && l.Find(2)->Squares[0].Ink == kInkWhite); // it keeps its look
     CHECK(l.MoveTo(1, 0xA, 2, 99) == EAdd::Added && Ids(l, 2) == (IdList{0xB, 0xF, 0xA}));
     // It's there already, a box is locked, or something isn't there: both stay as they are.
     CHECK(l.Add(1, 0xA, 0, 0) == EAdd::Added);
@@ -272,6 +275,21 @@ static void TestTextOnColours()
         CHECK(DarkText(c.R, c.G, c.B));
     }
     CHECK(DarkText(1.0f, 1.0f, 1.0f) && !DarkText(0.0f, 0.0f, 0.0f) && !DarkText(0.2f, 0.2f, 0.5f));
+}
+
+static void TestSymbolColour()
+{
+    for (const float v : {0.0f, 1.0f})
+    {
+        CHECK(!DarkLabel(kInkWhite, true, v, v, v) && DarkLabel(kInkBlack, true, v, v, v));
+        // Automatic, a newer version's key, and a gold or greyed square: what reads better.
+        for (const char* ink : {"", "gold"}) CHECK(DarkLabel(ink, true, v, v, v) == (v == 1.0f));
+        for (const char* ink : {"", kInkWhite, kInkBlack}) CHECK(DarkLabel(ink, false, v, v, v) == (v == 1.0f));
+    }
+    List l = Abc();
+    const uint64_t gen = l.Gen();
+    CHECK(l.SetLook(1, 0xA, "", "", kInkBlack) && l.Gen() != gen && l.FindSquare(1, 0xA)->Ink == kInkBlack);
+    CHECK(!l.SetLook(1, 0xA, "", "", kInkBlack) && l.SetLook(1, 0xA, "", "", "NOT A KEY") && l.FindSquare(1, 0xA)->Ink.empty());
 }
 
 static void TestGrids()
@@ -515,6 +533,7 @@ void RunButtonBoxesTests()
     TestDefaultLabels();
     TestChosenLabels();
     TestTextOnColours();
+    TestSymbolColour();
     TestGrids();
     TestGaps();
     TestBeside();

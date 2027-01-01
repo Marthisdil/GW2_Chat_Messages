@@ -2,7 +2,7 @@
 #pragma once
 
 // The symbols a button box's square can show (docs/design.md, "Button boxes", "Game symbols" and "The
-// symbol list"): 249 icons from game-icons.net and 49 shapes, arrows and numbers.
+// symbol list"): 289 icons from game-icons.net and 49 shapes, arrows and numbers.
 //
 // A picked symbol is saved as the square's label, one character (ButtonBoxes). The icons have numbers
 // in Unicode's private range and are drawn with their own font (IconFont); the shapes are the character

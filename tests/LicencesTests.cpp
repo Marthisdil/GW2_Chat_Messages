@@ -89,6 +89,6 @@ void RunLicencesTests()
                 const std::string list = ", " + flat.substr(from + 2, to - from - 2) + ",";
                 if (!Has(list, ", " + std::string(symbol.Icon) + ",")) missing++;
             }
-    CHECK(icons == 249);
+    CHECK(icons == 289);
     CHECK(missing == 0);
 }

@@ -52,41 +52,45 @@ The licence: https://creativecommons.org/licenses/by/3.0/
 Changed: the icons were turned into a font, without their black background.
 The artists don't endorse GW2 Chat Messages or its use of their icons. No warranties are given.
 
-Icons made by Lorc (http://lorcblog.blogspot.com): acorn, anchor, angel-wings, anvil, backup,
-    balloons, barbute, battle-axe, bee, beer-stein, beetle-shell, big-wave, boots, breastplate,
-    broadsword, broken-heart, broken-shield, campfire, candle-light, cannon, cat, cauldron,
-    chained-heart, cheese-wedge, clover, cog, compass, conversation, crab, cross-mark,
-    crossed-swords, crown, crowned-skull, crystal-ball, crystal-cluster, cubeforce, dragon-head,
-    drama-masks, eyeball, fairy, flying-flag, fox-head, frog, galleon, gem-necklace, gems, ghost,
-    guitar, hammer-nails, hazard-sign, high-five, hourglass, jigsaw-piece, key, knapsack, lantern,
-    laurels, light-bulb, lion, lotus, lyre, magic-portal, magnet, magnifying-glass, maple-leaf,
-    meat, medal, meteor-impact, mining, minions, minotaur, moon, mountaintop, mushroom, night-sky,
-    octopus, open-book, owl, padlock, paw-print, pie-slice, pine-tree, plain-dagger, pocket-bow,
-    pointing, pointy-hat, power-lightning, pumpkin-lantern, queen-crown, quill-ink, raining, raven,
+Icons made by Lorc (http://lorcblog.blogspot.com): acorn, aerial-signal, anchor, angel-wings, anvil,
+    backup, balloons, barbute, battle-axe, bee, beer-stein, beetle-shell, big-wave, boots,
+    breastplate, broadsword, broken-heart, broken-shield, bugle-call, campfire, candle-light,
+    cannon, cat, cauldron, chained-heart, cheese-wedge, clover, cog, compass, conversation, crab,
+    cross-mark, crossed-swords, crown, crowned-skull, crystal-ball, crystal-cluster, cubeforce,
+    dove, dragon-head, drama-masks, envelope, eyeball, fairy, flying-flag, fox-head, frog, galleon,
+    gem-necklace, gems, ghost, guitar, hammer-nails, hazard-sign, high-five, hourglass,
+    hunting-horn, jigsaw-piece, key, knapsack, lantern, laurels, light-bulb, lion, lips, lotus,
+    lyre, magic-portal, magnet, magnifying-glass, maple-leaf, meat, medal, meteor-impact, mining,
+    minions, minotaur, moon, mountaintop, mushroom, night-sky, octopus, open-book, owl, padlock,
+    paw-print, pie-slice, pine-tree, plain-dagger, pocket-bow, pointing, pointy-hat,
+    power-lightning, pumpkin-lantern, queen-crown, quill-ink, raining, rally-the-troops, raven,
     ringing-bell, rose, run, rune-stone, scissors, scorpion, scroll-unfurled, shield-reflect,
-    sleepy, snake, snowflake-1, spanner, spyglass, star-swirl, stopwatch, strong, sun, surprised,
-    sword-clash, target-dummy, targeting, teapot, three-leaves, time-bomb, treasure-map, trophy,
-    turtle, umbrella, vortex, werewolf, wheat, whirlwind, wine-glass, wolf-head, wood-axe,
-    wooden-door, wooden-sign, wyvern.
+    shouting, sing, sleepy, snake, snowflake-1, spanner, spyglass, star-swirl, stopwatch, strong,
+    sun, surprised, sword-clash, target-dummy, targeting, teapot, three-leaves, tied-scroll,
+    time-bomb, treasure-map, trophy, turtle, umbrella, vortex, werewolf, wheat, whirlwind,
+    wine-glass, wolf-head, wood-axe, wooden-door, wooden-sign, wyvern.
 
 Icons made by Delapouite (http://delapouite.com): alarm-clock, bat, bear-head, binoculars, bison,
     bread, broken-wall, cactus, calendar, camping-tent, cape, carrot, castle, centaur, chat-bubble,
     check-mark, cherry, coffee-cup, convergence-target, cookie, crescent-staff, cupcake,
-    diamond-ring, drum, duck, eagle-head, exit-door, fairy, fishing-pole, flag-objective, forest,
-    gate, gauntlet, goblin-head, griffin-symbol, hang-glider, healing, herbs-bundle, hot-meal,
-    house, island, kraken-tentacle, lighthouse, love-letter, manta-ray, megaphone, mermaid, mortar,
-    musical-notes, mute, ogre, palette, palm-tree, party-popper, person, perspective-dice-six,
-    photo-camera, pizza-slice, podium, position-marker, present, rabbit, rock-golem, shaking-hands,
-    shark-fin, ship-wheel, shrug, sitting-dog, slime, smoking-volcano, sound-off, sound-on,
-    spell-book, star-formation, stone-bridge, stop-sign, strawberry, sunflower, think,
-    three-friends, thumb-down, thumb-up, toolbox, torch, trebuchet, two-coins, unicorn, upgrade,
-    vampire-dracula, velociraptor, vertical-banner, walk, warhammer, watchtower, windmill,
-    wooden-crate.
+    diamond-ring, discussion, drum, duck, eagle-head, exit-door, fairy, fishing-pole,
+    flag-objective, forest, gate, gauntlet, goblin-head, gong, griffin-symbol, hang-glider,
+    hanging-sign, headphones, healing, herbs-bundle, hot-meal, house, human-ear, info, island,
+    kraken-tentacle, lighthouse, love-letter, mailbox, manta-ray, megaphone, mermaid, microphone,
+    mortar, musical-notes, mute, newspaper, notebook, ogre, old-microphone, palette, palm-tree,
+    party-popper, pencil, person, perspective-dice-six, phone, photo-camera, pizza-slice,
+    pocket-radio, podium, position-marker, post-office, post-stamp, present, public-speaker, rabbit,
+    radio-tower, ringing-alarm, rock-golem, scroll-quill, shaking-hands, shark-fin, ship-wheel,
+    shrug, sitting-dog, slime, smoking-volcano, sound-off, sound-on, spell-book, stabbed-note,
+    star-formation, stone-bridge, stop-sign, strawberry, sunflower, team-idea, think, three-friends,
+    thumb-down, thumb-up, toolbox, torch, trebuchet, trumpet-flag, two-coins, unicorn, upgrade,
+    vampire-dracula, velociraptor, vertical-banner, vote, walk, walkie-talkie, warhammer,
+    watchtower, whistle, windmill, wooden-crate.
 
-Icons made by Skoll: atom, ballista, bullseye, burning-skull, hearts, open-treasure-chest, pig,
-    raise-zombie, siege-ram, skeleton.
+Icons made by Skoll: atom, ballista, bullseye, burning-skull, hearing-disabled, hearts,
+    open-treasure-chest, pig, raise-zombie, siege-ram, siren, skeleton, talk.
 
-Icons made by Sbed (http://opengameart.org/content/95-game-icons): falling, fire, hand,
+Icons made by Sbed (http://opengameart.org/content/95-game-icons): falling, fire, hand, help,
     poison-cloud, shield, water-drop.
 
 Icons made by Caro Asercion: deer, round-potion.

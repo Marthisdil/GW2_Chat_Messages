@@ -94,6 +94,8 @@ type "Megaphone"
 wait 300
 click "Calls" in "##symbols" left by -18 29
 wait 200
+click "White"
+wait 200
 click "Close"
 wait 200
 rightclick at 594 297
@@ -196,4 +198,4 @@ type "heart"
 wait 300
 move "Raids" in "##symbols" left by -18 29
 wait 400
-shot button-box-symbols.png at 495 200 620 600
+shot button-box-symbols.png at 495 170 640 610

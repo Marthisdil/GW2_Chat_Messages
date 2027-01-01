@@ -161,6 +161,13 @@ namespace ButtonBoxes
         return (light + 0.05f) / 0.05f > 1.05f / (light + 0.05f); // the contrast with black, and with white
     }
 
+    bool DarkLabel(const std::string& aInk, bool aOwnColour, float aR, float aG, float aB)
+    {
+        if (aOwnColour && aInk == kInkWhite) return false;
+        if (aOwnColour && aInk == kInkBlack) return true;
+        return DarkText(aR, aG, aB);
+    }
+
     // --- A schedule's square ------------------------------------------------------------------------
 
     void Follow(SquareBox& aState, const List& aList, uint64_t aItem, const TurnFacts& aFacts)
@@ -352,6 +359,8 @@ namespace ButtonBoxes
                     s.Label  = CleanLabel(ReadText(js, "label"));
                     s.Colour = ReadText(js, "colour");
                     if (!MacroTree::ValidColourKey(s.Colour)) s.Colour.clear();
+                    s.Ink = ReadText(js, "symbol_colour");
+                    if (!MacroTree::ValidColourKey(s.Ink)) s.Ink.clear();
                     b.Squares.push_back(std::move(s));
                     places++;
                 }
@@ -370,6 +379,7 @@ namespace ButtonBoxes
                 nlohmann::json js{{"id", SavedPlace::IdText(s.Id)}};
                 if (!s.Label.empty()) js["label"] = s.Label;
                 if (!s.Colour.empty()) js["colour"] = s.Colour;
+                if (!s.Ink.empty()) js["symbol_colour"] = s.Ink;
                 squares.push_back(std::move(js));
             }
             nlohmann::json j{{"id", SavedPlace::IdText(b.Id)}, {"name", b.Name}, {"shown", b.Shown}, {"locked", b.Locked},
@@ -514,14 +524,16 @@ namespace ButtonBoxes
         return changed;
     }
 
-    bool List::SetLook(uint64_t aBox, uint64_t aItem, const std::string& aLabel, const std::string& aColour)
+    bool List::SetLook(uint64_t aBox, uint64_t aItem, const std::string& aLabel, const std::string& aColour, const std::string& aInk)
     {
         Square* s = const_cast<Square*>(FindSquare(aBox, aItem));
         const std::string label = CleanLabel(aLabel);
         const std::string colour = MacroTree::ValidColourKey(aColour) ? aColour : std::string();
-        if (!s || (s->Label == label && s->Colour == colour)) return false;
+        const std::string ink = MacroTree::ValidColourKey(aInk) ? aInk : std::string();
+        if (!s || (s->Label == label && s->Colour == colour && s->Ink == ink)) return false;
         s->Label  = label;
         s->Colour = colour;
+        s->Ink    = ink;
         m_Gen++;
         return true;
     }

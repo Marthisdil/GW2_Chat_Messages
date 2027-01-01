@@ -11258,6 +11258,7 @@ namespace
         bool BrightMark = false; // the mark isn't dimmed with the square
         bool Gold       = false; // a turn waits for the player
         const std::string* Countdown = nullptr; // at the bottom left
+        const std::string* Ink       = nullptr; // the square's Ink; nullptr: Automatic
     };
 
     void DrawSquare(ImDrawList* aList, const ImVec2& aPos, const SquareLook& aLook, ImVec4 aColour, const SquareState& aState)
@@ -11272,7 +11273,9 @@ namespace
             aColour.y *= 0.8f;
             aColour.z *= 0.8f;
         }
-        const bool  dark  = ButtonBoxes::DarkText(aColour.x, aColour.y, aColour.z);
+        const bool  own   = !aState.Greyed && !aState.Gold;
+        const bool  dark  = aState.Ink ? ButtonBoxes::DarkLabel(*aState.Ink, own, aColour.x, aColour.y, aColour.z)
+                                       : ButtonBoxes::DarkText(aColour.x, aColour.y, aColour.z);
         const float alpha = aState.Greyed || aState.Dimmed ? kDimAlpha : 1.0f;
         aColour.w = alpha;
         const ImVec4 textVec = dark ? ImVec4(0.0f, 0.0f, 0.0f, alpha) : ImVec4(1.0f, 1.0f, 1.0f, alpha);
@@ -11669,6 +11672,45 @@ namespace
         return picked;
     }
 
+    // "Symbol colour:" in Change look...: Automatic, White or Black (ButtonBoxes::DarkLabel).
+    struct InkChoice
+    {
+        const char* Key;
+        const char* Label;
+    };
+    constexpr InkChoice kInkChoices[] = {{"", TX("Automatic")}, {ButtonBoxes::kInkWhite, TX("White")}, {ButtonBoxes::kInkBlack, TX("Black")}};
+
+    float InkRowWidth()
+    {
+        float wide = UiFont::TextWidth(T("Symbol colour:"));
+        for (const InkChoice& c : kInkChoices) wide += ImGui::GetStyle().ItemSpacing.x + UiFont::CheckboxWidth(Localization::Lookup(c.Label));
+        return wide;
+    }
+
+    // True when another one was picked. A newer version's key has none of them ticked, and is kept.
+    bool DrawInkRow(std::string& aInk)
+    {
+        bool picked = false;
+        UiFont::Row row;
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Symbol colour:"));
+        for (const InkChoice& c : kInkChoices)
+        {
+            const char* const label = Localization::Lookup(c.Label);
+            // A pop-up that opens has no width yet: wrapped now, it would be measured too tall and open too high.
+            if (ImGui::IsWindowAppearing()) ImGui::SameLine();
+            else row.Next(UiFont::CheckboxWidth(label));
+            if (ImGui::RadioButton(label, aInk == c.Key) && aInk != c.Key)
+            {
+                aInk   = c.Key;
+                picked = true;
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("The colour of the symbol or letters on the square.\nAutomatic: black or white, whichever is easier to read."));
+        }
+        return picked;
+    }
+
     // "Change look...": a square's colour, letters and symbol, with effect at once. It's about the box and the
     // item, so it closes when the square goes. Saved on a click on a colour or symbol, and once the letters
     // box is left (FlushButtonBoxes).
@@ -11684,7 +11726,7 @@ namespace
             ImGui::EndPopup();
             return;
         }
-        std::string label = q->Label, colour = q->Colour;
+        std::string label = q->Label, colour = q->Colour, ink = q->Ink;
         const float  px = std::floor(Px(static_cast<float>(aBox.SquarePx)));
         const ImVec2 at = ImGui::GetCursorScreenPos();
         ButtonBoxes::Square preview = *q; // with the symbol under the pointer: only shown, never saved
@@ -11692,6 +11734,7 @@ namespace
         UpdateSquareLook(s_BoxEdit.Look, preview, item->Name, px);
         SquareState st;
         st.Mark = item->IsFolder() || ButtonRefOf(s_BoxEdit.Item).Timed; // a chain is a folder too
+        st.Ink  = &q->Ink;
         DrawSquare(ImGui::GetWindowDrawList(), at, s_BoxEdit.Look, SquareColour(*q, item), st);
         // The name beside it, and at least as wide as the colours in one row: the pop-up takes its width from this.
         const std::string name  = FitName(item->Name);
@@ -11703,15 +11746,16 @@ namespace
         // The symbols: ten next to each other, more when the rest is wider, fewer on a screen too small for that.
         const float side    = std::floor(ImGui::GetFontSize() * 1.75f);
         const float around  = style.ScrollbarSize + style.WindowPadding.x * 2.0f;
-        const float wide    = std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, side * 10.0f + style.ScrollbarSize});
+        const float wide    = std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, InkRowWidth(), side * 10.0f + style.ScrollbarSize});
         const int   columns = std::max(4, static_cast<int>((std::min(wide + style.WindowPadding.x * 2.0f, screen.x * 0.95f) - around) / side));
         ImGui::GetWindowDrawList()->AddText(ImVec2(at.x + px + gap, at.y + std::floor((px - words.y) * 0.5f)),
                                             ImGui::GetColorU32(ImGuiCol_Text), name.c_str());
-        ImGui::Dummy(ImVec2(std::max(px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches), px + Px(2.0f)));
+        ImGui::Dummy(ImVec2(std::max({px + gap + words.x, ImGui::CalcTextSize(T("Colour:")).x + swatches, InkRowWidth()}), px + Px(2.0f)));
 
         ButtonBoxes::Square plain;
         plain.Id = q->Id;
         bool changed = DrawColourSwatches(colour, SquareColour(plain, item));
+        changed = DrawInkRow(ink) || changed;
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T("Letters:"));
         const float boxes = ImGui::GetStyle().WindowPadding.x + std::max(ImGui::CalcTextSize(T("Letters:")).x, ImGui::CalcTextSize(T("Symbol:")).x) + gap;
@@ -11746,20 +11790,21 @@ namespace
         }
         if (LinkText(T("Icons from game-icons.net"), s_BoxEdit.Credits.c_str())) OpenWebPageOrError("https://game-icons.net", "game-icons.net");
 
-        const bool can = !label.empty() || !colour.empty();
+        const bool can = !label.empty() || !colour.empty() || !ink.empty();
         if (!can) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
         if (ImGui::Button(T("Default look")) && can)
         {
             label.clear();
             colour.clear();
+            ink.clear();
             s_BoxEdit.Letters[0] = 0;
             changed = true;
         }
         if (!can) ImGui::PopStyleVar();
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Its own colour, and the first letters of its name."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Its own colour, the first letters of its name, and the symbol colour back on Automatic."));
         ImGui::SameLine();
         if (ImGui::Button(T("Close"))) ImGui::CloseCurrentPopup();
-        if (changed && s_ButtonBoxes.SetLook(aBox.Id, s_BoxEdit.Item, label, colour)) SaveButtonBoxes(); // q isn't used after this
+        if (changed && s_ButtonBoxes.SetLook(aBox.Id, s_BoxEdit.Item, label, colour, ink)) SaveButtonBoxes(); // q isn't used after this
         ImGui::EndPopup();
     }
 
@@ -11839,6 +11884,7 @@ namespace
             if (s_BoxDrag.Item == q.Id && s_BoxDrag.FromBox == aBox.Id) st.Dimmed = true;
             st.Hovered = hovered;
             st.Held    = held;
+            st.Ink     = &q.Ink;
             SquareLook& look = aView.Looks[q.Id];
             UpdateSquareLook(look, q, ref.Any() ? ref.Any()->Name : ref.InTrash ? ref.TrashName : kNoName, aView.Grid.Square, st.Countdown != nullptr);
             DrawSquare(dl, at, look, SquareColour(q, ref.Any()), st);
@@ -12249,6 +12295,7 @@ namespace
                 st.Mark   = n && n->IsFolder();
                 st.Greyed = !n;
             }
+            st.Ink = &q->Ink;
             DrawSquare(ImGui::GetForegroundDrawList(), ImVec2(std::floor(at.X), std::floor(at.Y)), s_BoxViews[from->Id].Looks[q->Id], SquareColour(*q, n), st);
             return;
         }

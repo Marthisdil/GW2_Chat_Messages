@@ -11,7 +11,7 @@
 // order of docs/reference/button-box-symbols.md (tests/BoxSymbolsTests.cpp compares the two).
 //
 // - **An icon's number is saved** in a square's label: never change one or use it again. A new icon
-//   goes at the end with the next number, whatever its group. How to add one: the reference list.
+//   gets the next free number, whatever its group. How to add one: the reference list.
 // - The icons are from game-icons.net, CC BY 3.0. The artist and the icon's name are for the credits
 //   (THIRD-PARTY-NOTICES.txt), the tooltip and tools/build_icon_font.py, which reads these rows.
 // - The names are English only for now, and on purpose not TX() texts, as in src/CharTable.cpp.
@@ -34,6 +34,64 @@ namespace BoxSymbols
             {0xE009, "Gather here", "convergence-target", "Delapouite"},
             {0xE00A, "Megaphone", "megaphone", "Delapouite"},
             {0xE00B, "Crown", "crown", "Lorc"},
+        };
+        // --- Messages and announcements: Announcements ---
+        constexpr Symbol kMessages0[] = {
+            {0xE0F9, "Speech", "public-speaker", "Delapouite"},
+            {0xE0FA, "Bugle", "bugle-call", "Lorc"},
+            {0xE0FB, "Hunting horn", "hunting-horn", "Lorc"},
+            {0xE0FC, "Herald", "trumpet-flag", "Delapouite"},
+            {0xE0FD, "Gong", "gong", "Delapouite"},
+            {0xE0B9, "Bell", "ringing-bell", "Lorc"},
+            {0xE0FE, "Whistle", "whistle", "Delapouite"},
+            {0xE0FF, "Alarm bell", "ringing-alarm", "Delapouite"},
+            {0xE100, "Siren", "siren", "Skoll"},
+            {0xE101, "Rally", "rally-the-troops", "Lorc"},
+            {0xE102, "Shouting", "shouting", "Lorc"},
+        };
+        // --- Messages and announcements: Talking ---
+        constexpr Symbol kMessages1[] = {
+            {0xE0E6, "Chat bubble", "chat-bubble", "Delapouite"},
+            {0xE0E7, "Conversation", "conversation", "Lorc"},
+            {0xE103, "Discussion", "discussion", "Delapouite"},
+            {0xE104, "Messages", "talk", "Skoll"},
+            {0xE105, "Singing", "sing", "Lorc"},
+            {0xE106, "Lips", "lips", "Lorc"},
+            {0xE107, "Listen", "human-ear", "Delapouite"},
+            {0xE108, "Not listening", "hearing-disabled", "Skoll"},
+            {0xE0E9, "Silence", "mute", "Delapouite"},
+            {0xE109, "Team plan", "team-idea", "Delapouite"},
+        };
+        // --- Messages and announcements: Letters and notes ---
+        constexpr Symbol kMessages2[] = {
+            {0xE10A, "Envelope", "envelope", "Lorc"},
+            {0xE10B, "Mailbox", "mailbox", "Delapouite"},
+            {0xE10C, "Post office", "post-office", "Delapouite"},
+            {0xE10D, "Stamp", "post-stamp", "Delapouite"},
+            {0xE10E, "Dove", "dove", "Lorc"},
+            {0xE10F, "Tied scroll", "tied-scroll", "Lorc"},
+            {0xE110, "Scroll and quill", "scroll-quill", "Delapouite"},
+            {0xE111, "Pinned note", "stabbed-note", "Delapouite"},
+            {0xE112, "Hanging sign", "hanging-sign", "Delapouite"},
+            {0xE113, "Newspaper", "newspaper", "Delapouite"},
+            {0xE114, "Notebook", "notebook", "Delapouite"},
+            {0xE115, "Pencil", "pencil", "Delapouite"},
+        };
+        // --- Messages and announcements: Signals and signs ---
+        constexpr Symbol kMessages3[] = {
+            {0xE116, "Microphone", "microphone", "Delapouite"},
+            {0xE117, "Studio microphone", "old-microphone", "Delapouite"},
+            {0xE118, "Radio tower", "radio-tower", "Delapouite"},
+            {0xE119, "Signal", "aerial-signal", "Lorc"},
+            {0xE11A, "Radio", "pocket-radio", "Delapouite"},
+            {0xE11B, "Walkie-talkies", "walkie-talkie", "Delapouite"},
+            {0xE11C, "Headphones", "headphones", "Delapouite"},
+            {0xE0F6, "Sound on", "sound-on", "Delapouite"},
+            {0xE0F7, "Sound off", "sound-off", "Delapouite"},
+            {0xE11D, "Phone", "phone", "Delapouite"},
+            {0xE11E, "Info", "info", "Delapouite"},
+            {0xE11F, "Question", "help", "Sbed"},
+            {0xE120, "Vote", "vote", "Delapouite"},
         };
         // --- World vs World ---
         constexpr Symbol kWvw[] = {
@@ -243,7 +301,6 @@ namespace BoxSymbols
         constexpr Symbol kOther4[] = {
             {0xE0B7, "Torch", "torch", "Delapouite"},
             {0xE0B8, "Lantern", "lantern", "Lorc"},
-            {0xE0B9, "Bell", "ringing-bell", "Lorc"},
             {0xE0BA, "Magnifying glass", "magnifying-glass", "Lorc"},
             {0xE0BB, "Binoculars", "binoculars", "Delapouite"},
             {0xE0BC, "Umbrella", "umbrella", "Lorc"},
@@ -294,10 +351,7 @@ namespace BoxSymbols
             {0xE0E3, "Pointing", "pointing", "Lorc"},
             {0xE0E4, "High five", "high-five", "Lorc"},
             {0xE0E5, "Strong", "strong", "Lorc"},
-            {0xE0E6, "Chat bubble", "chat-bubble", "Delapouite"},
-            {0xE0E7, "Conversation", "conversation", "Lorc"},
             {0xE0E8, "Thinking", "think", "Delapouite"},
-            {0xE0E9, "Silence", "mute", "Delapouite"},
             {0xE0EA, "Surprised", "surprised", "Lorc"},
             {0xE0EB, "Shrug", "shrug", "Delapouite"},
             {0xE0EC, "Sleepy", "sleepy", "Lorc"},
@@ -310,12 +364,16 @@ namespace BoxSymbols
             {0xE0F3, "Walk", "walk", "Delapouite"},
             {0xE0F4, "Upgrade", "upgrade", "Delapouite"},
             {0xE0F5, "Target", "targeting", "Lorc"},
-            {0xE0F6, "Sound on", "sound-on", "Delapouite"},
-            {0xE0F7, "Sound off", "sound-off", "Delapouite"},
             {0xE0F8, "Exit", "exit-door", "Delapouite"},
         };
 
         constexpr Part kCallsParts[] = {{nullptr, kCalls, std::size(kCalls)}};
+        constexpr Part kMessagesParts[] = {
+            {TX("Announcements"), kMessages0, std::size(kMessages0)},
+            {TX("Talking"), kMessages1, std::size(kMessages1)},
+            {TX("Letters and notes"), kMessages2, std::size(kMessages2)},
+            {TX("Signals and signs"), kMessages3, std::size(kMessages3)},
+        };
         constexpr Part kWvwParts[] = {{nullptr, kWvw, std::size(kWvw)}};
         constexpr Part kPvpParts[] = {{nullptr, kPvp, std::size(kPvp)}};
         constexpr Part kPveParts[] = {{nullptr, kPve, std::size(kPve)}};
@@ -347,7 +405,7 @@ namespace BoxSymbols
         {
             std::vector<Symbol> Shapes;
             Part                ShapesPart[1] = {};
-            Group               Groups[10] = {};
+            Group               Groups[11] = {};
 
             Table()
             {
@@ -359,6 +417,7 @@ namespace BoxSymbols
                 ShapesPart[0] = {nullptr, Shapes.data(), Shapes.size()};
                 size_t at = 0;
                 Groups[at++] = {"calls", TX("Calls"), kCallsParts, std::size(kCallsParts), false};
+                Groups[at++] = {"messages", TX("Messages and announcements"), kMessagesParts, std::size(kMessagesParts), false};
                 Groups[at++] = {"wvw", TX("World vs World"), kWvwParts, std::size(kWvwParts), false};
                 Groups[at++] = {"pvp", TX("Player vs Player"), kPvpParts, std::size(kPvpParts), false};
                 Groups[at++] = {"pve", TX("Player vs Environment"), kPveParts, std::size(kPveParts), false};
