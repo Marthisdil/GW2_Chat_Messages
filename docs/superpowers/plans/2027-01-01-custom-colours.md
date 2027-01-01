@@ -98,7 +98,7 @@ namespace CustomColour
 ```
 `Draft::SetRgb` takes over the old hue when the new colour is grey, and the old hue and saturation when it's black. The key changes only when the bytes do: turning the ring on a grey moves the hue alone.
 
-- [ ] **Step 1: Write the failing tests** in `tests/CustomColourTests.cpp` (`RunCustomColourTests`, called from `TestMain.cpp`):
+- [x] **Step 1: Write the failing tests** in `tests/CustomColourTests.cpp` (`RunCustomColourTests`, called from `TestMain.cpp`):
 
 ```cpp
 static void TestKeys()
@@ -193,10 +193,10 @@ static void TestRecent()
 ```
   `Make`, `Near` and `Shown` (the HSV boxes' text, `lround` of H * 360, S * 100, V * 100) are helpers in this file.
 
-- [ ] **Step 2: Run the tests.** Expected: the build of the tests fails, as `CustomColour.h` has no such functions.
-- [ ] **Step 3: Write `src/CustomColour.*`** to the interface. Only comparisons of single characters for the hex digits (no `strtoul`, which takes signs and `0x`). No Nexus, ImGui or windows.h.
-- [ ] **Step 4: Run the tests.** Expected: exit code 0.
-- [ ] **Step 5: Commit** "Add the rules for custom colours".
+- [x] **Step 2: Run the tests.** Expected: the build of the tests fails, as `CustomColour.h` has no such functions.
+- [x] **Step 3: Write `src/CustomColour.*`** to the interface. Only comparisons of single characters for the hex digits (no `strtoul`, which takes signs and `0x`). No Nexus, ImGui or windows.h.
+- [x] **Step 4: Run the tests.** Expected: exit code 0.
+- [x] **Step 5: Commit** "Add the rules for custom colours".
 
 ### Task 2: Custom colours are known everywhere
 

@@ -44,6 +44,7 @@ void RunCooldownTests();
 void RunQuickWindowTests();
 void RunOnScreenButtonsTests();
 void RunButtonBoxesTests();
+void RunCustomColourTests();
 void RunButtonPickerTests();
 void RunRandomLineTests();
 void RunCodePageTests();
@@ -124,6 +125,7 @@ int main()
     RunQuickWindowTests();
     RunOnScreenButtonsTests();
     RunButtonBoxesTests();
+    RunCustomColourTests();
     RunButtonPickerTests();
     RunRandomLineTests();
     RunCodePageTests();
