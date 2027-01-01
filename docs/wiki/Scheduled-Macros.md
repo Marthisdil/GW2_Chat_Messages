@@ -66,8 +66,8 @@ Scheduled macros live under **Scheduled** in the library, between **Chains** and
 A macro you move or copy there has no schedule yet: its row says "not set", and its box can't be opened
 until you pick one.
 
-Scheduled macros have no hotkey, cooldown, favourite mark or on-screen button. Moving a macro in takes
-these away, and the addon asks first. Moving one out takes its schedule away, and it asks too.
+Scheduled macros have no hotkey, cooldown or on-screen button. Moving a macro in takes
+these away, and the addon asks first. It stays a [favourite](Sending-Macros#favourites-and-recently-sent) if it was one. Moving one out takes its schedule away, and it asks too.
 Everything else works as usual: several lines, [placeholders](Placeholders),
 [filters](Filters), notes, and [Send one line at random](Editing-Macros#send-one-line-at-random).
 
@@ -322,6 +322,10 @@ schedule or the box.
   scheduled macros, and your [schedule chains](Schedule-Chains) in a folder of their own. Each shows its schedule, or, while its box is open, what the box shows ("next in 4:12")
   and a tick. **A click opens the box and never sends.** If it's open already, its border pulses
   so you can find it.
+- **Keep one at the top of the quick menu:** tick **Favourite** or **Pin to Favourites** in its editor, or right-click its
+  row in the menu > **Pin to Favourites**. See [Favourites](Sending-Macros#favourites-and-recently-sent). A click there
+  only opens its box too.
+- The quick menu's **Recently sent** doesn't list what you send from a scheduled macro.
 - The quick menu's search finds them by **name**, under a **Scheduled** heading. Enter and the arrow keys skip
   them.
 - **New** > **Button** lists them too: picking one opens its box and selects the macro.

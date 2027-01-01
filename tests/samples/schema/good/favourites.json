@@ -1,0 +1,44 @@
+{
+  "format": 4,
+  "kind": "library",
+  "pinned": ["00000000000000d2", "00000000000000a1", "00000000000000c2", "00000000000000b2"],
+  "root": {
+    "children": [
+      { "type": "macro", "id": "00000000000000a1", "name": "Hello", "favourite": true, "lines": [{ "channel": "say", "message": "Hello!" }] },
+      { "type": "folder", "id": "00000000000000a2", "name": "Raids", "favourite": true, "expanded": true, "children": [] }
+    ]
+  },
+  "chains": {
+    "children": [
+      {
+        "type": "folder", "id": "00000000000000b1", "name": "Metas", "expanded": true,
+        "children": [
+          {
+            "type": "chain", "id": "00000000000000b2", "name": "Tarir", "expanded": false, "favourite": true,
+            "children": [
+              { "type": "macro", "id": "00000000000000b3", "name": "Pylons", "lines": [{ "channel": "squad", "message": "To the pylons!" }] }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "macro", "id": "00000000000000c2", "name": "Guild ad", "favourite": true,
+        "lines": [{ "channel": "map", "message": "Join us!" }], "schedule": { "kind": "every", "every_min": 15 }
+      }
+    ]
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "schedule_chain", "id": "00000000000000d2", "name": "WvW rally", "expanded": false, "favourite": true,
+        "children": [
+          { "type": "macro", "id": "00000000000000d3", "name": "Form up", "stage": { "every_min": 3, "times": 6 }, "lines": [{ "channel": "guild", "message": "Form up!" }] }
+        ]
+      }
+    ]
+  }
+}

@@ -25,10 +25,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - **Scheduled macros and schedule chains** go in too. Their square counts down. When it's time, it turns gold and the box with
     **Send** opens by itself beside the button box, and it's gone again after your click. Moving or removing a square never turns a
     schedule off: only **Cancel** does.
+- **Chains, schedule chains and scheduled macros can be favourites, and pinned to the top of the quick menu**, like macros and
+  folders. Right-click one in the quick menu > **Pin to Favourites**, or tick **Favourite** in its details. A click on a pinned
+  chain sends its current step and leaves the chain on it. A click on a scheduled macro or a schedule chain only opens its box.
+  The 10 places are shared by all of them.
 
 ### Changed
 - The limit of 50 on-screen buttons and open boxes now counts the squares in button boxes too. An open box of a scheduled macro
   that has a square takes no place of its own.
+- The quick menu's **Recently sent** no longer lists what you send from a chain, a schedule chain or a scheduled macro, so your
+  ordinary macros stay in it. The send log still shows every send.
+- A favourite macro you move to **Scheduled** stays a favourite. A click on it then opens its box.
 
 ## [2027.01.01.0000] - 2027-01-01 (Rel)
 

@@ -31,8 +31,9 @@ paths:
   Chains (`docs/design.md`, "Chained macros"): a chain is a folder-type node with `Node::Chain`,
   only in the second tree `Tree::Chains()` (top node id `kChainsNodeId`, saved as the top-level
   `"chains"`); `InChains`, `ChainOf`, `StripForChain`, `AddChain`, `CopyToChain`,
-  `MakeChainFromFolder`. Hotkeys, the quick menu, favourites and on-screen buttons walk `Root()`
-  only. A library or export with chains is saved as format 2 (`kFormatWithChains`), without as
+  `MakeChainFromFolder`. Hotkeys walk `Root()` only.
+  **What can be a favourite or pinned is `CanBeFavourite`** (library folders and macros, whole chains, scheduled macros, whole schedule
+  chains; never a step, a stage or another section's folder): reading a file, moves, `SetFavourite`, `SetPinned` and the menus all ask it. A library or export with chains is saved as format 2 (`kFormatWithChains`), without as
   format 1 (`Tree::Format`). Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format2.json`).
   Scheduled macros (`docs/design.md`, "Scheduled macros"): the third tree `Tree::Scheduled()` (top node id
   `kScheduledNodeId`, saved as the top-level `"scheduled"`; format 3, `kFormatWithScheduled`, while

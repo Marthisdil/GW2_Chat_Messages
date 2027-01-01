@@ -21,7 +21,9 @@ paths:
   the `"recently_sent"` / `"recent_count"` settings. No Nexus or ImGui dependency. Tested by
   `tests/QuickListsTests.cpp`. The favourite mark itself is `Node::Favourite` (`MacroTree`); the pinned
   order is `Tree::Pinned` (saved as the top-level `"pinned"` list, never exported; `Build` lists the
-  pinned favourites first).
+  pinned favourites first). Favourites come from all four trees (`docs/design.md`, "Favourite chains and scheduled macros"); `Recent`
+  lists library macros only. `Ui.cpp` caches the lists (`MenuListsOf`) and draws an event item's row with `DrawMenuChain` or
+  `DrawMenuScheduledItem`, so a click there follows their rules: a chain sends its step, a scheduled item only opens its box.
 - `src/QuickWindow.*`: the hotkey quick menu window's rules (`docs/design.md`, "Quick menu
   window"): where it opens (`AtPointer`, `AtSpot`, `Clamp`), its height (`MaxHeight`), the idle
   timer, why it closes (`Decide`) and its four `settings.json` keys. No Nexus or ImGui

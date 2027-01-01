@@ -144,7 +144,7 @@ bytes, and it's exported and imported with the chain. Folders of chains have no 
 A macro in a chain has the ordinary [editor](Editing-Macros#the-editor): lines and channels,
 filters, a note, and Raw text and a text file link when Advanced options are on. It has **no
 hotkey, no cooldown, no favourite and no on-screen button**, so it can never be sent out of
-order. It has no **Send one line at random** either: a step always sends all its lines. **Send
+order. (The whole chain can be a [favourite](#the-quick-menu) and have a button.) It has no **Send one line at random** either: a step always sends all its lines. **Send
 now** and **Preview** work in the library as usual (see
 [Sending macros](Sending-Macros)) and **never move the chain**.
 
@@ -168,8 +168,8 @@ A new chain starts on step 1.
   **Preview**, and in the macro's right-click menu in the tree. It's faded (and ticked in the
   menu) when the macro already is the current step. Nothing is sent.
 
-**What doesn't move it:** sending. The chain window's big button, the quick menu, **Send now**,
-**Preview** and a click in **Recently sent** all send a macro and leave the chain where it is. So
+**What doesn't move it:** sending. The chain window's big button, the quick menu, a pinned chain and
+**Send now** all send a macro and leave the chain where it is (**Preview** sends nothing). So
 you can send the same step again, and clicking **Next** is always your own decision.
 
 **Where you see it:** the current step's row in the library tree ends with "(current step)"; the
@@ -338,8 +338,12 @@ same way) and the chains.
 - **Hover** it for the chain's tooltip (the chain's note, the step, the macro's lines, the numbered titles with
   "(you are here)") and "Click to send this step. It doesn't move the chain: use its on-screen
   window's Next."
-- There's no **Prev** or **Next** in the menu: they're on the chain's window. A chain can't be a
-  favourite or pinned.
+- There's no **Prev** or **Next** in the menu: they're on the chain's window.
+- **Keep a chain at the top:** right-click its row > **Pin to Favourites**, or tick **Favourite** or **Pin to
+  Favourites** in the chain's details. It's then listed under
+  [Favourites](Sending-Macros#favourites-and-recently-sent) on every map, with the same row and the same
+  click. Where its current step can't be sent, the row is faded and does nothing. Its macros and folders of
+  chains can't be favourites.
 - **Searching the menu** finds chains by their **name only** (case and accents don't matter). They
   show under a **Chains** heading after the macros that match, active here, up to 30. **Enter
   never sends a chain**, and the arrow keys skip them: only a **click** sends. (This is on purpose:
@@ -477,16 +481,17 @@ message box. A link counts toward the 199-character limit with all its character
 Chains and folders of chains can have a [filter](Filters#filters-on-folders) (game modes and
 maps) and a colour, like folders. Everything inside follows, and each macro's own filter adds to
 it. So a chain limited to WvW is dimmed in PvE, with all its macros, and its window is dimmed too.
-A chain whose macros are **all** inactive where you are is left out of the quick menu.
+![The quick menu's Favourites with a pinned chain, a schedule chain and a scheduled macro](../images/quick-menu-pinned-chains.png)
+
+A chain whose macros are **all** inactive where you are is left out of the quick menu, unless it's a favourite.
 
 ## Search, the send log and Recently sent
 
 - The library's [search box](The-Macro-Library#search) finds chains (by name or
   [note](#a-chains-note)) and the macros in them too; they show under Chains.
 - The quick menu's search finds chains by name (see [The quick menu](#the-quick-menu)).
-- Favourites and pinning aren't offered for chains or their macros.
-- The quick menu's **Recently sent** shows a macro sent from a chain as `Chain name: macro`; a
-  click there sends it without moving the chain.
+- The quick menu's **Recently sent** doesn't list what you send from a chain. To keep a chain at hand, make it a
+  [favourite](#the-quick-menu).
 - The [send log](Sending-Macros#send-log) names a chain's macro "Chain name: macro".
 
 ## The trash bin

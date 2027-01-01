@@ -191,7 +191,7 @@ click "Close"
 wait 200
 click at 700 350 # the schedule chain's square: its box opens, so its schedule is on
 wait 400
-expect "Starts 7:45 pm"
+expect "Click to tuck its box away. Its schedule goes on."
 click at 700 350 # and is tucked away
 park
 wait 300

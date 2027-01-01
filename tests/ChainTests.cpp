@@ -314,6 +314,30 @@ namespace
         CHECK(!l.t.MakeChainFromFolder(*l.ready, nullptr).Ok);
     }
 
+    // A whole chain may be a favourite and pinned (docs/design.md, "Favourite chains and scheduled macros").
+    void TestFavourite()
+    {
+        Lib l;
+        CHECK(CanBeFavourite(*l.formup) && CanBeFavourite(*l.ready) && CanBeFavourite(*l.raids));
+        CHECK(!CanBeFavourite(*l.metas) && !CanBeFavourite(*l.a) && !CanBeFavourite(l.t.Chains()) && !CanBeFavourite(l.t.Root()));
+        l.formup->Favourite = true;
+        l.t.Pin(l.formup->Id);
+        Tree back;
+        std::vector<std::string> w;
+        CHECK(back.FromJson(l.t.ToJson(), &w) && w.empty());
+        CHECK(back.Find(l.formup->Id)->Favourite && back.IsPinned(l.formup->Id));
+        // Moved within Chains: both stay.
+        CHECK(l.t.Move(*l.formup, l.t.Chains(), EDrop::Into).Ok && l.formup->Favourite && l.t.IsPinned(l.formup->Id));
+        // In the bin and back: still a favourite, no longer pinned.
+        CHECK(l.t.MoveToTrash(*l.formup, "2027-01-01T10:00:00Z").Ok && !l.t.IsPinned(l.formup->Id));
+        CHECK(back.FromJson(l.t.ToJson(), &w) && back.Trash().size() == 1 && back.Trash()[0].Item->Favourite);
+        CHECK(l.t.Restore(0, ERestoreTo::Original).Ok && l.formup->Favourite && !l.t.IsPinned(l.formup->Id));
+        // Made from a favourite folder: a new chain, not a favourite.
+        l.raids->Favourite = true;
+        const Result made = l.t.MakeChainFromFolder(*l.raids, nullptr);
+        CHECK(made.Ok && !made.Target->Favourite && l.raids->Favourite);
+    }
+
     void TestSortAndFilters()
     {
         Lib l;
@@ -509,7 +533,7 @@ namespace
               {"type":"folder","id":"4558414D504C4531","name":"Examples","children":[]}]},
             "chains":{"children":[
               {"type":"macro","id":"0000000000000003","name":"Loose","lines":[]},
-              {"type":"chain","id":"434841494E533031","name":"Takes the Chains id","children":[
+              {"type":"chain","id":"434841494E533031","name":"Takes the Chains id","favourite":true,"children":[
                 {"type":"folder","id":"0000000000000005","name":"Folder in chain","children":[]},
                 {"type":"chain","id":"0000000000000006","name":"Chain in chain","children":[]},
                 {"type":"macro","id":"0000000000000007","name":"Keyed","hotkey":"Ctrl+F2","cooldown_sec":10,"favourite":true,"lines":[]}]},
@@ -522,6 +546,7 @@ namespace
         CHECK(t.Chains().Children.size() == 2);
         const Node* c = Child(t.Chains(), "Takes the Chains id");
         CHECK(c && c->IsChain() && c->Id != kChainsNodeId && c->Children.size() == 1);
+        CHECK(c && c->Favourite); // a chain may be one; its macros and the folders of chains never are
         const Node* keyed = c ? Child(*c, "Keyed") : nullptr;
         CHECK(keyed && keyed->Hotkey.Empty() && keyed->CooldownSec == 0 && !keyed->Favourite);
         const Node* group = Child(t.Chains(), "Group");
@@ -689,6 +714,7 @@ void RunChainTests()
     TestNoRandomLine();
     TestChainNote();
     TestMakeChainFromFolder();
+    TestFavourite();
     TestSortAndFilters();
     TestTrash();
     TestSaved();

@@ -44,12 +44,16 @@ namespace
         }
     };
 
-    void CollectFavourites(const MacroTree::Node& aFolder, const ActiveFn& aActive, Collected& aOut)
+    // The trees, in the order the unpinned favourites are listed in.
+    constexpr MacroTree::ESection kOrder[] = {MacroTree::ESection::Library, MacroTree::ESection::Chains,
+                                              MacroTree::ESection::ScheduleChains, MacroTree::ESection::Scheduled};
+
+    void CollectFavourites(const MacroTree::Node& aFolder, MacroTree::ESection aSection, const ActiveFn& aActive, Collected& aOut)
     {
         for (const auto& c : aFolder.Children)
         {
             if (aOut.Done()) return;
-            if (c->Favourite)
+            if (c->Favourite && MacroTree::CanBeFavourite(aSection, *c))
             {
                 const auto at = std::find(aOut.PinnedIds.begin(), aOut.PinnedIds.end(), c->Id);
                 const bool pinned = c->Id != 0 && at != aOut.PinnedIds.end();
@@ -65,17 +69,17 @@ namespace
                     else aOut.Others.push_back(f);
                 }
             }
-            if (c->IsFolder()) CollectFavourites(*c, aActive, aOut); // a favourite inside a favourite folder too
+            if (c->IsFolder()) CollectFavourites(*c, aSection, aActive, aOut); // a favourite inside a favourite folder too
         }
     }
 
-    size_t CountIn(const MacroTree::Node& aFolder)
+    size_t CountIn(const MacroTree::Node& aFolder, MacroTree::ESection aSection)
     {
         size_t n = 0;
         for (const auto& c : aFolder.Children)
         {
-            if (c->Favourite) ++n;
-            if (c->IsFolder()) n += CountIn(*c);
+            if (c->Favourite && MacroTree::CanBeFavourite(aSection, *c)) ++n;
+            if (c->IsFolder()) n += CountIn(*c, aSection);
         }
         return n;
     }
@@ -126,7 +130,12 @@ int QuickLists::CountFromJson(const nlohmann::json& aJson)
     return v >= 0 && v <= kMaxRecent ? static_cast<int>(v) : kDefaultRecent;
 }
 
-size_t QuickLists::CountFavourites(const MacroTree::Tree& aTree) { return CountIn(aTree.Root()); }
+size_t QuickLists::CountFavourites(const MacroTree::Tree& aTree)
+{
+    size_t n = 0;
+    for (const MacroTree::ESection s : kOrder) n += CountIn(aTree.Top(s), s);
+    return n;
+}
 
 bool QuickLists::CanAddFavourite(const MacroTree::Tree& aTree)
 {
@@ -150,7 +159,7 @@ QuickLists::Lists QuickLists::Build(const MacroTree::Tree& aTree, const Recent& 
 {
     Lists out;
     Collected got(aTree.Pinned());
-    CollectFavourites(aTree.Root(), aActive, got);
+    for (const MacroTree::ESection s : kOrder) CollectFavourites(aTree.Top(s), s, aActive, got);
     for (const Favourite& f : got.Pinned)
         if (f.Item && out.Favourites.size() < static_cast<size_t>(kMaxFavourites)) out.Favourites.push_back(f);
     for (const Favourite& f : got.Others)
@@ -160,7 +169,7 @@ QuickLists::Lists QuickLists::Build(const MacroTree::Tree& aTree, const Recent& 
     {
         if (out.Recent.size() >= count) break;
         const MacroTree::Node* n = aTree.Find(id);
-        if (!n || !n->IsMacro() || n->Favourite) continue;
+        if (!n || !n->IsMacro() || n->Favourite || MacroTree::SectionOf(*n) != MacroTree::ESection::Library) continue;
         if (aActive && !aActive(*n)) continue;
         out.Recent.push_back(n);
     }
