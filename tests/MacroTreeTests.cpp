@@ -922,6 +922,29 @@ static void TestFolderColours()
         CHECK(e.R + e.G + e.B >= 1.4f); // light enough to read on a dark theme
     }
     CHECK(!FolderColours::Find("") && !FolderColours::Find("mauve_2"));
+
+    // What's drawn for a key: the palette's colour, a custom one (src/CustomColour.*), or the default.
+    float r = 9.0f, g = 9.0f, b = 9.0f;
+    for (const char* none : {"", "mauve_2", "rgb-12", "rgb-3fa9fg"})
+        CHECK(!FolderColours::ColourOf(none, r, g, b) && r == 9.0f && g == 9.0f && b == 9.0f);
+    for (size_t i = 0; i < FolderColours::Count(); i++)
+    {
+        const FolderColours::Entry& e = FolderColours::Palette()[i];
+        CHECK(FolderColours::ColourOf(e.Key, r, g, b) && r == e.R && g == e.G && b == e.B);
+    }
+    CHECK(FolderColours::ColourOf("rgb-ff0000", r, g, b) && r == 1.0f && g == 0.0f && b == 0.0f);
+
+    // A custom colour, and a broken one, are both kept as they are.
+    json own = Tree().ToJson();
+    own["root"]["children"] = json::array({
+        json{{"type", "folder"}, {"id", "0000000000000005"}, {"name", "A"}, {"colour", "rgb-3fa9f5"}, {"children", json::array()}},
+        json{{"type", "folder"}, {"id", "0000000000000006"}, {"name", "B"}, {"colour", "rgb-12"}, {"children", json::array()}}});
+    Tree kept;
+    w.clear();
+    CHECK(kept.FromJson(own, &w) && w.empty() && kept.Root().Children.size() == 2);
+    const json again = kept.ToJson();
+    CHECK(again["root"]["children"][0]["colour"] == "rgb-3fa9f5" && again["root"]["children"][1]["colour"] == "rgb-12");
+    CHECK(!HasUnknownColour(*kept.Root().Children[0]) && HasUnknownColour(*kept.Root().Children[1]));
 }
 
 namespace

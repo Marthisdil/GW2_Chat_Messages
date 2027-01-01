@@ -15,6 +15,7 @@
 
 #include "ChatLine.h"
 #include "Cooldown.h"
+#include "CustomColour.h"
 #include "Examples.h"
 #include "Exchange.h"
 #include "FolderColours.h"
@@ -127,6 +128,7 @@ namespace
         for (size_t i = 0; i < static_cast<size_t>(EChannel::Count); i++) channels.insert(ChannelKey(static_cast<EChannel>(i)));
         CHECK(Same("channel", channels, d["knownChannel"]["enum"].get<Names>()));
         for (size_t i = 0; i < FolderColours::Count(); i++) colours.insert(FolderColours::Palette()[i].Key);
+        colours.insert(CustomColour::KeyOf({0x3F, 0xA9, 0xF5}));
         CHECK(Same("colour", colours, item["colour"]["examples"].get<Names>()));
 
         // A library pack's id: the pattern can't say "no -v and digits at the end" for the addon, but
@@ -146,6 +148,7 @@ namespace
         const std::regex colour(item["colour"]["pattern"].get<std::string>());
         CHECK(std::regex_match(std::string(kMaxColourKeyLen, 'a'), colour));
         CHECK(!std::regex_match(std::string(kMaxColourKeyLen + 1, 'a'), colour));
+        CHECK(std::regex_match(CustomColour::KeyOf({0x3F, 0xA9, 0xF5}), colour));
 
         // Every hotkey the addon can save.
         const std::regex hotkey(macro["hotkey"]["pattern"].get<std::string>());

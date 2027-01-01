@@ -51,6 +51,7 @@
 #include "ChatWait.h"
 #include "CodePage.h"
 #include "Cooldown.h"
+#include "CustomColour.h"
 #include "EditorLayout.h"
 #include "ErrorReport.h"
 #include "Examples.h"
@@ -151,12 +152,26 @@ namespace
     const ImVec4 kChainsColor{0.70f, 0.82f, 0.95f, 1.0f}; // the Chains node's name
     const ImVec4 kScheduledColor{0.74f, 0.93f, 0.82f, 1.0f}; // the Scheduled node's name
 
-    // A folder's name colour: its palette colour, or the default folder colour (also for a key a
-    // newer version added). Eight string compares at most: cheap enough per drawn row.
+    ImVec4 RgbVec(const CustomColour::Rgb& aColour, float aAlpha = 1.0f)
+    {
+        return ImVec4(static_cast<float>(aColour.R) / 255.0f, static_cast<float>(aColour.G) / 255.0f, static_cast<float>(aColour.B) / 255.0f, aAlpha);
+    }
+
+    // How a saved colour key looks. False when it gives no colour: "" and a key a newer version added.
+    // Eight string compares and reading ten characters at most: cheap enough per drawn row.
+    bool KeyColour(const std::string& aKey, ImVec4& aOut)
+    {
+        ImVec4 c(0.0f, 0.0f, 0.0f, 1.0f);
+        if (!FolderColours::ColourOf(aKey, c.x, c.y, c.z)) return false;
+        aOut = c;
+        return true;
+    }
+
+    // A folder's name colour: its own, or the default folder colour.
     ImVec4 FolderColourVec(const MacroTree::Node& aFolder)
     {
-        const FolderColours::Entry* e = FolderColours::Find(aFolder.Colour);
-        return e ? ImVec4(e->R, e->G, e->B, 1.0f) : kFolderColor;
+        ImVec4 own;
+        return KeyColour(aFolder.Colour, own) ? own : kFolderColor;
     }
     const ImVec4 kCountNearColor {1.00f, 0.92f, 0.15f, 1.0f}; // character counter, 150+: yellow
     // The first-run colour: the tour's outline around the part a step is about, and the border of
@@ -2244,7 +2259,7 @@ namespace
     void DrawFolderColourRow(Node& aFolder)
     {
         if (DrawColourSwatches(aFolder.Colour, kFolderColor)) MarkDirty();
-        if (!aFolder.Colour.empty() && !FolderColours::Find(aFolder.Colour))
+        if (ImVec4 own; !aFolder.Colour.empty() && !KeyColour(aFolder.Colour, own))
             ImGui::TextDisabled(T("Its colour is from a newer version of this addon, so it's shown in the default colour here."));
     }
 
@@ -11237,11 +11252,12 @@ namespace
     // colour of the first line (a chain or schedule chain: of its first macro).
     ImVec4 SquareColour(const ButtonBoxes::Square& aSquare, const Node* aItem)
     {
-        if (const FolderColours::Entry* e = FolderColours::Find(aSquare.Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
+        ImVec4 own;
+        if (KeyColour(aSquare.Colour, own)) return own;
         if (!aItem) return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
         if (aItem->IsChain() || aItem->IsSeries())
         {
-            if (const FolderColours::Entry* e = FolderColours::Find(aItem->Colour)) return ImVec4(e->R, e->G, e->B, 1.0f);
+            if (KeyColour(aItem->Colour, own)) return own;
             return ChannelColorVec(aItem->Children.empty() ? EChannel::Current : FirstChannel(*aItem->Children.front()));
         }
         return aItem->IsFolder() ? FolderColourVec(*aItem) : ChannelColorVec(FirstChannel(*aItem));
@@ -11273,12 +11289,12 @@ namespace
             aColour.y *= 0.8f;
             aColour.z *= 0.8f;
         }
+        static const std::string kAutomatic;
         const bool  own   = !aState.Greyed && !aState.Gold;
-        const bool  dark  = aState.Ink ? ButtonBoxes::DarkLabel(*aState.Ink, own, aColour.x, aColour.y, aColour.z)
-                                       : ButtonBoxes::DarkText(aColour.x, aColour.y, aColour.z);
+        const CustomColour::Rgb label = ButtonBoxes::LabelColour(aState.Ink ? *aState.Ink : kAutomatic, own, aColour.x, aColour.y, aColour.z);
         const float alpha = aState.Greyed || aState.Dimmed ? kDimAlpha : 1.0f;
         aColour.w = alpha;
-        const ImVec4 textVec = dark ? ImVec4(0.0f, 0.0f, 0.0f, alpha) : ImVec4(1.0f, 1.0f, 1.0f, alpha);
+        const ImVec4 textVec = RgbVec(label, alpha);
         const ImU32  text = ImGui::GetColorU32(textVec);
         const ImVec2 max(aPos.x + px, aPos.y + px);
         aList->AddRectFilled(aPos, max, ImGui::GetColorU32(aColour), round);
@@ -11672,7 +11688,7 @@ namespace
         return picked;
     }
 
-    // "Symbol colour:" in Change look...: Automatic, White or Black (ButtonBoxes::DarkLabel).
+    // "Symbol colour:" in Change look...: Automatic, White or Black (ButtonBoxes::LabelColour).
     struct InkChoice
     {
         const char* Key;
@@ -16339,9 +16355,9 @@ namespace
                 {
                     const float in = Px(16.0f) * static_cast<float>(r.Depth);
                     if (in > 0.0f) ImGui::Indent(in);
-                    const FolderColours::Entry* e = FolderColours::Find(r.Colour);
-                    ImGui::TextColored(e ? ImVec4(e->R, e->G, e->B, kDimAlpha) : ImVec4(kFolderColor.x, kFolderColor.y, kFolderColor.z, kDimAlpha),
-                                       "%s", r.Name.c_str());
+                    ImVec4 colour = kFolderColor;
+                    KeyColour(r.Colour, colour);
+                    ImGui::TextColored(ImVec4(colour.x, colour.y, colour.z, kDimAlpha), "%s", r.Name.c_str());
                     if (in > 0.0f) ImGui::Unindent(in);
                     continue;
                 }
@@ -16380,8 +16396,9 @@ namespace
                 }
                 if (r.Folder || r.Chain || r.Series)
                 {
-                    const FolderColours::Entry* e = FolderColours::Find(r.Colour);
-                    ImGui::TextColored(e ? ImVec4(e->R, e->G, e->B, 1.0f) : kFolderColor, "%s", r.Name.c_str());
+                    ImVec4 colour = kFolderColor;
+                    KeyColour(r.Colour, colour);
+                    ImGui::TextColored(colour, "%s", r.Name.c_str());
                     if (r.Chain || r.Series)
                     {
                         ImGui::SameLine(0.0f, st.ItemSpacing.x * 2.0f);

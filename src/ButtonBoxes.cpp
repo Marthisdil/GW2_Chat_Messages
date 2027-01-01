@@ -156,16 +156,18 @@ namespace ButtonBoxes
 
     bool DarkText(float aR, float aG, float aB)
     {
-        const auto linear = [](float v) { return v <= 0.03928f ? v / 12.92f : std::pow((v + 0.055f) / 1.055f, 2.4f); };
-        const float light = 0.2126f * linear(aR) + 0.7152f * linear(aG) + 0.0722f * linear(aB);
-        return (light + 0.05f) / 0.05f > 1.05f / (light + 0.05f); // the contrast with black, and with white
+        const float light = CustomColour::Luminance(aR, aG, aB);
+        return CustomColour::Contrast(light, 0.0f) > CustomColour::Contrast(light, 1.0f);
     }
 
-    bool DarkLabel(const std::string& aInk, bool aOwnColour, float aR, float aG, float aB)
+    CustomColour::Rgb LabelColour(const std::string& aInk, bool aOwnColour, float aR, float aG, float aB)
     {
-        if (aOwnColour && aInk == kInkWhite) return false;
-        if (aOwnColour && aInk == kInkBlack) return true;
-        return DarkText(aR, aG, aB);
+        constexpr CustomColour::Rgb kBlack{0, 0, 0}, kWhite{255, 255, 255};
+        CustomColour::Rgb own;
+        if (aOwnColour && aInk == kInkWhite) return kWhite;
+        if (aOwnColour && aInk == kInkBlack) return kBlack;
+        if (aOwnColour && CustomColour::FromKey(aInk, own)) return own;
+        return DarkText(aR, aG, aB) ? kBlack : kWhite;
     }
 
     // --- A schedule's square ------------------------------------------------------------------------

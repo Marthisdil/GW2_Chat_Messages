@@ -214,7 +214,7 @@ CustomColour::Rgb LabelColour(const std::string& aInk, bool aOwnColour, float aR
 bool KeyColour(const std::string& aKey, ImVec4& aOut);
 ```
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
   - `MacroTreeTests`, `TestFolderColours`: `ColourOf` gives each palette entry's own numbers, `rgb-ff0000` gives 1, 0, 0, and `""`, `mauve_2`, `rgb-12` and `rgb-3fa9fg` are false. A folder with `"rgb-3fa9f5"` and one with `"rgb-12"` both survive `FromJson` and `ToJson` as they are, without a warning; `HasUnknownColour` is false for the first and true for the second.
   - `FormatTests`, beside the newer-colour check: a folder, a chain and a schedule chain with `"rgb-3fa9f5"` keep it through `ExportJson`, `FromJsonText` and `Apply` (new and Replace), and `HasNewerData` is false.
   - `ButtonBoxesTests`, `TestSymbolColour`: the `DarkLabel` checks become
@@ -232,10 +232,10 @@ for (const float v : {0.0f, 1.0f})
     and a square with `"colour": "rgb-3fa9f5", "symbol_colour": "rgb-112233"` comes out of `ToJson` unchanged.
   - `SchemaTests`: the examples are the palette's keys plus `rgb-3fa9f5`; the pattern matches it.
   - `PackCheckTests`, in the cleaning test: the outer folder's colour becomes `rgb-3fa9f5` and is in `once.PackJson`; the inner folder keeps `no-such-colour`, a second inner one gets `rgb-12`, and the message is now "2 folder colours were".
-- [ ] **Step 2: Run the tests.** Expected: the build of the tests fails on `ColourOf` and `LabelColour`.
-- [ ] **Step 3: Implement.** `HasUnknownColour` asks `ColourOf`. `DarkText` uses `CustomColour::Luminance`. In `Ui.cpp`, `KeyColour` replaces `FolderColours::Find` in `FolderColourVec`, `SquareColour` (twice), the button picker's rows (twice) and the "newer version" line of `DrawFolderColourRow`; `DrawSquare` takes `textVec` from `LabelColour` (an empty ink without `aState.Ink`). `grep -n "FolderColours::Find" src` then finds nothing outside `FolderColours.cpp`. The comment at the top of `FolderColours.h` ("never RGB") and the schema's description and examples say what's true now. `CustomColour` goes into the list in `tools/pack_check/build.ps1`.
-- [ ] **Step 4: Run the tests, the build and** `tools\pack_check\build.ps1 -Test`. Expected: all pass.
-- [ ] **Step 5: Commit** "Read and draw custom colours".
+- [x] **Step 2: Run the tests.** Expected: the build of the tests fails on `ColourOf` and `LabelColour`.
+- [x] **Step 3: Implement.** `HasUnknownColour` asks `ColourOf`. `DarkText` uses `CustomColour::Luminance`. In `Ui.cpp`, `KeyColour` replaces `FolderColours::Find` in `FolderColourVec`, `SquareColour` (twice), the button picker's rows (twice) and the "newer version" line of `DrawFolderColourRow`; `DrawSquare` takes `textVec` from `LabelColour` (an empty ink without `aState.Ink`). `grep -n "FolderColours::Find" src` then finds nothing outside `FolderColours.cpp`. The comment at the top of `FolderColours.h` ("never RGB") and the schema's description and examples say what's true now. `CustomColour` goes into the list in `tools/pack_check/build.ps1`.
+- [x] **Step 4: Run the tests, the build and** `tools\pack_check\build.ps1 -Test`. Expected: all pass.
+- [x] **Step 5: Commit** "Read and draw custom colours".
 
 ### Task 3: The picker, for folders, chains and schedule chains
 

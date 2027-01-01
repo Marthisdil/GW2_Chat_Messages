@@ -786,7 +786,11 @@ namespace MacroTree
 
     json NodeToJson(const Node& aNode) { return NodeJson(aNode); }
 
-    bool HasUnknownColour(const Node& aNode) { return !aNode.Colour.empty() && !FolderColours::Find(aNode.Colour); }
+    bool HasUnknownColour(const Node& aNode)
+    {
+        float r = 0.0f, g = 0.0f, b = 0.0f;
+        return !aNode.Colour.empty() && !FolderColours::ColourOf(aNode.Colour, r, g, b);
+    }
 
     bool ValidColourKey(const std::string& aKey)
     {
