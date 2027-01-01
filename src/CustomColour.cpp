@@ -85,7 +85,7 @@ namespace CustomColour
 
     Hsv ToHsv(const Rgb& aColour)
     {
-        const float r = aColour.R / 255.0f, g = aColour.G / 255.0f, b = aColour.B / 255.0f;
+        const float r = static_cast<float>(aColour.R) / 255.0f, g = static_cast<float>(aColour.G) / 255.0f, b = static_cast<float>(aColour.B) / 255.0f;
         const float high = std::max({r, g, b}), range = high - std::min({r, g, b});
         Hsv out;
         out.V = high;
