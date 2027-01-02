@@ -1,0 +1,60 @@
+# docs/videos.md: the clip on the wiki's Import and export page. The clipboard is the tool's own,
+# never the PC's. The first card shows files/callouts.txt: keep the two the same.
+screen 1440 1080
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+click "New" # once before the clip, to put the Import window in its place
+wait 300
+click "Paste a list..."
+wait 300
+place "Import macros" 16 12 928 690
+click at 929 23 # its X
+clipboard "../files/callouts.txt"
+move at 420 420
+
+record clip-paste-a-list.gif
+card "My callouts" "- /d ! Stack on the commander tag!" "- /d Break bar! Use your crowd control now." "- /d Spread out, then back to the tag" "1. /p Portal is up at the east gate" "2. /p Waiting for two more players, then we start" "3 adds left, kill them before the boss" "/s Thank you all, that was a great run!"
+caption "Copy your list from Notepad or Discord"
+wait 3400
+card
+caption "Click New, then Paste a list..."
+wait 900
+click "New"
+wait 700
+click "Paste a list..."
+wait 500
+caption "Click Paste from clipboard"
+click "Paste from clipboard"
+move at 640 330
+wait 700
+caption "Every line is a macro. Pick the folder they go into"
+wait 900
+click "Top level" in "Import macros"
+wait 600
+click "Top level > Guild"
+wait 700
+wheel -20 # down to the preview
+move at 500 440
+wait 400
+caption "Untick what you don't want"
+click at 36 582 # the box of "Waiting for two more players"
+move at 500 440 # or its tooltip hides the line
+expect "6 new macro(s), 0 new folder(s), 1 not selected." partly
+wait 1200
+caption "Then click Import selected"
+wait 600
+click "Import selected"
+expect "Imported 6 item(s)" partly
+move at 640 420
+caption "Every line you kept is now a macro"
+wait 2200
+caption "Changed your mind? Undo import takes it back."
+move "Undo import"
+shot probe-done.png
+wait 2600
+stop
