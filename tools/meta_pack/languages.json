@@ -3,8 +3,8 @@
     "mark": "",
     "letters": "",
     "header": "{0} pack: {1} ({2}, map {3}).",
-    "credit": "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.",
-    "revisions": "Wiki revisions: {0}.",
+    "credit": "Generated from the Guild Wars 2 Wiki pages for this event (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.",
+    "revisions": "Source wiki pages (revision): {0}.",
     "timer": "event timer data {0}",
     "built": "Built {0} with tools/meta_pack (facts read {1})."
   },
@@ -12,8 +12,8 @@
     "mark": " (DE)",
     "letters": "ÄÖÜäöüßéñ",
     "header": "Paket {0}: {1} ({2}, Karte {3}).",
-    "credit": "Fakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.",
-    "revisions": "Wiki-Versionen: {0}.",
+    "credit": "Erstellt aus den Seiten des Guild Wars 2 Wikis zu diesem Event (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.",
+    "revisions": "Quellseiten im Wiki (Version): {0}.",
     "timer": "Event-Timer-Daten {0}",
     "built": "Erstellt am {0} mit tools/meta_pack (Fakten gelesen am {1})."
   },
@@ -21,8 +21,8 @@
     "mark": " (FR)",
     "letters": "ÀÂÆÇÈÉÊËÎÏÔŒÙÛÜàâæçèéêëîïôœùûüöñ",
     "header": "Pack {0} : {1} ({2}, carte {3}).",
-    "credit": "Faits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.",
-    "revisions": "Révisions du wiki : {0}.",
+    "credit": "Généré à partir des pages du Guild Wars 2 Wiki sur cet événement (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.",
+    "revisions": "Pages sources du wiki (révision) : {0}.",
     "timer": "données du minuteur d'événements {0}",
     "built": "Créé le {0} avec tools/meta_pack (faits lus le {1})."
   },
@@ -30,8 +30,8 @@
     "mark": " (ES)",
     "letters": "ÁÉÍÑÓÚÜáéíñóúü¿¡",
     "header": "Paquete {0}: {1} ({2}, mapa {3}).",
-    "credit": "Datos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.",
-    "revisions": "Revisiones de la wiki: {0}.",
+    "credit": "Generado a partir de las páginas de la Guild Wars 2 Wiki sobre este evento (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.",
+    "revisions": "Páginas de origen en la wiki (revisión): {0}.",
     "timer": "datos del temporizador de eventos {0}",
     "built": "Creado el {0} con tools/meta_pack (datos leídos el {1})."
   },
@@ -40,8 +40,8 @@
     "letters": "ÁÂÃÀÇÉÊÍÓÔÕÚáâãàçéêíóôõú",
     "english_map_names": true,
     "header": "Pacote {0}: {1} ({2}, mapa {3}).",
-    "credit": "Dados da Guild Wars 2 Wiki (wiki.guildwars2.com) e da API do GW2; textos escritos para este pacote, não copiados. Tradução automática.",
-    "revisions": "Revisões da wiki: {0}.",
+    "credit": "Gerado a partir das páginas da Guild Wars 2 Wiki sobre este evento (wiki.guildwars2.com) e da API do GW2; textos escritos para este pacote, não copiados. Tradução automática.",
+    "revisions": "Páginas de origem na wiki (revisão): {0}.",
     "timer": "dados do temporizador de eventos {0}",
     "built": "Criado em {0} com tools/meta_pack (dados lidos em {1})."
   }
