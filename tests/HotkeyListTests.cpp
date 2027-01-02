@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Tests for HotkeyList (the Hotkeys window's rows and the hotkey checks it shares with the editor).
 
+#include <chrono>
 #include <string>
+#include <vector>
 
 #include "HotkeyList.h"
 #include "TestCheck.h"
@@ -71,16 +73,16 @@ namespace
         const std::vector<const Node*> same = {a, b, c};
         CHECK(SharedWith(*a, same) == "B, C");
         CHECK(SharedWith(*b, same) == "A"); // never active together with C
-        CHECK(Problems(*a, {a}, none, Hotkey::EShortcut::Unknown).empty());
-        std::vector<Problem> p = Problems(*b, same, none, Hotkey::EShortcut::Taken);
+        CHECK(Problems(*a, SameKey({a}), none, Hotkey::EShortcut::Unknown).empty());
+        std::vector<Problem> p = Problems(*b, SameKey(same), none, Hotkey::EShortcut::Taken);
         CHECK(p.size() == 2 && p[0].Kind == EProblem::Windows && p[1].Kind == EProblem::Shared);
 
         // A plain mouse button never fires: only that is said.
         Node* m = Macro(t, nullptr, "M", "Mouse 4");
-        p = Problems(*m, {m, a}, none, Hotkey::EShortcut::Taken);
+        p = Problems(*m, SameKey({m, a}), none, Hotkey::EShortcut::Taken);
         CHECK(p.size() == 1 && p[0].Kind == EProblem::NeedsModifier);
         a->Hotkey = {};
-        CHECK(Problems(*a, same, none, Hotkey::EShortcut::Taken).empty());
+        CHECK(Problems(*a, SameKey(same), none, Hotkey::EShortcut::Taken).empty());
 
         // Nexus' keybinds and the game's keys.
         GameBinds::Table keys;
@@ -89,7 +91,7 @@ namespace
         keys.Addons.push_back({"KB_MENU", Hotkey::FromString("F2"), false});
         keys.Addons.push_back({"TIMERS", Hotkey::FromString("F3"), true});
         a->Hotkey = Hotkey::FromString("F2");
-        p = Problems(*a, {}, keys, Hotkey::EShortcut::Free);
+        p = Problems(*a, SameKey({a}), keys, Hotkey::EShortcut::Free);
         CHECK(p.size() == 2 && p[0].Kind == EProblem::NexusKeeps && p[0].What == "KB_MENU");
         CHECK(p[1].Kind == EProblem::Game && p[1].What == "\"Dodge\"");
         CHECK(Has(KeyUses(keys, Hotkey::FromString("F3")), EProblem::NexusShares));
@@ -182,12 +184,74 @@ namespace
         r[1].SendsTo.clear(); // a macro without lines
         CHECK(ToText(r, true) == "Ctrl+Shift+F10  b  Everywhere\r\n");
     }
+
+    // SameKey gives what comparing all pairs gives, also with more macros than are named.
+    void TestSameKey()
+    {
+        Tree t;
+        Node* folder = t.AddFolder(nullptr, "Maps 1 to 3, not PvP").Target;
+        folder->GameModes = GM_PvE | GM_WvW;
+        folder->MapIds    = {3, 1, 2};
+        std::vector<const Node*> same;
+        uint32_t seed = 7;
+        const auto roll = [&seed](uint32_t n) { seed = seed * 1103515245u + 12345u; return (seed >> 16) % n; };
+        for (int i = 0; i < 160; i++)
+        {
+            Node* m = Macro(t, roll(3) == 0 ? folder : nullptr, ("M" + std::to_string(i)).c_str(), "Ctrl+F1");
+            m->GameModes = static_cast<uint8_t>(roll(8)); // GM_None too: every mode
+            for (uint32_t n = roll(3) == 0 ? 0 : roll(4); n > 0; n--) m->MapIds.push_back(static_cast<int>(roll(40)) - 1); // 0 and -1 are no maps
+            same.push_back(m);
+            if (i != 30 && i != 159) continue; // few and many
+            const SameKey keys(same);
+            for (const Node* x : same) CHECK(keys.SharedWith(*x) == SharedWith(*x, same));
+        }
+        Node* other = Macro(t, nullptr, "Other", "Ctrl+F2");
+        CHECK(SameKey(same).SharedWith(*other).empty());
+        CHECK(SameKey({}).SharedWith(*other).empty());
+    }
+
+    // SEC-098: thousands of macros on one hotkey, each for maps of its own, took seconds to compare in pairs.
+    void TestManyOnOneKey()
+    {
+        Tree t;
+        for (int i = 0; i < 5000; i++)
+        {
+            Node* m   = t.AddKnownFree(nullptr, ENodeType::Macro, "M" + std::to_string(i)).Target;
+            m->Hotkey = Hotkey::FromString("Ctrl+F1");
+            for (int k = 0; k < 5; k++) m->MapIds.push_back(1 + i * 5 + k);
+        }
+        const auto from = std::chrono::steady_clock::now();
+        const std::vector<Row> r = Rows(t);
+        const double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - from).count();
+        CHECK(r.size() == 5000 && r.front().Problems.empty() && r.back().Problems.empty());
+        CHECK(sec < 5.0); // well under a second in a debug build; in pairs it was minutes
+
+        // All for the same maps: each is in many lists with the same others.
+        std::vector<const Node*> same;
+        for (const auto& child : t.Root().Children)
+        {
+            child->GameModes = static_cast<uint8_t>(1 + same.size() % 7);
+            child->MapIds.clear();
+            for (int k = 1; k <= 50; k++) child->MapIds.push_back(k);
+            same.push_back(child.get());
+        }
+        const SameKey keys(same);
+        const auto from2 = std::chrono::steady_clock::now();
+        for (size_t i = 0; i < same.size(); i++)
+        {
+            const std::string names = keys.SharedWith(*same[i]);
+            if (i % 500 == 0) CHECK(names == SharedWith(*same[i], same));
+        }
+        CHECK(std::chrono::duration<double>(std::chrono::steady_clock::now() - from2).count() < 20.0); // a debug build
+    }
 }
 
 void RunHotkeyListTests()
 {
     TestRows();
     TestProblems();
+    TestSameKey();
+    TestManyOnOneKey();
     TestLimits();
     TestSortAndText();
 }
