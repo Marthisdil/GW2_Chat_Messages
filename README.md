@@ -26,7 +26,7 @@ chat for you, from a hotkey, a menu or a button.
   one button sends it, and Prev and Next move along the chain. Ready-made
   [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) for the
   game's meta events and world bosses are in the
-  macro pack library, in English, German, French or Spanish (the last three machine-translated).
+  macro pack library, in English, German, French, Spanish or Brazilian Portuguese (all but English machine-translated).
 - **Get packs:** find ready-made macros and chains, mine and other players', in the
   [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) and add them without
   leaving the game. You see every line before anything is added, and a pack always goes into folders of its own.

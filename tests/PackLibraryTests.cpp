@@ -161,6 +161,7 @@ static void TestKeptEntries()
     CHECK(Kept([](json& p) { p["tree"] = Nested(6); }, [](const Pack& p) { return p.Folders == 6 && p.Names.back().Level == 6; }));
     CHECK(Kept([](json& p) { p["type"] = "quaggans"; p["language"] = "tlh"; },
                [](const Pack& p) { return p.Type == "other" && p.Language == "other"; }));
+    CHECK(Kept([](json& p) { p["language"] = "pt-br"; }, [](const Pack& p) { return p.Language == "pt-br"; }));
     CHECK(Kept([](json& p) { p["type"] = 5; p.erase("language"); },
                [](const Pack& p) { return p.Type == "other" && p.Language == "other"; }));
     CHECK(Kept([](json& p) { p["tags"] = json::array({5, "a tag", "", nullptr}); }, [](const Pack& p) { return p.Tags.size() == 1; }));
@@ -270,7 +271,8 @@ static void TestNamesAndAddresses()
     CHECK(std::string(TypeName("metas")) == "Metas and world bosses" && std::string(TypeName("quaggans")) == "Other");
     CHECK(std::string(LanguageName("de")) == "German" && std::string(LanguageName("")) == "Other");
     CHECK(TypeKeys().size() == 11 && TypeKeys().front() == "metas" && TypeKeys().back() == "other");
-    CHECK(LanguageKeys().size() == 6 && LanguageKeys().front() == "en" && LanguageKeys().back() == "other");
+    CHECK((LanguageKeys() == std::vector<std::string>{"en", "de", "fr", "es", "pt-br", "zh", "other"}));
+    CHECK(std::string(LanguageName("pt-br")) == "Portuguese (Brazil)");
 
     CHECK(FileUrl("end-of-dragons", 2) == "https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/"
                                           "end-of-dragons-v2/end-of-dragons.json");
@@ -607,6 +609,8 @@ static void TestSettings()
 
     // Never chosen: the addon's language, when the library has it.
     CHECK(LanguageFor({}, "de") == "de" && LanguageFor({}, "zh-tw") == "zh" && LanguageFor({}, "pl") == "en" && LanguageFor({}, "other") == "en");
+    // A language with a region is its own in the library ("pt-br"), else the language without it.
+    CHECK(LanguageFor({}, "pt-br") == "pt-br" && LanguageFor({}, "de-at") == "de" && LanguageFor({}, "pt-pt") == "en");
     CHECK(LanguageFor(std::string(), "de").empty() && LanguageFor(std::string("fr"), "de") == "fr");
 }
 

@@ -81,7 +81,7 @@ All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule 
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### The rounds: 197 checks
+### The rounds: 198 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -96,7 +96,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17, BA17 to BA20 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14, AY17 and BA19: the `Short` chain from session AY. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, AL12, AL13, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, BA9, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
-| **9. Text sizes, languages and colours** | AO5, BB3, AP13, AU18, AV20, BA10, BA13, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4, J17 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. J17: release 2027.01.01.0000's DLL and a copy of the addon's folder. |
+| **9. Text sizes, languages and colours** | AO5, BB3, AP13, AU18, AV20, BA10, BA13, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4, J17, AW24 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. J17: release 2027.01.01.0000's DLL and a copy of the addon's folder. |
 
 Outside the rounds:
 
@@ -234,7 +234,7 @@ current build.
 | 27 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
 | 28 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). AM4 passed (`8f37fc8`, 2026-12-19, in Done; the first report's failure was a note box left focused). AM14 not run yet. | Can wait |
 | 29 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
-| 30 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. AW23: a pack in the library. All new (2026-12-26); AW23 new (2026-12-28). | AW23 not run yet. AW1 to AW7 and AW10 to AW12 passed (`233e5e4`), AW8, AW9 and AW13 to AW20 (`cd8f408`), all 2026-12-28, AW21 and AW22 (`71e8bd9`, 2026-12-29), all in Done. Two parts of AW17 can't be run yet (no pack has them). | Can wait |
+| 30 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. AW23: a pack in the library. All new (2026-12-26); AW23 new (2026-12-28). AW24: new 2027-01-02. | AW23 and AW24 not run yet. AW1 to AW7 and AW10 to AW12 passed (`233e5e4`), AW8, AW9 and AW13 to AW20 (`cd8f408`), all 2026-12-28, AW21 and AW22 (`71e8bd9`, 2026-12-29), all in Done. Two parts of AW17 can't be run yet (no pack has them). | Can wait |
 | 31 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 32 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 33 | AX. Rating and sharing packs | 2 | A GitHub account and a web browser. AX1: a folder with macros that have notes, a hotkey and, for one part, a macro you imported with **Note where it came from**. AX3: a very big folder. AX5 to AX7: a pack from **Get packs**. AX8: German and the biggest Text size. No check submits a form. All new (2026-12-29). | Done: AX1 to AX8 passed (`2802f3b`, 2026-12-30). | Done |
@@ -1271,6 +1271,11 @@ new order in a pack's chain, and an updated scheduled macro whose box is open.
 **Import selected** it leaves the list, and its details on the right have **Added** and **Show in library**. **Undo
 import**: it's back in the list. Get it again and delete its folder (to the trash bin): it's back in the list too.
 
+**AW24. [P4] Portuguese packs.** *(new, 2027-01-02)* With the addon's language on
+**Português Brasileiro** (its options page), and no language picked in **Get packs** before (a fresh addon folder, or one
+where you never touched its **Language**): the window starts on **Português (Brasil)** and lists the **(PT-BR)** packs, and a
+selected pack says the same language, not **Outros**. Pick **Alemão** (German) there, restart the game: it stays on German.
+
 ### T. Saved files: older and newer versions
 
 Every T check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
@@ -2184,6 +2189,7 @@ G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AO5
 AW23
+AW24
 
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI7  AI6
 H3  H1  H2  H5  H6  H9  H10  H4 (map: mode, map id):  H7  H8

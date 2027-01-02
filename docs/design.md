@@ -1451,13 +1451,13 @@ reviewer is a native Brazilian Portuguese speaker who plays the game.
   `docs/nexus-library-listing.md` with its HTML copy, `CLAUDE.md`, and `CHANGELOG.md`. The rows in
   `docs/screenshots.md` that show the language dropdown change with it.
 
-### Step 4: the chain packs (made 2027-01-01, not in the library yet)
+### Step 4: the chain packs (made 2027-01-01, in the library since 2027-01-02)
 
 **As made:** the 12 sources are in `tools/meta_pack/src/pt-br/`, written on Sonnet and checked on Opus against the
 English. The words used are in `tools/meta_pack/words_pt-br.md`; the messages speak to the squad in the plural
 imperative ("Dividam-se"). The map in a chain's note keeps its English name (`english_map_names` in
-`languages.json`); German, French and Spanish still need the official one. **Left:** the import into the
-macro pack library, a pull request there, after the addon's release and the pin update.
+`languages.json`); German, French and Spanish still need the official one. **Published** in the macro pack
+library on 2027-01-02, after the addon's release and the pin update (its pull request 34).
 
 Its own PR, after "Chain packs in four languages" is merged and after step 3, following that design:
 sources in `tools/meta_pack/src/pt-br/`, files ending in `_pt-br`, folders marked **(PT-BR)**. They
@@ -5138,7 +5138,9 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
 - **Only packs I don't have** (owner, 2026-12-28): leaves out the packs **Only my packs** shows. Ticking one of the
   two unticks the other, since both together would leave nothing. Advanced options: **no**, an everyday choice.
 - **Language** starts on the addon's language. When it hides everything, the window says so with a
-  **Show all languages** button.
+  **Show all languages** button. The languages are the library's (`scripts/packlib.py`): en, de, fr,
+  es, pt-br (2027-01-02), zh and other. The addon's language counts with its region when the library
+  has that (`pt-br`), else without it (`zh-tw` is `zh`), else English.
 - **Sort:** Most downloaded (at first: votes will be few), Newest, A-Z. The choice is remembered. **New**
   marks packs added in the last 30 days.
 - **Marks:** Official, New, **Machine-translated**, **Uses Advanced options**, **Needs a newer

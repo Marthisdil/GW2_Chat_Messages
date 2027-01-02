@@ -54,6 +54,7 @@ namespace PackLibrary
             {"de",    TX("German")},
             {"fr",    TX("French")},
             {"es",    TX("Spanish")},
+            {"pt-br", TX("Portuguese (Brazil)")},
             {"zh",    TX("Chinese")},
             {"other", TX("Other")},
         };
@@ -849,8 +850,9 @@ namespace PackLibrary
     std::string LanguageFor(const std::optional<std::string>& aChosen, const std::string& aAddonLanguage)
     {
         if (aChosen) return *aChosen;
-        const std::string base = aAddonLanguage.substr(0, aAddonLanguage.find('-'));
-        return base != "other" && IsOneOf(LanguageKeys(), base) ? base : "en";
+        for (const std::string& id : {aAddonLanguage, aAddonLanguage.substr(0, aAddonLanguage.find('-'))})
+            if (id != "other" && IsOneOf(LanguageKeys(), id)) return id;
+        return "en";
     }
 
     // --- The packs the player has ---

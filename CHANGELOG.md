@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Get packs** knows **Portuguese (Brazil)** packs. It listed them as **Other**, and with the addon in Brazilian
+  Portuguese its **Language** filter started on English. It now starts on Portuguese (Brazil).
+
 ## [2027.01.02.1817] - 2027-01-02 (Rel)
 
 ### Added
