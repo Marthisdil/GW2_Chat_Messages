@@ -5951,7 +5951,7 @@ The options page also links the repository (`kRepositoryUrl`).
 
 ## Broadcast targets, hotkey overview and pasted lists (designed 2027-01-01)
 
-Four items from `docs/todo.md`: 1a a and b (one PR), 1a c and 3 g (a PR each). Only 1a c is built (2027-01-01). None
+Four items from `docs/todo.md`: 1a a and b (one PR), 1a c and 3 g (a PR each). 1a c and 3 g are built (2027-01-01). None
 of them goes behind **Advanced options**: the first two are choices on a line that already
 broadcasts, the overview only reads what's set, and a pasted list is an ordinary import with a
 preview. **Saved files:** no change in any of them.
@@ -6055,7 +6055,7 @@ Check my setup use them too. **Hotkeys** is in the library's toolbar and the ico
 - The rows are worked out again at once when something they depend on changes, and every `kCacheRefreshSec`, as the
   house rule for caches says.
 
-### Paste a list, get macros (todo 3 g)
+### Paste a list, get macros (todo 3 g, built 2027-01-01)
 
 **Why:** a new player who keeps callouts in Notepad or Discord has them as macros at once. Today
 pasted text or a `.txt` file becomes one macro with many lines, 50 at most.
@@ -6079,8 +6079,14 @@ pasted text or a `.txt` file becomes one macro with many lines, 50 at most.
 **Approaches:** a choice in the Import window (chosen: paste, preview, target folder and undo are
 there already), not a window of its own with a text box, which would need all four again.
 
-**PR:** `Exchange` (an untrusted input) and the Import window, with tests. Opus high, with
-`/code-review` high.
+**As built:** `Exchange::FromList` splits and names (`TakeOffMark`, `ListMacroName`). A package read from one text keeps that
+text (`ListText`), and `ReadAs` reads it again the other way; the Import window calls it only when a choice changes.
+- The mark is taken off after spaces in front of it too, and the spaces after it go along. Only one mark goes: `1. - a` is `- a`.
+- A list with only one line that isn't blank gets no choice, and becomes one macro as always.
+- The choice stays while the window is open, and is back on **One macro with all lines** the next time. **Paste a list...** starts the
+  window again: a preview that was open closes (nothing of it was added).
+- The import preview now marks a macro with a line over 199 characters, **TOO LONG**, for every kind of import: until now
+  only the editor did.
 
 ## Implementation phases (one small PR each)
 

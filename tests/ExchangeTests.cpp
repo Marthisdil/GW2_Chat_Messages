@@ -131,6 +131,135 @@ namespace
         CHECK(FromText("Pasted", "/s hi").Items.Root().Children[0]->Name == "Pasted");
     }
 
+    // The names of a list's macros, joined by "|".
+    std::string Names(const Package& aPkg)
+    {
+        std::string out;
+        for (const auto& c : aPkg.Items.Root().Children) out += (out.empty() ? "" : "|") + c->Name;
+        return out;
+    }
+
+    // "Paste a list": one macro for each row.
+    void TestListRows()
+    {
+        const Package p = FromList("Pasted", "- Stack on tag\r\n\r\n* /d ! Move now\r\n"
+                                             "\xE2\x80\xA2 /p Break bar\n\xE2\x80\x93 /w [Some Name] psst\n"
+                                             "1. First\n12) Second\n   \t\n3 adds left\n/wave", true);
+        CHECK(p.Ok() && p.Warnings.empty() && p.Kind == ESource::TextFile && p.Source == "Pasted");
+        CHECK(Names(p) == "Stack on tag|Move now|Break bar|psst|First|Second|3 adds left|/wave");
+        const auto& c = p.Items.Root().Children;
+        CHECK(c.size() == 8);
+        if (c.size() == 8)
+        {
+            for (const auto& m : c) CHECK(m->IsMacro() && m->Lines.size() == 1 && m->Hotkey.Empty());
+            CHECK(c[0]->Lines[0].Channel == EChannel::Current && c[0]->Lines[0].Message == "Stack on tag");
+            CHECK(c[1]->Lines[0].Channel == EChannel::Squad && c[1]->Lines[0].SquadBroadcast && c[1]->Lines[0].Message == "Move now");
+            CHECK(c[2]->Lines[0].Channel == EChannel::Party && c[2]->Lines[0].Message == "Break bar");
+            CHECK(c[3]->Lines[0].Channel == EChannel::Whisper && c[3]->Lines[0].WhisperTo == "Some Name");
+            CHECK(c[6]->Lines[0].Message == "3 adds left");
+        }
+
+        // One mark, only with a space after it, and the spaces around it go along.
+        CHECK(TakeOffMark("- a") == "a" && TakeOffMark("  *\t a") == "a" && TakeOffMark("\xE2\x80\xA2\xC2\xA0" "a") == "a");
+        CHECK(TakeOffMark("1. - a") == "- a" && TakeOffMark("- 1. a") == "1. a");
+        for (const char* same : {"", " ", "a", "  a", "-a", "**bold** a", "--- a", "3 adds", "3.5 stacks", "3", "3.", "-", "a - b", "/d - a", "+ a", "#1 a"})
+            CHECK(TakeOffMark(same) == same);
+        CHECK(Names(FromList("x", "- a\n1. b", false)) == "- a|1. b"); // not ticked
+
+        // Rows without a message are skipped; a row that's only a mark keeps the others.
+        CHECK(Names(FromList("x", "/p\n- \n- /s \r\n/w [Some Name]\n\xC2\xA0\n/p hi", true)) == "hi");
+        const Package none = FromList("x", "/p\n/s\n", true);
+        CHECK(!none.Ok() && none.Items.Root().Children.empty());
+        CHECK(!FromList("x", "", true).Ok());
+        // Control characters can't get in: a lone CR or an Escape becomes a space, as in any import.
+        CHECK(FromList("x", "a\rb\x1B" "c\nd", true).Items.Root().Children[0]->Lines[0].Message == "a b c");
+    }
+
+    void TestListNames()
+    {
+        // Whole up to 40 characters, then cut at a space.
+        const std::string forty = "Stack on the tag and wait for my signal!"; // 40
+        CHECK(forty.size() == 40 && ListMacroName(forty) == forty);
+        CHECK(ListMacroName(forty + " Then go") == forty);      // the space right after the 40th
+        CHECK(ListMacroName(forty + "! Go") == "Stack on the tag and wait for my");
+        CHECK(ListMacroName(std::string(60, 'a')) == std::string(40, 'a')); // no space: cut anyway
+        CHECK(ListMacroName("  a\xC2\xA0" "b ") == "a\xC2\xA0" "b");
+        // Characters, not bytes, and never half of one; a name's byte limit still counts.
+        std::string umlauts, emoji;
+        for (int i = 0; i < 50; i++) { umlauts += "\xC3\xA4"; emoji += "\xF0\x9F\x98\x80"; }
+        CHECK(ListMacroName(umlauts) == umlauts.substr(0, 80));
+        CHECK(ListMacroName(emoji) == emoji.substr(0, kMaxNameLength)); // 25 whole emoji
+        CHECK(ListMacroName("x" + emoji) == "x" + emoji.substr(0, 96));
+
+        // Repeated names, whatever their case; numbers that are in the list already are skipped.
+        CHECK(Names(FromList("x", "Stack\n/p stack\nStack (2)\nSTACK", true)) == "Stack|stack (2)|Stack (2) (2)|STACK (3)");
+        const std::string longRow(60, 'b');
+        CHECK(Names(FromList("x", longRow + "1\n" + longRow + "2", true)) == std::string(40, 'b') + "|" + std::string(40, 'b') + " (2)");
+
+        // A name that's in the library already is handled as in any import.
+        Tree t;
+        MakeLibrary(t); // "Hello" at the top
+        const Package p = FromList("x", "Hello\nNew", true);
+        const Options o;
+        const Plan plan = BuildPlan(t, t.Root(), p.Items, o);
+        CHECK(plan.Conflicts == 1 && plan.NewMacros == 2 && Apply(t, t.Root(), plan, o) == 2);
+        CHECK(Child(t.Root(), "Hello (2)", ENodeType::Macro) && Child(t.Root(), "New", ENodeType::Macro));
+    }
+
+    void TestListLimits()
+    {
+        std::string rows;
+        for (size_t i = 0; i < kMaxListMacros; i++) rows += "- Row " + std::to_string(i) + "\n";
+        const Package full = FromList("x", rows, true);
+        CHECK(full.Ok() && full.Warnings.empty() && full.Items.Root().Children.size() == kMaxListMacros);
+        // Only rows that would have been macros count as left out.
+        const Package over = FromList("x", rows + "\n/p\nOne\nTwo\n- Three\n", true);
+        CHECK(over.Ok() && over.Items.Root().Children.size() == kMaxListMacros && over.Warnings.size() == 1);
+        CHECK(!over.Warnings.empty() && over.Warnings[0].find(" 500 ") != std::string::npos && over.Warnings[0].find(" 3 ") != std::string::npos);
+
+        // The most rows a paste can have, and the most equal names.
+        std::string shortRows;
+        while (shortRows.size() + 2 <= kMaxTextBytes) shortRows += "a\n";
+        const Package many = FromList("x", shortRows, true);
+        CHECK(many.Items.Root().Children.size() == kMaxListMacros && many.Items.Root().Children.back()->Name == "a (500)");
+
+        CHECK(!FromList("x", std::string(kMaxTextBytes + 1, 'a'), true).Ok());
+        const Package huge = FromList("x", "/s " + std::string(100 * 1024, '\xE9') + "\nb", true); // as FromRawText
+        CHECK(!huge.Ok() && huge.Error.find("too big") != std::string::npos);
+        const Package ansi = FromList("x", "/s K\xE4se\nb", true);
+        CHECK(ansi.Ok() && ansi.Warnings.size() == 1 && ansi.Items.Root().Children[0]->Name == "K\xEF\xBF\xBDse");
+
+        // Too long for chat: brought along, and marked in the preview.
+        const Package tooLong = FromList("x", std::string(250, 'a') + "\nfine", true);
+        Tree t;
+        const Plan plan = BuildPlan(t, t.Root(), tooLong.Items, Options{});
+        CHECK(plan.NewMacros == 2 && plan.TooLong == 1 && plan.Items[0].TooLong && !plan.Items[1].TooLong);
+        CHECK(tooLong.Items.Root().Children[0]->Lines[0].Message.size() == 250);
+    }
+
+    void TestListReadAs()
+    {
+        // Only one pasted text or .txt file with two or more rows can be read either way.
+        CHECK(!FromText("Pasted", "- one\n \r\n\xC2\xA0\n").IsListText());
+        CHECK(!FromText("Pasted", "{\"format\":1,\n\"root\":{\"children\":[{\"type\":\"macro\",\"name\":\"J\",\"lines\":[]}]}}").IsListText());
+        Tree lib;
+        Node* m = AddM(lib, nullptr, "M", "one");
+        m->Lines.push_back(m->Lines[0]);
+        CHECK(!FromText("Pasted", ShareCodeText(*m, lib.Format())).IsListText());
+
+        Package p = FromText("Pasted macro", "- one\n- /p two\n");
+        p.Source = "Pasted text";
+        p.Kind   = ESource::Clipboard;
+        CHECK(p.IsListText() && Names(p) == "Pasted macro" && p.Items.Root().Children[0]->Lines.size() == 2);
+        // There, back again and with the marks, from the same text; where it came from stays.
+        const Package list = ReadAs(p, {true, true});
+        CHECK(list.IsListText() && Names(list) == "one|two" && list.Source == "Pasted text" && list.Kind == ESource::Clipboard);
+        CHECK(Names(ReadAs(list, {true, false})) == "- one|- /p two");
+        const Package back = ReadAs(list, {false, true});
+        CHECK(back.IsListText() && Names(back) == "Pasted macro" && back.Items.Root().Children[0]->Lines.size() == 2);
+        CHECK(back.Source == "Pasted text" && back.Kind == ESource::Clipboard);
+    }
+
     // Whether the library (or any json) can be saved: dump() with nlohmann's default, strict
     // handling throws on text that isn't UTF-8.
     bool Dumps(const nlohmann::json& j)
@@ -549,6 +678,12 @@ namespace
         CHECK(one.Ok() && one.Items.Root().Children[0]->Name == "one" && one.Source == "one.txt");
         Package ansi = FromPath(dir / "ansi.txt"); // not UTF-8: read with U+FFFD, and a warning
         CHECK(ansi.Ok() && ansi.Warnings.size() == 1 && ansi.Items.Root().Children[0]->Lines[0].Message == "caf\xEF\xBF\xBD");
+        // A .txt file with two or more rows can also be read as a list; a folder of them can't.
+        CHECK(!one.IsListText() && !folder.IsListText());
+        const Package rows = FromPath(dir / "Pack" / "b hello.txt");
+        CHECK(rows.IsListText() && Names(rows) == "b hello");
+        const Package asList = ReadAs(rows, {true, true});
+        CHECK(Names(asList) == "hi|party" && asList.Source == "b hello.txt" && asList.Kind == ESource::TextFile);
         CHECK(!FromPath(dir / "bad.json").Ok());
         CHECK(!FromPath(dir / "other.csv").Ok());
         CHECK(!FromPath(dir / "missing.txt").Ok());
@@ -1195,6 +1330,10 @@ void RunExchangeTests()
     TestFileNames();
     TestExport();
     TestReadText();
+    TestListRows();
+    TestListNames();
+    TestListLimits();
+    TestListReadAs();
     TestNotUtf8();
     TestReadJson();
     TestReadJsonBadFormat();

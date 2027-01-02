@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Paste a list, get macros.** Do you keep your callouts in Notepad or Discord? Copy them and click **New** > **Paste a list...**:
+  every line becomes a macro of its own, named after its first words.
+  - You see them all in the Import window before anything is added, and **Undo import** takes them all back.
+  - Bullets and numbers in front of a line are taken off. Lines like `/d ! Stack` go to the right channel.
+  - A pasted text or a .txt file with two or more lines has the same choice under **Import...**: **One macro with all lines**, as
+    before, or **One macro per line**. At most 500 macros at once.
+- The import preview now marks a macro with a line that's too long for the game's chat (**TOO LONG**).
 - **All your hotkeys in one window.** Click **Hotkeys** in the library's toolbar, or right-click the chat bubble icon > **Hotkeys**.
   Each row has the key, the macro, its folder, where it sends and where it works. Mouse buttons are listed too.
   - Click a column to sort by it, and a row to open its macro.

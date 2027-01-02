@@ -44,6 +44,9 @@ More: [The macro library](The-Macro-Library), [the Examples folder](The-Macro-Li
    open in game): open the channel dropdown to pick another, like **Say**, **Party** or **Squad**.
    Click **Add line** for more lines, each with its own channel.
 
+Do you have your callouts in Notepad or Discord already? Copy them and click **New** > **Paste a list...**: every line becomes
+a macro of its own (see [One macro per line](Import-and-Export#a-list-one-macro-per-line)).
+
 ![Clip: a new macro gets a name, a channel and a message, and is previewed](../images/clip-make-a-macro.gif)
 
 ![The toolbar's New menu open](../images/new-menu.png)

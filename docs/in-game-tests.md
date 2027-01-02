@@ -69,7 +69,7 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 188 checks that are left, across the sessions: rounds, the
+order to run the 189 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
 ### Before the next release: 16 checks
@@ -86,7 +86,7 @@ All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule 
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### After the release: 172 checks
+### After the release: 173 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -95,7 +95,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 |---|---|---|---|
 | **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV6 to AV8, AV10 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
-| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, J17, BB1, BB2, AA5, AA6, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. J17: release 2027.01.01.0000's DLL. AA6: a build made on your own PC. |
+| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, J17, J18, BB1, BB2, AA5, AA6, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. J17: release 2027.01.01.0000's DLL. AA6: a build made on your own PC. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12, BA21 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17, BA17 to BA20 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14, AY17 and BA19: the `Short` chain from session AY. |
@@ -225,7 +225,7 @@ current build.
 | 21 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AP17 new (2026-12-26). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R4, R6 and R8 passed (`2ca43dd`, in Done). R5 is due again (2026-12-27): an open library comes in front after a restore. R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
-| 24 | J. Import and export | 2 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. J17: release 2027.01.01.0000's DLL and a copy of the addon's folder. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. J16 (lines in the preview) is new (2026-12-26). | Can wait |
+| 24 | J. Import and export | 2 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. J17: release 2027.01.01.0000's DLL and a copy of the addon's folder. J18: Notepad. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. J16 (lines in the preview) is new (2026-12-26), and so is J18 (a pasted list, 2027-01-01). | Can wait |
 | 25 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W2 to W5 passed (`b07d110`, `2ca43dd`, `8f37fc8`), in Done. W1 to re-test (2026-12-28): the welcome has a new line about the **Get packs** button. | Can wait |
 | 26 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V11 (new, 2026-12-26): a macro with a `★`. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V11 not run yet. V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 27 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
@@ -1105,6 +1105,16 @@ and from a share code.
 **J17. [P3] A colour of your own in an older version.** *(new, 2027-01-01)* Needs release 2027.01.01.0000's DLL and a copy of the addon's folder. In this
 build give `Test` a colour of your own and export it. Put the release's DLL in, start the game and import the file: the preview marks
 `Test` **NEWER VERSION**, and it's the usual pale yellow in the library. Close the game, put this build back and start it: both have your colour.
+
+**J18. [P3] Paste a list.** *(new, 2027-01-01)* In Notepad write six lines and copy them: `- Stack on the tag`, `/d ! Move now`,
+an empty line, `1. Stack on the tag`, `3 adds left` and a line of over 200 characters. Select the `Test` folder and click **New** >
+**Paste a list...**: the Import window comes to the front and says what to do. Click **Paste from clipboard**: five macros are listed, going into
+`Test`: `Stack on the tag`, `Move now`, `Stack on the tag (2)`, `3 adds left`, and the long one marked **TOO LONG**. Point at `Move now`: a
+squad broadcast. Untick **Take off bullets and numbers**: the dash and `1.` are back. Choose **One macro with all lines**:
+one macro, **Pasted macro**, with five lines. Choose **One macro per line** again, tick the box, and click **Import selected**: they're in
+`Test` without hotkeys. Click **Undo import**: all five are gone. Close the Import window, open it with **Import and export** >
+**Import...** and paste again: **One macro with all lines** is chosen. Paste a share code: the choice isn't there. Your keys and the
+mouse work in the game all the while.
 
 ### W. First-run welcome, tour and What's new
 
@@ -2126,7 +2136,7 @@ AK6 (which box, if one crashed or changed?):
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP15 (was the note ever sent?):  AP5  AP7  AP8  AP9  AP10  AP11  AP4  AP6  AP12  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):  AP13  AP14
 R5  R7
-J9  J14  J15 (did a cut-off code ever list anything?):  J16  J17 (what did the older version show?):
+J9  J14  J15 (did a cut-off code ever list anything?):  J16  J17 (what did the older version show?):  J18 (a line missing, or a wrong name or channel?):
 W1
 V10 (any Alt code giving another character?):  V11 (at which width did a bar show?):
 G3 (where did it appear?):  G7 (did the names show in full?):

@@ -93,4 +93,8 @@ namespace ChatLine
     constexpr size_t kLengthAlertAt = 180; // bright red from here
     enum class ELengthLevel { Normal, Near, Close, Over };
     ELengthLevel LengthLevel(size_t aLength);
+
+    // Whether the line, as typed, is over kMaxChatLength (placeholders counted as they're written).
+    // Cheap for any length: the import preview asks it for every line in every frame.
+    bool IsTooLong(const Line& aLine);
 }

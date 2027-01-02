@@ -82,6 +82,8 @@ chat for you, from a hotkey, a menu or a button.
   replaced), and the last import can be undone. A friend's whole library (their `macros.json`)
   can be imported into a folder of its own, and so can your macros from Blish HUD's Chat Shorts
   module.
+- **Paste a list, get macros:** copy your callouts out of Notepad or Discord and click **New** > **Paste a list...**:
+  every line becomes a macro of its own.
 - **Share codes:** copy a macro, a folder or a chain as one line of text and paste it into
   Discord; your friend pastes it into the Import window.
 - **Advanced options:** extras most players never need stay hidden behind one checkbox, so the

@@ -201,6 +201,22 @@ static void TestLengthLevels()
     CHECK(LengthLevel(180) == ELengthLevel::Close);
     CHECK(LengthLevel(199) == ELengthLevel::Close);
     CHECK(LengthLevel(200) == ELengthLevel::Over);
+    // IsTooLong counts as the editor does: UTF-16 units of the typed text, the command included.
+    Line l;
+    l.Message = std::string(kMaxChatLength, 'a');
+    CHECK(!IsTooLong(l));
+    l.Channel = EChannel::Guild3;
+    CHECK(IsTooLong(l));
+    l.Message.resize(kMaxChatLength - 4);
+    CHECK(!IsTooLong(l)); // "/g3 " and the message: 199
+    l.Message += "a";
+    CHECK(IsTooLong(l));
+    l.Channel = EChannel::Current;
+    l.Message.clear();
+    for (size_t i = 0; i < kMaxChatLength; i++) l.Message += "\xE2\x82\xAC"; // 3 bytes, 1 unit each
+    CHECK(!IsTooLong(l));
+    l.Message += "a";
+    CHECK(IsTooLong(l));
 }
 
 // RepairUtf8 on a copy: the result, and whether anything was replaced.

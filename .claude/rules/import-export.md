@@ -10,7 +10,8 @@ paths:
   `ExportPickedJson`), reading .json/.txt/folders into a package, the import preview
   (`BuildPlan`), `Apply`, and the line saying where an imported macro came from
   (`SourceNoteLine`, `NoteWithSource`, `Package::Kind`). No Nexus or ImGui dependency. Tested by
-  `tests/ExchangeTests.cpp`. Exports go to `<addon>\exports\`; the Import window lists
+  `tests/ExchangeTests.cpp`. A pasted list is `FromList` (one macro for each row); `ReadAs` reads a package's `ListText` again the
+  other way, only when a choice changes, never each frame. Exports go to `<addon>\exports\`; the Import window lists
   `<addon>\imports\`. "A whole library" (`FromLibraryFile`, `WrapInFolder`) imports someone's
   `macros.json` into one new top-level folder. A pack's mark at the top of a file (`"pack"`) goes on its top folders,
   and one on a folder comes along. In `Ui.cpp` a pack from the library uses the Import window with

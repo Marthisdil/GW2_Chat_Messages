@@ -98,6 +98,8 @@ Examples
 - A new macro starts with one empty line to **Current** (the chat tab that's open), with the
   cursor in its message box: type the message, or pick another channel first.
 - **New** > **Folder** is refused where the folder would go past level 6.
+- **New** > **Paste a list...** makes a macro from every line of a text you copied, like callouts you keep in Notepad or
+  Discord (see [One macro per line](Import-and-Export#a-list-one-macro-per-line)).
 - **New** > **Button** puts a button on the screen for a macro or folder you already have: pick it
   from a searchable list (see [On-screen buttons](Sending-Macros#on-screen-buttons)).
 - **New** > **Button box...** makes a small window that holds many buttons as coloured squares, and lists the ones you
@@ -115,7 +117,7 @@ Examples
 
 ![The New folder name box with "Active in:"](../images/new-folder-modes.png)
 
-![The toolbar's New menu open, with Macro, Folder, Button, Chained macro and Scheduled macro, and the mouse over Chained macro so its tooltip shows](../images/new-menu.png)
+![The toolbar's New menu open, with Macro, Folder, Paste a list, the buttons, Chained macro and the scheduled ones, and the mouse over Chained macro so its tooltip shows](../images/new-menu.png)
 
 ### Folder colours
 
@@ -367,7 +369,8 @@ everything above applies.
 The buttons are in groups:
 
 - **New**: a menu with **Macro** and **Folder** (they go into the selected folder; the line under
-  the toolbar says which), **Button** (a button on the screen for a macro or folder you have),
+  the toolbar says which), **Paste a list...** (a macro from every line of a text you copied, see
+  [Import and export](Import-and-Export#a-list-one-macro-per-line)), **Button** (a button on the screen for a macro or folder you have),
   **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)),
   **Scheduled macro** (a macro with times under **Scheduled**, see
   [Scheduled macros](Scheduled-Macros)) and **Schedule chain** (an event with stages, see

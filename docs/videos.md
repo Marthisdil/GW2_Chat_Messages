@@ -116,7 +116,7 @@ each task, and at most two on a page.
 
 | Clip | Wiki page | What it shows | Length | Suggested |
 |---|---|---|---|---|
-| *(none at the moment)* | | | | |
+| `clip-paste-a-list.gif` | Import and export | A list copied from a text, **New** > **Paste a list...**, **Paste from clipboard**, the macros in the preview, **Import selected** and the library with the new macros | about 20 seconds | 2027-01-01 |
 
 ## What's never faked
 
