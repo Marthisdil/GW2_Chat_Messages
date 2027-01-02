@@ -49,6 +49,10 @@ namespace Placeholders
     // Whether aText has at least one known placeholder (for "filled in when sent" hints).
     bool HasPlaceholders(const std::string& aText);
 
+    // The UTF-16 units of aText without its known placeholders: what's typed is never shorter,
+    // whatever they're filled in with. Builds no text (the import preview asks it every frame).
+    size_t LeastLength(const std::string& aText);
+
     // Whether aText still uses a removed placeholder ({txt} or {json}, in any case).
     bool UsesRemoved(const std::string& aText);
 

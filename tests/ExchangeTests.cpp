@@ -166,6 +166,16 @@ namespace
             CHECK(TakeOffMark(same) == same);
         CHECK(Names(FromList("x", "- a\n1. b", false)) == "- a|1. b"); // not ticked
 
+        // An indented row's command counts, with the marks taken off or not.
+        for (const bool marks : {true, false})
+        {
+            const Package indented = FromList("x", "North\n  /d ! Stack\n\t\xC2\xA0/p hi", marks);
+            const auto& in = indented.Items.Root().Children;
+            CHECK(Names(indented) == "North|Stack|hi");
+            CHECK(in.size() == 3 && in[1]->Lines[0].Channel == EChannel::Squad && in[1]->Lines[0].SquadBroadcast);
+            CHECK(in.size() == 3 && in[2]->Lines[0].Channel == EChannel::Party);
+        }
+
         // Rows without a message are skipped; a row that's only a mark keeps the others.
         CHECK(Names(FromList("x", "/p\n- \n- /s \r\n/w [Some Name]\n\xC2\xA0\n/p hi", true)) == "hi");
         const Package none = FromList("x", "/p\n/s\n", true);
@@ -235,10 +245,21 @@ namespace
         const Plan plan = BuildPlan(t, t.Root(), tooLong.Items, Options{});
         CHECK(plan.NewMacros == 2 && plan.TooLong == 1 && plan.Items[0].TooLong && !plan.Items[1].TooLong);
         CHECK(tooLong.Items.Root().Children[0]->Lines[0].Message.size() == 250);
+        // Placeholders can get shorter: only marked when it's too long whatever they become.
+        const std::string random = "{random 1 20}"; // 13 characters, 1 or 2 when sent
+        const Package filled = FromList("x", "/s " + random + std::string(190, 'a') + "\n/s " + random + std::string(197, 'b') + "\n" +
+                                                 "/s {smile}" + std::string(190, 'c'), true);
+        const Plan plan2 = BuildPlan(t, t.Root(), filled.Items, Options{});
+        CHECK(plan2.TooLong == 2 && !plan2.Items[0].TooLong && plan2.Items[1].TooLong && plan2.Items[2].TooLong);
     }
 
     void TestListReadAs()
     {
+        // A list that starts with a placeholder isn't JSON; anything that can be JSON still is.
+        const Package braces = FromText("Pasted", "{time} Rally\n/d ! Stack");
+        CHECK(braces.Ok() && braces.IsListText() && Names(ReadAs(braces, {true, true})) == "{time} Rally|Stack");
+        for (const char* j : {"{", " {\n", "{}", "{ \"a\"", "{\r\n\t\"format\":1"}) CHECK(!FromText("Pasted", j).Ok());
+
         // Only one pasted text or .txt file with two or more rows can be read either way.
         CHECK(!FromText("Pasted", "- one\n \r\n\xC2\xA0\n").IsListText());
         CHECK(!FromText("Pasted", "{\"format\":1,\n\"root\":{\"children\":[{\"type\":\"macro\",\"name\":\"J\",\"lines\":[]}]}}").IsListText());

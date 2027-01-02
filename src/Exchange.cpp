@@ -374,10 +374,17 @@ namespace
         }
     }
 
+    // A line that's too long whatever its placeholders are filled in with. One that may fit is left
+    // out: its real length is only known, and checked, when it's sent.
     bool HasTooLong(const Node& aMacro)
     {
         for (const Line& l : MacroTree::MessageOf(aMacro).Lines)
-            if (ChatLine::IsTooLong(l)) return true;
+        {
+            if (!ChatLine::IsTooLong(l)) continue;
+            Line command; // its command and the space after it
+            command.Channel = l.Channel;
+            if (ChatLine::TypedText(command).size() + Placeholders::LeastLength(l.Message) > ChatLine::kMaxChatLength) return true;
+        }
         return false;
     }
 
@@ -1195,6 +1202,7 @@ namespace Exchange
         for (size_t at = 0; NextRow(text, at, row);)
         {
             row = ChatLine::ControlsToSpaces(row);
+            row.erase(0, SkipSpaces(row, 0)); // an indented row's command is a command too
             Line line = ChatLine::ParseLine(aTakeOffMarks ? TakeOffMark(row) : row);
             if (IsBlank(line.Message)) continue;
             if (macros == kMaxListMacros) { leftOut++; continue; }
@@ -1269,7 +1277,13 @@ namespace Exchange
     {
         if (ShareCode::IsCode(aText)) return FromShareCode(aText);
         const size_t first = aText.find_first_not_of(" \t\r\n");
-        if (first != std::string::npos && aText[first] == '{') return FromJsonText(aText);
+        if (first != std::string::npos && aText[first] == '{')
+        {
+            // A JSON object goes on with a name in quotes, or ends. Anything else is a message that
+            // starts with a placeholder, like "{time} Rally".
+            const size_t next = aText.find_first_not_of(" \t\r\n", first + 1);
+            if (next == std::string::npos || aText[next] == '"' || aText[next] == '}') return FromJsonText(aText);
+        }
         return FromRawText(aName, aText);
     }
 
