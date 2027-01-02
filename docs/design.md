@@ -5949,6 +5949,132 @@ The options page also links the repository (`kRepositoryUrl`).
   that doesn't finish in 20 minutes, saves it as a draft for the owner to check and publish.
   Setup, the false-positive steps and reuse in other projects: `docs/virustotal.md`.
 
+## Broadcast targets, hotkey overview and pasted lists (designed 2027-01-01)
+
+Four items from `docs/todo.md`: 1a a and b (one PR), 1a c and 3 g (a PR each). Not built yet. None
+of them goes behind **Advanced options**: the first two are choices on a line that already
+broadcasts, the overview only reads what's set, and a pasted list is an ordinary import with a
+preview. **Saved files:** no change in any of them.
+
+### Broadcast to a subgroup (todo 1a a)
+
+**Why:** a commander can put a message on the screen of one subgroup only.
+
+**What the game does** (owner, in game, 2027-01-01, as commander and as lieutenant, alone in the
+squad), typed into the squad broadcast box:
+
+| Typed | Result |
+|---|---|
+| `/1 test` | "Incoming Broadcast", then `Subgroup: test`. The `/1` isn't shown |
+| `/sg test` | An ordinary `[P]` message to the player's own party, not a broadcast (owner) |
+| `/squad test` | An ordinary `[Squad]` chat message, not a broadcast |
+
+So the targets are the whole squad (nothing in front, as today) and `/1` to `/15`. "My subgroup"
+(`/sg`) is left out, because it isn't a broadcast. Only `/1` was
+tried; the other numbers, other game languages and who sees it in a full squad are in-game checks.
+
+**Approaches:** the target is written in the message, `/3 Move to B` (chosen). The sender already
+types a broadcast line's message as it is, so older versions, exports, share codes, Raw text
+(`/d ! /3 Move to B`) and link files work without a change. A saved field of its own was turned
+down: it costs more, and an older version would ignore it and broadcast to the whole squad.
+
+**Rules** (one parser in `ChatLine`, tested):
+- A target counts only on a Squad line with **Broadcast** ticked. It's `/` and 1 to 15 at the very
+  start of the message, without a leading zero, followed by a space or the end of the message.
+- It's read from what the player wrote, before placeholders are filled in. A value never makes one.
+- A line with only a target counts as empty and isn't sent.
+- **When the player can't broadcast**, the target and its space are taken out, and the line goes out
+  as an ordinary squad message, as today. The whole squad sees it.
+- **A pasted line** (characters the code page lacks): the target is typed, then the rest is pasted
+  after a drawn frame, like a channel command today. The rest still can't start with `/`.
+- **Split a long line** repeats the target on the second line and counts it in both.
+- The 199 character count stays on the whole text, target included.
+
+**Editor:** a dropdown next to **Broadcast**: **Whole squad**, **Subgroup 1** to **Subgroup 15**. It
+writes, changes or removes the `/3 ` in the message, which stays visible there, and it follows what's
+typed by hand. Unticking **Broadcast** or picking another channel takes the target out. "Will send"
+says `(broadcast to subgroup 3)`.
+
+### Broadcast as a lieutenant (todo 1a b)
+
+**Why:** lieutenants can broadcast (owner, in game, 2027-01-01: the same results as a commander),
+but MumbleLink only says who is the commander, so their Broadcast lines go out as squad messages.
+
+**Approaches:** a tick box the player sets (chosen). Pressing the broadcast key and looking at what
+opens was turned down: a box that opens late could take text meant for another one, and every plain
+member would wait for the 750 ms limit on each broadcast line.
+
+- **Settings**, with the sending settings: **I'm a lieutenant: broadcast too**. Off at every start
+  of the game: it's never saved, so it can't be forgotten. The **Broadcast** tooltip names it, and
+  Check my setup says when it's on.
+- While it's on, `SendPlan` gets "can broadcast" where it gets "is commander" today, in the sender
+  and in Preview. Nothing else about opening the box changes.
+- If the box doesn't open, the macro stops as today, and the error also says to untick the setting
+  when you're no longer a lieutenant.
+- **Not known:** what the key does for a plain member (not tested; the owner decided on 2027-01-01
+  not to wait for it). If it opens ordinary chat, a member with the box ticked would send the line
+  to the channel chat is on. The tooltip therefore says to tick it only while you're a lieutenant,
+  and an in-game check covers it.
+
+**PR for both:** the input path, so Opus high, with `/code-review` high.
+
+### Hotkey overview (todo 1a c)
+
+**Why:** a hotkey is only seen on its own macro, or by searching for its key.
+
+```
+Hotkeys                     [ ] Only problems   [Copy as text]
+Key      Macro         Folder     Sends to         Works in
+Ctrl+1   Stack on tag  WvW        Squad broadcast  WvW
+Ctrl+2   Thanks        General    Say              Everywhere
+   ! Also on "Regroup", active in the same place
+```
+
+- A window like the send log, opened from the same place. Every macro outside the trash bin that has
+  a hotkey, mouse buttons included. Click a column to sort by it, and a row to open its macro.
+- **Problems** under a row, in the words the editor uses: a mouse button without a modifier, another
+  macro active in the same place, a Nexus keybind, a game key, another program's Windows shortcut.
+  The checks are shared with the editor and Check my setup, not written a third time.
+- **Copy as text:** one row per hotkey, for a guild note or to print:
+  `Ctrl+1  Stack on tag  [Squad broadcast]  WvW`. It follows the sort order and **Only problems**.
+- An empty library says how to set a hotkey.
+- **Render-thread budget:** the rows are cached on `s_TreeGen`, the key files and the language, and
+  worked out again at most every `kCacheRefreshSec` while the window is open. Nothing runs while
+  it's closed.
+- **Left out:** showing it on the screen while playing (stays an idea in the todo list).
+
+**Approaches:** a window of its own (chosen), not a tab in Check my setup (that one is for problems,
+this one is for daily use) and not a column in the library (no room, and no sorting by key).
+
+**PR:** `Ui.cpp` and a small module for the rows and their text, with tests. Opus medium.
+
+### Paste a list, get macros (todo 3 g)
+
+**Why:** a new player who keeps callouts in Notepad or Discord has them as macros at once. Today
+pasted text or a `.txt` file becomes one macro with many lines, 50 at most.
+
+- **Where:** the Import window, under **Macros**. When the text that was pasted, or the one `.txt`
+  file that was loaded, has two or more lines that aren't blank, a choice shows above the preview:
+  **One macro with all lines** (the default, as today) or **One macro per line**. **New** >
+  **Paste a list...** opens the window with the second one chosen. Changing the choice rebuilds the
+  preview from the text already read.
+- Share codes, `.json` files and folders of `.txt` files don't get the choice.
+- **Each row:** blank rows are skipped. **Take off bullets and numbers** (on) removes one `-`, `*`,
+  `•` or `–`, or a number with `.` or `)`, when a space follows; so "3 adds left" stays whole. Then
+  the row is read as in Raw text (`/d ! Stack`), and a row with no message is skipped.
+- **Names:** the first words of the message, up to 40 characters, cut at a space where there is one,
+  then `CleanName`. A name that's already in the list gets ` (2)`, ` (3)`. Names that clash with the
+  library are handled as in any import.
+- **Limits:** the 256 KB of one pasted text, and 500 macros. The preview says how many rows were
+  left out. A row too long for chat is imported and marked, as everywhere else.
+- No hotkeys. The note says where it came from, and **Undo import** takes all of it back.
+
+**Approaches:** a choice in the Import window (chosen: paste, preview, target folder and undo are
+there already), not a window of its own with a text box, which would need all four again.
+
+**PR:** `Exchange` (an untrusted input) and the Import window, with tests. Opus high, with
+`/code-review` high.
+
 ## Implementation phases (one small PR each)
 
 1. Scaffolding: submodules, VS project, CI, an addon that loads and shows an empty window. *(done)*
