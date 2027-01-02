@@ -13776,7 +13776,8 @@ namespace
     // A source is read into a package, the preview shows what would happen, and only the Import
     // button changes the library. The library as it was before is kept so the import can be undone.
 
-    std::unique_ptr<Exchange::Package> s_ImportPkg;
+    std::unique_ptr<Exchange::Package> s_ImportPkg;    // set only by TakeImportPkg
+    Exchange::MessageChecks            s_ImportChecks; // s_ImportPkg's: its messages are read once, not every frame (SEC-097)
     Exchange::Options                  s_ImportOpt;
     // "Note where it came from": ticked again for every import (Exchange::SourceNoteLine).
     bool                               s_ImportNoteSource = true;
@@ -13803,6 +13804,12 @@ namespace
     std::optional<nlohmann::json> s_UndoImport; // the library before the last import
     std::string                   s_UndoText;
     bool                          s_UndoIsRestore = false; // from a backup (Restore tab), not an import
+
+    void TakeImportPkg(Exchange::Package aPkg)
+    {
+        s_ImportPkg    = std::make_unique<Exchange::Package>(std::move(aPkg));
+        s_ImportChecks = Exchange::CheckMessages(s_ImportPkg->Items);
+    }
 
     void LoadImport(Exchange::Package aPkg, bool aPasted = false)
     {
@@ -13831,7 +13838,7 @@ namespace
             s_LibraryName = Exchange::ChatShortsFolderName();
             Exchange::WrapInFolder(aPkg, s_LibraryName);
         }
-        s_ImportPkg = std::make_unique<Exchange::Package>(std::move(aPkg));
+        TakeImportPkg(std::move(aPkg));
     }
 
     // Switches what step 1 reads. Each starts with its own defaults: hotkeys are off (see
@@ -14749,7 +14756,7 @@ namespace
         s_ImportTextAs = aAs;
         s_ImportOpt.PerItem.clear(); // keyed by the old package's nodes
         s_ImportOpt.Unselected.clear();
-        s_ImportPkg = std::make_unique<Exchange::Package>(std::move(pkg));
+        TakeImportPkg(std::move(pkg));
     }
 
     // One macro or one for each line: only for a text that can be read both ways. The text is read
@@ -14892,7 +14899,7 @@ namespace
         for (const std::string& w : s_ImportPkg->Warnings) ImGui::TextColored(kWarnColor, "%s", w.c_str());
 
         // Built every frame against the live library, so the preview is always what Import does.
-        const Exchange::Plan plan = Exchange::BuildPlan(s_Tree, *target, s_ImportPkg->Items, s_ImportOpt);
+        const Exchange::Plan plan = Exchange::BuildPlan(s_Tree, *target, s_ImportPkg->Items, s_ImportOpt, s_ImportChecks);
 
         ImGui::Separator();
         ImGui::TextUnformatted(pack ? T("Check the preview") : T("3. Check the preview"));

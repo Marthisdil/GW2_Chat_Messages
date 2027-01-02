@@ -253,6 +253,41 @@ namespace
         CHECK(plan2.TooLong == 2 && !plan2.Items[0].TooLong && plan2.Items[1].TooLong && plan2.Items[2].TooLong);
     }
 
+    // Each message is read once for a package, and the plan only looks the answers up (SEC-097).
+    void TestMessageChecks()
+    {
+        const auto chain = [](const std::string& aMessage)
+        {
+            std::string text = R"({"format":4,"root":{"children":[]},"schedule_chains":{"children":[{"type":"schedule_chain","name":"C","children":[)"
+                               R"({"type":"macro","name":"First","lines":[{"message":")" + aMessage + R"("}]})";
+            for (int i = 2; i <= 20; i++) text += R"(,{"type":"macro","name":"S)" + std::to_string(i) + R"(","same_message":true})";
+            return FromJsonText(text + "]}]}}");
+        };
+        Tree t;
+        const Package pkg = chain("{txt a}" + std::string(250, 'a'));
+        CHECK(pkg.Ok());
+        if (!pkg.Ok()) return;
+        MessageChecks checks = CheckMessages(pkg.Items);
+        CHECK(checks.size() == 1); // the first stage's, for all 20
+        const Plan plan = BuildPlan(t, t.Root(), pkg.Items, Options{}, checks);
+        CHECK(plan.NewMacros == 20 && plan.TooLong == 20 && plan.UsesRemoved == 20);
+        const Plan alone = BuildPlan(t, t.Root(), pkg.Items, Options{});
+        CHECK(alone.TooLong == 20 && alone.UsesRemoved == 20);
+        // Other answers give other flags: the plan doesn't read the messages.
+        for (auto& c : checks) c.second = MessageCheck{};
+        const Plan told = BuildPlan(t, t.Root(), pkg.Items, Options{}, checks);
+        CHECK(told.NewMacros == 20 && told.TooLong == 0 && told.UsesRemoved == 0);
+
+        // Every section and folder is looked at, and a macro without an answer is read.
+        const Package all = FromJsonText(R"({"format":4,"root":{"children":[{"type":"folder","name":"F","children":[
+            {"type":"macro","name":"A","lines":[{"message":"{txt a}"}]}]}]},
+            "chains":{"children":[{"type":"chain","name":"B","children":[{"type":"macro","name":"B1","lines":[{"message":"b"}]}]}]},
+            "scheduled":{"children":[{"type":"macro","name":"D","lines":[{"message":"{json d}"}]}]}})");
+        CHECK(all.Ok() && CheckMessages(all.Items).size() == 3);
+        const Plan read = BuildPlan(t, t.Root(), all.Items, Options{}, MessageChecks{});
+        CHECK(read.NewMacros == 3 && read.UsesRemoved == 2 && read.TooLong == 0);
+    }
+
     void TestListReadAs()
     {
         // A list that starts with a placeholder isn't JSON; anything that can be JSON still is.
@@ -1354,6 +1389,7 @@ void RunExchangeTests()
     TestListRows();
     TestListNames();
     TestListLimits();
+    TestMessageChecks();
     TestListReadAs();
     TestNotUtf8();
     TestReadJson();

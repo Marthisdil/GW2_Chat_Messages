@@ -376,9 +376,9 @@ namespace
 
     // A line that's too long whatever its placeholders are filled in with. One that may fit is left
     // out: its real length is only known, and checked, when it's sent.
-    bool HasTooLong(const Node& aMacro)
+    bool HasTooLong(const Node& aMessage)
     {
-        for (const Line& l : MacroTree::MessageOf(aMacro).Lines)
+        for (const Line& l : aMessage.Lines)
         {
             if (!ChatLine::IsTooLong(l)) continue;
             Line command; // its command and the space after it
@@ -388,11 +388,23 @@ namespace
         return false;
     }
 
-    bool UsesRemoved(const Node& aMacro)
+    bool UsesRemoved(const Node& aMessage)
     {
-        for (const Line& l : MacroTree::MessageOf(aMacro).Lines)
+        for (const Line& l : aMessage.Lines)
             if (Placeholders::UsesRemoved(l.Message) || Placeholders::UsesRemoved(l.WhisperTo)) return true;
         return false;
+    }
+
+    // aMessage: the macro that has the lines (MacroTree::MessageOf).
+    Exchange::MessageCheck CheckMessage(const Node& aMessage) { return {UsesRemoved(aMessage), HasTooLong(aMessage)}; }
+
+    void CheckFolder(const Node& aFolder, Exchange::MessageChecks& aOut)
+    {
+        for (const auto& c : aFolder.Children)
+        {
+            if (c->IsFolder()) CheckFolder(*c, aOut);
+            else if (&MacroTree::MessageOf(*c) == c.get()) aOut.emplace(c.get(), CheckMessage(*c));
+        }
     }
 
     struct Planner
@@ -400,6 +412,7 @@ namespace
         const Exchange::Options& Opt;
         Exchange::Plan&          Out;
         const HotkeyOwners&      Mine;
+        const Exchange::MessageChecks& Checks;
         std::set<const Node*>    Gone; // the user's items inside a folder this import replaces
 
         void MarkGone(const Node& aFolder)
@@ -415,9 +428,12 @@ namespace
         void Flag(const Node& aSrc, Exchange::PlanItem& aItem, const Node* aReplaced)
         {
             using Exchange::EHotkeyRisk;
-            aItem.UsesRemoved = UsesRemoved(aSrc);
+            const Node& message = MacroTree::MessageOf(aSrc);
+            const auto  known   = Checks.find(&message);
+            const Exchange::MessageCheck check = known != Checks.end() ? known->second : CheckMessage(message);
+            aItem.UsesRemoved = check.UsesRemoved;
             if (aItem.UsesRemoved) Out.UsesRemoved++;
-            aItem.TooLong = HasTooLong(aSrc);
+            aItem.TooLong = check.TooLong;
             if (aItem.TooLong) Out.TooLong++;
             if (!Opt.SourceNote.empty())
             {
@@ -1562,12 +1578,24 @@ namespace Exchange
         return aFolder.IsFolder() && IsSelected(aOptions, aFolder) && AnyUnselectedInside(aOptions, aFolder);
     }
 
+    MessageChecks CheckMessages(const Tree& aPackage)
+    {
+        MessageChecks out;
+        for (const Node* top : {&aPackage.Root(), &aPackage.Chains(), &aPackage.Scheduled(), &aPackage.ScheduleChains()}) CheckFolder(*top, out);
+        return out;
+    }
+
     Plan BuildPlan(const Tree& aTree, const Node& aTarget, const Tree& aPackage, const Options& aOptions)
+    {
+        return BuildPlan(aTree, aTarget, aPackage, aOptions, CheckMessages(aPackage));
+    }
+
+    Plan BuildPlan(const Tree& aTree, const Node& aTarget, const Tree& aPackage, const Options& aOptions, const MessageChecks& aChecks)
     {
         Plan plan;
         HotkeyOwners mine;
         CollectHotkeys(aTree.Root(), mine);
-        Planner planner{aOptions, plan, mine};
+        Planner planner{aOptions, plan, mine, aChecks};
         Dest dest(&aTarget, Tree::FolderLevel(aTarget));
         planner.Children(aPackage.Root(), dest, plan.Items);
         // Chains always go to the top of the Chains tree, whatever the target folder.
