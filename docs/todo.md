@@ -218,6 +218,43 @@ is missing and where. `CONTRIBUTING.md` points to it.
 
 To be brainstormed with the owner later; nothing decided.
 
+### g) Schedule chains in Get packs and the pack library (added 2027-01-02, owner)
+
+**Where it stands:** the addon reads schedule chains from a file and a share code, but **Get packs**
+refuses a pack that has one in every release so far (2027.01.02.1817 too): "The file isn't a pack this
+version can read." So the pack library doesn't let them in yet: its pin stays at `max_format` 3 (owner,
+2027-01-02). The library itself is ready to list and show them ([packs PR
+35](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/pull/35)). In its `packs.json` a pack
+has a `schedule_chains` count, and `tree.schedule_chains` names them with the kind `s`.
+
+**Design first** (`docs/design.md`, "Schedule chains", "Packs, later"):
+- What an update does with a stage's timer, the start time and its days, the sound and the **Same
+  message** tick, above all where the player changed them.
+- What happens to an open box of a chain that an update changes.
+- Start times are the player's PC's time, so a pack's times are right in one time zone only. A kind of
+  start in UTC could come later; our meta packs would need it to carry times.
+
+**Then the addon:**
+- `PackLibrary.cpp`: `HasPackShape` takes one plain folder in Schedule Chains, and the list's tree is
+  read with `schedule_chains` and the kind `s` (`ReadTree`, `ReadNames`).
+- `kSections` in `PackLibrary.cpp`, `PackConnect.cpp` and `PackUpdate.cpp` gets the fourth tree, and
+  `PackUpdate`'s copying and `Fit` take a stage's fields.
+- A pack's mark: `MacroTree` drops `"pack"` in Schedule Chains now; keep it on the pack's folder.
+- The Get packs window shows schedule chains and their stages, and counts them.
+- **Share to the pack library...** shows for schedule chains too (`Ui.cpp` leaves it out now).
+- Tests, the wiki, translations of new texts, the changelog, in-game checks and pictures.
+- Downloaded packs can then bring more, an untrusted input: the release likely needs the full audit.
+
+**Then the packs repository,** after that release:
+- Move the pin to it and set `max_format` to 4.
+- Set `SERIES_SINCE` in `scripts/build_site.py` to it, so older versions say to update.
+- Bring back the sample pack of commit `3c52f20`.
+- Take "Get packs in the game can't add them yet" out of `site/app.js`.
+
+**Difficulty:** medium to large. **Model:** Opus, effort high (imports, downloads and saved files).
+
+**Advanced option?** No (proposed): schedule chains aren't behind it, and getting a pack sends nothing.
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1. The chain pack library and the meta
