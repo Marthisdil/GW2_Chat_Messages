@@ -19,6 +19,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - A pasted text or a .txt file with two or more lines has the same choice under **Import...**: **One macro with all lines**, as
     before, or **One macro per line**. At most 500 macros at once.
 - The import preview now marks a macro with a line that's too long for the game's chat (**TOO LONG**).
+- When you point at a macro to read its lines, a squad broadcast now says so: **(broadcast)**, or **(broadcast to subgroup 3)**.
+  Before, it looked like a normal squad message, also in the import preview.
 - **All your hotkeys in one window.** Click **Hotkeys** in the library's toolbar, or right-click the chat bubble icon > **Hotkeys**.
   Each row has the key, the macro, its folder, where it sends and where it works. Mouse buttons are listed too.
   - Click a column to sort by it, and a row to open its macro.
