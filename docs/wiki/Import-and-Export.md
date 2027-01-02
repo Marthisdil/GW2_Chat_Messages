@@ -105,6 +105,8 @@ Do you keep your callouts in Notepad or Discord? They can all become macros at o
 
 ![The Import window with a pasted list: one macro per line](../images/paste-list.png)
 
+![A clip: a copied list of callouts, New then Paste a list, Paste from clipboard, the Guild folder picked, one line unticked, Import selected, the new macros in the library and Undo import](../images/clip-paste-a-list.gif)
+
 Whenever a pasted text or a .txt file has two or more lines, the Import window lets you choose, also when you opened it
 with **Import...**:
 

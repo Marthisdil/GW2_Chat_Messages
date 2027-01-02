@@ -85,8 +85,9 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | `clip-filters.gif` | Filters | A macro and a folder limited to WvW, **Only active in** ticked | 19 s |
 | `clip-restore.gif` | Backups and restore | A deleted macro back from the trash bin, then a backup restored | 28 s |
 | `clip-button-boxes.gif` | Button boxes | Two on-screen buttons dragged into a button box, a square moved to another place, and a chain's window opened from its square | 18 s |
+| `clip-paste-a-list.gif` | Import and export, "A list: one macro per line" | A copied list, **New** > **Paste a list...**, **Paste from clipboard**, a folder picked, a line unticked, the new macros and **Undo import** | 26 s |
 
-These thirteen cover what the addon does now. New features can need more: see below.
+These fourteen cover what the addon does now. New features can need more: see below.
 
 ## When a feature needs a clip
 
@@ -116,7 +117,6 @@ each task, and at most two on a page.
 
 | Clip | Wiki page | What it shows | Length | Suggested |
 |---|---|---|---|---|
-| `clip-paste-a-list.gif` | Import and export | A list copied from a text, **New** > **Paste a list...**, **Paste from clipboard**, the macros in the preview, **Import selected** and the library with the new macros | about 20 seconds | 2027-01-01 |
 
 ## What's never faked
 

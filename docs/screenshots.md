@@ -210,6 +210,7 @@ screen a clip shows runs its script again and replaces the file in `docs/images/
 | `clip-filters.gif` | `clip-filters.txt` | A macro's and a folder's **Where it's active** with the game modes, faded items and a folder's `[WvW]` in the tree, and the tree with **Only active in** ticked | Filters |
 | `clip-restore.gif` | `clip-restore.txt` | A macro's right-click menu with **Delete**, the trash bin open with an item selected, the settings' **Backups** and **Restore** tabs, the question before a restore, and the library after it with **Undo restore** | Backups and restore |
 | `clip-button-boxes.gif` | `clip-button-boxes.txt` | A button box with two squares; an on-screen button and a chain's window dragged in by their grips, a square dragged to the front, and the chain's window opened from its square | Button boxes |
+| `clip-paste-a-list.gif` | `clip-paste-a-list.txt` | A list of callouts on a card, the **New** menu, the Import window after **Paste from clipboard**, the folder picked, one line unticked, the new macros in the library and **Undo import** | Import and export |
 
 ## Done
 
