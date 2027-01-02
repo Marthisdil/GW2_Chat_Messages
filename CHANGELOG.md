@@ -5,39 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2027.01.02.1817] - 2027-01-02 (Rel)
+
 ### Added
-- **Broadcast to one subgroup.** A squad line with **Broadcast** ticked has a new dropdown next to it: **Whole squad**, or
-  **Subgroup 1** to **Subgroup 15**. Only that subgroup gets the message on its screen.
-  - The subgroup is written at the start of the message, like `/3 Move to B`, so you can type it too. The game doesn't show it.
-  - When you can't broadcast, it's left out and the line goes out as a normal squad message, as before.
-- **Broadcast as a lieutenant.** Tick **I'm a lieutenant: broadcast too** in the settings' **General** tab, and your **Broadcast**
-  lines go out as broadcasts, as they do for the commander. It's off again each time you start the game.
-- **Paste a list, get macros.** Do you keep your callouts in Notepad or Discord? Copy them and click **New** > **Paste a list...**:
-  every line becomes a macro of its own, named after its first words.
-  - You see them all in the Import window before anything is added, and **Undo import** takes them all back.
-  - Bullets and numbers in front of a line are taken off. Lines like `/d ! Stack` go to the right channel.
-  - A pasted text or a .txt file with two or more lines has the same choice under **Import...**: **One macro with all lines**, as
-    before, or **One macro per line**. At most 500 macros at once.
-- The import preview now marks a macro with a line that's too long for the game's chat (**TOO LONG**).
-- When you point at a macro to read its lines, a squad broadcast now says so: **(broadcast)**, or **(broadcast to subgroup 3)**.
-  Before, it looked like a normal squad message, also in the import preview.
-- **All your hotkeys in one window.** Click **Hotkeys** in the library's toolbar, or right-click the chat bubble icon > **Hotkeys**.
-  Each row has the key, the macro, its folder, where it sends and where it works. Mouse buttons are listed too.
-  - Click a column to sort by it, and a row to open its macro.
-  - What's wrong with a hotkey is under its row: another macro on the same key, a Nexus keybind, a game key, another program's
-    Windows shortcut, or a mouse button without Ctrl, Alt or Shift. **Only problems** leaves out the rest.
-  - **Copy as text** copies the list for a guild note or to print, without the names of people you whisper.
-- **Any colour you like, not only one of eight.** The colour wheel at the end of a folder's, chain's or schedule chain's
-  **Colour:** row opens a picker: drag on the wheel, or type a **hex**, **RGB** or **HSV** code.
-  - The new colour shows at once. **OK** or a click elsewhere keeps it, **Cancel** puts the old one back.
-  - Your last 8 colours are at the bottom, to use again. A yellow line tells you when a name is hard to read in a colour.
-  - It goes along in exports, share codes and packs. An older version of the addon shows the usual colour instead, and keeps yours.
-  - A square in a button box can have any colour too, and so can its symbol (**Change look...**).
-- **Brazilian Portuguese (Português Brasileiro).** Pick it in the **Language** dropdown, or leave **Follow Nexus** on. It's a
-  machine translation that no native speaker has checked yet: corrections are very welcome. What the game shows on its own
-  screen (channel names, game modes, the names of its settings) stays in English, and so do map names.
-- **The meta chain packs are translated into Brazilian Portuguese too**, all 12 of them, by machine. They aren't in the macro
-  pack library yet.
 - **Button boxes: many on-screen buttons in one small window**, as coloured squares. Make one with **New** > **Button box...**,
   then drag your buttons into it, or right-click it > **Add...** to pick macros, folders, chains, scheduled macros and
   schedule chains.
@@ -59,8 +29,40 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   folders. Right-click one in the quick menu > **Pin to Favourites**, or tick **Favourite** in its details. A click on a pinned
   chain sends its current step and leaves the chain on it. A click on a scheduled macro or a schedule chain only opens its box.
   The 10 places are shared by all of them.
+- **Paste a list, get macros.** Do you keep your callouts in Notepad or Discord? Copy them and click **New** > **Paste a list...**:
+  every line becomes a macro of its own, named after its first words.
+  - You see them all in the Import window before anything is added, and **Undo import** takes them all back.
+  - Bullets and numbers in front of a line are taken off. Lines like `/d ! Stack` go to the right channel.
+  - A pasted text or a .txt file with two or more lines has the same choice under **Import...**: **One macro with all lines**, as
+    before, or **One macro per line**. At most 500 macros at once.
+- **All your hotkeys in one window.** Click **Hotkeys** in the library's toolbar, or right-click the chat bubble icon > **Hotkeys**.
+  Each row has the key, the macro, its folder, where it sends and where it works. Mouse buttons are listed too.
+  - Click a column to sort by it, and a row to open its macro.
+  - What's wrong with a hotkey is under its row: another macro on the same key, a Nexus keybind, a game key, another program's
+    Windows shortcut, or a mouse button without Ctrl, Alt or Shift. **Only problems** leaves out the rest.
+  - **Copy as text** copies the list for a guild note or to print, without the names of people you whisper.
+- **Any colour you like, not only one of eight.** The colour wheel at the end of a folder's, chain's or schedule chain's
+  **Colour:** row opens a picker: drag on the wheel, or type a **hex**, **RGB** or **HSV** code.
+  - The new colour shows at once. **OK** or a click elsewhere keeps it, **Cancel** puts the old one back.
+  - Your last 8 colours are at the bottom, to use again. A yellow line tells you when a name is hard to read in a colour.
+  - It goes along in exports, share codes and packs. An older version of the addon shows the usual colour instead, and keeps yours.
+  - A square in a button box can have any colour too, and so can its symbol (**Change look...**).
+- **Broadcast to one subgroup.** A squad line with **Broadcast** ticked has a new dropdown next to it: **Whole squad**, or
+  **Subgroup 1** to **Subgroup 15**. Only that subgroup gets the message on its screen.
+  - The subgroup is written at the start of the message, like `/3 Move to B`, so you can type it too. The game doesn't show it.
+  - When you can't broadcast, it's left out and the line goes out as a normal squad message, as before.
+- **Broadcast as a lieutenant.** Tick **I'm a lieutenant: broadcast too** in the settings' **General** tab, and your **Broadcast**
+  lines go out as broadcasts, as they do for the commander. It's off again each time you start the game.
+- **Brazilian Portuguese (Português Brasileiro).** Pick it in the **Language** dropdown, or leave **Follow Nexus** on. It's a
+  machine translation that no native speaker has checked yet: corrections are very welcome. What the game shows on its own
+  screen (channel names, game modes, the names of its settings) stays in English, and so do map names.
+- **The meta chain packs are translated into Brazilian Portuguese too**, all 12 of them, by machine. They aren't in the macro
+  pack library yet.
 
 ### Changed
+- The import preview now marks a macro with a line that's too long for the game's chat (**TOO LONG**).
+- When you point at a macro to read its lines, a squad broadcast now says so: **(broadcast)**, or **(broadcast to subgroup 3)**.
+  Before, it looked like a normal squad message, also in the import preview.
 - The limit of 50 on-screen buttons and open boxes now counts the squares in button boxes too. An open box of a scheduled macro
   that has a square takes no place of its own.
 - The quick menu's **Recently sent** no longer lists what you send from a chain, a schedule chain or a scheduled macro, so your

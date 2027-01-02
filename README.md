@@ -18,8 +18,8 @@ chat for you, from a hotkey, a menu or a button.
 - **Folders:** keep macros in folders nested up to 6 levels deep (for example
   expansion › map › event), or at the top level. The library is sorted A–Z, or arrange it by hand.
   A search box finds macros by name, line text, hotkey or note. A macro shows its channel by colour,
-  and in words too if you like (`[Party + Say]`). Give a folder a colour so *Raids* or *WvW*
-  stands out.
+  and in words too if you like (`[Party + Say]`). Give a folder any colour you like, so *Raids* or
+  *WvW* stands out.
 - **Chains:** put macros in order in a chain under **Chains** in the library, for a meta train or
   another event. Chain macros have no hotkeys, so nothing is sent out of order. Drag macros in,
   copy them, or make a chain from a folder. A small on-screen window shows the current step:
@@ -52,10 +52,12 @@ chat for you, from a hotkey, a menu or a button.
     work too, with Ctrl, Alt or Shift. The left and right mouse buttons can never be hotkeys,
     not even with Ctrl, Alt or Shift: you click them all the time, and in GW2 Ctrl+click and
     Shift+click already do things (chat links, targeting), so a macro would go off by accident.
-    The editor warns when a key is one of your game keys or a Nexus keybind (like F1 or Ctrl+T).
+    The editor warns when a key is one of your game keys or a Nexus keybind (like F1 or Ctrl+T), and the
+    **Hotkeys** window lists every key with what it sends and what's wrong with it.
   - **Quick menu:** right-click the chat bubble icon in the Nexus bar for nested menus, or press a
     key you choose to open it as a small window that stays open until you send, opens folders in
-    place and can be dragged or kept in one spot. Your favourites and the macros you sent last are at the top.
+    place and can be dragged or kept in one spot. Your favourites (macros, folders, chains
+    and scheduled macros) and the macros you sent last are at the top.
   - **On-screen buttons:** tick **Show a button on the screen** for a macro or a folder (or use
     **New** > **Button** in the library) and a small button appears on the screen. Click a
     macro's button to send it, or a folder's to open a list of what's in it beside the button.
@@ -123,6 +125,10 @@ chat for you, from a hotkey, a menu or a button.
 ![The Share to the pack library window, filled in](docs/images/pack-share.png)
 
 ![The quick menu](docs/images/quick-menu.png)
+
+![A button box with coloured squares](docs/images/button-box.png)
+
+![The Hotkeys window](docs/images/hotkeys-window.png)
 
 ## Quick start
 
