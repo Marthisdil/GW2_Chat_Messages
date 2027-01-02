@@ -1007,8 +1007,10 @@ namespace
     {
         if (aLine.UnknownChannel.empty())
         {
-            const std::string words = BroadcastWords(aLine);
-            ImGui::TextColored(ChannelColorVec(aLine.Channel), "%s%s%s", words.c_str(), words.empty() ? "" : " ", ChatLine::TypedText(aLine).c_str());
+            std::string text = BroadcastWords(aLine);
+            if (!text.empty()) text += ' ';
+            text += ChatLine::TypedText(aLine);
+            ImGui::TextColored(ChannelColorVec(aLine.Channel), "%s", text.c_str()); // only a bare "%s" shows more than 3072 bytes
         }
         else
             ImGui::TextColored(kErrorColor, "? %s  %s", aLine.UnknownChannel.c_str(), aLine.Message.c_str());
