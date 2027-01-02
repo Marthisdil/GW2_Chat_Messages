@@ -21,19 +21,31 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Ten releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Eleven releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
 2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
 fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros), 2026.12.28.2303
 (Get packs and sounds for scheduled macros), 2026.12.31.0551 (schedule chains, and sharing and
-rating packs) and 2027.01.01.0000 (the Ctrl+Z crash fix). **The current version is
-2027.01.01.0000** (published 2027-01-01 UTC). The addon has been listed in Raidcore's library
-since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
+rating packs), 2027.01.01.0000 (the Ctrl+Z crash fix) and 2027.01.02.1817 (button boxes and
+Brazilian Portuguese, among others). **The current version is 2027.01.02.1817** (published
+2027-01-02 UTC). The addon has been listed in Raidcore's library since about 2026-12-09:
+https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
 
-**Now (2027-01-01):** 2027.01.01.0000 is out, and it has only the fix for the Ctrl+Z crash.
-**Button boxes** (section 7, item ll) and **Brazilian Portuguese** are in `main` and wait for the
-next release, which needs its in-game checks first (`docs/in-game-tests.md`, "Before the next
-release") and the full security audit (`docs/security-findings.md`).
+**Now (2027-01-02):** 2027.01.02.1817 is out. It released:
+- **Button boxes** (section 7, item ll).
+- **Broadcasts** to one subgroup and as a lieutenant (items mm and nn).
+- **All your hotkeys in one window** (item oo).
+- **Paste a list, get macros** (item pp).
+- **Brazilian Portuguese** (item e below).
+- Also: any colour from a colour picker, chains and scheduled macros as favourites, and a fix for a
+  slow Import window.
+
+**What's next:**
+- Microsoft's answer on the VirusTotal flag.
+- The macro pack library's pin (`scripts/pack_check_pin.json` in its repository) moving to `655b58e`,
+  then the import of the Portuguese meta packs.
+- The 197 open in-game checks (`docs/in-game-tests.md`, "What to run next"). The release didn't wait
+  for the new ones (owner, 2027-01-02).
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -182,12 +194,12 @@ in `docs/design.md`, "Brazilian Portuguese".
 
 - **Built in (2026-12-31):** `localization/pt-br.json`, the fifth built-in language, marked as
   machine-translated. The owner dropped the rule that a native speaker checks it first. No draft
-  file was published.
+  file was published. Released in 2027.01.02.1817.
 - **Chain packs made (2027-01-01, [PR #471](https://github.com/Marthisdil/GW2_Chat_Messages/pull/471)):**
   the 12 official packs in Portuguese (the design's step 4), as sources only
   (`tools/meta_pack/src/pt-br/`), machine-translated.
-- **Left:** importing them into the macro pack library, which waits for the next Rel release and the
-  pin update, and a native speaker's corrections, when someone sends them.
+- **Left:** importing them into the macro pack library, which waits for the pin update (the Rel release
+  it also waited for is out), and a native speaker's corrections, when someone sends them.
 
 **Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
 `привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
@@ -1801,32 +1813,33 @@ again to flag changed wiki pages.
 Details: `docs/design.md`, "Button boxes". A small window of coloured squares that does the work of many
 on-screen buttons: macros, folders, chains, scheduled macros and schedule chains. Advanced options: no.
 
-**Merged, not released yet:** it waits for the next release, with the in-game checks (session BA, and AV1 and
-AV3 again) and the full security audit first.
+**Released in 2027.01.02.1817**, after the security audit. **Still owed:** the open in-game checks of session BA, and
+AV1 and AV3 again
+(`docs/in-game-tests.md`, "What to run next").
 
 **The owner's words:** "brainstorm the idea of a single button/container that can hold a variety of
 things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
 they were using 6-7 different buttons on their screen for things. so i told them i'd brainstorm about
 it."
 
-### mm) ~~Broadcast to a subgroup~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #484](https://github.com/Marthisdil/GW2_Chat_Messages/pull/484), merged 2027-01-02, not released yet; was 1a a)
+### mm) ~~Broadcast to a subgroup~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #484](https://github.com/Marthisdil/GW2_Chat_Messages/pull/484), merged 2027-01-02, released in 2027.01.02.1817; was 1a a)
 
 Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". A Broadcast line can go to one
 subgroup, 1 to 15. "My subgroup" was left out: in game it isn't a broadcast. Advanced options: no.
 
-### nn) ~~Broadcast as a lieutenant~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #484](https://github.com/Marthisdil/GW2_Chat_Messages/pull/484), merged 2027-01-02, not released yet; was 1a b)
+### nn) ~~Broadcast as a lieutenant~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #484](https://github.com/Marthisdil/GW2_Chat_Messages/pull/484), merged 2027-01-02, released in 2027.01.02.1817; was 1a b)
 
 Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". A setting the player ticks,
 **I'm a lieutenant: broadcast too**, off at every start of the game. Advanced options: no.
 
-### oo) ~~A hotkey overview and printable cheat sheet~~ (added 2026-12-14, suggested; built 2027-01-01, [PR #481](https://github.com/Marthisdil/GW2_Chat_Messages/pull/481), merged 2027-01-02, not released yet; was 1a c; was 6h)
+### oo) ~~A hotkey overview and printable cheat sheet~~ (added 2026-12-14, suggested; built 2027-01-01, [PR #481](https://github.com/Marthisdil/GW2_Chat_Messages/pull/481), merged 2027-01-02, released in 2027.01.02.1817; was 1a c; was 6h)
 
 Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". The **Hotkeys** window, with
 the problems marked and **Copy as text**. Advanced options: no.
 
 The idea of showing it on the screen while you play is still open: section 6, item t.
 
-### pp) ~~Paste a list, get macros~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #482](https://github.com/Marthisdil/GW2_Chat_Messages/pull/482) and [PR #483](https://github.com/Marthisdil/GW2_Chat_Messages/pull/483), merged 2027-01-02, not released yet; was 3g)
+### pp) ~~Paste a list, get macros~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #482](https://github.com/Marthisdil/GW2_Chat_Messages/pull/482) and [PR #483](https://github.com/Marthisdil/GW2_Chat_Messages/pull/483), merged 2027-01-02, released in 2027.01.02.1817; was 3g)
 
 Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". The Import window offers
 **One macro per line**, and **New** > **Paste a list...** opens it that way. Advanced options: no.
