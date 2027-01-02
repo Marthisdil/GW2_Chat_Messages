@@ -143,7 +143,8 @@ namespace Exchange
     // Raw text with one macro for each row, in the text's order. Blank rows and rows without a
     // message (only a channel command, say) are skipped. A macro is named after its message
     // (ListMacroName), with " (2)", " (3)" for names already in the list. At most kMaxListMacros:
-    // a warning says how many more rows there were. aTakeOffMarks: see TakeOffMark.
+    // a warning says how many more rows there were. Spaces at the start of a row are left out.
+    // aTakeOffMarks: see TakeOffMark.
     Package FromList(const std::string& aName, const std::string& aText, bool aTakeOffMarks);
     // The row without the mark of a list item at its start: one "-", "*", bullet or en dash, or a
     // number with "." or ")", when a space follows ("3 adds left" stays whole). The spaces around
@@ -258,7 +259,7 @@ namespace Exchange
         std::vector<PlanItem> Children;       // folders: what happens inside
         // Macros that are imported (new, renamed or replacing), for the preview's flags:
         bool        UsesRemoved = false;      // a line uses {txt} or {json}, which were removed: it isn't sent
-        bool        TooLong = false;          // a line is too long for chat (ChatLine::IsTooLong): it isn't sent
+        bool        TooLong = false;          // a line is too long for chat, whatever its placeholders become: it isn't sent
         // It has something from a newer version (MacroTree::HasNewerData; a folder: its own fields):
         // kept, but not used, and a line for an unknown channel isn't sent.
         bool        FromNewer = false;

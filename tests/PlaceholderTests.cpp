@@ -150,6 +150,12 @@ static void TestHas()
     CHECK(!UsesRemoved("{txt"));
     CHECK(!UsesRemoved("{txt a {b}")); // the inner one counts, as in Expand
     CHECK(!UsesRemoved(""));
+    // LeastLength: UTF-16 units without the known placeholders.
+    CHECK(LeastLength("") == 0 && LeastLength("abc") == 3);
+    CHECK(LeastLength("a{time}b{Random 1 20}") == 2);
+    CHECK(LeastLength("{smile}") == 7 && LeastLength("{txt a}") == 7); // not filled in
+    CHECK(LeastLength("{{time}}") == 2 && LeastLength("{time") == 5 && LeastLength("}{map}") == 1);
+    CHECK(LeastLength("\xC3\xA4\xF0\x9F\x98\x80{hour}") == 3);
     CHECK(HasPlaceholders("{{time}"));
     CHECK(!HasPlaceholders("{time"));
     // SEC-028: one pass, not a scan to the next "}" per "{" (run every frame in the preview).
@@ -158,6 +164,7 @@ static void TestHas()
         const auto start = std::chrono::steady_clock::now();
         CHECK(!UsesRemoved(braces));
         CHECK(!HasPlaceholders(braces + "}"));
+        CHECK(LeastLength(braces + "}") == braces.size() + 1);
         CHECK(UsesRemoved(braces + "txt}"));
         // Expand too (on the sender thread, but a send shouldn't take minutes).
         CHECK(X(braces) == braces);

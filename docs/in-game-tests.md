@@ -1106,7 +1106,7 @@ and from a share code.
 build give `Test` a colour of your own and export it. Put the release's DLL in, start the game and import the file: the preview marks
 `Test` **NEWER VERSION**, and it's the usual pale yellow in the library. Close the game, put this build back and start it: both have your colour.
 
-**J18. [P3] Paste a list.** *(new, 2027-01-01)* In Notepad write six lines and copy them: `- Stack on the tag`, `/d ! Move now`,
+**J18. [P3] Paste a list.** *(new, 2027-01-01)* In Notepad write six lines and copy them: `- Stack on the tag`, `/d ! Move now` with two spaces in front,
 an empty line, `1. Stack on the tag`, `3 adds left` and a line of over 200 characters. Select the `Test` folder and click **New** >
 **Paste a list...**: the Import window comes to the front and says what to do. Click **Paste from clipboard**: five macros are listed, going into
 `Test`: `Stack on the tag`, `Move now`, `Stack on the tag (2)`, `3 adds left`, and the long one marked **TOO LONG**. Point at `Move now`: a

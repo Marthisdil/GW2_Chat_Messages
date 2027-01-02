@@ -222,6 +222,24 @@ bool Placeholders::HasPlaceholders(const std::string& aText)
     return AnyName(aText, [](const std::string& aName) { return !aName.empty() && IsKnown(aName); });
 }
 
+size_t Placeholders::LeastLength(const std::string& aText)
+{
+    size_t units = 0, unitsAtOpen = 0;
+    size_t open = std::string::npos; // the last "{" not yet closed, as in AnyName
+    for (size_t i = 0; i < aText.size(); i++)
+    {
+        const unsigned char c = static_cast<unsigned char>(aText[i]);
+        if (c == '{') { open = i; unitsAtOpen = units; }
+        if ((c & 0xC0) != 0x80) units += c >= 0xF0 ? 2 : 1; // as ChatLine::Utf16Length counts
+        if (c != '}' || open == std::string::npos) continue;
+        size_t end = open + 1;
+        while (end < i && aText[end] != ' ') end++;
+        if (IsKnown(Lower(aText.substr(open + 1, end - open - 1)))) units = unitsAtOpen;
+        open = std::string::npos;
+    }
+    return units;
+}
+
 bool Placeholders::UsesRemoved(const std::string& aText)
 {
     return AnyName(aText, [](const std::string& aName) { return IsRemoved(aName); });

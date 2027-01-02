@@ -6082,11 +6082,14 @@ there already), not a window of its own with a text box, which would need all fo
 **As built:** `Exchange::FromList` splits and names (`TakeOffMark`, `ListMacroName`). A package read from one text keeps that
 text (`ListText`), and `ReadAs` reads it again the other way; the Import window calls it only when a choice changes.
 - The mark is taken off after spaces in front of it too, and the spaces after it go along. Only one mark goes: `1. - a` is `- a`.
+- Spaces at the start of a row are left out, ticked or not, so an indented `/d ! Stack` is a squad broadcast too.
+- A pasted text that starts with `{` is JSON only when a name in quotes or `}` comes next: a list can start with `{time}`.
 - A list with only one line that isn't blank gets no choice, and becomes one macro as always.
 - The choice stays while the window is open, and is back on **One macro with all lines** the next time. **Paste a list...** starts the
   window again: a preview that was open closes (nothing of it was added).
 - The import preview now marks a macro with a line over 199 characters, **TOO LONG**, for every kind of import: until now
-  only the editor did.
+  only the editor did. A line with placeholders is marked only when it's too long whatever they're filled in with
+  (`Placeholders::LeastLength`).
 
 ## Implementation phases (one small PR each)
 
