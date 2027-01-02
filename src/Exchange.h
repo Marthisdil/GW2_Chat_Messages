@@ -14,6 +14,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include <nlohmann/json_fwd.hpp>
@@ -299,11 +300,23 @@ namespace Exchange
         size_t Changes() const { return NewFolders + NewMacros + Replaced; }
     };
 
+    // What reading a macro's whole message tells (PlanItem's flags of the same names). A message from a file can be
+    // megabytes, and a schedule chain's stages can all repeat one, so each is read once, not in every frame (SEC-097).
+    struct MessageCheck
+    {
+        bool UsesRemoved = false;
+        bool TooLong     = false;
+    };
+    using MessageChecks = std::unordered_map<const Node*, MessageCheck>; // by the node that has the message (MessageOf)
+    MessageChecks CheckMessages(const Tree& aPackage);
+
     // What importing aPackage into aTarget (a folder of aTree) would do. Changes nothing.
     // Imported macros are flagged when they use a removed placeholder ({txt}, {json}), or when their
     // hotkey has no modifier or is one aTree already uses. Replace never brings such a hotkey, even with Keep
     // hotkeys ticked (HotkeyCleared); other new macros only show the flag.
-    Plan BuildPlan(const Tree& aTree, const Node& aTarget, const Tree& aPackage, const Options& aOptions);
+    // aChecks: CheckMessages of the same package, unchanged since. The Import window builds the plan every frame.
+    Plan BuildPlan(const Tree& aTree, const Node& aTarget, const Tree& aPackage, const Options& aOptions, const MessageChecks& aChecks);
+    Plan BuildPlan(const Tree& aTree, const Node& aTarget, const Tree& aPackage, const Options& aOptions); // reads the messages itself
 
     // --- Where it came from (the note's first line) ---
     // "Imported 2026-12-05 23:41 UTC from Blish HUD (Chat Shorts).": one sentence per kind of

@@ -67,6 +67,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ordinary macros stay in it. The send log still shows every send.
 - A favourite macro you move to **Scheduled** stays a favourite. A click on it then opens its box.
 
+### Fixed
+- The Import window no longer slows the game down while it shows a file with very long messages.
+
 ## [2027.01.01.0000] - 2027-01-01 (Rel)
 
 ### Fixed

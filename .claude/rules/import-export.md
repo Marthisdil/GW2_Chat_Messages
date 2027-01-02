@@ -8,7 +8,7 @@ paths:
 
 - `src/Exchange.*`: import and export: the export format, the Export window's ticks (`Pick`,
   `ExportPickedJson`), reading .json/.txt/folders into a package, the import preview
-  (`BuildPlan`), `Apply`, and the line saying where an imported macro came from
+  (`BuildPlan`, every frame: what needs a macro's whole message is in `CheckMessages`, read once in `TakeImportPkg`, SEC-097), `Apply`, and the line saying where an imported macro came from
   (`SourceNoteLine`, `NoteWithSource`, `Package::Kind`). No Nexus or ImGui dependency. Tested by
   `tests/ExchangeTests.cpp`. A pasted list is `FromList` (one macro for each row); `ReadAs` reads a package's `ListText` again the
   other way, only when a choice changes, never each frame. Exports go to `<addon>\exports\`; the Import window lists
