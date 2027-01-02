@@ -22,8 +22,8 @@ Open it in one of these ways:
   its folders, chains and macros. Every word has to be found, in any order. Case and accents don't
   matter. When the match isn't in the name, the row says where it is.
 - **Type** and **Language** show only packs of that kind. **Language** starts on the addon's own
-  language, and on English when the library has no packs in it (**Portuguese (Brazil)** is one of
-  the languages it has). When your search is only found in other languages, the window says how many and has a
+  language, and on English when that isn't one of the languages in this list (**Portuguese
+  (Brazil)** is one of them). When your search is only found in other languages, the window says how many and has a
   **Show all languages** button.
 - **Only for the map I'm on** shows packs with something for your map.
 - **Only my packs** shows the packs that are in your library.

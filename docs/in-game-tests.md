@@ -1272,9 +1272,9 @@ new order in a pack's chain, and an updated scheduled macro whose box is open.
 import**: it's back in the list. Get it again and delete its folder (to the trash bin): it's back in the list too.
 
 **AW24. [P4] Portuguese packs.** *(new, 2027-01-02)* With the addon's language on
-**Português (Brasil)** (its options page), and no language picked in **Get packs** before (a fresh addon folder, or one
+**Português Brasileiro** (its options page), and no language picked in **Get packs** before (a fresh addon folder, or one
 where you never touched its **Language**): the window starts on **Português (Brasil)** and lists the **(PT-BR)** packs, and a
-selected pack says the same language, not **Outro**. Pick **Alemão** (German) there, restart the game: it stays on German.
+selected pack says the same language, not **Outros**. Pick **Alemão** (German) there, restart the game: it stays on German.
 
 ### T. Saved files: older and newer versions
 
