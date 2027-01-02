@@ -844,7 +844,8 @@ On 2026-12-14 (owner) five ideas were removed (see section 8) and five new ones 
 On 2026-12-31 nine ideas (k to s) were added at the end (suggested by Claude, listed by the owner,
 not rated yet; no player request is behind them, ArenaNet's policy page couldn't be re-read that
 day, and each keeps to one press or click sending one macro). The same day the owner reordered the
-older ideas and moved three of them to section 1a.
+older ideas and moved three of them to section 1a. On 2027-01-02 (owner) item t, left over from the
+built hotkey overview, was added at the end.
 
 ### a) Pause all hotkeys with one switch (added 2026-12-14, suggested) (was 6f)
 
@@ -1108,6 +1109,17 @@ this text can't be sent through chat, so copying is the only way.
   the clipboard is only written on the player's click.
 
 **Advanced option?** No (proposed): it only copies text on a click.
+
+### t) Show your hotkeys on the screen while you play (added 2026-12-31, suggested) (was part of 1a c; was part of 6h)
+
+(suggested 2026-12-31) It could also show on the screen while you play, with only the keys
+active on this map.
+
+Not decided. The **Hotkeys** window it grew from is built
+([PR #481](https://github.com/Marthisdil/GW2_Chat_Messages/pull/481); section 7, item oo), and its design
+(`docs/design.md`, "Hotkey overview") left the on-screen version out of that PR.
+
+**Advanced option?** To be decided with the idea.
 
 ## 7. Completed
 
@@ -1812,8 +1824,7 @@ Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists"
 Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". The **Hotkeys** window, with
 the problems marked and **Copy as text**. Advanced options: no.
 
-**Idea left over, not decided** (suggested 2026-12-31): it could also show on the screen while you play,
-with only the keys active on this map.
+The idea of showing it on the screen while you play is still open: section 6, item t.
 
 ### pp) ~~Paste a list, get macros~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #482](https://github.com/Marthisdil/GW2_Chat_Messages/pull/482) and [PR #483](https://github.com/Marthisdil/GW2_Chat_Messages/pull/483), merged 2027-01-02, not released yet; was 3g)
 
