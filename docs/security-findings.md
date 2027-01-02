@@ -113,7 +113,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-094](#sec-094) | 2026-12-31 22:30 (approx.) | High | `src/Ui.cpp` (every text and number box) | Undo and redo after very long pastes could crash the game: ImGui's own undo code gets its steps wrong | Fixed | PR #465, commit `ced4698`; released in 2027.01.01.0000 |
 | [SEC-095](#sec-095) | 2027-01-02 07:04 | Low | `src/ChatLine.cpp` (`SetSubgroup`) | Taking the subgroup off a broadcast line is very slow on a made-up line of millions of characters: one click in the editor can freeze the game for a minute or more | Fixed | PR #488, commit `4181b75`: in no release before it |
 | [SEC-096](#sec-096) | 2027-01-02 07:15 (approx.) | Low | `src/Ui.cpp` (`DrawLinePreview`) | The import preview shows a squad broadcast as an ordinary squad line (`/d text`), so a file can bring in a broadcast that a commander doesn't see until opening the macro (older) | Fixed | PR #488, commit `5d48092` |
-| [SEC-097](#sec-097) | 2027-01-02 07:40 (approx.) | Low | `src/Exchange.cpp` (`BuildPlan`: `HasTooLong`, `UsesRemoved`) | The import preview reads every message again in every frame, and a schedule chain's message once for each stage that repeats it: a made-up 4 MB file takes the game to 1 or 2 frames a second while the Import window is open (partly older) | Open: waits for the owner's decision | |
+| [SEC-097](#sec-097) | 2027-01-02 07:40 (approx.) | Low | `src/Exchange.cpp` (`BuildPlan`: `HasTooLong`, `UsesRemoved`) | The import preview reads every message again in every frame, and a schedule chain's message once for each stage that repeats it: a made-up 4 MB file takes the game to 1 or 2 frames a second while the Import window is open (partly older) | Fixed | Commit `fab8855` on `claude/release-scan-a-138f6a` (no PR yet) |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1749,8 +1749,11 @@ triage stands as first written.
   chain of 20 stages with that message: 637 and 686 ms, of which the older check took 279 and 312 ms, and the new one 353 and 356 ms. Not tried in the game.
 - **Proposed fix (not applied):** work out the two answers once for each macro when the text is read, keep them with the package (a stage that repeats a message
   takes the answer of the one it repeats), and let `BuildPlan` only look them up. With a test on a chain of 20 such stages.
-- **Decision:** none yet.
-- **Status:** Open. The new check is in no release; the older one is in releases up to 2027.01.01.0000.
+- **Decision (2027-01-02):** the owner chose to fix it, as proposed.
+- **Status:** Fixed: commit `fab8855`, on the branch `claude/release-scan-a-138f6a` (no PR yet). `Exchange::CheckMessages` reads each message once, when the
+  Import window takes the package, and `BuildPlan` looks the answers up. With a test of a chain of 20 such stages. The same two files now take 28 and 30 ms
+  once, and less than 0.01 ms a frame. Not tried in the game. The new check is in no release; the older one is in releases up to 2027.01.01.0000. It changes
+  `Exchange.cpp` and `Exchange.h` (area A) and `Ui.cpp` (area D), so both areas' scans have to run up to this commit or later.
 
 ## Scan log
 
