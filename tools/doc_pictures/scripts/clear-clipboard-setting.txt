@@ -1,5 +1,5 @@
 # docs/screenshots.md #100
-screen 1220 1080
+screen 1220 1120
 scale 1.5
 setup "8. The options page in Nexus"
 setting advanced_options "true"
@@ -12,4 +12,4 @@ move "Clear a picture or file from my clipboard to send a pasted line" partly ri
 wait 700
 expect "What's on the clipboard then is lost"
 texts
-shot clear-clipboard-setting.png at 40 551 773 173
+shot clear-clipboard-setting.png at 40 577 773 173

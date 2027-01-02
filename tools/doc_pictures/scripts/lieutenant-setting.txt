@@ -12,4 +12,4 @@ move "I'm a lieutenant: broadcast too" partly right
 wait 700
 expect "It's off again each time you start the game"
 texts
-shot lieutenant-setting.png at 40 303 773 217
+shot lieutenant-setting.png at 40 431 773 209

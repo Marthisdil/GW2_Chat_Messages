@@ -9,14 +9,16 @@ click "Collapse all"
 click "Raids" partly in "##tree" left
 click "Wing 3" partly in "##tree" left
 click "Boss pull" partly in "##tree"
-click "Whole squad"
+move at 900 900
+wait 300
+click "Whole squad" partly right
 wait 200
-click "Subgroup 3"
+click "Subgroup 3" partly right
 wait 200
 expect "/3 Pull in 5 seconds" partly
-click "Subgroup 3"
+click "Subgroup 3" partly right
 wait 200
 pointer on
-expect "Subgroup 15"
+expect "Subgroup 7" partly
 texts
-shot broadcast-subgroup.png at 494 114 752 500
+shot broadcast-subgroup.png at 494 114 752 380

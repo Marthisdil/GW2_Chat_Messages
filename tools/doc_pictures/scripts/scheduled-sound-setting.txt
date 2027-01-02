@@ -1,5 +1,5 @@
 # docs/screenshots.md #113
-screen 1220 960
+screen 1220 1000
 scale 1.5
 setup "8. The options page in Nexus"
 setting advanced_options "false"
@@ -18,4 +18,4 @@ wait 700
 expect "Chimes"
 expect "70%"
 texts
-shot scheduled-sound-setting.png at 40 364 773 274
+shot scheduled-sound-setting.png at 40 390 773 274

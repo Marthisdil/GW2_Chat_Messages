@@ -11,4 +11,4 @@ move "Wait until I've finished typing in chat" partly right
 wait 700
 expect "seconds (2 to 10)"
 texts
-shot chat-wait-setting.png at 40 303 773 217
+shot chat-wait-setting.png at 40 303 773 212
