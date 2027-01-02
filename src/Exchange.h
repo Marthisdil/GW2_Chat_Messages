@@ -30,6 +30,8 @@ namespace Exchange
     constexpr size_t kMaxFolderFiles = 2000;            // .txt files read from one folder
     constexpr size_t kMaxFolderBytes = 16 * 1024 * 1024; // their text in all (SEC-025)
     constexpr size_t kMaxImportItems = 5000;            // folders + macros in one import
+    constexpr size_t kMaxListMacros  = 500;             // macros from one pasted list
+    constexpr size_t kMaxListName    = 40;              // characters of a message that name its macro
 
     // --- Export ---------------------------------------------------------------------------------
 
@@ -123,7 +125,11 @@ namespace Exchange
         std::string              Source;  // what was read, for display ("Pasted text", a file name)
         bool                     NotOurFormat = false; // valid JSON, but not an export or a library
         ESource                  Kind = ESource::Unknown;
+        // The text it was read from and its macro's name, when the text can also be read as a list
+        // (ReadAs): one pasted text or .txt file with two or more rows that aren't blank. Else empty.
+        std::string              ListText, ListName;
 
+        bool IsListText() const { return !ListText.empty(); }
         bool Ok() const { return Error.empty(); }
     };
 
@@ -133,6 +139,28 @@ namespace Exchange
     Package FromJsonText(const std::string& aText);
     // Raw text (one row per chat line) as one macro called aName.
     Package FromRawText(const std::string& aName, const std::string& aText);
+    // --- A pasted list (docs/design.md, "Paste a list, get macros") ---
+    // Raw text with one macro for each row, in the text's order. Blank rows and rows without a
+    // message (only a channel command, say) are skipped. A macro is named after its message
+    // (ListMacroName), with " (2)", " (3)" for names already in the list. At most kMaxListMacros:
+    // a warning says how many more rows there were. aTakeOffMarks: see TakeOffMark.
+    Package FromList(const std::string& aName, const std::string& aText, bool aTakeOffMarks);
+    // The row without the mark of a list item at its start: one "-", "*", bullet or en dash, or a
+    // number with "." or ")", when a space follows ("3 adds left" stays whole). The spaces around
+    // the mark go too. Any other row is returned as it is.
+    std::string TakeOffMark(const std::string& aRow);
+    // The first words of a message, at most kMaxListName characters and a name's byte limit, cut at
+    // a space where there is one. Never cuts a character in two.
+    std::string ListMacroName(const std::string& aMessage);
+    // How to read a text that can be a list (Package::IsListText).
+    struct TextAs
+    {
+        bool PerLine      = false; // one macro for each row, not one with all of them
+        bool TakeOffMarks = true;  // with PerLine
+    };
+    // The text of aPkg read again that way, with aPkg's Source and Kind. aPkg must be IsListText.
+    Package ReadAs(const Package& aPkg, const TextAs& aAs);
+
     // A share code (ShareCode::IsCode). Untrusted like any import, and read by the same code once
     // it's decoded; a hotkey in one is dropped (this addon never writes one).
     Package FromShareCode(const std::string& aText);
@@ -230,6 +258,7 @@ namespace Exchange
         std::vector<PlanItem> Children;       // folders: what happens inside
         // Macros that are imported (new, renamed or replacing), for the preview's flags:
         bool        UsesRemoved = false;      // a line uses {txt} or {json}, which were removed: it isn't sent
+        bool        TooLong = false;          // a line is too long for chat (ChatLine::IsTooLong): it isn't sent
         // It has something from a newer version (MacroTree::HasNewerData; a folder: its own fields):
         // kept, but not used, and a line for an unknown channel isn't sent.
         bool        FromNewer = false;
@@ -260,6 +289,7 @@ namespace Exchange
         size_t Conflicts = 0;
         // Counts of the PlanItem flags above, over the macros that are imported. HotkeysNoModifier
         // and HotkeysClash count only hotkeys that aren't cleared (they come along if kept).
+        size_t TooLong = 0;
         size_t UsesRemoved = 0, HotkeysNoModifier = 0, HotkeysClash = 0, HotkeysCleared = 0, OwnHotkeysLost = 0;
         size_t FromNewer = 0; // folders and macros imported with FromNewer
         size_t HotkeysChanged = 0; // replaced macros with HotkeyCleared or LosesOwnHotkey (the notice after Import)

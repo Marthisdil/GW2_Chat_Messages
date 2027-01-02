@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cctype>
 #include <fstream>
+#include <map>
 #include <set>
 
 #include <nlohmann/json.hpp>
@@ -150,16 +151,30 @@ namespace
 
     std::string Utf8Name(const fs::path& aPath) { return PathText::Utf8(aPath); } // std::string in C++17
 
+    // A file in another encoding (Windows-1252, say) isn't UTF-8: such bytes would make every
+    // save of the library fail, so they're replaced. False when that made it too big (each
+    // replaced byte takes three: SEC-023, SEC-025).
+    bool RepairText(std::string& aText, bool& aRepaired)
+    {
+        aRepaired = ChatLine::RepairUtf8(aText);
+        return !aRepaired || aText.size() <= Exchange::kMaxTextBytes;
+    }
+
+    std::string RepairedWarning(const std::string& aName)
+    {
+        return Localization::Fmt(TR("\"%s\" isn't saved as UTF-8, so some of its characters couldn't "
+                                    "be read and were replaced. Save it as UTF-8 and import it again "
+                                    "to keep them."), aName.c_str());
+    }
+
     // A macro from raw text; false (with a warning) if the text has no lines. aTooBig: set when
     // it was left out for being too big once its characters were repaired.
     bool AddTextMacro(Tree& aTree, Node* aParent, const std::string& aName, const std::string& aText,
                       std::vector<std::string>& aWarnings, bool* aTooBig = nullptr)
     {
-        // A file in another encoding (Windows-1252, say) isn't UTF-8: such bytes would make every
-        // save of the library fail, so they're replaced.
         std::string text = aText;
-        const bool repaired = ChatLine::RepairUtf8(text);
-        if (repaired && text.size() > Exchange::kMaxTextBytes) // each replaced byte takes three (SEC-023, SEC-025)
+        bool repaired = false;
+        if (!RepairText(text, repaired))
         {
             aWarnings.push_back(Localization::Fmt(TR("\"%s\" isn't saved as UTF-8, and with its characters replaced "
                                                      "it's over %zu KB, so it was left out."),
@@ -188,11 +203,47 @@ namespace
             return false;
         }
         r.Target->Lines = std::move(lines);
-        if (repaired)
-            aWarnings.push_back(Localization::Fmt(TR("\"%s\" isn't saved as UTF-8, so some of its characters couldn't "
-                                                     "be read and were replaced. Save it as UTF-8 and import it again "
-                                                     "to keep them."), aName.c_str()));
+        if (repaired) aWarnings.push_back(RepairedWarning(aName));
         return true;
+    }
+
+    // --- A pasted list ---
+
+    size_t SkipSpaces(const std::string& aText, size_t aAt)
+    {
+        while (aAt < aText.size())
+        {
+            uint32_t cp = 0;
+            const size_t n = ChatLine::CodePointAt(aText, aAt, cp);
+            if (!ChatLine::IsSpaceLike(cp)) break;
+            aAt += n;
+        }
+        return aAt;
+    }
+
+    bool IsBlank(const std::string& aText) { return SkipSpaces(aText, 0) >= aText.size(); }
+
+    // The next row of aText from aAt on, without its line break; false at the end.
+    bool NextRow(const std::string& aText, size_t& aAt, std::string& aRow)
+    {
+        if (aAt >= aText.size()) return false;
+        size_t end = aText.find('\n', aAt);
+        if (end == std::string::npos) end = aText.size();
+        size_t last = end;
+        if (last > aAt && aText[last - 1] == '\r') last--; // CRLF: no space of its own
+        aRow = aText.substr(aAt, last - aAt);
+        aAt  = end + 1;
+        return true;
+    }
+
+    // Two or more rows that aren't blank: it can be a list.
+    bool CanBeList(const std::string& aText)
+    {
+        std::string row;
+        int rows = 0;
+        for (size_t at = 0; NextRow(aText, at, row);)
+            if (!IsBlank(ChatLine::ControlsToSpaces(row)) && ++rows == 2) return true;
+        return false;
     }
 
     struct FolderReader
@@ -323,6 +374,13 @@ namespace
         }
     }
 
+    bool HasTooLong(const Node& aMacro)
+    {
+        for (const Line& l : MacroTree::MessageOf(aMacro).Lines)
+            if (ChatLine::IsTooLong(l)) return true;
+        return false;
+    }
+
     bool UsesRemoved(const Node& aMacro)
     {
         for (const Line& l : MacroTree::MessageOf(aMacro).Lines)
@@ -352,6 +410,8 @@ namespace
             using Exchange::EHotkeyRisk;
             aItem.UsesRemoved = UsesRemoved(aSrc);
             if (aItem.UsesRemoved) Out.UsesRemoved++;
+            aItem.TooLong = HasTooLong(aSrc);
+            if (aItem.TooLong) Out.TooLong++;
             if (!Opt.SourceNote.empty())
             {
                 Exchange::NoteWithSource(aSrc.Note, Opt.SourceNote, &aItem.NoteCut);
@@ -1068,7 +1128,110 @@ namespace Exchange
             return p;
         }
         p.Warnings = std::move(warnings);
+        if (CanBeList(aText))
+        {
+            p.ListText = aText;
+            p.ListName = aName;
+        }
         Finish(p);
+        return p;
+    }
+
+    std::string TakeOffMark(const std::string& aRow)
+    {
+        const size_t start = SkipSpaces(aRow, 0);
+        uint32_t cp = 0;
+        size_t at = start;
+        if (at < aRow.size()) at += ChatLine::CodePointAt(aRow, at, cp);
+        if (cp >= '0' && cp <= '9')
+        {
+            while (at < aRow.size() && aRow[at] >= '0' && aRow[at] <= '9') at++;
+            if (at >= aRow.size() || (aRow[at] != '.' && aRow[at] != ')')) return aRow;
+            at++;
+        }
+        else if (cp != '-' && cp != '*' && cp != 0x2022 && cp != 0x2013) return aRow; // bullet, en dash
+        const size_t rest = SkipSpaces(aRow, at);
+        return rest == at ? aRow : aRow.substr(rest); // no space after it: part of the message
+    }
+
+    std::string ListMacroName(const std::string& aMessage)
+    {
+        const std::string text = aMessage.substr(SkipSpaces(aMessage, 0));
+        size_t at = 0, space = 0;
+        for (size_t count = 0; at < text.size(); count++)
+        {
+            uint32_t cp = 0;
+            const size_t n = ChatLine::CodePointAt(text, at, cp);
+            // A space right after the last character that fits counts too. An invisible joiner isn't
+            // one: it holds an emoji together.
+            if (ChatLine::IsSpaceLike(cp) && !(cp >= 0x200B && cp <= 0x200D) && cp != 0x2060 && cp != 0xFEFF) space = at;
+            if (count >= kMaxListName || at + n > kMaxNameLength) return Tree::CleanName(text.substr(0, space ? space : at));
+            at += n;
+        }
+        return Tree::CleanName(text);
+    }
+
+    Package FromList(const std::string& aName, const std::string& aText, bool aTakeOffMarks)
+    {
+        Package p;
+        p.Source = aName;
+        p.Kind   = ESource::TextFile;
+        if (aText.size() > kMaxTextBytes)
+        {
+            p.Error = Localization::Fmt(TR("It's too big (over %zu KB)."), static_cast<size_t>(kMaxTextBytes / 1024));
+            return p;
+        }
+        std::string text = aText;
+        bool repaired = false;
+        if (!RepairText(text, repaired))
+        {
+            p.Error = TR("It isn't saved as UTF-8, and with its characters replaced it's too big.");
+            return p;
+        }
+        std::set<std::string>      taken; // lower case, as the library compares names
+        std::map<std::string, int> next;  // the next number for a name that repeats: 500 equal rows stay quick
+        size_t macros = 0, leftOut = 0;
+        std::string row;
+        for (size_t at = 0; NextRow(text, at, row);)
+        {
+            row = ChatLine::ControlsToSpaces(row);
+            Line line = ChatLine::ParseLine(aTakeOffMarks ? TakeOffMark(row) : row);
+            if (IsBlank(line.Message)) continue;
+            if (macros == kMaxListMacros) { leftOut++; continue; }
+            const std::string base = ListMacroName(line.Message);
+            std::string name = base;
+            if (taken.count(Lower(name)))
+            {
+                int& n = next.emplace(Lower(base), 2).first->second;
+                do name = Tree::NumberedName(base, n++); while (taken.count(Lower(name)));
+            }
+            Result r = p.Items.AddKnownFree(nullptr, ENodeType::Macro, name);
+            if (!r.Ok) { leftOut++; continue; }
+            taken.insert(Lower(name));
+            r.Target->Lines.push_back(std::move(line));
+            macros++;
+        }
+        if (macros == 0)
+        {
+            p.Error = TR("It has no lines to send.");
+            return p;
+        }
+        if (leftOut)
+            p.Warnings.push_back(Localization::Fmt(TR("A list can bring at most %zu macros at once: %zu more line(s) were left out."),
+                                                   static_cast<size_t>(kMaxListMacros), leftOut));
+        if (repaired) p.Warnings.push_back(RepairedWarning(aName));
+        p.ListText = aText;
+        p.ListName = aName;
+        Finish(p);
+        return p;
+    }
+
+    Package ReadAs(const Package& aPkg, const TextAs& aAs)
+    {
+        Package p = aAs.PerLine ? FromList(aPkg.ListName, aPkg.ListText, aAs.TakeOffMarks)
+                                : FromRawText(aPkg.ListName, aPkg.ListText);
+        p.Source = aPkg.Source;
+        p.Kind   = aPkg.Kind;
         return p;
     }
 

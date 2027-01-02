@@ -81,7 +81,7 @@ With **Macros**, you can import:
 
 - a **.json** file exported by this addon (or a whole `macros.json`; its trash bin isn't
   imported, and the Import window says so),
-- a **.txt** file, which becomes one macro named after the file,
+- a **.txt** file, which becomes one macro named after the file, or [a macro for each line](#a-list-one-macro-per-line),
 - a **folder of .txt files**: the folder becomes a folder, each .txt file a macro, and
   sub-folders become sub-folders. Other files are ignored.
 
@@ -91,7 +91,32 @@ Pick it in one of these ways:
   folder** opens that folder in Windows Explorer; **Refresh** updates the list.
 - Type or paste a full path (Windows' "Copy as path" works, quotes and all) and click **Load**.
 - **Paste from clipboard**: a [share code](Share-Codes), an export someone copied for you, or raw
-  text lines, which become one macro called "Pasted macro".
+  text lines, which become one macro called "Pasted macro", or
+  [a macro for each line](#a-list-one-macro-per-line).
+
+#### A list: one macro per line
+
+Do you keep your callouts in Notepad or Discord? They can all become macros at once:
+
+1. Copy the list.
+2. In the library, click **New** > **Paste a list...**. The Import window opens.
+3. Click **Paste from clipboard**. Every line is now a macro of its own in the preview.
+4. Pick the folder they go into, untick what you don't want, and click **Import selected**.
+
+![The Import window with a pasted list: one macro per line](../images/paste-list.png)
+
+Whenever a pasted text or a .txt file has two or more lines, the Import window lets you choose, also when you opened it
+with **Import...**:
+
+- **One macro with all lines**: one macro that sends them all, one after the other.
+- **One macro per line**: a macro for each line, at most 500 at once. The preview says how many lines were left out.
+  - Each line is read as [raw text](Editing-Macros#raw-text): `/d ! Stack` becomes a squad broadcast, and a line without a
+    command goes to **Current**. Blank lines, and lines with only a command, are skipped.
+  - Each macro is named after the first words of its message, up to 40 characters. A name that's in the list twice gets " (2)".
+  - **Take off bullets and numbers** (ticked at first) takes a `-`, `*`, `•` or `–`, or a number like `1.` or `2)`, off
+    the start of each line, when a space follows it. So "3 adds left" stays as it is.
+
+They come without hotkeys, and **Undo import** takes them all out again. Share codes, .json files and folders of .txt files don't have this choice.
 
 ### 2. Choose where it goes
 
@@ -146,6 +171,7 @@ them (hover a mark to see why):
 |---|---|
 | **NEWER VERSION** | It was made with a newer version of the addon and has settings this one doesn't know. They're kept (and work again once you update), but aren't used here; a line for a channel this version doesn't know isn't sent. |
 | **REMOVED PLACEHOLDER** | It uses `{txt}` or `{json}`, which this addon no longer has (see [Placeholders](Placeholders)). It won't be sent until you edit those out. |
+| **TOO LONG** | One of its lines has more than 199 characters, which is too long for the game's chat. The macro won't be sent until you shorten that line, or [split it](Editing-Macros#splitting-a-long-line) in the editor. |
 | **KEY WITHOUT CTRL/ALT/SHIFT** | (Keep hotkeys ticked) Its hotkey is a plain key, so it sends whenever you press that key while playing. |
 | **YOUR HOTKEY** | (Keep hotkeys ticked) One of your macros already has this hotkey, and both can be active at once (their filters overlap): there, the key sends nothing. |
 | **COMES WITHOUT ITS HOTKEY** | It replaces one of yours, and its hotkey is one of the two kinds above, so the hotkey isn't imported. |
@@ -268,7 +294,7 @@ Every save also keeps the previous version as `macros.json.bak` (see
   256 KB.
 - A folder import reads at most 2000 .txt files, and at most 16 MB of text in all.
 - The Import window lists at most 200 warnings for one file; it counts the rest.
-- One import can hold up to 5000 folders and macros.
+- One import can hold up to 5000 folders and macros, and a list read as one macro per line up to 500 macros.
 - A macro keeps at most 50 lines; longer .txt files and longer macros in a .json file are cut,
   with a warning in the Import window.
 - .txt files are read as UTF-8 (Notepad's default). In a file saved another way (ANSI, say),

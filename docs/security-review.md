@@ -25,6 +25,9 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    folders), names (`kMaxNameLength`), line counts (`kMaxLines`), and the size limits in
    `Exchange.h` (`kMaxJsonBytes`, `kMaxTextBytes`, `kMaxFolderFiles`, `kMaxImportItems`). Link
    file paths and the trash bin must never come in through an import.
+   - **A pasted list** (since 2027-01-01, `Exchange::FromList`, `TakeOffMark`, `ListMacroName`, `ReadAs`): raw text with one
+     macro for each row, at most `kMaxListMacros`. Check that names are cut between characters, that repeated names stay
+     quick, and that a row taken apart never gets a command, control character or channel the preview doesn't show.
    - **Share codes** (since 2026-12-22, `src/ShareCode.*`, `Exchange::FromShareCode`): pasted text
      starting with `CHATMSG` and a digit. Check the size cap before decoding (`kMaxCodeBytes`), the
      version number's parsing, the strict base64 (alphabet, padding, unused bits), that nothing is

@@ -1037,6 +1037,7 @@ namespace
     void OpenPacks(const std::string& aPackId = {}, bool aCheck = false); // "Get packs" (below)
     void OpenPackShareWindow(const Node& aNode);                   // "Share to the pack library..." (below)
     void OpenImport(uint64_t aTarget);                             // the Import window (below)
+    void OpenListImport(uint64_t aTarget);                         // the same, for New > Paste a list
 
     // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
     // clicked. Its own small window, drawn after the error window and kept in front of it; while the
@@ -13738,6 +13739,9 @@ namespace
     // Get this pack in the Get packs window, with nothing to choose but what's ticked.
     enum class EImportMode : uint8_t { Macros, Library, Blish, Pack };
     EImportMode                        s_ImportMode = EImportMode::Macros;
+    // How a text with two or more lines is read (docs/design.md, "Paste a list, get macros"): kept
+    // while the window is open, back to one macro when it opens again (OpenImport).
+    Exchange::TextAs                   s_ImportTextAs;
     std::string                        s_LibraryName;
 
     // The new folder's name when the user empties the name box.
@@ -13756,6 +13760,9 @@ namespace
         s_ImportOpt.Unselected.clear();
         s_ImportOpt.KeepHotkeys = false; // every import starts with hotkeys off, even after one that kept them
         s_ImportNoteSource = true;       // and with where it came from noted
+        // A list: read as such from the start, if that's what is chosen.
+        if (aPkg.Ok() && aPkg.IsListText() && s_ImportTextAs.PerLine && s_ImportMode == EImportMode::Macros)
+            aPkg = Exchange::ReadAs(aPkg, s_ImportTextAs);
         if (!aPkg.Ok())
         {
             if (aPkg.Source.empty()) ShowError(T("Opened it in the Import window"), std::string(T("It can't be imported.")) + " " + aPkg.Error);
@@ -14179,6 +14186,8 @@ namespace
         using Exchange::EHotkeyRisk;
         if (aItem.UsesRemoved)
             PlanFlag(T("[REMOVED PLACEHOLDER]"), T("It uses {txt} or {json}, which this addon no longer has.\nIt won't be sent until you edit those out."));
+        if (aItem.TooLong)
+            PlanFlag(T("[TOO LONG]"), T("One of its lines is too long for the game's chat.\nIt won't be sent until you shorten that line, or split it in the editor."));
         if (aItem.FromNewer)
             PlanFlag(T("[NEWER VERSION]"), T("It has settings from a newer version of the addon. They're kept, but this version can't use them.\n"
                                              "A line for a channel this version doesn't know isn't sent."));
@@ -14348,7 +14357,7 @@ namespace
         // Importing a whole library is an advanced option: while they're off, it isn't offered.
         if (!s_AdvancedOn && s_ImportMode == EImportMode::Library) SetImportMode(EImportMode::Macros);
         if (ImGui::RadioButton(T("Macros"), s_ImportMode == EImportMode::Macros)) SetImportMode(EImportMode::Macros);
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("A .json export, a .txt file (one macro), or a folder of .txt files."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("A .json export, a .txt file, or a folder of .txt files."));
         ImGui::SameLine();
         if (ImGui::RadioButton(T("From Blish HUD"), s_ImportMode == EImportMode::Blish)) SetImportMode(EImportMode::Blish);
         if (ImGui::IsItemHovered())
@@ -14379,7 +14388,10 @@ namespace
             ImGui::TextDisabled(T("Or pick a copy of macros.db in the imports folder:"));
             break;
         case EImportMode::Macros:
-            ImGui::TextDisabled(T("A .json export, a .txt file (one macro), or a folder of .txt files."));
+            if (s_ImportTextAs.PerLine && !s_ImportPkg)
+                ImGui::TextUnformatted(T("Copy your list, then click Paste from clipboard: every line becomes a macro of its own. "
+                                         "A .txt file with a line for each macro works too."));
+            else ImGui::TextDisabled(T("A .json export, a .txt file, or a folder of .txt files."));
             break;
         case EImportMode::Pack: // drawn by DrawPackSource instead
             break;
@@ -14410,7 +14422,7 @@ namespace
             row.Next(UiFont::ButtonWidth(T("Paste from clipboard")));
             const bool paste = ImGui::SmallButton(T("Paste from clipboard"));
             if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", T("A share code, an export someone copied for you, or lines of text (one macro)."));
+                ImGui::SetTooltip("%s", T("A share code, an export someone copied for you, or lines of text:\none macro with all of them, or a macro for each line."));
             if (paste)
             {
                 const char* text = ImGui::GetClipboardText();
@@ -14617,8 +14629,19 @@ namespace
     {
         s_SoundsLooked = false; // the preview says which sounds aren't on this PC: look again
         if (s_ImportMode == EImportMode::Pack) CloseImport();
+        if (!s_ShowImport) s_ImportTextAs = {};
         s_ImportTarget = aTarget;
         s_ShowImport   = true;
+    }
+
+    // New > Paste a list: the window starts again, with one macro for every line of what's pasted or
+    // loaded next. A preview still open makes way (nothing of it was added).
+    void OpenListImport(uint64_t aTarget)
+    {
+        CloseImport();
+        OpenImport(aTarget);
+        s_ImportTextAs.PerLine = true;
+        s_ImportFocus          = true;
     }
 
     // A pack that was fetched: its preview, in place of whatever the Import window had. Nothing is
@@ -14662,6 +14685,48 @@ namespace
             }
     }
 
+    // Reads the text in the preview again the other way. When nothing comes of that (no line has a
+    // message, say), the error window says so and everything stays as it was.
+    void ReadImportAs(const Exchange::TextAs& aAs)
+    {
+        Exchange::Package pkg = Exchange::ReadAs(*s_ImportPkg, aAs);
+        if (!pkg.Ok())
+        {
+            ShowError(Fmt(T("Opened \"%s\" in the Import window"), pkg.Source.c_str()),
+                      Fmt(T("\"%s\" can't be imported."), pkg.Source.c_str()) + " " + pkg.Error);
+            return;
+        }
+        s_ImportTextAs = aAs;
+        s_ImportOpt.PerItem.clear(); // keyed by the old package's nodes
+        s_ImportOpt.Unselected.clear();
+        s_ImportPkg = std::make_unique<Exchange::Package>(std::move(pkg));
+    }
+
+    // One macro or one for each line: only for a text that can be read both ways. The text is read
+    // again when a choice changes, never while nothing does.
+    void DrawImportTextAs()
+    {
+        if (s_ImportMode != EImportMode::Macros || !s_ImportPkg->IsListText()) return;
+        Exchange::TextAs as = s_ImportTextAs;
+        bool changed = false;
+        UiFont::Row row;
+        if (ImGui::RadioButton(T("One macro with all lines"), !as.PerLine) && as.PerLine) { as.PerLine = false; changed = true; }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip(T("One macro that sends all the lines, one after the other. It can have at most %zu."), MacroTree::kMaxLines);
+        row.Next(UiFont::CheckboxWidth(T("One macro per line")));
+        if (ImGui::RadioButton(T("One macro per line"), as.PerLine) && !as.PerLine) { as.PerLine = true; changed = true; }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip(T("Every line becomes a macro of its own, named after its first words. At most %zu at once."), Exchange::kMaxListMacros);
+        if (as.PerLine)
+        {
+            if (ImGui::Checkbox(T("Take off bullets and numbers"), &as.TakeOffMarks)) changed = true;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Takes a dash, star or bullet, or a number like 1. or 2), off the start of each line.\n"
+                                          "A number that belongs to the message, as in \"3 adds left\", stays."));
+        }
+        if (changed) ReadImportAs(as);
+    }
+
     void DrawImportWindow()
     {
         if (!s_ShowImport)
@@ -14695,6 +14760,7 @@ namespace
         const bool pack = s_ImportMode == EImportMode::Pack; // after the sources, which can change it
 
         if (!pack) ImGui::Separator();
+        if (!pack) DrawImportTextAs(); // before anything below looks at the package: it can change it
         Node* target = nullptr;
         if (pack)
         {
@@ -14792,6 +14858,9 @@ namespace
             ImGui::TextColored(kCountNearColor, T("%zu name(s) are already taken (marked NAME TAKEN): choose what happens to each one below."), plan.Conflicts);
         if (plan.UsesRemoved)
             ImGui::TextColored(kWarnColor, T("%zu macro(s) use {txt} or {json}, which were removed (marked REMOVED PLACEHOLDER): they won't be sent until you edit those out."), plan.UsesRemoved);
+        if (plan.TooLong)
+            ImGui::TextColored(kWarnColor, T("%zu macro(s) have a line over %zu characters (marked TOO LONG): they won't be sent until you shorten that line, or split it in the editor."),
+                               plan.TooLong, ChatLine::kMaxChatLength);
         if (plan.FromNewer)
             ImGui::TextColored(kWarnColor, T("%zu item(s) have settings from a newer version of the addon (marked NEWER VERSION): they're kept, but not used here."),
                                plan.FromNewer);
@@ -16736,7 +16805,7 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", T("Make a macro or a folder (it goes into the folder that's selected),\n"
                                       "or put a button on the screen for one you have."));
-        enum class ENew { None, Macro, Folder, Button, ButtonBox, Chain, Scheduled, Series };
+        enum class ENew { None, Macro, Folder, List, Button, ButtonBox, Chain, Scheduled, Series };
         ENew pick = ENew::None;
         if (ImGui::BeginPopup("##new_menu"))
         {
@@ -16748,6 +16817,10 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("A new folder in the folder that's selected (or the selected macro's folder),\n"
                                           "else at the top level."));
+            if (ImGui::MenuItem(T("Paste a list..."))) pick = ENew::List;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Makes a macro from every line of a text you copied, like callouts you keep in Notepad or Discord.\n"
+                                          "You see them all before anything is added."));
             if (ImGui::MenuItem(T("Button"))) pick = ENew::Button;
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("Puts a button on the screen for one of your macros or folders."));
@@ -16777,6 +16850,7 @@ namespace
             else ShowError(Fmt(T("Clicked New > Folder with \"%s\" selected"), into.Name.c_str()),
                            Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
             break;
+        case ENew::List: OpenListImport(InsertFolder().Parent ? InsertFolder().Id : 0); break;
         case ENew::Button: OpenButtonPicker(0); break;
         case ENew::ButtonBox: OpenNewButtonBox(); break;
         case ENew::Chain:

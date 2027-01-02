@@ -234,6 +234,15 @@ namespace ChatLine
         return ELengthLevel::Normal;
     }
 
+    bool IsTooLong(const Line& aLine)
+    {
+        // A unit takes 1 to 3 bytes, and a command with its space is never longer than 16: only a
+        // message in between has to be counted.
+        if (aLine.Message.size() + 16 <= kMaxChatLength) return false;
+        if (aLine.Message.size() > kMaxChatLength * 3) return true;
+        return LengthLevel(Utf16Length(TypedText(aLine))) == ELengthLevel::Over;
+    }
+
     size_t Utf16Length(const std::string& s)
     {
         size_t units = 0;
