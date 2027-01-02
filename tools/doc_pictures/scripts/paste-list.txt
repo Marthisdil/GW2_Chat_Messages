@@ -1,4 +1,4 @@
-# docs/screenshots.md #132
+# docs/screenshots.md #190
 screen 1920 1500
 scale 1.5
 setup "7. Import and export"
@@ -12,14 +12,14 @@ wait 300
 click "Paste a list..."
 wait 300
 open library # closed: the window stays
-place "Import macros" 60 40 860 790
+place "Import macros" 60 40 860 810
 expect "every line becomes a macro of its own" partly
 click "Paste from clipboard"
 wait 300
 expect "7 new macro(s), 0 new folder(s)." partly
-move "Break bar! Use your crowd control now."
+move "Break bar! Use your crowd" partly
 wait 900
 pointer on
-expect "3 adds left, kill them before the boss"
+expect "3 adds left, kill them before the boss" partly
 expect "Take off bullets and numbers"
 shot paste-list.png pad 6 "Import macros"
