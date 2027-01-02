@@ -6005,7 +6005,8 @@ says `(broadcast to subgroup 3)`.
 - "Only a target" includes spaces after it: `/3   ` is empty. **Whole squad** takes out a second target behind the first too.
 - Everything else that starts with `/` is sent as it's written: `/0`, `/16`, `/01`, `/3rd`, or a space in front of `/3`.
 - Preview writes `[Squad] Subgroup: test`, as the owner saw it in game. The `[Squad]` tag in front is a guess (check E2).
-- **Replace characters that can't be sent with a space?** keeps the target, and never brings a `/` right behind it.
+- **Replace characters that can't be sent with a space?** keeps the target, and never brings a `/` right behind it or makes a target
+  (`/3`, a character that can't be sent, then text: the line stays as it is).
 - A macro that sends one line at random never picks a line with only a target.
 
 ### Broadcast as a lieutenant (todo 1a b, built 2027-01-01)

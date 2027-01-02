@@ -109,6 +109,17 @@ namespace PasteRules
         return out;
     }
 
+    std::string SpacesForRefused(const MacroTree::Line& aLine, unsigned aCodePage, size_t* aChanged, bool* aCommand)
+    {
+        const ChatLine::Target target = ChatLine::BroadcastTarget(aLine);
+        MacroTree::Line fixed = aLine;
+        fixed.Message = aLine.Message.substr(0, target.Length) + SpacesForRefused(ChatLine::AfterTarget(aLine), aCodePage, aChanged, aCommand);
+        if (ChatLine::BroadcastTarget(fixed).Subgroup == target.Subgroup) return fixed.Message;
+        if (aChanged) *aChanged = 0;
+        if (aCommand) *aCommand = true;
+        return aLine.Message;
+    }
+
     bool StartsCommand(const std::string& aUtf8)
     {
         size_t i = 0;

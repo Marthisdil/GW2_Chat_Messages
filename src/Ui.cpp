@@ -6055,14 +6055,12 @@ namespace
     }
 
     // Yes on that question: the line's characters that can't be sent become spaces, unless that
-    // would bring a chat command to its start (SEC-046).
+    // would bring a chat command to its start (SEC-046) or pick a broadcast's subgroup.
     bool ReplaceRefused(Line& aLine)
     {
         size_t n = 0;
         bool command = false;
-        // A broadcast's subgroup stays, and what follows it is checked as the message's start.
-        const std::string target = aLine.Message.substr(0, ChatLine::BroadcastTarget(aLine).Length);
-        std::string fixed = target + PasteRules::SpacesForRefused(ChatLine::AfterTarget(aLine), CodePage::kThisPc, &n, &command);
+        std::string fixed = PasteRules::SpacesForRefused(aLine, CodePage::kThisPc, &n, &command);
         if (command)
             SetInfo(T("Not replaced: the message would then start with \"/\", a chat command. Take those characters out yourself."));
         if (n == 0) return false;

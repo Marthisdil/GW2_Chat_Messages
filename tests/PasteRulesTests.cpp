@@ -371,6 +371,24 @@ static void TestSpacesForRefused()
     // A "/" further in, or one the message already started with, is fine.
     CHECK(PasteRules::SpacesForRefused(u8"a▀/w x", 1252, &n, &command) == "a /w x" && n == 1 && !command);
     CHECK(PasteRules::SpacesForRefused(u8"/wave ▀", 1252, &n, &command) == "/wave" && n == 1 && !command);
+
+    // A broadcast's subgroup stays, and what follows it counts as the start.
+    Line cast = MakeLine(EChannel::Squad, u8"/3 ☀go☀");
+    cast.SquadBroadcast = true;
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == "/3 go" && n == 2 && !command);
+    cast.Message = u8"/3 ▀/g hi";
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == cast.Message && n == 0 && command);
+    // It never makes one: "/3☀Move" goes to the whole squad, "/3 Move" wouldn't.
+    for (const char* text : {u8"/3☀Move to B", u8"/12☀", u8"/3☀ hi ☀"})
+    {
+        cast.Message = text;
+        CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == text && n == 0 && command);
+    }
+    cast.Message = u8"/16☀hi"; // no subgroup either way
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == "/16 hi" && n == 1 && !command);
+    cast.Message        = u8"/3☀hi"; // an ordinary squad line has none
+    cast.SquadBroadcast = false;
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == "/3 hi" && n == 1 && !command);
 }
 
 void RunPasteRulesTests()
