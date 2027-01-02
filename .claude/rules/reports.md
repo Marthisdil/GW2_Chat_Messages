@@ -29,5 +29,6 @@ paths:
 - `src/HotkeyList.*`: the **Hotkeys** window's rows (`Build`, `Sort`, `ToText`) and every check of a hotkey (`Problems`, `KeyUses`,
   `SharedWith`, `Words`; `docs/design.md`, "Hotkey overview"). **The macro editor and Check my setup use the same checks: add a new one
   here, never in `Ui.cpp`.** Also the words for where a macro works (`WhereWords`). Read-only, render thread only; a whisper's name never
-  gets into a row. No Nexus or ImGui dependency. Tested by `tests/HotkeyListTests.cpp`. `Ui.cpp` draws the window
+  gets into a row. Lists with many macros use `SameKey`, never `SharedWith` for each macro (SEC-098). No Nexus or ImGui dependency.
+  Tested by `tests/HotkeyListTests.cpp`. `Ui.cpp` draws the window
   (`DrawHotkeyListWindow`, `###chatmsg_hotkeys`) and caches the rows (`RefreshHotkeyRows`), only while it's open.

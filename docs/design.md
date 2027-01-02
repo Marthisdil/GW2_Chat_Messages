@@ -6057,7 +6057,7 @@ Ctrl+2   Thanks        General    Say              Everywhere
   `Ctrl+1  Stack on tag  [Squad broadcast]  WvW`. It follows the sort order and **Only problems**.
 - An empty library says how to set a hotkey.
 - **Render-thread budget:** the rows are cached on `s_TreeGen`, the key files and the language, and
-  worked out again at most every `kCacheRefreshSec` while the window is open. Nothing runs while
+  worked out again when something changes, and every 2 s while the window is open. Nothing runs while
   it's closed.
 - **Left out:** showing it on the screen while playing (stays an idea in the todo list).
 
@@ -6070,8 +6070,9 @@ Check my setup use them too. **Hotkeys** is in the library's toolbar and the ico
   editor's hint that plain letters are usually game keys isn't listed: it's a guess, not a clash.
 - **Works in** counts the folders' filters too, and says **Nowhere** when they never meet.
 - A whisper's name is never shown or copied. One line names at most 10 other macros.
-- The rows are worked out again at once when something they depend on changes, and every `kCacheRefreshSec`, as the
-  house rule for caches says.
+- The rows are worked out again at once when something they depend on changes, and every 2 s (`kHotkeysRefreshSec`),
+  so Windows is asked about its shortcuts again. Macros on one hotkey are never compared in pairs: `SameKey` sorts them by
+  game modes and map first (SEC-098: thousands on one key made the game stand still).
 
 ### Paste a list, get macros (todo 3 g, built 2027-01-01)
 

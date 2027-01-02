@@ -18057,11 +18057,13 @@ namespace
             const std::vector<const Node*> withKeys = SetupCheck::KeyboardHotkeyMacros(s_Tree);
             std::unordered_map<uint32_t, std::vector<const Node*>> byKey; // one walk, not one per macro
             for (const Node* m : withKeys) byKey[m->Hotkey.Pack()].push_back(m);
+            std::unordered_map<uint32_t, HotkeyList::SameKey> sameKey;
+            for (const auto& k : byKey) sameKey.try_emplace(k.first, k.second);
             for (const Node* m : withKeys)
             {
                 const std::string who = Hotkey::Display(m->Hotkey) + " (" + m->Name + ")";
                 // Windows shortcuts are listed on their own, above: Free here.
-                for (const HotkeyList::Problem& p : HotkeyList::Problems(*m, byKey[m->Hotkey.Pack()], *keys, Hotkey::EShortcut::Free))
+                for (const HotkeyList::Problem& p : HotkeyList::Problems(*m, sameKey.at(m->Hotkey.Pack()), *keys, Hotkey::EShortcut::Free))
                 {
                     std::string text;
                     switch (p.Kind)
@@ -18162,7 +18164,9 @@ namespace
     // --- Hotkeys (HotkeyList.h; docs/design.md, "Hotkey overview") ------------------------------
 
     // The Hotkeys window. Its rows are worked out again when the library, the key files, a Windows
-    // shortcut's answer or the language changes, and every kCacheRefreshSec; only while it's open.
+    // shortcut's answer or the language changes, and every kHotkeysRefreshSec, which asks Windows about its
+    // shortcuts again; only while it's open.
+    constexpr double kHotkeysRefreshSec = Hotkey::kShortcutRetrySec;
     struct HotkeysWindow
     {
         bool        Open         = false;
@@ -18203,7 +18207,7 @@ namespace
         HotkeysWindow& w = s_Hotkeys;
         const double now = ImGui::GetTime();
         KeyFiles::Refresh(now, KeyFiles::kMaxAgeSec);
-        if (w.At >= 0.0 && now >= w.At && now - w.At < kCacheRefreshSec && w.Gen == s_TreeGen && w.KeysGen == KeyFiles::Gen() &&
+        if (w.At >= 0.0 && now >= w.At && now - w.At < kHotkeysRefreshSec && w.Gen == s_TreeGen && w.KeysGen == KeyFiles::Gen() &&
             w.ShortcutGen == Hotkeys::ShortcutGen() && w.Lang == Localization::Active())
             return;
         w.At          = now;

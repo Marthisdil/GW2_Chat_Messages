@@ -81,14 +81,69 @@ namespace HotkeyList
         return names;
     }
 
-    std::vector<Problem> Problems(const Node& aMacro, const std::vector<const Node*>& aSameKey,
+    SameKey::SameKey(const std::vector<const Node*>& aMacros) : m_Macros(aMacros)
+    {
+        m_Reach.reserve(m_Macros.size());
+        for (size_t i = 0; i < m_Macros.size(); i++)
+        {
+            m_At[m_Macros[i]] = i;
+            m_Reach.push_back(MacroTree::ReachOf(*m_Macros[i]));
+            const MacroTree::Reach& r = m_Reach.back();
+            if (r.Never()) continue;
+            const size_t modes = r.Modes & MacroTree::GM_All;
+            (r.AnyMap ? m_Any : m_Limited)[modes].push_back(i);
+            if (!r.AnyMap)
+                for (int map : r.Maps) m_OnMap[map][modes].push_back(i);
+        }
+    }
+
+    std::string SameKey::SharedWith(const Node& aMacro) const
+    {
+        const auto self = m_At.find(&aMacro);
+        if (self == m_At.end()) return {};
+        const MacroTree::Reach& r = m_Reach[self->second];
+        if (r.Never()) return {};
+        // The first ones of each list are enough: the names are the first kMaxSharedNames of them all, and one
+        // more says there are others.
+        std::vector<size_t> found;
+        const auto take = [&](const ByModes& aLists)
+        {
+            for (size_t modes = 1; modes < aLists.size(); modes++)
+            {
+                if ((modes & r.Modes) == 0) continue;
+                size_t taken = 0;
+                for (size_t i : aLists[modes])
+                {
+                    if (i == self->second) continue;
+                    if (taken++ > kMaxSharedNames) break;
+                    found.push_back(i);
+                }
+            }
+        };
+        take(m_Any);
+        if (r.AnyMap) take(m_Limited);
+        else
+            for (int map : r.Maps)
+                if (const auto on = m_OnMap.find(map); on != m_OnMap.end()) take(on->second);
+        std::sort(found.begin(), found.end());
+        found.erase(std::unique(found.begin(), found.end()), found.end());
+        std::string names;
+        for (size_t n = 0; n < found.size(); n++)
+        {
+            if (n == kMaxSharedNames) return names + ", ...";
+            names += (names.empty() ? "" : ", ") + m_Macros[found[n]]->Name;
+        }
+        return names;
+    }
+
+    std::vector<Problem> Problems(const Node& aMacro, const SameKey& aSameKey,
                                   const GameBinds::Table& aTable, Hotkey::EShortcut aShortcut)
     {
         std::vector<Problem> out;
         if (aMacro.Hotkey.Empty()) return out;
         if (Hotkey::NeedsModifier(aMacro.Hotkey)) return {{EProblem::NeedsModifier, ""}}; // it never fires: nothing else matters
         if (aShortcut == Hotkey::EShortcut::Taken) out.push_back({EProblem::Windows, ""});
-        std::string shared = SharedWith(aMacro, aSameKey);
+        std::string shared = aSameKey.SharedWith(aMacro);
         if (!shared.empty()) out.push_back({EProblem::Shared, std::move(shared)});
         for (Problem& p : KeyUses(aTable, aMacro.Hotkey)) out.push_back(std::move(p));
         return out;
@@ -156,6 +211,8 @@ namespace HotkeyList
         Collect(aTree.Root(), macros);
         std::unordered_map<uint32_t, std::vector<const Node*>> byKey; // one walk, not one per macro
         for (const Node* m : macros) byKey[m->Hotkey.Pack()].push_back(m);
+        std::unordered_map<uint32_t, SameKey> sameKey;
+        for (const auto& k : byKey) sameKey.try_emplace(k.first, k.second);
         std::unordered_set<uint32_t> asked;
         std::vector<Row> rows;
         rows.reserve(macros.size());
@@ -177,7 +234,7 @@ namespace HotkeyList
             r.Folder  = FolderOf(*m);
             r.SendsTo = SendLog::ChannelSummary(MacroTree::MessageOf(*m).Lines, false);
             r.WorksIn = reach.Never() ? std::string(TR("Nowhere")) : WhereWords(reach.Modes, reach.AnyMap, reach.Maps.size());
-            for (const Problem& p : Problems(*m, byKey[packed], table, taken))
+            for (const Problem& p : Problems(*m, sameKey.at(packed), table, taken))
                 r.Problems.push_back({Words(p, m->Hotkey, aKeys), Never(p.Kind)});
             rows.push_back(std::move(r));
         }

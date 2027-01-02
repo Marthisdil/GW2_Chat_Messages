@@ -11,7 +11,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <array>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "GameBinds.h"
@@ -53,9 +55,32 @@ namespace HotkeyList
     std::vector<Problem> KeyUses(const GameBinds::Table& aTable, const Hotkey::Combo& aCombo);
     // The names of the other macros in aSameKey that can be active together with aMacro, or "".
     std::string SharedWith(const MacroTree::Node& aMacro, const std::vector<const MacroTree::Node*>& aSameKey);
+
+    // SharedWith for every macro on one hotkey. It sorts them by game modes and map first, so a macro is never
+    // compared with each of the others: a file can put thousands on one key (SEC-098). Points into the library:
+    // only for use while that doesn't change.
+    class SameKey
+    {
+    public:
+        explicit SameKey(const std::vector<const MacroTree::Node*>& aMacros);
+        SameKey(const SameKey&) = delete; // built in place (try_emplace), never copied or moved
+        SameKey& operator=(const SameKey&) = delete;
+        // The same text as SharedWith. "" for a macro that isn't one of them.
+        std::string SharedWith(const MacroTree::Node& aMacro) const;
+
+    private:
+        // Places in m_Macros, in order, for each set of game modes (MacroTree::EGameMode bits).
+        using ByModes = std::array<std::vector<size_t>, MacroTree::GM_All + 1>;
+        std::vector<const MacroTree::Node*>              m_Macros;
+        std::vector<MacroTree::Reach>                    m_Reach; // m_Macros'
+        std::unordered_map<const MacroTree::Node*, size_t> m_At;
+        ByModes                                          m_Any;    // active on every map
+        ByModes                                          m_Limited; // only on some maps
+        std::unordered_map<int, ByModes>                 m_OnMap;  // those again, by each of their maps
+    };
     // Every problem of aMacro's hotkey, in the order they're shown. A hotkey that needs a modifier
-    // has only that one. aSameKey: the macros with the same hotkey (aMacro itself may be in it).
-    std::vector<Problem> Problems(const MacroTree::Node& aMacro, const std::vector<const MacroTree::Node*>& aSameKey,
+    // has only that one. aSameKey: the macros with the same hotkey, aMacro too.
+    std::vector<Problem> Problems(const MacroTree::Node& aMacro, const SameKey& aSameKey,
                                   const GameBinds::Table& aTable, Hotkey::EShortcut aShortcut);
     // A problem in words, as under the hotkey in the macro editor.
     std::string Words(const Problem& aProblem, const Hotkey::Combo& aCombo, const Keys& aKeys);
