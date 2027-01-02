@@ -225,6 +225,24 @@ namespace
         const double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - from).count();
         CHECK(r.size() == 5000 && r.front().Problems.empty() && r.back().Problems.empty());
         CHECK(sec < 5.0); // well under a second in a debug build; in pairs it was minutes
+
+        // All for the same maps: each is in many lists with the same others.
+        std::vector<const Node*> same;
+        for (const auto& child : t.Root().Children)
+        {
+            child->GameModes = static_cast<uint8_t>(1 + same.size() % 7);
+            child->MapIds.clear();
+            for (int k = 1; k <= 50; k++) child->MapIds.push_back(k);
+            same.push_back(child.get());
+        }
+        const SameKey keys(same);
+        const auto from2 = std::chrono::steady_clock::now();
+        for (size_t i = 0; i < same.size(); i++)
+        {
+            const std::string names = keys.SharedWith(*same[i]);
+            if (i % 500 == 0) CHECK(names == SharedWith(*same[i], same));
+        }
+        CHECK(std::chrono::duration<double>(std::chrono::steady_clock::now() - from2).count() < 20.0); // a debug build
     }
 }
 

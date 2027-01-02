@@ -8,10 +8,10 @@
 // names come from Localization::LookupText). No Nexus or ImGui dependency. Tested by
 // tests/HotkeyListTests.cpp.
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
-#include <array>
 #include <string>
 #include <unordered_map>
 #include <vector>

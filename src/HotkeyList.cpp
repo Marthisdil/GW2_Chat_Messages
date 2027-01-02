@@ -103,20 +103,23 @@ namespace HotkeyList
         if (self == m_At.end()) return {};
         const MacroTree::Reach& r = m_Reach[self->second];
         if (r.Never()) return {};
-        // The first ones of each list are enough: the names are the first kMaxSharedNames of them all, and one
-        // more says there are others.
+        // Only the first ones of them all, in order: the names, and one more that says there are others. Macros
+        // that share many maps are in many lists, so a list is left as soon as it can't add one.
         std::vector<size_t> found;
+        found.reserve(kMaxSharedNames + 2);
         const auto take = [&](const ByModes& aLists)
         {
             for (size_t modes = 1; modes < aLists.size(); modes++)
             {
                 if ((modes & r.Modes) == 0) continue;
-                size_t taken = 0;
                 for (size_t i : aLists[modes])
                 {
                     if (i == self->second) continue;
-                    if (taken++ > kMaxSharedNames) break;
-                    found.push_back(i);
+                    if (found.size() > kMaxSharedNames && i >= found.back()) break;
+                    const auto at = std::lower_bound(found.begin(), found.end(), i);
+                    if (at != found.end() && *at == i) continue;
+                    found.insert(at, i);
+                    if (found.size() > kMaxSharedNames + 1) found.pop_back();
                 }
             }
         };
@@ -125,8 +128,6 @@ namespace HotkeyList
         else
             for (int map : r.Maps)
                 if (const auto on = m_OnMap.find(map); on != m_OnMap.end()) take(on->second);
-        std::sort(found.begin(), found.end());
-        found.erase(std::unique(found.begin(), found.end()), found.end());
         std::string names;
         for (size_t n = 0; n < found.size(); n++)
         {
