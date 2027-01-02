@@ -268,7 +268,12 @@ namespace ChatLine
             return;
         }
         // The whole squad: a second "/5 " behind the one taken out would now be the target.
-        for (size_t n = BroadcastTarget(aLine).Length; n > 0; n = BroadcastTarget(aLine).Length) aLine.Message.erase(0, n);
+        // Found first and taken out at once: one at a time moved the rest of the message each time, and a
+        // line from a file can be millions of characters of them (SEC-095).
+        constexpr size_t kLongest = 4; // "/15 "
+        size_t end = 0;
+        for (size_t n = TargetIn(aLine.Message).Length; n > 0; n = TargetIn(aLine.Message.substr(end, kLongest)).Length) end += n;
+        aLine.Message.erase(0, end);
     }
 
     void SetBroadcast(Line& aLine, bool aOn)

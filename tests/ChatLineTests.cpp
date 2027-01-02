@@ -2,6 +2,7 @@
 // Standalone tests for src/ChatLine.cpp (raw edit format, typed text, lengths).
 
 #include <string>
+#include <utility>
 
 #include "ChatLine.h"
 #include "TestCheck.h"
@@ -486,6 +487,23 @@ static void TestSetTarget()
     l = Cast("/3 /5 hi"); // Whole squad never leaves a target behind
     SetSubgroup(l, 0);
     CHECK(l.Message == "hi");
+    for (const auto& [text, left] : {std::pair<const char*, const char*>{"/3 /5", ""}, {"/15 /15 /1 x", "x"}, {"/3 /16 x", "/16 x"},
+                                     {"/3 /151 x", "/151 x"}, {"/3  /5 x", " /5 x"}, {"/3 /5x", "/5x"}, {"/3 /15", ""}, {"/3 /", "/"}})
+    {
+        l = Cast(text);
+        SetSubgroup(l, 0);
+        CHECK(l.Message == left);
+    }
+    // SEC-095: millions of characters of them (an imported file) go at once. One at a time would take
+    // minutes here.
+    std::string many;
+    while (many.size() < 4000000) many += "/3 /15 ";
+    l = Cast(many + "hi");
+    SetBroadcast(l, false);
+    CHECK(l.Message == "hi" && !l.SquadBroadcast);
+    l = Cast(many + "hi");
+    SetChannel(l, EChannel::Say);
+    CHECK(l.Message == "hi" && l.Channel == EChannel::Say);
     l = Cast("hi", EChannel::Squad, false);
     SetSubgroup(l, 3);
     CHECK(l.Message == "hi");
