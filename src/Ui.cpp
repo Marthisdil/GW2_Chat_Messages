@@ -993,12 +993,23 @@ namespace
         return buf;
     }
 
+    // "(broadcast)" or "(broadcast to subgroup 3)" for a Broadcast line, else "".
+    std::string BroadcastWords(const Line& aLine)
+    {
+        if (aLine.Channel != EChannel::Squad || !aLine.SquadBroadcast) return {};
+        const int subgroup = ChatLine::BroadcastTarget(aLine).Subgroup;
+        return subgroup ? Fmt(T("(broadcast to subgroup %d)"), subgroup) : std::string(T("(broadcast)"));
+    }
+
     // One line as it's typed, in its channel's colour; a newer version's channel as "? key", in red
-    // (that line is never sent).
+    // (that line is never sent). A broadcast says so in front, or it would look like squad chat (SEC-096).
     void DrawLinePreview(const Line& aLine)
     {
         if (aLine.UnknownChannel.empty())
-            ImGui::TextColored(ChannelColorVec(aLine.Channel), "%s", ChatLine::TypedText(aLine).c_str());
+        {
+            const std::string words = BroadcastWords(aLine);
+            ImGui::TextColored(ChannelColorVec(aLine.Channel), "%s%s%s", words.c_str(), words.empty() ? "" : " ", ChatLine::TypedText(aLine).c_str());
+        }
         else
             ImGui::TextColored(kErrorColor, "? %s  %s", aLine.UnknownChannel.c_str(), aLine.Message.c_str());
     }
@@ -7046,12 +7057,9 @@ namespace
                 ImGui::TextColored(ChannelColorVec(l.Channel), T("to %s:"), l.WhisperTo.c_str());
                 ImGui::SameLine();
             }
-            if (l.Channel == EChannel::Squad && l.SquadBroadcast)
+            if (const std::string words = BroadcastWords(l); !words.empty())
             {
-                if (const int subgroup = ChatLine::BroadcastTarget(l).Subgroup)
-                    ImGui::TextColored(ChannelColorVec(l.Channel), T("(broadcast to subgroup %d)"), subgroup);
-                else
-                    ImGui::TextColored(ChannelColorVec(l.Channel), "%s", T("(broadcast)"));
+                ImGui::TextColored(ChannelColorVec(l.Channel), "%s", words.c_str());
                 ImGui::SameLine();
             }
             LengthLabel(l);

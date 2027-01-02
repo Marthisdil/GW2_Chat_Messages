@@ -160,7 +160,8 @@ The preview shows every folder and macro and what will happen to it: **new**, **
 out** or **not selected**. A summary line counts them.
 
 **Point at a macro to read its lines** before you import it, with their channels and its note. A long macro
-shows its first lines and how many more there are.
+shows its first lines and how many more there are. A squad broadcast has **(broadcast)** in front, or **(broadcast to
+subgroup 3)**.
 
 Each item whose name is already taken is marked **NAME TAKEN** and has its own choice box, so you
 can decide one by one: for example replace one macro and keep both of another.
