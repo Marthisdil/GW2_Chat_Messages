@@ -74,8 +74,8 @@ most important first. No release waits for the rounds. Stop after any round: wha
 
 ### Before the next release: nothing waits
 
-The owner decided on 2027-01-02 that the next release does not wait for the new checks: they can be run after it. The ones about
-sending and input are at the top of round 1, because their code ships untested in the game.
+The owner decided on 2027-01-02 that release 2027.01.02.1817 does not wait for the new checks: they can be run after it. It was
+published that day. The ones about sending and input are at the top of round 1, because their code was released untested in the game.
 
 All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule chains) passed with `2802f3b` on
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
@@ -180,7 +180,7 @@ AW17, AW18 and AW20) moved to **Can wait**: [What to run next](#what-to-run-next
 (`233e5e4`) passed A8, AV12, AV26, AV27, AW1 and AW5; the second one (`cd8f408`) passed the other 8, and
 AW17, AW18, AW20 and AI8.
 
-**The release after 2027.01.01.0000** (button boxes, custom colours, pinned chains, the Hotkeys window, Paste a list,
+**Release 2027.01.02.1817** (button boxes, custom colours, pinned chains, the Hotkeys window, Paste a list,
 broadcast targets and Brazilian Portuguese): the owner decided on 2027-01-02 that it does not wait for the new checks. BA (BA1 to
 BA8, BA14 to BA16), AV1, AV3, AL10, AL11, E2, E4, E6 and AK6, marked **Before** above, moved to **Can wait**. They're still to run,
 the ones about sending and input first: [What to run next](#what-to-run-next).
