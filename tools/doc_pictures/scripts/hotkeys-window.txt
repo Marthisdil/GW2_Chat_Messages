@@ -1,0 +1,26 @@
+# docs/screenshots.md #189
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+savedkeys
+setting game_keys_asked true
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Guild hello" partly in "##tree"
+click "Set..." partly right by -22 0
+wait 300
+press F1
+wait 300
+click "Use it anyway"
+wait 300
+click "Hotkeys"
+wait 800
+place "chatmsg_hotkeys" 60 200 780 310
+park
+wait 300
+expect "Also set on: Stack up" partly
+expect "from your saved bindings" partly
+shot hotkeys-window.png pad 6 "chatmsg_hotkeys"

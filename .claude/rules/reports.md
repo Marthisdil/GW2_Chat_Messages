@@ -1,7 +1,7 @@
 ---
 paths:
-  - "src/{ErrorReport,ReportForm,SetupCheck}.*"
-  - "tests/{ErrorReport,ReportForm,SetupCheck}Tests.cpp"
+  - "src/{ErrorReport,ReportForm,SetupCheck,HotkeyList}.*"
+  - "tests/{ErrorReport,ReportForm,SetupCheck,HotkeyList}Tests.cpp"
   - "src/{Ui,Storage}.cpp"
   - ".github/ISSUE_TEMPLATE/**"
 ---
@@ -26,3 +26,8 @@ paths:
   gathers the facts and draws it; `Storage::CheckFolderLater` does the test write on the writer
   thread. Read-only: it never presses a key. No Nexus or ImGui dependency. Tested by
   `tests/SetupCheckTests.cpp`.
+- `src/HotkeyList.*`: the **Hotkeys** window's rows (`Build`, `Sort`, `ToText`) and every check of a hotkey (`Problems`, `KeyUses`,
+  `SharedWith`, `Words`; `docs/design.md`, "Hotkey overview"). **The macro editor and Check my setup use the same checks: add a new one
+  here, never in `Ui.cpp`.** Also the words for where a macro works (`WhereWords`). Read-only, render thread only; a whisper's name never
+  gets into a row. No Nexus or ImGui dependency. Tested by `tests/HotkeyListTests.cpp`. `Ui.cpp` draws the window
+  (`DrawHotkeyListWindow`, `###chatmsg_hotkeys`) and caches the rows (`RefreshHotkeyRows`), only while it's open.

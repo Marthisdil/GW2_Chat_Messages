@@ -382,6 +382,8 @@ The buttons are in groups:
   and **Exports folder** (see [Import and export](Import-and-Export)).
 - **Send log**: your last sends and what happened to each (see
   [Sending macros](Sending-Macros#send-log)).
+- **Hotkeys**: every hotkey you've set, and what's wrong with it, if anything (see
+  [All your hotkeys](Sending-Macros#all-your-hotkeys)).
 - **?** (Help): a menu with **Report a problem** and **Suggest a feature**, which open a form here
   in the game (see [Reporting a problem](Reporting-a-Problem)), and links to the **FAQ**, the
   **Wiki** (this wiki) and **Discord Post**, which open in your web browser. **Discord Post** is

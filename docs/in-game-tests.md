@@ -69,7 +69,7 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 185 checks that are left, across the sessions: rounds, the
+order to run the 188 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
 ### Before the next release: 16 checks
@@ -86,7 +86,7 @@ All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule 
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### After the release: 169 checks
+### After the release: 172 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -95,13 +95,13 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 |---|---|---|---|
 | **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV6 to AV8, AV10 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
-| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, J17, AA5, AA6, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. J17: release 2027.01.01.0000's DLL. AA6: a build made on your own PC. |
+| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, J17, BB1, BB2, AA5, AA6, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. J17: release 2027.01.01.0000's DLL. AA6: a build made on your own PC. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12, BA21 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17, BA17 to BA20 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14, AY17 and BA19: the `Short` chain from session AY. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, AL12, AL13, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, BA9, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
-| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, BA10, BA13, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
+| **9. Text sizes, languages and colours** | AO5, BB3, AP13, AU18, AV20, BA10, BA13, AR10, AI7, AC4, AC5, N7, Q6, Q7, Q9, AZ1, AZ2, AZ3, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
 Outside the rounds:
 
@@ -246,15 +246,16 @@ current build.
 | 42 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
 | 43 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
 | 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `heart-of-thorns.json` and `world-bosses.json` from the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/), Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22); AS5 and AS6 (the other ten packs) new (2026-12-23). AS7: the German, French and Spanish Heart of Thorns packs, map chat only, a Western European PC (new, 2026-12-24). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 to AS7 not run yet. | Can wait |
-| 45 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
-| 46 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
-| 47 | AZ. Brazilian Portuguese | 4 | Nexus' language set to Portuguese (Brazil) for AZ3, your home instance, a Western PC (Windows-1252). AZ1: a new library (a copy of the addon's folder first). AZ2: session M's text sizes; Advanced options off, then on. All new (2026-12-31). | Not run yet | Can wait |
-| 48 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. AA5: a chain. AA6: a local build, the sample library (X7). All new (2026-12-04; AA5 and AA6 2027-01-01). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. AA5 and AA6 (new, 2027-01-01: colours of your own) not run yet. | Can wait |
-| 49 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC6: a macro; Advanced options off, then on. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17, AC6 new 2026-12-23. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 needs a re-test** with any build from `e88c452` on (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). The fail noted with `8f37fc8` was that same `05e35d1` mark, repeated in the later report: AC4 hasn't been run since the fix. It must also show the dates on one line on Nexus' options page (fixed 2026-12-27). AC5 and AC6 not run yet. | Can wait |
-| 50 | X. Frame recorder and test checklists | 4 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). To do: X19 (new, 2026-12-24: old notes in the In-game tests window). | Can wait |
-| 51 | AG. Pasted characters (by hand) | 4 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
-| 52 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
-| 53 | AT. Special character window | 4 | A3's `Say` and `Two`, your home instance, not in a party. AT3: the smallest and the biggest Text size. AT5: a second addon with text in Nexus' font, or Nexus' own options. AT6: Advanced options on. All new (2026-12-23). | Done: AT1 to AT6 passed (`81c6e37`, 2026-12-24). | Done |
+| 45 | BB. Hotkeys window | 3 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1), two macros without a hotkey to borrow. BB2: another program with a Windows shortcut (an overlay or a voice chat), or skip that part. BB3: session M's text sizes. All new (2027-01-01). | Not run yet | Can wait |
+| 46 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
+| 47 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
+| 48 | AZ. Brazilian Portuguese | 4 | Nexus' language set to Portuguese (Brazil) for AZ3, your home instance, a Western PC (Windows-1252). AZ1: a new library (a copy of the addon's folder first). AZ2: session M's text sizes; Advanced options off, then on. All new (2026-12-31). | Not run yet | Can wait |
+| 49 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. AA5: a chain. AA6: a local build, the sample library (X7). All new (2026-12-04; AA5 and AA6 2027-01-01). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. AA5 and AA6 (new, 2027-01-01: colours of your own) not run yet. | Can wait |
+| 50 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC6: a macro; Advanced options off, then on. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17, AC6 new 2026-12-23. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 needs a re-test** with any build from `e88c452` on (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). The fail noted with `8f37fc8` was that same `05e35d1` mark, repeated in the later report: AC4 hasn't been run since the fix. It must also show the dates on one line on Nexus' options page (fixed 2026-12-27). AC5 and AC6 not run yet. | Can wait |
+| 51 | X. Frame recorder and test checklists | 4 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). To do: X19 (new, 2026-12-24: old notes in the In-game tests window). | Can wait |
+| 52 | AG. Pasted characters (by hand) | 4 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
+| 53 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
+| 54 | AT. Special character window | 4 | A3's `Say` and `Two`, your home instance, not in a party. AT3: the smallest and the biggest Text size. AT5: a second addon with text in Nexus' font, or Nexus' own options. AT6: Advanced options on. All new (2026-12-23). | Done: AT1 to AT6 passed (`81c6e37`, 2026-12-24). | Done |
 
 ## How to report
 
@@ -1891,6 +1892,26 @@ PC, send the first step of the Auric Basin (Tarir) chain of each to map chat: **
 **Valle Áurico: Tarir**. No red line in the editor, the message is typed (not pasted), and it
 arrives in chat exactly as written, with its accented letters (and the Spanish one's **¡**).
 
+### BB. Hotkeys window
+
+All new (2027-01-01). It's the same with **Advanced options** off and on. It only reads what's set: nothing in it sends.
+
+**BB1. [P3] The list.** Give `Say` Ctrl+Shift+F1 and `Two` Ctrl+Mouse 4. Click **Hotkeys** in the library's toolbar (after
+**Send log**). Every macro with a hotkey is listed, `Two` too, with the right folder, channels and **Works in**. Click
+**Macro** twice: the order turns around. Close the library and click `Two`'s row: the library opens in front with `Two`
+selected. Clear its hotkey: its row goes at once. Close the window, and open it again with a right-click on the chat bubble icon >
+**Hotkeys**. Press Ctrl+Shift+F1 with the window open: `Say` is sent once, as always.
+
+**BB2. [P3] Problems and the copy.** Put one more macro on Ctrl+Shift+F1 (**Use it anyway** if it asks): both rows get the red "Also
+set on: ..." line. Set one to **WvW** only and the other to **PvE** only: the lines go. Put a macro on a key you use in the game:
+a yellow line names what it does there, in the same words as its editor. If another program has a Windows shortcut, put a macro on it: after a
+few seconds its row has a red line. Tick **Only problems**: only rows with a line are left. Click **Copy as text** and
+paste into Notepad: the same rows in the same order, one a line, without the name of anyone you whisper.
+
+**BB3. [P4] Looks.** At the smallest and the biggest **Text size**, and in German: make the window narrow and wide. The
+problems' lines wrap inside the window and never cover the next row, the headers can be read, and pointing at a row shows
+what its columns cut off. Scroll a long list: no line shows over the header row.
+
 ### Z. Send log
 
 All new (2026-12-02). The **Send log** lists your last 50 sends and what happened to each. Z1 to
@@ -2124,6 +2145,7 @@ Y5  Y7  Y10  Y11
 K1  K6  K8  K2  K3  K4  K5  K7  K9
 S1  S2  S3
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):  AS7 (did any letter arrive wrong?):
+BB1 (did a row open the wrong macro?):  BB2 (a problem missing, or one that isn't true?):  BB3 (text size and language):
 Q6  Q7  Q9   Translations that read oddly:
 AZ1  AZ2  AZ3   Portuguese that reads oddly or is cut off:
 AA5 (did a colour ever change back by itself?):  AA6 (milliseconds a frame, untouched and dragging):  AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):

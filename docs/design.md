@@ -5951,7 +5951,7 @@ The options page also links the repository (`kRepositoryUrl`).
 
 ## Broadcast targets, hotkey overview and pasted lists (designed 2027-01-01)
 
-Four items from `docs/todo.md`: 1a a and b (one PR), 1a c and 3 g (a PR each). Not built yet. None
+Four items from `docs/todo.md`: 1a a and b (one PR), 1a c and 3 g (a PR each). Only 1a c is built (2027-01-01). None
 of them goes behind **Advanced options**: the first two are choices on a line that already
 broadcasts, the overview only reads what's set, and a pasted list is an ordinary import with a
 preview. **Saved files:** no change in any of them.
@@ -6018,7 +6018,7 @@ member would wait for the 750 ms limit on each broadcast line.
 
 **PR for both:** the input path, so Opus high, with `/code-review` high.
 
-### Hotkey overview (todo 1a c)
+### Hotkey overview (todo 1a c, built 2027-01-01)
 
 **Why:** a hotkey is only seen on its own macro, or by searching for its key.
 
@@ -6046,7 +6046,14 @@ Ctrl+2   Thanks        General    Say              Everywhere
 **Approaches:** a window of its own (chosen), not a tab in Check my setup (that one is for problems,
 this one is for daily use) and not a column in the library (no room, and no sorting by key).
 
-**PR:** `Ui.cpp` and a small module for the rows and their text, with tests. Opus medium.
+**As built:** `HotkeyList.*` has the rows, the sorting, the text and all the checks (`Problems`, `Words`); the editor and
+Check my setup use them too. **Hotkeys** is in the library's toolbar and the icon's menu, each after **Send log**.
+- The problems use the editor's sentences, in red when the hotkey sends nothing (there or everywhere), else yellow. The
+  editor's hint that plain letters are usually game keys isn't listed: it's a guess, not a clash.
+- **Works in** counts the folders' filters too, and says **Nowhere** when they never meet.
+- A whisper's name is never shown or copied. One line names at most 10 other macros.
+- The rows are worked out again at once when something they depend on changes, and every `kCacheRefreshSec`, as the
+  house rule for caches says.
 
 ### Paste a list, get macros (todo 3 g)
 
