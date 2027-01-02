@@ -26,6 +26,9 @@ static void TestChoices()
     CHECK(Choices({}) == 0);
     CHECK(Choices({L(""), L("")}) == 0);
     CHECK(Choices({L("a"), L(""), L("b")}) == 2);
+    Line target = L("/3 ", EChannel::Squad); // only a subgroup: counts as empty
+    target.SquadBroadcast = true;
+    CHECK(Choices({L("a"), target}) == 1 && Pick({target, L("a")}, kNone, [](size_t) { return size_t(0); }) == 1);
 }
 
 static void TestPickRules()

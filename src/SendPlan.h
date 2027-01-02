@@ -93,8 +93,12 @@ namespace SendPlan
     // instead (a Paste step; PasteRules) when every one of them is on PasteRules' allow-list and
     // it doesn't start with "/" (PasteRules::StartsCommand); otherwise it's refused. A whisper
     // recipient is always typed: such a character there is refused.
+    // aCanBroadcast: the player is the commander, or says they're a lieutenant (Sender). Without it a
+    // Broadcast line is an ordinary squad message, and its subgroup (ChatLine::BroadcastTarget: "/3 ")
+    // is taken out. A line with only a subgroup counts as empty. A subgroup that a placeholder's value
+    // would make or finish is refused, so only the player ever picks who gets a broadcast.
     // aOrigins: empty, or one per line. aCodePage: this PC's unless a test gives one.
-    Plan Build(const std::vector<MacroTree::Line>& aLines, bool aIsCommander,
+    Plan Build(const std::vector<MacroTree::Line>& aLines, bool aCanBroadcast,
                const std::vector<Origin>& aOrigins = {}, unsigned aCodePage = CodePage::kThisPc);
 
     // Fills in the placeholders of every line's message and whisper recipient, then Build()s the
@@ -102,7 +106,7 @@ namespace SendPlan
     // touches the game, so Send now and Preview go through the same checks. On a placeholder
     // error, Plan::Error is "Line N: <error>" and there are no steps. aStop (optional) is asked
     // before each field; when it says true, Plan::Error is "Stopped.".
-    Plan Prepare(const std::vector<MacroTree::Line>& aLines, bool aIsCommander,
+    Plan Prepare(const std::vector<MacroTree::Line>& aLines, bool aCanBroadcast,
                  const Placeholders::Context& aContext, const std::function<bool()>& aStop = {},
                  unsigned aCodePage = CodePage::kThisPc);
 

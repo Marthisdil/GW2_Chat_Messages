@@ -118,7 +118,9 @@ namespace ChatLook
 
         // A channel command empties the box and the next one starts again ("/s /g hi" is guild
         // chat): the rule SendPlan's ValueStartsCommand follows too (SEC-013).
-        size_t at = SkipSpaces(box, 0);
+        // A broadcast's subgroup isn't shown: the game takes it out.
+        const ChatLine::Target target = broadcast ? ChatLine::TargetIn(box) : ChatLine::Target{};
+        size_t at = SkipSpaces(box, target.Length);
         while (at < box.size() && box[at] == '/')
         {
             const size_t   end = WordEnd(box, at);
@@ -153,7 +155,7 @@ namespace ChatLook
         }
         if (*TagOf(look.Channel)) Add(look, std::string(TagOf(look.Channel)) + " ", col.Tag);
         if (broadcast) // no name in the game either
-            Add(look, TR("Squad"), col.Message);
+            Add(look, target.Subgroup ? TR("Subgroup") : TR("Squad"), col.Message);
         else if (look.Channel == EChannel::Whisper || look.Channel == EChannel::Reply)
         {
             Add(look, std::string(TR("To")) + " ", col.Message);

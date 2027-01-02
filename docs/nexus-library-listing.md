@@ -130,8 +130,8 @@ them into chat for you, from a hotkey, a menu or a button.
 
 ### Write
 
-- **Multi-line macros:** each line goes to its own channel: say, map, party, squad (with squad
-  broadcast when you're commander), team, guild, guild 1–6, whisper, reply, emote, or
+- **Multi-line macros:** each line goes to its own channel: say, map, party, squad (with
+  broadcasts to the whole squad or one subgroup when you're commander or lieutenant), team, guild, guild 1–6, whisper, reply, emote, or
   whichever chat tab is open.
 - **Special characters:** click a line's **Ω** icon to pick from over 700 characters the game's
   chat can show (★ ♥ → and many more).

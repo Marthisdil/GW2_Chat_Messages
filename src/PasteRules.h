@@ -16,6 +16,8 @@
 #include <string>
 #include <vector>
 
+#include "MacroTree.h"
+
 namespace PasteRules
 {
     // --- The allow-list ---------------------------------------------------------------------------
@@ -46,6 +48,11 @@ namespace PasteRules
     // message that didn't start with one ("▀/w Name hi" would start a whisper, the "/" only text
     // before): then aUtf8 comes back unchanged, aChanged is 0 and aCommand (optional) is true.
     std::string SpacesForRefused(const std::string& aUtf8, unsigned aCodePage, size_t* aChanged = nullptr,
+                                 bool* aCommand = nullptr);
+    // The same for a line's message. A broadcast's subgroup (ChatLine::BroadcastTarget) is kept, and what
+    // follows it is checked as the message's start. A replacement never changes who gets the broadcast: a
+    // space that would turn "/3" and a refused character into "/3 " comes back as aCommand too.
+    std::string SpacesForRefused(const MacroTree::Line& aLine, unsigned aCodePage, size_t* aChanged = nullptr,
                                  bool* aCommand = nullptr);
 
     // Whether a pasted message starts with "/" (after any space-like characters): the game reads a

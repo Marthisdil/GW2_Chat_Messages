@@ -19,6 +19,7 @@ the see-through background don't darken them.
 | Party | `[P]` | name | `#4BC8FF` | `#C5EAFF` |
 | Squad | `[Squad]` | name | `#DBFF70` | `#D8FFFD` |
 | Squad broadcast | `[Squad]` | `Squad` in the message's colour, no name | | `#D8FFFD` |
+| Squad broadcast to a subgroup | `[Squad]` (not confirmed) | `Subgroup` instead of `Squad`, no name (owner, in game, 2027-01-01) | | `#D8FFFD` (not measured) |
 | Team | `[T]`, and the map in WvW (`[EBG]`) | name | `#FE3535` | `#FFFFFF` |
 | Guild (`/g`) | `[G]` | the guild's tag and the name | `#FFC444` | `#FFFCB1` |
 | Guild 1 to 6 | `[G1]`... | the guild's tag and the name | `#A2955D` | `#FFFCB3` |

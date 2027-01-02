@@ -64,6 +64,12 @@ namespace Sender
     uint64_t StatusSeq(); // GetStatus().Seq without copying the status (no lock): poll this first
     bool     IsBusy();
 
+    // "I'm a lieutenant: broadcast too" (docs/design.md, "Broadcast as a lieutenant"): while it's on,
+    // Broadcast lines go to the broadcast box as they do for the commander. Never saved, and off at
+    // every start, so it can't be forgotten. Read when a send starts (and by Preview); any thread.
+    void SetLieutenant(bool aOn);
+    bool IsLieutenant();
+
     // What Send now would type, without sending anything (render thread). Placeholders are filled
     // in now, and every check of a real send runs. {map} only uses map names already known: an
     // unknown one is looked up in the background and the plan says to try again.

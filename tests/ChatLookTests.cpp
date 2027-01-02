@@ -59,6 +59,12 @@ void RunChatLookTests()
     l = Of(EChannel::Squad, "stack", "", true, false);
     CHECK(l.Text == "[Squad] You: stack" && l.Typed == "/d stack");
 
+    // To one subgroup: the game takes the "/3" out and writes "Subgroup".
+    l = Of(EChannel::Squad, "/3 stack", "", true, true);
+    CHECK(l.Kind == EKind::Said && l.Text == "[Squad] Subgroup: stack" && l.Typed == "In the squad broadcast box: /3 stack");
+    l = Of(EChannel::Squad, "/3 stack", "", true, false);
+    CHECK(l.Text == "[Squad] You: stack" && l.Typed == "/d stack");
+
     // Whispers: "To", the recipient, and the Tab step under it.
     l = Of(EChannel::Whisper, "on my way", "Some Name");
     CHECK(l.Text == "[W] To Some Name: on my way" && l.Typed == "/w Some Name (then Tab, then) on my way");

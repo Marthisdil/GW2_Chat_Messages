@@ -28,8 +28,8 @@ its name.
   [placeholders](Placeholders) filled in: `[P] You: I'll wait for you at the gate`. It always says
   **You**; other players see your character's name there;
 - under it, small and grey, what's typed for it: `/p I'll wait for you at the gate`. For a whisper
-  that's `/w Name`, then Tab, then the message; for a squad broadcast (when you're the commander),
-  just the message, in the broadcast box.
+  that's `/w Name`, then Tab, then the message; for a squad broadcast (when you can
+  broadcast), just the message, in the broadcast box. One to a subgroup reads `[Squad] Subgroup: ...`.
 
 Hover a line for its number and channel. Some lines read a little differently:
 
@@ -406,6 +406,21 @@ On-screen buttons aren't an [advanced option](Advanced-Options): they work the s
 
 Only one macro is sent at a time. A trigger that comes in while a macro is still being sent is
 ignored (the [send log](#send-log) lists it).
+
+## Broadcast as a lieutenant
+
+Lieutenants can send squad broadcasts too, but the game only tells addons who the **commander**
+is. So if you're a lieutenant, say it yourself: tick **I'm a lieutenant: broadcast too** in the
+settings' **General** tab, under **Sending macros**. Your lines with **Broadcast** ticked then go
+out as broadcasts, to the whole squad or to
+[one subgroup](Editing-Macros#broadcast-to-a-subgroup).
+
+- **Tick it only while you're a lieutenant.** If the broadcast box doesn't open, the macro isn't
+  sent, and the error says to untick it.
+- It's off again each time you start the game, so you can't forget it.
+- As the commander you don't need it.
+
+![The setting in the General tab, with its tooltip](../images/lieutenant-setting.png)
 
 ## Waiting until you've finished typing
 

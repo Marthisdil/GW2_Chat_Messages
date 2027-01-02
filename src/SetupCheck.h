@@ -17,6 +17,10 @@
 
 namespace SetupCheck
 {
+    // The label of the setting Facts::Lieutenant is about (General tab, Sending macros), which other
+    // texts name too.
+    const char* LieutenantLabel(); // English: look it up, or Translate off the render thread
+
     enum class EState
     {
         Ok,      // fine
@@ -32,6 +36,7 @@ namespace SetupCheck
         bool        ChatBound       = false; // Nexus knows the game's Chat key (GB_UiChatFocus)
         bool        SquadBound      = false; // ... and the Squad Broadcast key
         size_t      BroadcastMacros = 0;     // macros with a squad broadcast line (CountBroadcastMacros)
+        bool        Lieutenant      = false; // "I'm a lieutenant: broadcast too" is ticked
         bool        MumblePresent   = false; // Nexus shares MumbleLink
         bool        MumbleTicking   = false; // its tick moved in the last few seconds
         bool        InGameplay      = false; // not a loading screen or character select

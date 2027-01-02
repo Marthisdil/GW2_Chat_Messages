@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Broadcast to one subgroup.** A squad line with **Broadcast** ticked has a new dropdown next to it: **Whole squad**, or
+  **Subgroup 1** to **Subgroup 15**. Only that subgroup gets the message on its screen.
+  - The subgroup is written at the start of the message, like `/3 Move to B`, so you can type it too. The game doesn't show it.
+  - When you can't broadcast, it's left out and the line goes out as a normal squad message, as before.
+- **Broadcast as a lieutenant.** Tick **I'm a lieutenant: broadcast too** in the settings' **General** tab, and your **Broadcast**
+  lines go out as broadcasts, as they do for the commander. It's off again each time you start the game.
 - **Paste a list, get macros.** Do you keep your callouts in Notepad or Discord? Copy them and click **New** > **Paste a list...**:
   every line becomes a macro of its own, named after its first words.
   - You see them all in the Import window before anything is added, and **Undo import** takes them all back.

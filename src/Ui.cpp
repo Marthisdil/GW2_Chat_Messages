@@ -5902,6 +5902,34 @@ namespace
         return changed;
     }
 
+    // Who a Broadcast line goes to, next to its box: it reads and writes the "/3 " at the start of the
+    // message (ChatLine::SetSubgroup), so it follows what's typed there.
+    void SubgroupCombo(UiFont::Row& aRow, Line& aLine)
+    {
+        const int   now   = ChatLine::BroadcastTarget(aLine).Subgroup;
+        const auto  name  = [](int n) { return n == 0 ? std::string(T("Whole squad")) : Fmt(T("Subgroup %d"), n); };
+        const float width = std::max(UiFont::TextWidth(T("Whole squad")), UiFont::TextWidth(name(ChatLine::kSubgroups).c_str())) +
+                            ImGui::GetStyle().FramePadding.x * 2.0f + ImGui::GetFrameHeight();
+        aRow.Next(width);
+        ImGui::SetNextItemWidth(width);
+        const bool open = ImGui::BeginCombo("##subgroup", name(now).c_str());
+        if (!open && ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Who gets the broadcast: the whole squad, or one subgroup.\n"
+                                      "A subgroup is written at the start of the message, like \"/3 \", and isn't shown in game.\n"
+                                      "When you can't broadcast, it's left out and the whole squad gets a normal squad message."));
+        if (!open) return;
+        for (int n = 0; n <= ChatLine::kSubgroups; n++)
+        {
+            if (ImGui::Selectable(name(n).c_str(), n == now) && n != now)
+            {
+                ChatLine::SetSubgroup(aLine, n);
+                MarkDirty();
+            }
+            if (n == now) ImGui::SetItemDefaultFocus();
+        }
+        ImGui::EndCombo();
+    }
+
     // Room to leave on the right of a message box for its LengthLabel.
     // The character counter: "23/199", grey, then yellow from 150, bright red from 180
     // (ChatLine::LengthLevel). Placeholders make it "~".
@@ -5950,7 +5978,7 @@ namespace
         if (aLine.Channel == EChannel::Whisper && ChatLine::Utf16Length(aLine.WhisperTo) > ChatLine::kMaxRecipientLength)
             ImGui::TextColored(kErrorColor, T("The recipient is longer than %zu characters: this line won't be sent."),
                                ChatLine::kMaxRecipientLength);
-        if (aLine.Message.empty())
+        if (ChatLine::IsEmpty(aLine)) // also with only a broadcast's subgroup
             ImGui::TextColored(kWarnColor, T("Empty message."));
         if (Placeholders::UsesRemoved(aLine.Message) || Placeholders::UsesRemoved(aLine.WhisperTo))
             ImGui::TextColored(kErrorColor, T("{txt} and {json} aren't available any more: remove them, or this macro won't be sent."));
@@ -6008,7 +6036,7 @@ namespace
             }
             else if (!message.Pasted.empty())
             {
-                if (PasteRules::StartsCommand(aLine.Message))
+                if (PasteRules::StartsCommand(ChatLine::AfterTarget(aLine))) // a broadcast's subgroup is typed
                     ImGui::TextColored(kErrorColor, T("This line would be pasted, and pasted text can't start with \"/\": pick the channel "
                                                       "in the list instead of writing a chat command. This line won't be sent."));
                 else
@@ -6027,12 +6055,12 @@ namespace
     }
 
     // Yes on that question: the line's characters that can't be sent become spaces, unless that
-    // would bring a chat command to its start (SEC-046).
+    // would bring a chat command to its start (SEC-046) or pick a broadcast's subgroup.
     bool ReplaceRefused(Line& aLine)
     {
         size_t n = 0;
         bool command = false;
-        std::string fixed = PasteRules::SpacesForRefused(aLine.Message, CodePage::kThisPc, &n, &command);
+        std::string fixed = PasteRules::SpacesForRefused(aLine, CodePage::kThisPc, &n, &command);
         if (command)
             SetInfo(T("Not replaced: the message would then start with \"/\", a chat command. Take those characters out yourself."));
         if (n == 0) return false;
@@ -6826,7 +6854,13 @@ namespace
             ImGui::TextDisabled("%d", i + 1);
             row.Next(Px(100.0f));
             ImGui::SetNextItemWidth(Px(100.0f));
-            if (ChannelCombo("##channel", l.Channel, l.UnknownChannel)) { l.UnknownChannel.clear(); MarkDirty(); }
+            EChannel channel = l.Channel;
+            if (ChannelCombo("##channel", channel, l.UnknownChannel))
+            {
+                ChatLine::SetChannel(l, channel); // also takes a broadcast's subgroup out of the message
+                l.UnknownChannel.clear();
+                MarkDirty();
+            }
             if (l.Channel == EChannel::Whisper)
             {
                 row.Next(Px(110.0f));
@@ -6837,10 +6871,13 @@ namespace
             else if (l.Channel == EChannel::Squad)
             {
                 row.Next(UiFont::CheckboxWidth(T("Broadcast")));
-                if (ImGui::Checkbox(T("Broadcast"), &l.SquadBroadcast)) MarkDirty();
+                bool broadcast = l.SquadBroadcast;
+                if (ImGui::Checkbox(T("Broadcast"), &broadcast)) { ChatLine::SetBroadcast(l, broadcast); MarkDirty(); }
                 if (ImGui::IsItemHovered())
-                    ImGui::SetTooltip(T("Send as a squad broadcast. Only works while you're the commander;\n"
-                                      "otherwise it's sent as a normal squad message."));
+                    ImGui::SetTooltip(T("Send as a squad broadcast. Only works while you're the commander, or a lieutenant who ticked\n"
+                                      "\"%s\" in the settings' General tab;\n"
+                                      "otherwise it's sent as a normal squad message."), Localization::Lookup(SetupCheck::LieutenantLabel()));
+                if (l.SquadBroadcast) SubgroupCombo(row, l);
             }
 
             float msgW = right - (ImGui::GetItemRectMax().x + sp) - sp - tailW;
@@ -7011,7 +7048,10 @@ namespace
             }
             if (l.Channel == EChannel::Squad && l.SquadBroadcast)
             {
-                ImGui::TextColored(ChannelColorVec(l.Channel), "%s", T("(broadcast)"));
+                if (const int subgroup = ChatLine::BroadcastTarget(l).Subgroup)
+                    ImGui::TextColored(ChannelColorVec(l.Channel), T("(broadcast to subgroup %d)"), subgroup);
+                else
+                    ImGui::TextColored(ChannelColorVec(l.Channel), "%s", T("(broadcast)"));
                 ImGui::SameLine();
             }
             LengthLabel(l);
@@ -8022,7 +8062,7 @@ namespace
     bool HasText(const Node& aMacro)
     {
         for (const Line& l : MessageOf(aMacro).Lines)
-            if (!l.Message.empty()) return true;
+            if (!ChatLine::IsEmpty(l)) return true;
         return false;
     }
 
@@ -10353,7 +10393,7 @@ namespace
         else if (message.RandomLine) ImGui::TextDisabled("%s", T("One of these, at random:"));
         for (const Line& l : message.Lines)
         {
-            if (message.RandomLine && l.Message.empty()) continue; // never picked (RandomLine::Choices)
+            if (message.RandomLine && ChatLine::IsEmpty(l)) continue; // never picked (RandomLine::Choices)
             withText++;
             if (shown >= kButtonTipLines) continue;
             DrawLinePreview(l);
@@ -17953,6 +17993,7 @@ namespace
         f.ChatBound       = g_Api && g_Api->GameBinds_IsBound(GB_UiChatFocus);
         f.SquadBound      = g_Api && g_Api->GameBinds_IsBound(GB_UiSquadBroadcastChatFocus);
         f.BroadcastMacros = SetupCheck::CountBroadcastMacros(s_Tree);
+        f.Lieutenant      = Sender::IsLieutenant();
         f.MumblePresent   = s_Mumble != nullptr;
         f.MumbleTicking   = s_Mumble && ImGui::GetTime() - s_MumbleTickAt < 3.0;
         f.InGameplay      = InGameplay();
@@ -19072,6 +19113,21 @@ namespace
         ImGui::SameLine();
         ImGui::TextUnformatted(T("seconds (2 to 10)"));
         if (!s_WaitForChat) ImGui::PopStyleVar();
+    }
+
+    // "Sending macros": a lieutenant's broadcasts (docs/design.md, "Broadcast as a lieutenant"). Never
+    // saved: it's off again at the next start of the game.
+    void DrawLieutenantOption()
+    {
+        bool on = Sender::IsLieutenant();
+        if (ImGui::Checkbox(Localization::Lookup(SetupCheck::LieutenantLabel()), &on))
+        {
+            Sender::SetLieutenant(on);
+            s_Preview = {}; // it showed the lines as they went out before
+        }
+        HelpMarker(T("On: macro lines with Broadcast ticked go out as squad broadcasts, as they do for the commander. The game doesn't tell "
+                     "addons who is a lieutenant, so you say it here. Tick it only while you're a lieutenant: if the broadcast box "
+                     "doesn't open, the macro isn't sent. It's off again each time you start the game."));
     }
 
     // "Scheduled macros": the sound when a box becomes ready or due, for every macro without a choice of its own. The
@@ -20306,6 +20362,7 @@ namespace
 
             SettingsHeading(T("Sending macros"));
             DrawChatWaitOption();
+            DrawLieutenantOption();
 
             SettingsHeading(T("Scheduled macros"));
             DrawScheduledSoundOption();

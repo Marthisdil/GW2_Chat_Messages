@@ -268,6 +268,20 @@ static void TestSendPlanPastes()
     p = SendPlan::Build({b}, true, {}, 1252);
     CHECK(p.Error.empty() && Shape(p) == u8"B|V:★ stack ★|E|W");
 
+    // To a subgroup: the target is typed, then the rest pasted after a drawn frame.
+    b.Message = u8"/3 ★ stack";
+    p = SendPlan::Build({b}, true, {}, 1252);
+    CHECK(p.Error.empty() && Shape(p) == u8"B|T:/3 |P1|V:★ stack|E|W" && p.LinesPasted == 1);
+    typed = SendPlan::Describe(p, {b});
+    CHECK(typed.size() == 1 && typed[0].Broadcast && typed[0].Pasted && typed[0].Text == u8"/3 ★ stack");
+    p = SendPlan::Build({b}, false, {}, 1252); // can't broadcast: an ordinary squad message
+    CHECK(p.Error.empty() && Shape(p) == u8"O|T:/d |P1|V:★ stack|E|W");
+    for (const char* text : {u8"/3 /s ★", u8"/3  /s ★", u8"/16 ★", u8"/s ★"}) // the rest can't start a command
+    {
+        b.Message = text;
+        CHECK(!SendPlan::Build({b}, true, {}, 1252).Error.empty() && !SendPlan::Build({b}, false, {}, 1252).Error.empty());
+    }
+
     // Only the lines that need it: the others are typed as before.
     p = SendPlan::Build({MakeLine(EChannel::Say, "plain"), MakeLine(EChannel::Party, u8"→ here")}, false, {}, 1252);
     CHECK(p.Error.empty() && p.LinesToSend == 2 && p.LinesPasted == 1);
@@ -357,6 +371,24 @@ static void TestSpacesForRefused()
     // A "/" further in, or one the message already started with, is fine.
     CHECK(PasteRules::SpacesForRefused(u8"a▀/w x", 1252, &n, &command) == "a /w x" && n == 1 && !command);
     CHECK(PasteRules::SpacesForRefused(u8"/wave ▀", 1252, &n, &command) == "/wave" && n == 1 && !command);
+
+    // A broadcast's subgroup stays, and what follows it counts as the start.
+    Line cast = MakeLine(EChannel::Squad, u8"/3 ☀go☀");
+    cast.SquadBroadcast = true;
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == "/3 go" && n == 2 && !command);
+    cast.Message = u8"/3 ▀/g hi";
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == cast.Message && n == 0 && command);
+    // It never makes one: "/3☀Move" goes to the whole squad, "/3 Move" wouldn't.
+    for (const char* text : {u8"/3☀Move to B", u8"/12☀", u8"/3☀ hi ☀"})
+    {
+        cast.Message = text;
+        CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == text && n == 0 && command);
+    }
+    cast.Message = u8"/16☀hi"; // no subgroup either way
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == "/16 hi" && n == 1 && !command);
+    cast.Message        = u8"/3☀hi"; // an ordinary squad line has none
+    cast.SquadBroadcast = false;
+    CHECK(PasteRules::SpacesForRefused(cast, 1252, &n, &command) == "/3 hi" && n == 1 && !command);
 }
 
 void RunPasteRulesTests()

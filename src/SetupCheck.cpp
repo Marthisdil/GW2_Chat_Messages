@@ -47,6 +47,8 @@ namespace SetupCheck
         }
     }
 
+    const char* LieutenantLabel() { return TX("I'm a lieutenant: broadcast too"); }
+
     std::vector<Item> Build(const Facts& f)
     {
         std::vector<Item> items;
@@ -67,6 +69,12 @@ namespace SetupCheck
         else
             items.push_back({EState::Ok, TR("Squad Broadcast key: not set in Nexus"),
                              TR("Only needed for squad broadcast lines, and none of your macros has one.")});
+
+        // "I'm a lieutenant": only while it's on, since it's off again at every start of the game.
+        if (f.Lieutenant)
+            items.push_back({EState::Ok, TR("Broadcast as a lieutenant: on"),
+                             Fmt(TR("Broadcast lines go to the squad broadcast box, also when you aren't the commander. Untick \"%s\" "
+                                    "under Sending macros when you're no longer a lieutenant."), Localization::Translate(LieutenantLabel()))});
 
         // Game data (MumbleLink): where the player is, and whether chat is open.
         if (!f.MumblePresent)
