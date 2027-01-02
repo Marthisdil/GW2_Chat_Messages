@@ -183,9 +183,11 @@ in `docs/design.md`, "Brazilian Portuguese".
 - **Built in (2026-12-31):** `localization/pt-br.json`, the fifth built-in language, marked as
   machine-translated. The owner dropped the rule that a native speaker checks it first. No draft
   file was published.
-- **Left:** the chain packs in Portuguese, in their own PR (the design's step 4; the German, French
-  and Spanish packs it follows are built, section 7, item y), and a native speaker's corrections,
-  when someone sends them.
+- **Chain packs made (2027-01-01, [PR #471](https://github.com/Marthisdil/GW2_Chat_Messages/pull/471)):**
+  the 12 official packs in Portuguese (the design's step 4), as sources only
+  (`tools/meta_pack/src/pt-br/`), machine-translated.
+- **Left:** importing them into the macro pack library, which waits for the next Rel release and the
+  pin update, and a native speaker's corrections, when someone sends them.
 
 **Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
 `привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
@@ -208,52 +210,6 @@ To be brainstormed with the owner later; nothing decided.
 
 What the owner listed to be built next after section 1. The chain pack library and the meta
 chain packs that fill it are built (section 7, items gg and kk).
-
-### a) Broadcast to a subgroup (added 2026-12-31, suggested)
-
-A squad line with **Broadcast** ticked gets a target: the whole squad (as today), my subgroup, or
-subgroup 1 to 15. Search excerpts of the GW2 wiki's Commander page say a commander can type
-`/squad` or `/d` (whole squad), `/subgroup` or `/sg` (own subgroup) and `/1` to `/15` in the
-broadcast box. The page itself couldn't be read (it refuses automated reading).
-- **Player:** an on-screen message for one subgroup. **Developer:** small to medium; a new saved
-  line field (additive) and the input path (Opus, high effort).
-- Points to settle: first a quick in-game test (do these work in the broadcast box, are they the
-  same in German, French and Spanish, and does a macro line that starts with one already work
-  today); how it is written in Raw text; what is sent when the player isn't the commander (today a
-  normal squad message); the length count; exports and older versions. Test it in the same sitting
-  as item b.
-
-**Advanced option?** No (proposed): a choice on a line that already broadcasts.
-
-### b) Broadcast as a lieutenant (added 2026-12-31, suggested)
-
-Search excerpts of the GW2 wiki say lieutenants can broadcast too, but the addon only broadcasts
-when MumbleLink says the player is the commander (`Mumble::Identity.IsCommander`,
-`src/Sender.cpp`), so a lieutenant's Broadcast line goes out as a normal squad message.
-MumbleLink isn't known to say who is a lieutenant.
-- **Player:** lieutenants get their broadcasts on screen. **Developer:** medium; the input path
-  (Opus, high effort).
-- Points to settle: first an in-game test (what the Squad Broadcast key does for a lieutenant and
-  for a plain member, and whether the addon can tell from what happens, for example whether a text
-  box opened, so it can fall back to a normal squad message safely); otherwise perhaps a setting
-  the player ticks. Test it in the same sitting as item a.
-
-**Advanced option?** No (proposed), to be settled after the test.
-
-### c) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested) (was 6h) (moved from section 6 to section 1a, 2026-12-31, owner)
-
-A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
-shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
-a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
-is only seen on its macro or by searching its key.
-- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
-  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
-  window, like the send log.
-
-(suggested 2026-12-31) It could also show on the screen while you play, with only the keys
-active on this map.
-
-**Advanced option?** No: it only reads and shows what is already set.
 
 ### d) Your own text values (suggested 2026-11-23) (was 6b) (moved from section 6 to section 1a, 2026-12-31, owner)
 
@@ -470,21 +426,6 @@ that [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261) built).
 
 **Advanced option?** Proposed **no**: it only changes what the window shows; with option 2 each
 click still sends one macro the player chose, as the quick menu does.
-
-### g) Paste a list, get macros (added 2026-12-31, suggested)
-
-Paste a list of messages (from Notepad or Discord) into the Import window or a **New** menu item,
-and each row becomes a macro of its own, named from its first words, with a channel command such
-as `/d` at the start understood as in Raw text, and a preview before anything is added. Today a
-.txt file or pasted text becomes one macro with many lines.
-- **Player:** a new player who already keeps callouts in a text file has them as macros at once.
-  **Developer:** small to medium; pasted text is an untrusted input, with the same checks as any
-  import.
-- Points to settle: where it lives; how the choice "one macro" or "one per row" is shown; names
-  that clash or are too long; blank rows; numbering or bullets at the start of a row; limits; undo
-  through **Undo import**.
-
-**Advanced option?** No: it's an ordinary import with a preview.
 
 ## 4. Bigger features
 
@@ -1855,6 +1796,29 @@ AV3 again) and the full security audit first.
 things - folders, macros, chains, etc. not sure how it would work, but a user suggested it to me as
 they were using 6-7 different buttons on their screen for things. so i told them i'd brainstorm about
 it."
+
+### mm) ~~Broadcast to a subgroup~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #484](https://github.com/Marthisdil/GW2_Chat_Messages/pull/484), merged 2027-01-02, not released yet; was 1a a)
+
+Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". A Broadcast line can go to one
+subgroup, 1 to 15. "My subgroup" was left out: in game it isn't a broadcast. Advanced options: no.
+
+### nn) ~~Broadcast as a lieutenant~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #484](https://github.com/Marthisdil/GW2_Chat_Messages/pull/484), merged 2027-01-02, not released yet; was 1a b)
+
+Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". A setting the player ticks,
+**I'm a lieutenant: broadcast too**, off at every start of the game. Advanced options: no.
+
+### oo) ~~A hotkey overview and printable cheat sheet~~ (added 2026-12-14, suggested; built 2027-01-01, [PR #481](https://github.com/Marthisdil/GW2_Chat_Messages/pull/481), merged 2027-01-02, not released yet; was 1a c; was 6h)
+
+Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". The **Hotkeys** window, with
+the problems marked and **Copy as text**. Advanced options: no.
+
+**Idea left over, not decided** (suggested 2026-12-31): it could also show on the screen while you play,
+with only the keys active on this map.
+
+### pp) ~~Paste a list, get macros~~ (added 2026-12-31, suggested; built 2027-01-01, [PR #482](https://github.com/Marthisdil/GW2_Chat_Messages/pull/482) and [PR #483](https://github.com/Marthisdil/GW2_Chat_Messages/pull/483), merged 2027-01-02, not released yet; was 3g)
+
+Details: `docs/design.md`, "Broadcast targets, hotkey overview and pasted lists". The Import window offers
+**One macro per line**, and **New** > **Paste a list...** opens it that way. Advanced options: no.
 
 ## 8. Removed
 
