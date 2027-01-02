@@ -113,6 +113,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-094](#sec-094) | 2026-12-31 22:30 (approx.) | High | `src/Ui.cpp` (every text and number box) | Undo and redo after very long pastes could crash the game: ImGui's own undo code gets its steps wrong | Fixed | PR #465, commit `ced4698`; released in 2027.01.01.0000 |
 | [SEC-095](#sec-095) | 2027-01-02 07:04 | Low | `src/ChatLine.cpp` (`SetSubgroup`) | Taking the subgroup off a broadcast line is very slow on a made-up line of millions of characters: one click in the editor can freeze the game for a minute or more | Fixed | PR #488, commit `4181b75`: in no release before it |
 | [SEC-096](#sec-096) | 2027-01-02 07:15 (approx.) | Low | `src/Ui.cpp` (`DrawLinePreview`) | The import preview shows a squad broadcast as an ordinary squad line (`/d text`), so a file can bring in a broadcast that a commander doesn't see until opening the macro (older) | Fixed | PR #488, commit `5d48092` |
+| [SEC-097](#sec-097) | 2027-01-02 07:50 (approx.) | Low | `src/Exchange.cpp` (`BuildPlan`: `HasTooLong`, `UsesRemoved`) | The import preview reads every message again in every frame, and a schedule chain's message once for each stage that repeats it: a made-up 4 MB file takes the game to 1 or 2 frames a second while the Import window is open (partly older) | Open: waits for the owner's decision | |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1734,6 +1735,22 @@ triage stands as first written.
 - **Decision (2027-01-02):** the owner chose to fix it before the release, as proposed.
 - **Status:** Fixed: PR #488, commit `5d48092`. The words are in front of the line, in the library's, the quick menu's, the on-screen buttons' and the import
   preview's hover text. Tried with the real DLL in `DocPictures.exe`, on a pasted list and an on-screen button. In releases up to 2027.01.01.0000.
+
+### SEC-097
+
+- **Found:** 2027-01-02 07:50 UTC (approx.), by the session preparing area A's scan for the next release, reading `7ab941f`..`25652b0`. Not by
+  claude-security: that scan hadn't run yet.
+- **Severity:** Low. The player has to open a file made for this in the Import window. The game gets very slow but goes on, and closing the window ends it.
+  Nothing is sent or changed. **Where:** `src/Exchange.cpp`, `HasTooLong` (new, the length check for pasted lists) and `UsesRemoved` (older), both called for
+  each macro by `BuildPlan`, which `Ui.cpp`'s `DrawImportWindow` runs every frame.
+- **Finding:** each check reads the whole message. Both ask `MacroTree::MessageOf`, so a stage with "same message" reads its chain's first message again: up to
+  20 times for each chain. A line's message has no length limit of its own (up to 4 MB from an export).
+- **Checked (2027-01-02):** timed with the real sources (clang -O2), on messages of 3.8 MB of `{time}` and of `{a}`. One macro: `BuildPlan` took 32 ms. A schedule
+  chain of 20 stages with that message: 637 and 686 ms, of which the older check took 279 and 312 ms, and the new one 353 and 356 ms. Not tried in the game.
+- **Proposed fix (not applied):** work out the two answers once for each macro when the text is read, keep them with the package (a stage that repeats a message
+  takes the answer of the one it repeats), and let `BuildPlan` only look them up. With a test on a chain of 20 such stages.
+- **Decision:** none yet.
+- **Status:** Open. The new check is in no release; the older one is in releases up to 2027.01.01.0000.
 
 ## Scan log
 
