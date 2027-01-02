@@ -218,7 +218,8 @@ namespace PackLibrary
     void ForgetGoneFolders(Settings& aSettings, const MacroTree::Tree& aTree); // before saving; walks the library
     Settings SettingsFromJson(const nlohmann::json& aSettings); // the whole of settings.json; never throws
     nlohmann::json ToJson(const Settings& aSettings);
-    // The language to show: the chosen one, else the addon's ("de", "zh-tw") if the library has it, else English.
+    // The language to show: the chosen one, else the addon's if the library has it, with its region ("pt-br") or
+    // without ("zh-tw" is "zh"), else English.
     std::string LanguageFor(const std::optional<std::string>& aChosen, const std::string& aAddonLanguage);
 
     // --- The packs the player has: their marked folders, wherever they are but the trash bin ---
