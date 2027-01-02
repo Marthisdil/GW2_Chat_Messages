@@ -1131,6 +1131,7 @@ namespace
                                      ImGui::FindWindowByName("###chatmsg_welcome"),
                                      ImGui::FindWindowByName("###chatmsg_settings"),
                                      ImGui::FindWindowByName("###chatmsg_sendlog"),
+                                     ImGui::FindWindowByName("###chatmsg_hotkeys"),
                                      ImGui::FindWindowByName("###chatmsg_licences"),
                                      ImGui::FindWindowByName("###chatmsg_tests"),
                                      ImGui::FindWindowByName("###chatmsg_shots")};
