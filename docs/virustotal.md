@@ -154,6 +154,16 @@ Past flags are listed below.
 
 ## Past flags
 
+### 2027.01.02.1817: Microsoft, `Trojan:Win32/Wacatac.B!ml` (waiting for Microsoft's answer)
+
+- **Flag:** 1 of 70 engines, at the release on 2027-01-02. DLL SHA-256
+  `30efd00896a9b291bfd5e50e7fcf019f6d69a90785bae8aeb2e55d9be0305e5c`. It's the same detection as for
+  the release before it (2027.01.01.0000, below), which Microsoft cleared.
+- **What I did:** kept it a full release, and reported the file to Microsoft (submission
+  `81de0d3b-42a6-429d-aa63-2a01ba4d0ffe`, submitted 2027-01-02).
+- **Outcome:** none yet. When Microsoft answers: **Reanalyze** on the report, then update the
+  release note and this entry.
+
 ### 2027.01.01.0000: Microsoft, `Trojan:Win32/Wacatac.B!ml` (cleared: false positive)
 
 - **Flag:** 1 of 63 engines, at the release on 2027-01-01. DLL SHA-256
