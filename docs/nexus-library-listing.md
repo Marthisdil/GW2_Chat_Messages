@@ -11,8 +11,8 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-was updated on 2026-12-31 for version 2026.12.31.0551 (sharing and rating packs, and three more pictures),
-which is out: paste it into the page. The overview video's link was added the same day. The short summary below didn't change. The page has had
+was updated on 2027-01-02 for version 2027.01.02.1817 (button boxes, the Hotkeys window, Paste a list, pinned chains,
+any colour, and two more pictures): paste it into the page once that release is out. The short summary below didn't change. The page has had
 the version for 2026.12.26.0130 since 2026-12-26. Raidcore drops text in angle brackets, even written as
 `&lt;...&gt;`, so the page content has none.
 
@@ -120,7 +120,7 @@ them into chat for you, from a hotkey, a menu or a button.
 
 ### Organise
 
-- **Folders:** up to 6 levels deep (expansion › map › event), with colours and drag and drop.
+- **Folders:** up to 6 levels deep (expansion › map › event), with drag and drop and any colour you like.
   The library is sorted A–Z, or tick **Arrange the library by hand** to keep your own order.
 - **Search:** find a macro by name, line text, hotkey or note.
 - **Filters:** limit a macro, or a whole folder, to PvE, WvW or PvP and to certain maps, so one
@@ -149,11 +149,17 @@ them into chat for you, from a hotkey, a menu or a button.
 
 - **Hotkeys:** give a macro its own key, with Ctrl, Alt or Shift if you like (mouse buttons 3
   to 5 need one of them). The addon warns you if it's already a game key or a Nexus keybind.
+- **All your hotkeys in one window:** what each key sends, where it works, and what's wrong with
+  it, like the same key twice or a game key.
 - **Quick menu:** right-click the chat bubble icon in the Nexus bar, or set a key to open it as
-  a small window at your mouse. It has your favourites (pin the ones you want on top), recently
-  sent macros and a search box.
+  a small window at your mouse. It has your favourites (pin macros, folders, chains and scheduled
+  macros on top), recently sent macros and a search box.
 - **On-screen buttons:** a button for a macro, or for a folder that opens its list. Drag it,
   lock it, or hide them all with a key.
+- **Button boxes:** many buttons as coloured squares in one small window, each with its own colour
+  and letters or one of 338 game symbols. Chains and scheduled macros go in too: a countdown, and
+  the **Send** box opens beside it when it's time.
+  [How button boxes work](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Button-Boxes)
 - **Send now** in the library, and **Preview** to see how your lines will read in chat without
   sending anything.
 - **Wait until I've finished typing in chat:** optional. A macro you send while chat is open
@@ -161,8 +167,14 @@ them into chat for you, from a hotkey, a menu or a button.
 
 ![The quick menu](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/quick-menu.png)
 
+![A button box with coloured squares](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/button-box.png)
+
+![The Hotkeys window](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/hotkeys-window.png)
+
 ### Share and import
 
+- **Paste a list, get macros:** copy your callouts out of Notepad or Discord, and every line
+  becomes a macro of its own. You see them all before anything is added.
 - **Share codes:** copy a macro, folder or chain as one line of text, paste it into Discord,
   and your friend pastes it into their Import window. A very long one doesn't fit in one
   Discord message: send a file then.
