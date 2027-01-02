@@ -124,6 +124,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\PackShare.cpp" />
     <ClCompile Include="src\ReportForm.cpp" />
     <ClCompile Include="src\SetupCheck.cpp" />
+    <ClCompile Include="src\HotkeyList.cpp" />
     <ClCompile Include="src\SettingsFile.cpp" />
     <ClCompile Include="src\ShareCode.cpp" />
     <ClCompile Include="src\SendLog.cpp" />
@@ -219,6 +220,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\PackShare.h" />
     <ClInclude Include="src\ReportForm.h" />
     <ClInclude Include="src\SetupCheck.h" />
+    <ClInclude Include="src\HotkeyList.h" />
     <ClInclude Include="src\SettingsFile.h" />
     <ClInclude Include="src\ShareCode.h" />
     <ClInclude Include="src\SendLog.h" />

@@ -86,7 +86,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 188; 150 to 159, 178 and 179 were never given).
+  next one (the last given is 189; 150 to 159, 178 and 179 were never given).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -273,6 +273,7 @@ its row goes back to **Needed** in the list above.
 | 59 | `key-steps.png` | The "Your game keys" pop-up from the first **Set...**: the line about reading the game keys (never changing them), the three steps (Options (F11) > Control Options, **Save Bindings**, **Done, read them now**), the grey line under them and the **Done, read them now** / **Not now** buttons. | Game keys | Captured (2026-12-26) |
 | 60 | `key-clash.png` | The "This key is already used" pop-up after pressing a key that's a game key for **Set...** (e.g. F1 or Ctrl+T): "You pressed ... for "<macro>"...", the yellow line `... is "<action>" in your game keys (from your saved bindings, date), so pressing it does both.`, the grey line about it being only a warning, and **Use it anyway** / **Pick another key**. | Game keys | Captured (2026-12-26) |
 | 26 | `hotkey-game-key.png` | The open **Hotkey and favourite** section of a macro (header ending "(it's a game key)"): its **Hotkey:** row set to one of your game keys (e.g. F1 or Ctrl+T), with the yellow note `F1 is "Profession skill 1" in your game keys (from your saved bindings, date)...` under it (2026-12-03: it used to say "In GW2's default keys"). | Sending macros | Captured (2026-12-26) |
+| 189 | `hotkeys-window.png` | With **Advanced options** off (the same with it on): the **Hotkeys** window over the library, sorted by **Key**: two macros on Ctrl+F1, each with its red "Also set on: ..." line, one without a problem, and one on F1 with the yellow game key line. Crop to the window. | Sending macros | Captured (2027-01-01) |
 | 42 | `editor-note.png` | A macro selected in the library, its **Note** section open (under **Where it's active** and **Hotkey and favourite**) with the grey "What it's for..." line and a two-line note in the box (e.g. "Before each boss" / "Needs commander tag"). | Editing macros | Captured (2026-12-26) |
 | 43 | `editor-advanced.png` | With **Advanced options** ticked: a macro's editor scrolled to the bottom, the **Advanced** section open: **Edit the lines as:** Lines / Raw text, **Cooldown:** and **Text file link: none** with its box and **Link**. | Editing macros | Captured (2026-12-26) |
 | 8 | `macro-editor-raw.png` | With **Advanced options** ticked (options page, Advanced tab): the same macro edited as **Raw text** (chosen in the **Advanced** section), with the **Will send:** list under it. | Editing macros | Captured (2026-12-26) |

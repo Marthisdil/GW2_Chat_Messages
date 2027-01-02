@@ -60,6 +60,7 @@
 #include "GameBinds.h"
 #include "GameCursor.h"
 #include "Globals.h"
+#include "HotkeyList.h"
 #include "Hotkeys.h"
 #include "KeyFiles.h"
 #include "LabelText.h"
@@ -562,6 +563,7 @@ namespace
     std::string SetupListText();        // the last check's list as text: complete once its answers are back
     uint32_t    SetupListGen();         // counts up when that list is built again
     void OpenSendLog();                 // the Send log window, below with sending
+    void OpenHotkeyList();              // the Hotkeys window, after the setup check
     std::string SendLogReportText();    // its last entries as text, for a send failure's report
     std::string ReportLanguages();      // "de, addon de": Nexus' language and ours, for the test report
 
@@ -911,22 +913,14 @@ namespace
     // A node's game modes as a list ("WvW", "PvE, PvP"), or "" when it allows all of them.
     std::string ModesText(const Node& aNode)
     {
-        std::string modes;
-        const uint8_t m = aNode.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aNode.GameModes;
-        if (m == GM_All) return modes;
-        const uint8_t bits[] = {GM_PvE, GM_WvW, GM_PvP};
-        for (uint8_t b : bits)
-            if (m & b) modes += (modes.empty() ? "" : ", ") + std::string(ModeName(b));
-        return modes;
+        return HotkeyList::ModesWords(aNode.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aNode.GameModes);
     }
 
     // "Everywhere", "WvW", "PvE, PvP", "PvE on 2 maps"...
     std::string FilterSummary(const Node& aMacro)
     {
-        const std::string modes = ModesText(aMacro);
-        if (aMacro.MapIds.empty()) return modes.empty() ? std::string(T("Everywhere")) : modes;
-        const std::string maps = aMacro.MapIds.size() == 1 ? std::string(T("1 map")) : Fmt(T("%zu maps"), aMacro.MapIds.size());
-        return modes.empty() ? Fmt(T("On %s"), maps.c_str()) : Fmt(T("%s on %s"), modes.c_str(), maps.c_str());
+        return HotkeyList::WhereWords(aMacro.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aMacro.GameModes, aMacro.MapIds.empty(),
+                                      aMacro.MapIds.size());
     }
 
     // The same as a sentence for the editor's header: "Active everywhere.", "Active in WvW.",
@@ -1874,21 +1868,6 @@ namespace
         }
     }
 
-    // What a game key's action is called, in the active language when it's one of ours.
-    std::string ActionName(const std::string& aName, bool aTranslated)
-    {
-        return aTranslated ? Localization::LookupText(aName) : aName;
-    }
-
-    // Every game action on a key, named ("Dodge", "Mount ability 1"), or empty: not a game key.
-    std::string GameActions(const GameBinds::Table& aTable, const Hotkey::Combo& aCombo)
-    {
-        std::string out;
-        for (const GameBinds::Use& u : GameBinds::FindGames(aTable, aCombo))
-            out += (out.empty() ? "\"" : ", \"") + ActionName(u.Name, u.Translated) + "\"";
-        return out;
-    }
-
     // What else uses a key: the editor's lines under the hotkey, and the pop-up before a new
     // hotkey is saved. Nexus keybinds first (one that keeps the key means the hotkey never fires).
     struct KeyUse
@@ -1900,31 +1879,9 @@ namespace
     std::vector<KeyUse> OtherUses(const GameBinds::Table& aTable, const Hotkey::Combo& aCombo)
     {
         std::vector<KeyUse> out;
-        if (aCombo.Empty()) return out;
-        const std::string keys = Hotkey::Display(aCombo);
-        if (const GameBinds::AddonBind* a = GameBinds::FindAddon(aTable, aCombo))
-        {
-            if (a->Passthrough)
-                out.push_back({Fmt(T("%s is also the Nexus keybind \"%s\", which lets the key through, so pressing it "
-                                     "does both."), keys.c_str(), a->Identifier.c_str())});
-            else
-                out.push_back({Fmt(T("%s is the Nexus keybind \"%s\", which keeps the key, so this hotkey never fires. "
-                                     "Change it in Nexus > Options > Keybinds, or pick another key."),
-                                   keys.c_str(), a->Identifier.c_str()),
-                               true});
-        }
-        const std::string what = GameActions(aTable, aCombo); // quoted: "Dodge", "Mount ability 1"
-        if (!what.empty())
-        {
-            if (aTable.Source == GameBinds::ESource::Defaults)
-                out.push_back({Fmt(T("In GW2's default keys, %s is %s. If it's still a game key for you, pressing it "
-                                     "does both. Your own keys may differ."), keys.c_str(), what.c_str()),
-                               false, true});
-            else
-                out.push_back({Fmt(T("%s is %s in your game keys (from %s), so pressing it does both."), keys.c_str(),
-                                   what.c_str(), KeysSource(aTable).c_str()),
-                               false, true});
-        }
+        const HotkeyList::Keys from{&aTable, KeysSource(aTable)};
+        for (const HotkeyList::Problem& p : HotkeyList::KeyUses(aTable, aCombo))
+            out.push_back({HotkeyList::Words(p, aCombo, from), HotkeyList::Never(p.Kind), p.Kind == HotkeyList::EProblem::Game});
         return out;
     }
 
@@ -2047,6 +2004,13 @@ namespace
         }
     }
 
+    // The other macros on aMacro's hotkey that can be active together with it, or "".
+    std::string HotkeysShared(const Node& aMacro)
+    {
+        const std::vector<Node*> same = s_Tree.MacrosWithHotkey(aMacro.Hotkey);
+        return HotkeyList::SharedWith(aMacro, {same.begin(), same.end()});
+    }
+
     void DrawHotkeyRow(Node& aMacro)
     {
         UiFont::Row row;
@@ -2102,8 +2066,7 @@ namespace
             }
             if (Hotkey::NeedsModifier(aMacro.Hotkey))
             {
-                ImGui::TextColored(kErrorColor, T("This hotkey doesn't work any more: mouse buttons need Ctrl, Alt or "
-                                                "Shift. Click Change... to set a new one."));
+                ImGui::TextColored(kErrorColor, "%s", HotkeyList::Words({HotkeyList::EProblem::NeedsModifier, ""}, aMacro.Hotkey, {}).c_str());
                 return;
             }
             // A shared hotkey is only a conflict where both macros can be active at once. Worked
@@ -2117,24 +2080,17 @@ namespace
                 shared.Key = aMacro.Hotkey;
                 shared.Gen = s_TreeGen;
                 shared.At  = now;
-                shared.Names.clear();
-                for (const Node* n : s_Tree.MacrosWithHotkey(aMacro.Hotkey))
-                    if (n != &aMacro && FiltersOverlap(aMacro, *n)) shared.Names += (shared.Names.empty() ? "" : ", ") + n->Name;
+                shared.Names = HotkeysShared(aMacro);
             }
             // Another program's Windows shortcut: the key never reaches the game (in-game check F1).
             if (Hotkeys::WindowsShortcut(aMacro.Hotkey, now) == Hotkey::EShortcut::Taken)
             {
-                ImGui::TextColored(kErrorColor, T("Another program uses %s as a Windows shortcut, so the key never "
-                                                "reaches the game and this hotkey does nothing. Change that program's "
-                                                "shortcut (an overlay, a voice chat, your keyboard's or graphics card's "
-                                                "software), or pick another key."),
-                                   keys.c_str());
+                ImGui::TextColored(kErrorColor, "%s", HotkeyList::Words({HotkeyList::EProblem::Windows, ""}, aMacro.Hotkey, {}).c_str());
             }
             const std::string& names = shared.Names;
             if (!names.empty())
             {
-                ImGui::TextColored(kWarnColor, T("Also set on: %s. Where both are active, this hotkey sends nothing."),
-                                   names.c_str());
+                ImGui::TextColored(kWarnColor, "%s", HotkeyList::Words({HotkeyList::EProblem::Shared, names}, aMacro.Hotkey, {}).c_str());
             }
             // A Nexus keybind or a game key on it (the player's files, else GW2's defaults).
             KeyFiles::Refresh(now, KeyFiles::kMaxAgeSec);
@@ -7491,8 +7447,7 @@ namespace
         const auto keys = KeyFiles::Current();
         const GameBinds::AddonBind* nexus = GameBinds::FindAddon(*keys, aMacro.Hotkey);
         if (nexus && !nexus->Passthrough) return T("(a Nexus keybind keeps the key)");
-        for (const Node* n : s_Tree.MacrosWithHotkey(aMacro.Hotkey))
-            if (n != &aMacro && FiltersOverlap(aMacro, *n)) return T("(the hotkey is shared)");
+        if (!HotkeysShared(aMacro).empty()) return T("(the hotkey is shared)");
         // The same hints as DrawHotkeyRow: a game key, a Nexus keybind, or a plain letter or number.
         std::string name;
         bool translated = false;
@@ -16913,6 +16868,9 @@ namespace
         nextGroup(UiFont::ButtonWidth(T("Send log")));
         if (ImGui::Button(T("Send log"))) OpenSendLog();
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Your last sends and what happened to each: sent, or why not."));
+        row.Next(UiFont::ButtonWidth(T("Hotkeys")));
+        if (ImGui::Button(T("Hotkeys"))) OpenHotkeyList();
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Every hotkey you've set, where it works, and what else uses its key."));
         // Help (?): links to the forms, the wiki and the Discord post, for everyone (not behind Advanced options).
         row.Next(ImGui::GetFrameHeight());
         if (ImGui::Button("?##help_menu", ImVec2(ImGui::GetFrameHeight(), 0.0f))) ImGui::OpenPopup("##help_menu");
@@ -17969,21 +17927,28 @@ namespace
             for (const Node* m : withKeys)
             {
                 const std::string who = Hotkey::Display(m->Hotkey) + " (" + m->Name + ")";
-                if (const GameBinds::AddonBind* a = GameBinds::FindAddon(*keys, m->Hotkey))
+                // Windows shortcuts are listed on their own, above: Free here.
+                for (const HotkeyList::Problem& p : HotkeyList::Problems(*m, byKey[m->Hotkey.Pack()], *keys, Hotkey::EShortcut::Free))
                 {
-                    if (a->Passthrough)
-                        f.HotkeyClashes.push_back({Fmt(T("%s: Nexus keybind \"%s\" (it lets the key through)"), who.c_str(), a->Identifier.c_str()), false});
-                    else
-                        f.HotkeyClashes.push_back({Fmt(T("%s: Nexus keybind \"%s\", which keeps the key"), who.c_str(), a->Identifier.c_str()), true});
+                    std::string text;
+                    switch (p.Kind)
+                    {
+                    case HotkeyList::EProblem::NexusShares:
+                        text = Fmt(T("%s: Nexus keybind \"%s\" (it lets the key through)"), who.c_str(), p.What.c_str());
+                        break;
+                    case HotkeyList::EProblem::NexusKeeps:
+                        text = Fmt(T("%s: Nexus keybind \"%s\", which keeps the key"), who.c_str(), p.What.c_str());
+                        break;
+                    case HotkeyList::EProblem::Game:
+                        text = Fmt(T("%s: game key %s (from %s)"), who.c_str(), p.What.c_str(), source.c_str());
+                        break;
+                    case HotkeyList::EProblem::Shared:
+                        text = Fmt(T("%s: also on %s, active in the same place"), who.c_str(), p.What.c_str());
+                        break;
+                    default: continue; // KeyboardHotkeyMacros has none that need a modifier
+                    }
+                    f.HotkeyClashes.push_back({std::move(text), HotkeyList::Never(p.Kind)});
                 }
-                const std::string what = GameActions(*keys, m->Hotkey);
-                if (!what.empty())
-                    f.HotkeyClashes.push_back({Fmt(T("%s: game key %s (from %s)"), who.c_str(), what.c_str(), source.c_str()), false});
-                std::string shared;
-                for (const Node* n : byKey[m->Hotkey.Pack()])
-                    if (n != m && FiltersOverlap(*m, *n)) shared += (shared.empty() ? "" : ", ") + n->Name;
-                if (!shared.empty())
-                    f.HotkeyClashes.push_back({Fmt(T("%s: also on %s, active in the same place"), who.c_str(), shared.c_str()), true});
             }
         }
         const MapNames::State maps = MapNames::GetState();
@@ -18059,6 +18024,207 @@ namespace
         s_SetupFolder      = r.Ok ? SetupCheck::EKnown::Yes : SetupCheck::EKnown::No;
         s_SetupFolderError = r.Error;
         if (!s_SetupItems.empty()) BuildSetupItems();
+    }
+
+    // --- Hotkeys (HotkeyList.h; docs/design.md, "Hotkey overview") ------------------------------
+
+    // The Hotkeys window. Its rows are worked out again when the library, the key files, a Windows
+    // shortcut's answer or the language changes, and every kCacheRefreshSec; only while it's open.
+    struct HotkeysWindow
+    {
+        bool        Open         = false;
+        bool        Focus        = false; // bring it to the front next frame (it was just opened)
+        bool        OnlyProblems = false;
+        HotkeyList::EColumn SortBy = HotkeyList::EColumn::Key;
+        bool        SortDown     = false;
+        double      CopiedUntil  = 0.0;
+        std::vector<HotkeyList::Row> Rows;
+        size_t      WithProblems = 0;
+        double      At           = -1.0;
+        uint64_t    Gen          = ~0ull;
+        uint32_t    KeysGen      = 0;
+        uint32_t    ShortcutGen  = 0;
+        const void* Lang         = nullptr;
+        std::vector<float> Heights; // each row's problems', for this width and text size
+        float       HeightsWidth = -1.0f;
+        float       HeightsFont  = 0.0f;
+    };
+    HotkeysWindow     s_Hotkeys;
+    UiFont::WindowFit s_HotkeysFit;
+
+    void OpenHotkeyList()
+    {
+        if (!s_Hotkeys.Open) s_Hotkeys.At = -1.0; // what it last showed may be old
+        s_Hotkeys.Open  = true;
+        s_Hotkeys.Focus = true;
+    }
+
+    void SortHotkeyRows()
+    {
+        HotkeyList::Sort(s_Hotkeys.Rows, s_Hotkeys.SortBy, s_Hotkeys.SortDown);
+        s_Hotkeys.HeightsWidth = -1.0f;
+    }
+
+    void RefreshHotkeyRows()
+    {
+        HotkeysWindow& w = s_Hotkeys;
+        const double now = ImGui::GetTime();
+        KeyFiles::Refresh(now, KeyFiles::kMaxAgeSec);
+        if (w.At >= 0.0 && now >= w.At && now - w.At < kCacheRefreshSec && w.Gen == s_TreeGen && w.KeysGen == KeyFiles::Gen() &&
+            w.ShortcutGen == Hotkeys::ShortcutGen() && w.Lang == Localization::Active())
+            return;
+        w.At          = now;
+        w.Gen         = s_TreeGen;
+        w.KeysGen     = KeyFiles::Gen();
+        w.ShortcutGen = Hotkeys::ShortcutGen(); // before the rows: an answer in between rebuilds
+        w.Lang        = Localization::Active();
+        const auto keys = KeyFiles::Current();
+        w.Rows = HotkeyList::Build(s_Tree, {keys.get(), KeysSource(*keys)},
+                                   [now](const Hotkey::Combo& aCombo) { return Hotkeys::WindowsShortcut(aCombo, now); });
+        w.WithProblems = 0;
+        for (const HotkeyList::Row& r : w.Rows) w.WithProblems += r.Problems.empty() ? 0 : 1;
+        SortHotkeyRows();
+    }
+
+    // The problems' lines go across all columns, under the row: drawn by hand, as a cell is cut off at its column.
+    float HotkeyProblemsHeight(const HotkeyList::Row& aRow, float aWidth)
+    {
+        float h = 0.0f;
+        for (const HotkeyList::Row::Line& l : aRow.Problems)
+            h += ImGui::CalcTextSize(l.Text.c_str(), nullptr, false, aWidth).y + ImGui::GetStyle().ItemSpacing.y;
+        return h;
+    }
+
+    void DrawHotkeyTable()
+    {
+        HotkeysWindow& w = s_Hotkeys;
+        const ImGuiTableFlags flags = ImGuiTableFlags_BordersOuter | ImGuiTableFlags_RowBg | ImGuiTableFlags_Resizable |
+                                      ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_Sortable |
+                                      ImGuiTableFlags_NoBordersInBody; // they would cross the problems' lines
+        if (!ImGui::BeginTable("##hotkeys", 5, flags)) return;
+        ImGui::TableSetupScrollFreeze(0, 1);
+        ImGui::TableSetupColumn(T("Key"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_DefaultSort, 1.0f);
+        ImGui::TableSetupColumn(T("Macro"), ImGuiTableColumnFlags_WidthStretch, 1.5f);
+        ImGui::TableSetupColumn(T("Folder"), ImGuiTableColumnFlags_WidthStretch, 1.3f);
+        ImGui::TableSetupColumn(T("Sends to"), ImGuiTableColumnFlags_WidthStretch, 1.3f);
+        ImGui::TableSetupColumn(T("Works in"), ImGuiTableColumnFlags_WidthStretch, 1.1f);
+        ImGui::TableHeadersRow();
+        if (const ImGuiTableSortSpecs* sort = ImGui::TableGetSortSpecs(); sort && sort->SpecsCount > 0)
+        {
+            const auto by   = static_cast<HotkeyList::EColumn>(sort->Specs[0].ColumnIndex);
+            const bool down = sort->Specs[0].SortDirection == ImGuiSortDirection_Descending;
+            if (by != w.SortBy || down != w.SortDown)
+            {
+                w.SortBy   = by;
+                w.SortDown = down;
+                SortHotkeyRows();
+            }
+        }
+        const float line   = ImGui::GetTextLineHeight();
+        const float gap    = ImGui::GetStyle().ItemSpacing.y;
+        const float indent = UiFont::Px(16.0f);
+        const float left   = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMin().x;
+        const float right  = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
+        const float width  = (std::max)(right - left - indent - UiFont::Px(8.0f), UiFont::Px(60.0f));
+        if (w.HeightsWidth != width || w.HeightsFont != ImGui::GetFontSize())
+        {
+            w.HeightsWidth = width;
+            w.HeightsFont  = ImGui::GetFontSize();
+            w.Heights.clear();
+            for (const HotkeyList::Row& r : w.Rows) w.Heights.push_back(HotkeyProblemsHeight(r, width));
+        }
+        uint64_t open = 0;
+        for (size_t i = 0; i < w.Rows.size(); i++)
+        {
+            const HotkeyList::Row& r = w.Rows[i];
+            if (w.OnlyProblems && r.Problems.empty()) continue;
+            const float height = line + w.Heights[i];
+            ImGui::TableNextRow(ImGuiTableRowFlags_None, height + 2.0f * ImGui::GetStyle().CellPadding.y);
+            ImGui::TableNextColumn();
+            if (!ImGui::IsRectVisible(ImVec2(1.0f, height))) continue; // scrolled away: only its height counts
+            ImGui::PushID(static_cast<int>(r.Id & 0x7FFFFFFF));
+            const ImVec2 at = ImGui::GetCursorScreenPos();
+            if (ImGui::Selectable("##row", false, ImGuiSelectableFlags_SpanAllColumns, ImVec2(0.0f, height))) open = r.Id;
+            if (ImGui::IsItemHovered()) // in full: a narrow column cuts them off
+                ImGui::SetTooltip("%s\n%s\n%s%s%s", r.Macro.c_str(), r.Folder.c_str(), r.SendsTo.c_str(), r.SendsTo.empty() ? "" : "\n",
+                                  T("Click to open it in the library."));
+            ImGui::SetCursorScreenPos(at);
+            ImGui::TextUnformatted(r.Key.c_str());
+            if (!r.Problems.empty())
+            {
+                ImDrawList* draw = ImGui::GetWindowDrawList();
+                const ImVec2 top = draw->GetClipRectMin(), bottom = draw->GetClipRectMax(); // under the header row
+                draw->PushClipRect(ImVec2(left, top.y), ImVec2(right, bottom.y));
+                float y = at.y + line + gap;
+                for (const HotkeyList::Row::Line& l : r.Problems)
+                {
+                    const ImU32 colour = ImGui::GetColorU32(l.Never ? kErrorColor : kWarnColor);
+                    draw->AddText(ImVec2(at.x + UiFont::Px(4.0f), y), colour, "!");
+                    draw->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(at.x + indent, y), colour, l.Text.c_str(), nullptr, width);
+                    y += ImGui::CalcTextSize(l.Text.c_str(), nullptr, false, width).y + gap;
+                }
+                draw->PopClipRect();
+            }
+            for (const std::string* cell : {&r.Macro, &r.Folder, &r.SendsTo, &r.WorksIn})
+            {
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(cell->c_str());
+            }
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
+        if (open) OpenInLibraryInFront(open);
+    }
+
+    void DrawHotkeyListWindow()
+    {
+        HotkeysWindow& w = s_Hotkeys;
+        if (!w.Open) return;
+        UiFont::BeforeBegin(s_HotkeysFit, ImVec2(680.0f, 400.0f), ImVec2(400.0f, 200.0f));
+        if (w.Focus)
+        {
+            ImGui::SetNextWindowFocus();
+            w.Focus = false;
+        }
+        const bool shown = ImGui::Begin(T("Hotkeys###chatmsg_hotkeys"), &w.Open, ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_HotkeysFit);
+        if (!shown)
+        {
+            ImGui::End();
+            return;
+        }
+        RefreshHotkeyRows();
+        ImGui::PushTextWrapPos(0.0f);
+        if (w.Rows.empty())
+        {
+            ImGui::TextUnformatted(T("No macro has a hotkey yet."));
+            ImGui::TextDisabled("%s", T("To set one, select a macro in the library, open \"Hotkey and favourite\" and click Set..."));
+            ImGui::PopTextWrapPos();
+            ImGui::End();
+            return;
+        }
+        ImGui::TextDisabled("%s", T("Every macro with a hotkey. Click a column to sort by it, and a row to open its macro."));
+        UiFont::Row row;
+        ImGui::Checkbox(T("Only problems"), &w.OnlyProblems);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Shows only the hotkeys that can't work, or whose key does something else too."));
+        row.Next(UiFont::ButtonWidth(T("Copy as text")));
+        if (ImGui::Button(T("Copy as text")))
+        {
+            ImGui::SetClipboardText(HotkeyList::ToText(w.Rows, w.OnlyProblems).c_str());
+            w.CopiedUntil = ImGui::GetTime() + 3.0;
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Copies the list as it's shown, one hotkey a line, for a guild note or to print."));
+        if (ImGui::GetTime() < w.CopiedUntil)
+        {
+            ImGui::SameLine();
+            ImGui::TextDisabled("%s", T("Copied."));
+        }
+        if (w.OnlyProblems && w.WithProblems == 0) ImGui::TextColored(kOkColor, "%s", T("No problems found."));
+        ImGui::PopTextWrapPos();
+        if (!w.OnlyProblems || w.WithProblems > 0) DrawHotkeyTable();
+        ImGui::End();
     }
 
     // --- The settings' look (docs/design.md, "Settings window") ------------------------------------
@@ -20682,6 +20848,7 @@ void Ui::Init()
     s_SettingsFocus   = false;
     s_SendLog.Clear(); // memory only: a new start begins empty
     s_ShowSendLog     = false;
+    s_Hotkeys         = {};
     s_ChatWait        = {}; // nothing waits for chat after a load
     s_ChatWaitNow     = {};
     s_SendWaitedSec   = -1.0;
@@ -20858,6 +21025,7 @@ void Ui::Shutdown()
     s_SettingsFocus   = false;
     s_SendLog.Clear(); // memory only: a new start begins empty
     s_ShowSendLog     = false;
+    s_Hotkeys         = {};
     s_ChatWait        = {}; // a held macro is dropped silently on unload
     s_ChatWaitNow     = {};
     s_SendWaitedSec   = -1.0;
@@ -21012,6 +21180,7 @@ void Ui::Render()
         DrawLicencesWindow(); // opened from the settings: after them
         DrawSortAskWindow();
         DrawSendLogWindow();
+        DrawHotkeyListWindow();
         DrawReportForm();
         DrawPackShare();
         DrawChatWaitBox();
@@ -21080,6 +21249,7 @@ void Ui::RenderQuickAccessMenu()
     ImGui::Separator();
     if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
     if (ImGui::MenuItem(T("Send log"))) OpenSendLog();
+    if (ImGui::MenuItem(T("Hotkeys"))) OpenHotkeyList();
     if ((s_Buttons.CountShown() > 0 || !s_Boxes.Empty() || ButtonBoxesShown()) && ImGui::MenuItem(s_ButtonsAllShown ? T("Hide on-screen buttons") : T("Show on-screen buttons")))
         s_ButtonsToggleRequest = true; // the same as its keybind, on the next frame
 #ifdef CHATMSG_PERF_RECORDER

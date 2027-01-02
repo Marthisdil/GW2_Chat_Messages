@@ -16,6 +16,7 @@ void RunErrorReportTests();
 void RunReportFormTests();
 void RunPackShareTests();
 void RunSetupCheckTests();
+void RunHotkeyListTests();
 void RunSettingsFileTests();
 void RunChecklistTests();
 void RunSendLogTests();
@@ -97,6 +98,7 @@ int main()
     RunReportFormTests();
     RunPackShareTests();
     RunSetupCheckTests();
+    RunHotkeyListTests();
     RunSettingsFileTests();
     RunChecklistTests();
     RunSendLogTests();

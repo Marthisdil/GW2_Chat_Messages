@@ -119,6 +119,30 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
 
 ![A macro's hotkey row](../images/hotkey-set.png)
 
+### All your hotkeys
+
+The **Hotkeys** window lists every macro that has a hotkey. Open it with **Hotkeys** in the library's
+toolbar, or in the Quick Access menu (right-click the chat bubble icon).
+
+![The Hotkeys window: two macros on the same key, one without a problem and one on a game key](../images/hotkeys-window.png)
+
+- Each row has the key, the macro, its folder, the channels it sends to and where it works (its own
+  [filter](Filters) and its folders' together; **Nowhere** when they never meet). Macros in the trash
+  bin aren't listed.
+- Click a column to sort by it, and again to turn the order around. Click a row to open its macro in the
+  library. Point at a row to read what a narrow column cuts off.
+- **Problems** are under the row, in the same words as in the macro editor. Red means that the hotkey
+  sends nothing, at least in some places: another macro active in the same place has it, a Nexus keybind
+  keeps the key, another program uses it as a Windows shortcut, or it's a mouse button without Ctrl, Alt or
+  Shift. Yellow means that the key does something else too: a game key, or a Nexus keybind that lets it
+  through (see [Game keys](Game-Keys)).
+- **Only problems** leaves out the rows without one.
+- **Copy as text** copies what the window shows, in the same order, one hotkey a line:
+  `Ctrl+1  Stack on tag  [Squad broadcast]  WvW`. It's for a guild note or to print. A whisper is only
+  called "Whisper", without the name. The problems aren't copied.
+
+The window only reads what you've set: to change a hotkey, click its row.
+
 ### Cooldown
 
 > **Advanced option:** only with **Advanced options** ticked on the addon's options page; see

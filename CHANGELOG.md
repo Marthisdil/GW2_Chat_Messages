@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **All your hotkeys in one window.** Click **Hotkeys** in the library's toolbar, or right-click the chat bubble icon > **Hotkeys**.
+  Each row has the key, the macro, its folder, where it sends and where it works. Mouse buttons are listed too.
+  - Click a column to sort by it, and a row to open its macro.
+  - What's wrong with a hotkey is under its row: another macro on the same key, a Nexus keybind, a game key, another program's
+    Windows shortcut, or a mouse button without Ctrl, Alt or Shift. **Only problems** leaves out the rest.
+  - **Copy as text** copies the list for a guild note or to print, without the names of people you whisper.
 - **Any colour you like, not only one of eight.** The colour wheel at the end of a folder's, chain's or schedule chain's
   **Colour:** row opens a picker: drag on the wheel, or type a **hex**, **RGB** or **HSV** code.
   - The new colour shows at once. **OK** or a click elsewhere keeps it, **Cancel** puts the old one back.
