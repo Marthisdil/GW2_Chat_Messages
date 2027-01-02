@@ -41,7 +41,7 @@ chat for you, from a hotkey, a menu or a button.
 - **Schedule chains:** an event made of stages, like every 3 minutes while your guild forms up, then every
   10 minutes in the first hour. One box follows the whole evening, and each message waits for your click.
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
-  channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
+  channel: say, map, party, squad (with broadcasts to the whole squad or one subgroup when you're commander or lieutenant), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
   typed the way you would in game (`/s hi`, `/w [Name] hi`). German, French and Spanish chat
   commands work too.

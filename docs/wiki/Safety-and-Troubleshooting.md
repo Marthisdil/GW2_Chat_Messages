@@ -61,6 +61,7 @@ nothing is checked until you do, and it never presses a key.
 |---|---|---|
 | Chat key | Nexus knows the key you open chat with | **Problem:** set "Chat" in Nexus > Options > Game Keybinds. Nothing can be sent without it. |
 | Squad Broadcast key | Nexus knows it, or none of your macros needs it | **Note:** set "Squad Broadcast" there too, if you send squad broadcasts. |
+| Broadcast as a lieutenant | (only listed while it's on) Your broadcast lines go to the broadcast box, also when you aren't the commander | Untick it when you're [no longer a lieutenant](Sending-Macros#broadcast-as-a-lieutenant). |
 | Game data (MumbleLink) | The game shares where you are | **Later** on a loading screen or at character select: check again in game. **Problem** if it's missing or not updating: restart the game, and check that no other program uses MumbleLink. |
 | Addon folder | A test file could be written and deleted | **Problem:** your macros and settings can't be saved. Check that the folder isn't read-only and the drive has space. |
 | Your library | It's saved | **Note** when it's read-only (saved by a newer version of the addon), **Problem** when the last save failed (see the Nexus log). |
@@ -83,6 +84,7 @@ this section and runs the check.
 | Nexus doesn't know your "Chat" key | Set the Chat key in Nexus > Options > Game Keybinds to match the game. [Check my setup](#check-my-setup) lists what else is missing. |
 | Nexus doesn't know your "Squad Broadcast" chat key | The same, for Squad Broadcast. Only needed for broadcast lines. |
 | Chat didn't open | Check that the Chat key in Nexus matches your game setting. |
+| This was the squad broadcast box: if you're no longer a lieutenant ... | The broadcast box didn't open. Untick **I'm a lieutenant: broadcast too** in the settings if you aren't one any more, or check the Squad Broadcast key. |
 | A text box is open in game | You were typing in chat or another text box. Close it and try again, or tick **Wait until I've finished typing in chat** in the settings ([Sending macros](Sending-Macros#waiting-until-youve-finished-typing)). |
 | ... wasn't sent: you changed map / chat was open too long | A macro waiting for you to finish typing was dropped. Send it again. |
 | ... is waiting for chat. Cancel it first. | Another macro is waiting for you to finish typing. Wait for it, or click **Cancel** in its box. |
@@ -97,6 +99,7 @@ this section and runs the check.
 | Line 2: {random}: ... | A placeholder failed, so nothing was sent. The message says why. |
 | Line 2: {txt} isn't available any more ... | The line still uses `{txt}` or `{json}`, which were removed. Edit the line to remove it. See [Placeholders](Placeholders). |
 | Line 2: a placeholder would start a chat command ... | A placeholder's value would have put a `/` where chat reads a command, so nothing was sent. See [Placeholders](Placeholders). |
+| Line 2: a placeholder would pick the subgroup ... | The number after the `/` at the start of a broadcast came from a placeholder. Pick the subgroup in the list next to **Broadcast**. |
 | Line 2: it has a control character ... | The line's own text has a tab, line break or another control character (for example from an imported file). Edit the line and send it again. |
 | Line 2: it has characters that can't be sent into chat on this PC, not even pasted: ☀ (U+2600) ... | The game's chat can't show them. Take the named characters out (see [Special characters](Editing-Macros#special-characters)). |
 | Line 2: the whisper recipient has characters that can't be typed ... | A recipient's name is always typed, never pasted. Check the name. |

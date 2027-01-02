@@ -27,6 +27,7 @@
 #include "PasteRules.h"
 #include "Placeholders.h"
 #include "SendPlan.h"
+#include "SetupCheck.h"
 
 namespace
 {
@@ -53,6 +54,10 @@ namespace
     bool GameFocused()    { return s_Mumble && s_Mumble->Context.IsGameFocused; }
     bool InGameplay()     { return s_Nexus && s_Nexus->IsGameplay; }
     bool IsCommander()    { return s_Identity && s_Identity->IsCommander; }
+
+    // MumbleLink only says who the commander is, so a lieutenant ticks a box (Sender::SetLieutenant).
+    std::atomic<bool> s_Lieutenant{false};
+    bool CanBroadcast() { return IsCommander() || s_Lieutenant.load(); }
 
     bool AnyModifierHeld()
     {
@@ -574,6 +579,7 @@ namespace
         size_t sent = 0;
         size_t currentLine = static_cast<size_t>(-1);
         size_t lineNumber = 0;
+        bool broadcastBox = false; // the box opened last is the squad broadcast one
 
         for (const SendPlan::Step& step : aPlan.Steps)
         {
@@ -606,11 +612,20 @@ namespace
                 std::this_thread::sleep_for(std::chrono::milliseconds(kBindHoldMs));
                 g_Api->GameBinds_Release(bind);
                 s_WeOpenedChat = true;
+                broadcastBox   = step.Type == EStep::OpenSquadBroadcast;
                 break;
             }
             case EStep::WaitChatOpen:
                 if (!WaitUntil(TextboxFocused, kChatOpenTimeoutMs, s_Stop))
-                    return where + TR("chat didn't open. Check your chat key in Nexus > Options > Game Keybinds.");
+                {
+                    std::string why = where + TR("chat didn't open. Check your chat key in Nexus > Options > Game Keybinds.");
+                    // The broadcast box only opens for a commander or a lieutenant, and only the player
+                    // knows whether they're still one.
+                    if (broadcastBox && s_Lieutenant && !IsCommander())
+                        why += " " + Localization::Fmt(TR("This was the squad broadcast box: if you're no longer a lieutenant, untick \"%s\" in "
+                                                          "the settings' General tab."), Localization::Translate(SetupCheck::LieutenantLabel()));
+                    return why;
+                }
                 break;
             case EStep::KeyEnd:
                 // Only inside a focused chat box: End and Backspace mean nothing to us outside it.
@@ -739,7 +754,7 @@ namespace
     // may wait on the network. Returns the error, or "" with aPlan ready.
     std::string Prepare(const std::vector<MacroTree::Line>& aLines, SendPlan::Plan& aPlan)
     {
-        aPlan = SendPlan::Prepare(aLines, IsCommander(), PlaceholderContext(), [] { return s_Stop.load(); });
+        aPlan = SendPlan::Prepare(aLines, CanBroadcast(), PlaceholderContext(), [] { return s_Stop.load(); });
         return aPlan.Error;
     }
 
@@ -832,6 +847,7 @@ void Sender::Init()
     s_CallMsg  = RegisterWindowMessageW(L"GW2ChatMessages.Sender.Call"); // unique; can't clash with the game's own
     s_Stop     = false;
     s_Busy     = false;
+    s_Lieutenant = false; // never saved: off at every start
     SetStatus(EState::Idle, 0, 0, {}, 0);
     s_Thread   = std::thread(WorkerMain);
     g_Api->WndProc_Register(OnWndProc);
@@ -915,6 +931,9 @@ uint64_t Sender::StatusSeq() { return s_StatusSeq.load(); }
 
 bool Sender::IsBusy() { return s_Busy.load(); }
 
+void Sender::SetLieutenant(bool aOn) { s_Lieutenant = aOn; }
+bool Sender::IsLieutenant() { return s_Lieutenant.load(); }
+
 SendPlan::Plan Sender::Preview(const std::vector<MacroTree::Line>& aLines)
 {
     Placeholders::Context ctx = PlaceholderContext();
@@ -931,7 +950,7 @@ SendPlan::Plan Sender::Preview(const std::vector<MacroTree::Line>& aLines)
         aError = TR("the map's name is still being looked up. Try Preview again in a moment.");
         return false;
     };
-    return SendPlan::Prepare(aLines, IsCommander(), ctx);
+    return SendPlan::Prepare(aLines, CanBroadcast(), ctx);
 }
 
 #ifdef CHATMSG_CHAR_LAB

@@ -69,10 +69,10 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 189 checks that are left, across the sessions: rounds, the
+order to run the 195 checks that are left, across the sessions: rounds, the
 most important first. No release waits for the rounds. Stop after any round: what's left matters less.
 
-### Before the next release: 16 checks
+### Before the next release: 19 checks
 
 AK6: Ctrl+Z in a text box could crash the game. It takes two minutes.
 
@@ -82,20 +82,23 @@ them: they're the same box without a button box, and its code changed.
 
 It waits for AL10 and AL11 as well: a pinned chain is a new place to send from, and a pinned scheduled macro must only open its box.
 
+It waits for E2, E4 and E6 too: broadcasts to a subgroup, as a lieutenant and pasted ones go through the code that types into the game. E3
+and E5 need other players, so they're in round 1: run them before the release if you get the chance.
+
 All 24 checks release 2026.12.31.0551 waited for (sharing, ratings and schedule chains) passed with `2802f3b` on
 2026-12-30: AX1 to AX7, AY1 to AY6, AY8 to AY12, AV1 to AV4 and AV16. AY7, AY13, AY15, AY16 and AX8 passed too. It was
 published on 2026-12-31, after the full security audit. Session AZ (Brazilian Portuguese) is in round 9.
 
-### After the release: 173 checks
+### After the release: 176 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
 
 | Round | Checks | Why here | Setup |
 |---|---|---|---|
-| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV6 to AV8, AV10 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
+| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | E5, E3, AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV6 to AV8, AV10 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. E5 and E3: a squad of someone else's, once you're in one. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
-| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, J17, J18, BB1, BB2, AA5, AA6, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. J17: release 2027.01.01.0000's DLL. AA6: a build made on your own PC. |
+| **3. The rest of this release's new things, and the first run** | AR11, AV31, AV22 to AV25, AV28, AV29, J16, J17, J18, E7, BB1, BB2, AA5, AA6, I5, AP17, V11, AW23, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. J17: release 2027.01.01.0000's DLL. AA6: a build made on your own PC. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13, BA11, BA12, BA21 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21, AY14, AY17, BA17 to BA20 | The same for scheduled macros, and a schedule chain's edits, menus and what each stage sends. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. AY14, AY17 and BA19: the `Short` chain from session AY. |
@@ -166,6 +169,9 @@ other people's macros into your library. **A8** (typing as soon as the name box 
 2026-12-27), so their checks, **AV12** and **AV22 to AV29**, are **Before** too: a new thread has to stop when the
 addon or the game does.
 
+**E2**, **E4** and **E6** (broadcasts to a subgroup and as a lieutenant, new 2027-01-01) are **Before** for the release that ships them: they
+change what's typed into the squad broadcast box. E3 and E5 need other players (the owner decided on 2027-01-01 not to wait for E5).
+
 **AK6** (Ctrl+Z in a text box, new 2026-12-31) is **Before** for the release that ships its fix: the fault could crash the game.
 
 **N6** (an alert's line breaks, new 2026-12-28) is **Before** for the release that ships them: every player sees these
@@ -207,20 +213,20 @@ current build.
 | 3 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. New (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28), AN13 and AN14 (`71e8bd9`, 2026-12-29), all in Done. AN11 skipped (no macro linked to a text file). | Can wait |
 | 4 | BA. Button boxes | 1 | A3 (`Say`, `Two`, `Test`), AP2's chain `Meta` and one more chain, a key for **Show/hide on-screen buttons**, the trash bin on. BA4 and BA5: a waypoint to another map. BA9: Advanced options on, and session K's linked macro (or skip that part). BA10 and BA13: session M's text sizes. BA10: the game in a window. BA12, BA18, BA20 and BA21: the game restarted once. BA14 to BA18, BA20 and BA21: session AU's `Advert`. BA19: session AY's `Short`. All new (2026-12-31). | Not run yet | Before (BA1 to BA8, BA14 to BA16) |
 | 5 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
-| 6 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
-| 7 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
-| 8 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
-| 9 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 10 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | Done: AJ13 to AJ16 passed (`11a9624`, 2026-12-24; AJ15's step with the Chat key unbound skipped), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
-| 11 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | AK1 to AK5 passed (`44fe326`, 2026-12-13, in Done). AK6 new (2026-12-31). | Before |
-| 12 | A. Loading and the library | 1 | Nothing. A2 needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 (`95b3a16`), A7 (`24b8ded`), A2 its re-test (`05e35d1`, 2026-12-18), A8 (`233e5e4`, 2026-12-28). | Done |
-| 13 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
-| 14 | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
-| 15 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
-| 16 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
-| 17 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
-| 18 | P. Search box | 1 | A3, F1. | Done: P1 to P6, P8 and P9 passed (`2ca43dd`), P7 and P10 again (`233e5e4`, 2026-12-28). | Done |
-| 19 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
+| 6 | E. Commander | 1 | A3, and a commander tag. E3, E4 and E5: a squad of someone else's (E4: as a lieutenant; E3: players in two subgroups). E6: a Western PC (Windows-1252), Notepad. | E1 passed (`9b2c948`, in Done). E2 to E7 new (2027-01-01) | **Before** (E2, E4, E6) |
+| 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28), L5 (`71e8bd9`, 2026-12-29). | Done |
+| 8 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
+| 9 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
+| 10 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
+| 11 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | Done: AJ13 to AJ16 passed (`11a9624`, 2026-12-24; AJ15's step with the Chat key unbound skipped), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
+| 12 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | AK1 to AK5 passed (`44fe326`, 2026-12-13, in Done). AK6 new (2026-12-31). | Before |
+| 13 | A. Loading and the library | 1 | Nothing. A2 needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 (`95b3a16`), A7 (`24b8ded`), A2 its re-test (`05e35d1`, 2026-12-18), A8 (`233e5e4`, 2026-12-28). | Done |
+| 14 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
+| 15 | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
+| 16 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
+| 17 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
+| 18 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
+| 19 | P. Search box | 1 | A3, F1. | Done: P1 to P6, P8 and P9 passed (`2ca43dd`), P7 and P10 again (`233e5e4`, 2026-12-28). | Done |
 | 20 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 21 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AP17 new (2026-12-26). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
@@ -629,6 +635,42 @@ for another map: `Meta` is gone from the menu, and with nothing else in Chains s
 row. Right-click its row: **Pin to Favourites** (AL10), and nothing is sent. There
 is no **Prev** or **Next** in the menu.
 
+### E. Commander (before release: E2, E4, E6)
+
+E2 to E7 are new (2027-01-01): broadcasts to one subgroup, and broadcasting as a lieutenant (`docs/design.md`, "Broadcast
+targets"). Only the game can show who gets one. E1 passed (`9b2c948`): its text is in [Done](#done-passed-checks). It's the same with
+**Advanced options** off and on. Make a macro `Cast` in `Test` with one Squad line, **Broadcast** ticked, `test {time}`.
+
+**E2. [P1] Each subgroup, as commander.** *(new, 2027-01-01)* Alone in a squad with your tag up. Send `Cast` with **Whole squad**: a
+broadcast, as before. Click **Preview** too. Put yourself in subgroup 2 and pick **Subgroup 2**: the message starts with `/2 `, and sending it
+shows "Incoming Broadcast" and the message without the `/2`. Say what chat shows in front of it, and whether Preview has the same.
+Do 9, 10 and 15 as well, and the other numbers up to 15 if you have the time. With **Subgroup 3** picked while you're in 2: say whether you see
+anything. Drop the tag: `Cast` goes to squad chat without the number.
+
+**E4. [P1] As a lieutenant.** *(new, 2027-01-01)* In a squad where someone else has the tag and made you a lieutenant. Send `Cast`: an ordinary
+squad message, without a number in front. In the settings' **General** tab tick **I'm a lieutenant: broadcast too**, and send it again with **Whole
+squad** and with your own subgroup: both are broadcasts. **Check now** under Check my setup lists "Broadcast as a lieutenant: on". Untick it: a
+squad message again. Tick it, close the game and start it: it's unticked.
+
+**E6. [P1] A pasted line to a subgroup.** *(new, 2027-01-01)* As commander, change `Cast`'s message to `★ stack here ★` and pick your own subgroup. The
+red line under it says it will be pasted, not that it can't start with `/`. Copy a word in Notepad and send `Cast`: the whole message is
+broadcast with both stars, without the number, and Ctrl+V in Notepad still gives your word. Do it once with **Whole squad**.
+
+**E3. [P1] Who gets it.** *(new, 2027-01-01)* In a squad with other players in at least two subgroups. Broadcast to one you're not in, then
+to your own, then to the whole squad. Ask in each subgroup who saw what: only the picked one may get it. Say whether you see your own
+broadcast to another subgroup.
+
+**E5. [P1] The setting without being a lieutenant.** *(new, 2027-01-01)* As a plain member of a squad, with your chat on **Say** and nobody near. Tick **I'm a
+lieutenant: broadcast too** and send `Cast`. Most likely nothing opens: after a moment the error window says chat didn't open and to untick the
+setting. If it's sent anyway, say in which channel the message shows: that's a fault to report. Do it with chat on **Map** only if it went
+nowhere the first time. Untick the setting.
+
+**E7. [P3] The dropdown.** *(new, 2027-01-01)* No squad needed. In `Cast`, pick **Subgroup 12**: `/12 ` is at the start of the message. Change it to `/4 ` by hand:
+the dropdown says **Subgroup 4**. Type `/16 ` or `/04 `: it says **Whole squad**. With a subgroup picked, untick **Broadcast**: the number is gone
+from the message. Tick it, pick a subgroup, and change the channel to **Say**: gone too. Empty the message with a subgroup picked: "Empty
+message." With a line over 199 characters, **Split into two lines** puts the same number on both. Write `/{random 1 5} go`: it isn't sent, and the
+error says a placeholder would pick the subgroup.
+
 ### L. Final checks
 
 L1 to L3 and L5 passed (L1 and L3 with `2ca43dd`, L2 again with `cd8f408`, L5 with `71e8bd9`): their text is in
@@ -734,10 +776,6 @@ Every AB check passed (`dd81092`): their text is in [Done](#done-passed-checks).
 
 Every P check passed (P7 and P10 again with `233e5e4`, the rest with `2ca43dd`): their text is in
 [Done](#done-passed-checks).
-
-### E. Commander
-
-E1 passed (`9b2c948`): its text is in [Done](#done-passed-checks).
 
 ### AD. Send one line at random
 
@@ -2132,6 +2170,7 @@ AY14  AY17 (did a message cover the list, or leave the screen?):
 AN11
 BA1 (was anything sent that you didn't click?):  BA2  BA3 (did a drag ever send or open something?):  BA4  BA5  BA6  BA7  BA8  BA9  BA14 (was anything sent without your click?):  BA15 (did a click land on Send, or the camera stop?):  BA16  BA17 (did the schedule ever turn off?):  BA18  BA19  BA10 (text size and window size):  BA11  BA12  BA20  BA21  BA13 (text size and Nexus font):
 AQ20 (did a step key send anything?):  AQ12
+E2 (which numbers; what does chat show in front of the message?):  E4  E6  E3 (who saw what?):  E5 (which channel, if anything was sent?):  E7
 AK6 (which box, if one crashed or changed?):
 AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP15 (was the note ever sent?):  AP5  AP7  AP8  AP9  AP10  AP11  AP4  AP6  AP12  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):  AP13  AP14

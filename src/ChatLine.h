@@ -8,7 +8,8 @@
 //   hello                 -> current channel
 //   /s hello              -> Say            (also /say, and the German, French and Spanish forms)
 //   /w [Some Name] hi     -> Whisper to "Some Name"
-//   /d ! Stack on tag     -> Squad broadcast (sent as a broadcast only when you're commander)
+//   /d ! Stack on tag     -> Squad broadcast (sent as a broadcast only when you can broadcast)
+//   /d ! /3 Move to B     -> Squad broadcast to subgroup 3
 //   /g3 hi                -> Guild 3
 // Any other "/..." text (e.g. "/wave") stays a current-channel message, so emotes and game
 // commands still work.
@@ -52,6 +53,30 @@ namespace ChatLine
     // For whispers the recipient goes in a separate box, so it isn't included.
     std::string TypedText(const Line& aLine);
 
+    // A squad broadcast to one subgroup (docs/design.md, "Broadcast to a subgroup"): the message
+    // starts with "/3 ", which the game takes out. "/" and 1 to 15 at the very start, without a
+    // leading zero, then a space or the end of the text.
+    constexpr int kSubgroups = 15;
+    struct Target
+    {
+        int    Subgroup = 0; // 0: no target, the whole squad
+        size_t Length   = 0; // bytes of the text it takes up, with the space after it
+    };
+    // What a text typed into the broadcast box starts with, and the same for a line: only a Squad
+    // line with Broadcast ticked has a target. Read from what the player wrote, never from a
+    // placeholder's value (SendPlan refuses a value that would make one).
+    Target TargetIn(const std::string& aText);
+    Target BroadcastTarget(const Line& aLine);
+    // The message without its target.
+    std::string AfterTarget(const Line& aLine);
+    // Nothing to send: no message, or only a target (and spaces).
+    bool IsEmpty(const Line& aLine);
+    // The editor's choices. SetSubgroup writes, changes or (0) removes the target; a line that isn't a
+    // broadcast is left alone. Unticking Broadcast and picking another channel take it out.
+    void SetSubgroup(Line& aLine, int aSubgroup);
+    void SetBroadcast(Line& aLine, bool aOn);
+    void SetChannel(Line& aLine, EChannel aChannel);
+
     // The UTF-8 code point at s[i] and its length in bytes. A byte that doesn't start a valid
     // sequence counts as one character U+FFFD (what the game gets), never as a space or "/".
     size_t CodePointAt(const std::string& s, size_t i, uint32_t& aCp);
@@ -76,7 +101,8 @@ namespace ChatLine
     // even after spaces or invisible characters (IsSpaceLike): that would type a command. With no such space it cuts
     // after the last whole character that fits, never before an accent or other combining mark,
     // next to a zero-width joiner, or inside a flag's pair of letters. Counted on the raw
-    // text: placeholders are filled in later. Returns false, leaving the outputs alone, when the
+    // text: placeholders are filled in later. A broadcast's subgroup (BroadcastTarget) is repeated on
+    // the second line and counted in both. Returns false, leaving the outputs alone, when the
     // line already fits, has a newer version's channel, or has no place to break.
     bool SplitLong(const Line& aLine, Line& aFirst, Line& aSecond);
 

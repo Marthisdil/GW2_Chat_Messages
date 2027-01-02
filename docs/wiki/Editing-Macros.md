@@ -98,7 +98,8 @@ Each line is one row: a grab handle, its number, a channel dropdown, the message
 [character count](#the-199-character-limit), arrows to move it up or down, and **X** to remove
 it. Drag a line by its handle (the dots at the start of the row) to move it: a line shows where
 it will go, and the tooltip says "Above line 2" or "Below line 3". The arrows do the same one
-step at a time. A whisper line has its **Recipient** box in the row, and a squad line its **Broadcast** box.
+step at a time. A whisper line has its **Recipient** box in the row, and a squad line its **Broadcast** box
+and, once that's ticked, who gets the broadcast.
 In a narrow window the message box gets a row of its own. **Add line** adds one at the end, on
 the same channel as the last line.
 
@@ -123,8 +124,25 @@ the same channel as the last line.
 - **Whisper:** type a character or account name in **Recipient** (at most 29 characters; a
   longer recipient gets a red note and the line isn't sent).
 - **Squad broadcast:** tick **Broadcast** on a squad line. It's only sent as a broadcast while
-  you're the commander; otherwise it's a normal squad message. It needs the Squad Broadcast chat
-  key (see [Installation](Installation)).
+  you're the commander, or [a lieutenant who says so](Sending-Macros#broadcast-as-a-lieutenant); otherwise it's a
+  normal squad message. It needs the Squad Broadcast chat key (see [Installation](Installation)).
+
+### Broadcast to a subgroup
+
+Next to a ticked **Broadcast** box, pick who gets it: **Whole squad**, or **Subgroup 1** to
+**Subgroup 15**. Only that subgroup gets the broadcast.
+
+![The dropdown next to Broadcast, with Subgroup 3 picked](../images/broadcast-subgroup.png)
+
+- The subgroup is written at the start of the message: `/3 Move to B`. You can type it there
+  yourself, and the dropdown follows. The game takes it out, so nobody sees the `/3`.
+- It has to be at the very start, from `/1` to `/15`, with a space after it. Anything else is
+  ordinary text.
+- **When you can't broadcast**, the subgroup is left out and the line goes out as a normal squad
+  message, which the **whole squad** sees.
+- A line with only a subgroup and no message is empty, so it isn't sent.
+- Unticking **Broadcast** or picking another channel takes the subgroup out of the message.
+- A [placeholder](Placeholders) can't pick the subgroup: a macro with `/{random 1 5} Go` isn't sent.
 
 ### Raw text
 
@@ -145,7 +163,7 @@ Just a line in the current channel
 ![The lines as Raw text and the "Will send" list](../images/macro-editor-raw.png)
 
 - `/w [Name] message` whispers to Name.
-- `/d ! message` is a squad broadcast.
+- `/d ! message` is a squad broadcast, and `/d ! /3 message` one to subgroup 3.
 - A row without a known channel command goes to the current channel, as typed.
 - German, French and Spanish commands work too (`/sagen`, `/karte`, `/dire`, `/carte`, `/mapa`,
   `/gruppe`, `/groupe`, `/grupo`, ...).
@@ -164,7 +182,8 @@ placeholders, the count is shown with "~", because the real length is only known
 (Not in a macro that [sends one line at random](#send-one-line-at-random).)
 
 Under a line that's too long, **Split into two lines** moves the end of the message to a new line
-under it, on the same channel (a whisper keeps its recipient, a squad line its **Broadcast** box).
+under it, on the same channel (a whisper keeps its recipient, a squad line its **Broadcast** box
+and subgroup).
 It breaks at the last space that fits, so words stay whole. It never breaks inside `{ }` (a
 placeholder) or `[ ]` (a chat link), and never so the new line starts with `/`, which the game
 would read as a command. A message with no space where it's needed is cut after the last

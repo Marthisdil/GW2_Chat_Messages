@@ -1,0 +1,15 @@
+# docs/screenshots.md #192
+screen 1220 1080
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open settings
+place "chatmsg_settings" 40 40 640 900
+click "I'm a lieutenant: broadcast too" partly left
+pointer on
+move "I'm a lieutenant: broadcast too" partly right
+wait 700
+expect "It's off again each time you start the game"
+texts
+shot lieutenant-setting.png at 40 303 773 217

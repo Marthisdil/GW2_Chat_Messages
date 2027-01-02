@@ -52,7 +52,7 @@ The addon opens chat with your own game keys, through Nexus. It never guesses a 
 in **Nexus > Options > Game Keybinds**, and make them match your game settings:
 
 - **Chat** (needed for every macro).
-- **Squad Broadcast** chat (only needed for squad broadcast lines, as commander).
+- **Squad Broadcast** chat (only needed for squad broadcast lines, as commander or lieutenant).
 
 <!-- screenshot: nexus-game-keybinds.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the Chat key in Nexus > Options > Game Keybinds.*

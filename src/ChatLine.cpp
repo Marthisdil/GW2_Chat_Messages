@@ -226,6 +226,63 @@ namespace ChatLine
         return cmd.empty() ? aLine.Message : cmd + " " + aLine.Message;
     }
 
+    Target TargetIn(const std::string& aText)
+    {
+        if (aText.size() < 2 || aText[0] != '/' || aText[1] < '1' || aText[1] > '9') return {};
+        size_t end = 1;
+        int n = 0;
+        while (end < aText.size() && aText[end] >= '0' && aText[end] <= '9')
+        {
+            n = n * 10 + (aText[end] - '0');
+            if (n > kSubgroups) return {};
+            end++;
+        }
+        if (end == aText.size()) return {n, end};
+        if (aText[end] != ' ') return {};
+        return {n, end + 1};
+    }
+
+    Target BroadcastTarget(const Line& aLine)
+    {
+        if (aLine.Channel != EChannel::Squad || !aLine.SquadBroadcast || !aLine.UnknownChannel.empty()) return {};
+        return TargetIn(aLine.Message);
+    }
+
+    std::string AfterTarget(const Line& aLine) { return aLine.Message.substr(BroadcastTarget(aLine).Length); }
+
+    bool IsEmpty(const Line& aLine)
+    {
+        if (aLine.Message.empty()) return true;
+        const size_t target = BroadcastTarget(aLine).Length;
+        return target > 0 && aLine.Message.find_first_not_of(' ', target) == std::string::npos;
+    }
+
+    void SetSubgroup(Line& aLine, int aSubgroup)
+    {
+        if (aLine.Channel != EChannel::Squad || !aLine.SquadBroadcast || !aLine.UnknownChannel.empty()) return;
+        if (aSubgroup < 0 || aSubgroup > kSubgroups) return;
+        aLine.Message.erase(0, BroadcastTarget(aLine).Length);
+        if (aSubgroup > 0)
+        {
+            aLine.Message.insert(0, "/" + std::to_string(aSubgroup) + " ");
+            return;
+        }
+        // The whole squad: a second "/5 " behind the one taken out would now be the target.
+        for (size_t n = BroadcastTarget(aLine).Length; n > 0; n = BroadcastTarget(aLine).Length) aLine.Message.erase(0, n);
+    }
+
+    void SetBroadcast(Line& aLine, bool aOn)
+    {
+        if (!aOn) SetSubgroup(aLine, 0);
+        aLine.SquadBroadcast = aOn;
+    }
+
+    void SetChannel(Line& aLine, EChannel aChannel)
+    {
+        if (aChannel != EChannel::Squad) SetSubgroup(aLine, 0);
+        aLine.Channel = aChannel;
+    }
+
     ELengthLevel LengthLevel(size_t aLength)
     {
         if (aLength > kMaxChatLength) return ELengthLevel::Over;
@@ -320,6 +377,9 @@ namespace ChatLine
         const size_t prefix = typed - Utf16Length(msg); // the channel command and its space
         if (prefix >= kMaxChatLength) return false;
         const size_t budget = kMaxChatLength - prefix;  // units of the message that fit
+        // A broadcast's subgroup ("/3 ") stays on the first line, never alone, and is repeated on the
+        // second. It's part of the message, so both lines count it.
+        const size_t target = BroadcastTarget(aLine).Length;
 
         // inside[k]: a cut just before byte k would break a placeholder { } or a chat link [ ] in
         // two. Only what could be one is kept whole: a { } of at most kMaxKeptWhole bytes, a [ ]
@@ -404,7 +464,7 @@ namespace ChatLine
             // or between the two letters of a flag.
             const bool joined = IsCombining(cp) || cp == 0x200D || prev == 0x200D || (isFlagLetter && flagLetters % 2 == 1);
             const size_t rest = restStartFrom(i);
-            if (i > 0 && !inside[i] && !joined && firstEnd(i) > 0 && rest < msg.size() && !startsCommand(rest))
+            if (i > 0 && !inside[i] && !joined && firstEnd(i) > target && rest < msg.size() && !startsCommand(rest))
             {
                 if (msg[i] == ' ' || msg[i - 1] == ' ') atSpace = i;
                 anyCut = i;
@@ -423,7 +483,7 @@ namespace ChatLine
         second.Channel        = aLine.Channel;
         second.WhisperTo      = aLine.WhisperTo;
         second.SquadBroadcast = aLine.SquadBroadcast;
-        second.Message        = msg.substr(restStart(cut));
+        second.Message        = msg.substr(0, target) + msg.substr(restStart(cut));
         aSecond = std::move(second);
         return true;
     }

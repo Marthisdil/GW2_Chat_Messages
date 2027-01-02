@@ -182,7 +182,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
 - Per-line channel dropdown plus message box (the "fancy" editor). It has add, remove and
   reorder buttons.
 - **Whisper** lines have a recipient field. **Squad** lines have a "broadcast" checkbox, which
-  only takes effect when the player is the commander (`Mumble::Identity.IsCommander`).
+  only takes effect when the player is the commander (`Mumble::Identity.IsCommander`) or says they're a
+  lieutenant, and a dropdown for who gets it ("Broadcast targets").
 - **Raw edit mode**: one line per row, written as you would type it in game (`/s hi`,
   `/w [Name] hi`, `/d ! broadcast`). Switching between the two editors converts losslessly.
   English commands are accepted, and so are the short and long forms in the German, French and
@@ -313,7 +314,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
   units, control characters, SEC-013 commands, an empty whisper recipient or one over
   `ChatLine::kMaxRecipientLength`, 29 units: SEC-035). `SendPlan::Describe`
   turns the plan's steps into the text per box: `/s hello`; for a whisper `/w Name`, then Tab,
-  then the message; for a squad broadcast (as commander) just the message. On the render
+  then the message; for a squad broadcast (when the player can broadcast) just the message. On the render
   thread `{map}` uses only the map name cache (`Sender::Preview`): an unknown name is requested in
   the background and the preview says to try again, so the game never waits on the network. An
   error opens the error window ("Clicked Preview for ... (nothing was sent)"). The preview stays
@@ -4001,7 +4002,8 @@ need, each with a plain-word state and what to do.
   1. the **Chat key** set in Nexus (`GameBinds_IsBound(GB_UiChatFocus)`): Problem when not;
   2. the **Squad Broadcast key**: a Note when not set and some macros have a squad broadcast line
      (`CountBroadcastMacros`, the trash bin not counted, with how many), OK otherwise (with a
-     word that it's only for broadcast lines);
+     word that it's only for broadcast lines). While **I'm a lieutenant: broadcast too** is ticked, an OK
+     line under it says so;
   3. **game data (MumbleLink)**: Problem when Nexus doesn't share it, Later on a loading screen or
      at character select, Problem when its tick hasn't moved for 3 seconds in gameplay (tracked
      each frame: one compare), OK with "You're in <map>";
@@ -5951,12 +5953,12 @@ The options page also links the repository (`kRepositoryUrl`).
 
 ## Broadcast targets, hotkey overview and pasted lists (designed 2027-01-01)
 
-Four items from `docs/todo.md`: 1a a and b (one PR), 1a c and 3 g (a PR each). 1a c and 3 g are built (2027-01-01). None
+Four items from `docs/todo.md`: 1a a and b (one PR), 1a c and 3 g (a PR each). All are built (2027-01-01). None
 of them goes behind **Advanced options**: the first two are choices on a line that already
 broadcasts, the overview only reads what's set, and a pasted list is an ordinary import with a
 preview. **Saved files:** no change in any of them.
 
-### Broadcast to a subgroup (todo 1a a)
+### Broadcast to a subgroup (todo 1a a, built 2027-01-01)
 
 **Why:** a commander can put a message on the screen of one subgroup only.
 
@@ -5995,7 +5997,18 @@ writes, changes or removes the `/3 ` in the message, which stays visible there, 
 typed by hand. Unticking **Broadcast** or picking another channel takes the target out. "Will send"
 says `(broadcast to subgroup 3)`.
 
-### Broadcast as a lieutenant (todo 1a b)
+**As built:** `ChatLine::TargetIn` is the parser, `BroadcastTarget` asks it for a line, and `SetSubgroup`, `SetBroadcast` and
+`SetChannel` are the editor's choices. `SendPlan::Build` works out each line's parts (what's typed first, and the message) once.
+- **A value that would make a target is refused**, as one that starts a command is (SEC-013): in `/{random 1 5} hi` the `/` is the
+  player's, but the game would still read the number. `ValueMakesTarget` looks at the whole first word and the character that
+  ends it. The macro isn't sent, whether or not the player can broadcast, and the error says to pick the subgroup.
+- "Only a target" includes spaces after it: `/3   ` is empty. **Whole squad** takes out a second target behind the first too.
+- Everything else that starts with `/` is sent as it's written: `/0`, `/16`, `/01`, `/3rd`, or a space in front of `/3`.
+- Preview writes `[Squad] Subgroup: test`, as the owner saw it in game. The `[Squad]` tag in front is a guess (check E2).
+- **Replace characters that can't be sent with a space?** keeps the target, and never brings a `/` right behind it.
+- A macro that sends one line at random never picks a line with only a target.
+
+### Broadcast as a lieutenant (todo 1a b, built 2027-01-01)
 
 **Why:** lieutenants can broadcast (owner, in game, 2027-01-01: the same results as a commander),
 but MumbleLink only says who is the commander, so their Broadcast lines go out as squad messages.
@@ -6015,6 +6028,10 @@ member would wait for the 750 ms limit on each broadcast line.
   not to wait for it). If it opens ordinary chat, a member with the box ticked would send the line
   to the channel chat is on. The tooltip therefore says to tick it only while you're a lieutenant,
   and an in-game check covers it.
+
+**As built:** `Sender::SetLieutenant` holds it in memory, and `Sender::Init` turns it off. The tooltip of the setting says it in
+other words: tick it only while you're a lieutenant. Ticking or unticking it closes an open Preview, which showed the lines as they went
+out before. Check my setup's line is OK, not a Note: it's a choice, not a fault.
 
 **PR for both:** the input path, so Opus high, with `/code-review` high.
 

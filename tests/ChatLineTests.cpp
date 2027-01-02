@@ -410,8 +410,135 @@ static void TestSplitLong()
     CHECK(SplitLong(l, a, b) && Utf16Length(a.Message) <= max && a.Message + b.Message == l.Message);
 }
 
+static Line Cast(const std::string& aMessage, EChannel aChannel = EChannel::Squad, bool aBroadcast = true)
+{
+    Line l;
+    l.Channel = aChannel;
+    l.Message = aMessage;
+    l.SquadBroadcast = aBroadcast;
+    return l;
+}
+
+static void TestBroadcastTarget()
+{
+    // "/" and 1 to 15, then a space or the end.
+    for (int n = 1; n <= kSubgroups; n++)
+    {
+        const std::string cmd = "/" + std::to_string(n);
+        const Target t = BroadcastTarget(Cast(cmd + " Move to B"));
+        CHECK(t.Subgroup == n && t.Length == cmd.size() + 1);
+        CHECK(AfterTarget(Cast(cmd + " Move to B")) == "Move to B");
+    }
+    Target t = BroadcastTarget(Cast("/3"));
+    CHECK(t.Subgroup == 3 && t.Length == 2);
+    t = BroadcastTarget(Cast("/3  two spaces")); // one space belongs to the target
+    CHECK(t.Subgroup == 3 && t.Length == 3);
+
+    // Everything else is text: out of range, a leading zero, no space after it, not at the start.
+    for (const char* text : {"", "/", "hi", "3 hi", "/0 hi", "/16 hi", "/20 hi", "/01 hi", "/001 hi", "/100 hi", "/151 hi", "/3hi", "/3, hi", "/3\thi",
+                             "/-3 hi", " /3 hi", "// hi", "/ 3 hi", "/sg hi", "/squad hi", "/{random} hi", "/3{random} hi", "/3\xC2\xA0hi",
+                             "/99999999999999999999 hi"})
+    {
+        const Line l = Cast(text);
+        CHECK(BroadcastTarget(l).Subgroup == 0 && BroadcastTarget(l).Length == 0 && AfterTarget(l) == text);
+    }
+
+    // Only on a Squad line with Broadcast ticked.
+    CHECK(BroadcastTarget(Cast("/3 hi", EChannel::Squad, false)).Subgroup == 0);
+    for (int c = 0; c < static_cast<int>(EChannel::Count); c++)
+        if (static_cast<EChannel>(c) != EChannel::Squad)
+            CHECK(BroadcastTarget(Cast("/3 hi", static_cast<EChannel>(c))).Subgroup == 0);
+    Line newer = Cast("/3 hi");
+    newer.UnknownChannel = "raid";
+    CHECK(BroadcastTarget(newer).Subgroup == 0);
+    CHECK(TargetIn("/3 hi").Subgroup == 3);
+
+    // Raw text reads and writes it as part of the message, and the count includes it.
+    const Line raw = ParseLine("/d ! /3 Move to B");
+    CHECK(raw.SquadBroadcast && raw.Message == "/3 Move to B" && BroadcastTarget(raw).Subgroup == 3);
+    CHECK(SerializeLine(raw) == "/d ! /3 Move to B" && TypedText(raw) == "/d /3 Move to B");
+    CHECK(!IsTooLong(Cast("/3 " + std::string(193, 'a'))) && IsTooLong(Cast("/3 " + std::string(194, 'a'))));
+}
+
+static void TestEmptyLine()
+{
+    CHECK(IsEmpty(Cast("")) && IsEmpty(Cast("/3")) && IsEmpty(Cast("/3 ")) && IsEmpty(Cast("/15   ")));
+    CHECK(!IsEmpty(Cast("/3 a")) && !IsEmpty(Cast("/16")) && !IsEmpty(Cast("a")));
+    CHECK(!IsEmpty(Cast(" "))); // as before: only an empty message counts without a target
+    CHECK(!IsEmpty(Cast("/3", EChannel::Squad, false)) && !IsEmpty(Cast("/3", EChannel::Current)));
+}
+
+static void TestSetTarget()
+{
+    Line l = Cast("Move to B");
+    SetSubgroup(l, 3);
+    CHECK(l.Message == "/3 Move to B");
+    SetSubgroup(l, 15);
+    CHECK(l.Message == "/15 Move to B");
+    SetSubgroup(l, 0);
+    CHECK(l.Message == "Move to B");
+    l = Cast("");
+    SetSubgroup(l, 2);
+    CHECK(l.Message == "/2 ");
+    SetSubgroup(l, 16); // not a subgroup: nothing changes
+    SetSubgroup(l, -1);
+    CHECK(l.Message == "/2 ");
+    l = Cast("/3 /5 hi"); // Whole squad never leaves a target behind
+    SetSubgroup(l, 0);
+    CHECK(l.Message == "hi");
+    l = Cast("hi", EChannel::Squad, false);
+    SetSubgroup(l, 3);
+    CHECK(l.Message == "hi");
+
+    // Unticking Broadcast or picking another channel takes it out; ticking changes no text.
+    l = Cast("/3 hi");
+    SetBroadcast(l, true);
+    CHECK(l.Message == "/3 hi" && l.SquadBroadcast);
+    SetBroadcast(l, false);
+    CHECK(l.Message == "hi" && !l.SquadBroadcast);
+    l = Cast("/3 hi", EChannel::Squad, false);
+    SetBroadcast(l, true);
+    CHECK(l.Message == "/3 hi" && BroadcastTarget(l).Subgroup == 3);
+    SetChannel(l, EChannel::Squad);
+    CHECK(l.Message == "/3 hi");
+    SetChannel(l, EChannel::Say);
+    CHECK(l.Message == "hi" && l.Channel == EChannel::Say);
+    l = Cast("/3 hi", EChannel::Current, false);
+    SetChannel(l, EChannel::Say);
+    CHECK(l.Message == "/3 hi"); // the player's own text, not a target
+}
+
+static void TestSplitTarget()
+{
+    Line a, b;
+    std::string words;
+    for (int i = 0; i < 30; i++) words += (i ? " " : "") + std::string(9, static_cast<char>('a' + i % 26));
+    Line l = Cast("/12 " + words);
+    CHECK(SplitLong(l, a, b));
+    CHECK(BroadcastTarget(a).Subgroup == 12 && BroadcastTarget(b).Subgroup == 12 && b.SquadBroadcast);
+    CHECK(AfterTarget(a) + " " + AfterTarget(b) == words);
+    CHECK(Utf16Length(TypedText(a)) <= kMaxChatLength && Utf16Length(TypedText(b)) <= kMaxChatLength);
+    // Never only the target on the first line: a long word is cut instead.
+    l = Cast("/3 " + std::string(250, 'z'));
+    CHECK(SplitLong(l, a, b) && a.Message == "/3 " + std::string(193, 'z') && b.Message == "/3 " + std::string(57, 'z'));
+    l = Cast("/3    " + std::string(250, 'z'));
+    CHECK(SplitLong(l, a, b) && AfterTarget(a).back() == 'z' && b.Message.compare(0, 4, "/3 z") == 0);
+    // Counted in the second line too: this rest fits without the target, not with it.
+    l = Cast("/15 " + std::string(192, 'x') + " " + std::string(194, 'y'));
+    CHECK(SplitLong(l, a, b) && IsTooLong(b));
+    Line c, d;
+    CHECK(SplitLong(b, c, d) && !IsTooLong(c) && !IsTooLong(d) && d.Message == "/15 yy");
+    // An ordinary squad line's "/3" isn't repeated.
+    l = Cast("/3 " + words, EChannel::Squad, false);
+    CHECK(SplitLong(l, a, b) && b.Message[0] != '/');
+}
+
 void RunChatLineTests()
 {
+    TestBroadcastTarget();
+    TestEmptyLine();
+    TestSetTarget();
+    TestSplitTarget();
     TestParseBasic();
     TestParseChannels();
     TestWhisperAndSquad();

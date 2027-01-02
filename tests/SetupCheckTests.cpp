@@ -72,6 +72,17 @@ namespace
         CHECK(Worst(b) == EState::Warn);
     }
 
+    void TestLieutenant()
+    {
+        Facts f = AllGood();
+        CHECK(!Find(Build(f), "Broadcast as a lieutenant")); // only listed while it's on
+        f.Lieutenant = true;
+        const std::vector<Item> items = Build(f);
+        const Item* on = Find(items, "Broadcast as a lieutenant");
+        CHECK(on && on->State == EState::Ok && !on->Detail.empty() && on->Detail.find('%') == std::string::npos);
+        CHECK(Worst(items) == EState::Ok);
+    }
+
     void TestGameData()
     {
         Facts f = AllGood();
@@ -274,6 +285,7 @@ void RunSetupCheckTests()
     TestAllGood();
     TestChatKey();
     TestSquadKey();
+    TestLieutenant();
     TestGameData();
     TestFolderAndLibrary();
     TestAdvancedAndMaps();

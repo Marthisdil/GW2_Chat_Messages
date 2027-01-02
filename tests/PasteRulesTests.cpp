@@ -268,6 +268,20 @@ static void TestSendPlanPastes()
     p = SendPlan::Build({b}, true, {}, 1252);
     CHECK(p.Error.empty() && Shape(p) == u8"B|V:★ stack ★|E|W");
 
+    // To a subgroup: the target is typed, then the rest pasted after a drawn frame.
+    b.Message = u8"/3 ★ stack";
+    p = SendPlan::Build({b}, true, {}, 1252);
+    CHECK(p.Error.empty() && Shape(p) == u8"B|T:/3 |P1|V:★ stack|E|W" && p.LinesPasted == 1);
+    typed = SendPlan::Describe(p, {b});
+    CHECK(typed.size() == 1 && typed[0].Broadcast && typed[0].Pasted && typed[0].Text == u8"/3 ★ stack");
+    p = SendPlan::Build({b}, false, {}, 1252); // can't broadcast: an ordinary squad message
+    CHECK(p.Error.empty() && Shape(p) == u8"O|T:/d |P1|V:★ stack|E|W");
+    for (const char* text : {u8"/3 /s ★", u8"/3  /s ★", u8"/16 ★", u8"/s ★"}) // the rest can't start a command
+    {
+        b.Message = text;
+        CHECK(!SendPlan::Build({b}, true, {}, 1252).Error.empty() && !SendPlan::Build({b}, false, {}, 1252).Error.empty());
+    }
+
     // Only the lines that need it: the others are typed as before.
     p = SendPlan::Build({MakeLine(EChannel::Say, "plain"), MakeLine(EChannel::Party, u8"→ here")}, false, {}, 1252);
     CHECK(p.Error.empty() && p.LinesToSend == 2 && p.LinesPasted == 1);

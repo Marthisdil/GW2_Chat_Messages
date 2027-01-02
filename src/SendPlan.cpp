@@ -2,6 +2,7 @@
 #include "SendPlan.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 
 #include "ChatLine.h"
@@ -79,6 +80,42 @@ namespace SendPlan
             }
         }
 
+        // Whether the text starts like a subgroup ("/3") that a placeholder value made or finished: a
+        // byte of that first word, or the character that ends it, came from a value.
+        bool ValueMakesTarget(const std::string& aText, const std::vector<bool>& aFromValue)
+        {
+            size_t at = 0;
+            uint32_t cp = 0;
+            while (at < aText.size())
+            {
+                const size_t len = CodePointAt(aText, at, cp);
+                if (!IsSpaceLike(cp)) break;
+                at += len;
+            }
+            if (at >= aText.size() || aText[at] != '/') return false;
+            size_t end = at + 1;
+            while (end < aText.size() && aText[end] >= '0' && aText[end] <= '9') end++;
+            if (end == at + 1) return false; // no number
+            if (end < aText.size())
+            {
+                CodePointAt(aText, end, cp);
+                if (!IsSpaceLike(cp)) return false; // "/3rd": a word, not a subgroup
+            }
+            for (size_t k = at; k <= end && k < aFromValue.size(); k++)
+                if (aFromValue[k]) return true;
+            return false;
+        }
+
+        // What's sent of a line: its message, and what's typed before it in the same box.
+        struct Part
+        {
+            bool        Send      = false; // false: an empty line
+            bool        Broadcast = false; // in the squad broadcast box
+            bool        Pasted    = false;
+            std::string Before;            // "/s ", or a broadcast's subgroup ("/3 ")
+            std::string Message;
+        };
+
         std::vector<bool> Prefixed(size_t aOwn, const std::vector<bool>& aFromValue)
         {
             std::vector<bool> out(aOwn, false);
@@ -87,7 +124,7 @@ namespace SendPlan
         }
     }
 
-    Plan Build(const std::vector<Line>& aLines, bool aIsCommander, const std::vector<Origin>& aOrigins,
+    Plan Build(const std::vector<Line>& aLines, bool aCanBroadcast, const std::vector<Origin>& aOrigins,
                unsigned aCodePage)
     {
         Plan plan;
@@ -99,7 +136,7 @@ namespace SendPlan
         }
 
         // Validate everything before planning anything.
-        std::vector<bool> pasted(aLines.size(), false); // the line's message is pasted
+        std::vector<Part> parts(aLines.size());
         for (size_t i = 0; i < aLines.size(); i++)
         {
             const Line& l = aLines[i];
@@ -112,8 +149,17 @@ namespace SendPlan
                                                static_cast<size_t>(i + 1), l.UnknownChannel.c_str());
                 return plan;
             }
-            if (l.Message.empty()) continue;
             const std::string where = Localization::Fmt(TR("Line %zu: "), static_cast<size_t>(i + 1));
+            // Before the empty check: "/3" from a value would count as a subgroup and nothing else.
+            if (l.Channel == EChannel::Squad && l.SquadBroadcast && !aOrigins.empty() && ValueMakesTarget(l.Message, aOrigins[i].Message))
+            {
+                plan.Error = where + TR("a placeholder would pick the subgroup for the broadcast. Pick it in the list next to "
+                                        "Broadcast, or write its number yourself.");
+                return plan;
+            }
+            if (ChatLine::IsEmpty(l)) continue;
+            Part& part = parts[i];
+            part.Send  = true;
             if (ChatLine::Utf16Length(ChatLine::TypedText(l)) > ChatLine::kMaxChatLength)
             {
                 plan.Error = where + Localization::Fmt(TR("too long for chat (over %zu characters)."), static_cast<size_t>(ChatLine::kMaxChatLength));
@@ -133,7 +179,14 @@ namespace SendPlan
                 return plan;
             }
             const bool whisper   = l.Channel == EChannel::Whisper;
-            const bool broadcast = l.Channel == EChannel::Squad && l.SquadBroadcast && aIsCommander;
+            const bool broadcast = l.Channel == EChannel::Squad && l.SquadBroadcast && aCanBroadcast;
+            // The broadcast box has no channels, only the subgroup the player wrote. In ordinary squad
+            // chat that subgroup is left out. Else the command is what TypedText puts before the message.
+            const size_t target = ChatLine::BroadcastTarget(l).Length;
+            part.Broadcast = broadcast;
+            part.Message   = l.Message.substr(target);
+            if (broadcast) part.Before = l.Message.substr(0, target);
+            else if (!whisper) part.Before = ChatLine::TypedText(l).substr(0, ChatLine::TypedText(l).size() - l.Message.size());
             // We type Message, and WhisperTo for whispers; the rest is our own text.
             if (HasControlChar(l.Message) || (whisper && HasControlChar(l.WhisperTo)))
             {
@@ -164,14 +217,14 @@ namespace SendPlan
                 }
                 if (!sorted.Pasted.empty())
                 {
-                    if (PasteRules::StartsCommand(l.Message))
+                    if (PasteRules::StartsCommand(part.Message))
                     {
                         plan.Error = where + TR("it's pasted into chat (it has characters that can't be typed on this PC), and "
                                                 "pasted text can't start with \"/\". Pick the channel in the list instead of "
                                                 "writing a chat command.");
                         return plan;
                     }
-                    pasted[i] = true;
+                    part.Pasted = true;
                 }
             }
             if (!aOrigins.empty())
@@ -187,9 +240,10 @@ namespace SendPlan
                     message = ValueStartsCommand(l.Message, o.Message);
                 else
                 {
-                    // "/s hello": our own "/s " first, then the message, in one box.
-                    const std::string typed = ChatLine::TypedText(l);
-                    message = ValueStartsCommand(typed, Prefixed(typed.size() - l.Message.size(), o.Message));
+                    // "/s hello": our own "/s " first, then the message, in one box. A subgroup that's
+                    // left out is all the player's own (ValueMakesTarget).
+                    const std::vector<bool> own(o.Message.begin() + static_cast<std::ptrdiff_t>(std::min(target, o.Message.size())), o.Message.end());
+                    message = ValueStartsCommand(part.Before + part.Message, Prefixed(part.Before.size(), own));
                 }
                 if (message || to)
                 {
@@ -205,13 +259,14 @@ namespace SendPlan
         bool clearedChat = false, clearedBroadcast = false; // each box is emptied once per macro
         for (size_t i = 0; i < aLines.size(); i++)
         {
-            const Line& l = aLines[i];
-            if (l.Message.empty()) continue;
+            const Line& l    = aLines[i];
+            const Part& part = parts[i];
+            if (!part.Send) continue;
 
             if (plan.LinesToSend > 0) Add(plan, EStep::Pause, i, {}, kPauseBetweenLinesMs);
             plan.LinesToSend++;
 
-            const bool broadcast = l.Channel == EChannel::Squad && l.SquadBroadcast && aIsCommander;
+            const bool broadcast = part.Broadcast;
             Add(plan, broadcast ? EStep::OpenSquadBroadcast : EStep::OpenChat, i);
             Add(plan, EStep::WaitChatOpen, i);
             bool& cleared = broadcast ? clearedBroadcast : clearedChat;
@@ -221,29 +276,9 @@ namespace SendPlan
                 cleared = true;
             }
 
-            // The message: typed, or pasted after a drawn frame (so the command typed before it is
-            // read first).
-            auto message = [&](const std::string& aPrefix) {
-                if (!pasted[i])
-                {
-                    Add(plan, EStep::Type, i, aPrefix + l.Message);
-                    return;
-                }
-                if (!aPrefix.empty())
-                {
-                    Add(plan, EStep::Type, i, aPrefix);
-                    Add(plan, EStep::Pause, i, {}, 0, kFramesBeforePaste);
-                }
-                Add(plan, EStep::Paste, i, l.Message);
-            };
-            if (pasted[i]) plan.LinesPasted++;
+            if (part.Pasted) plan.LinesPasted++;
 
-            if (broadcast)
-            {
-                // The broadcast box has no channels: just the message.
-                message({});
-            }
-            else if (l.Channel == EChannel::Whisper)
+            if (l.Channel == EChannel::Whisper)
             {
                 // "/w " moves the cursor to the recipient box; Tab moves on to the message box.
                 // Each move takes the game a few frames: pause before typing into the new box.
@@ -252,13 +287,19 @@ namespace SendPlan
                 Add(plan, EStep::Type, i, l.WhisperTo);
                 Add(plan, EStep::KeyTab, i);
                 Add(plan, EStep::Pause, i, {}, kPauseAfterTabMs, kFramesAfterTab);
-                message({});
             }
+
+            // The message: typed, or pasted after a drawn frame (so what's typed before it, a
+            // command or a subgroup, is read first).
+            if (!part.Pasted) Add(plan, EStep::Type, i, part.Before + part.Message);
             else
             {
-                // "/s hello", or "hello": the command is what TypedText puts before the message.
-                const std::string typed = ChatLine::TypedText(l);
-                message(typed.substr(0, typed.size() - l.Message.size()));
+                if (!part.Before.empty())
+                {
+                    Add(plan, EStep::Type, i, part.Before);
+                    Add(plan, EStep::Pause, i, {}, 0, kFramesBeforePaste);
+                }
+                Add(plan, EStep::Paste, i, part.Message);
             }
 
             Add(plan, EStep::KeyEnter, i);
@@ -269,12 +310,12 @@ namespace SendPlan
         return plan;
     }
 
-    Plan Prepare(const std::vector<Line>& aLines, bool aIsCommander, const Placeholders::Context& aContext,
+    Plan Prepare(const std::vector<Line>& aLines, bool aCanBroadcast, const Placeholders::Context& aContext,
                  const std::function<bool()>& aStop, unsigned aCodePage)
     {
         // A line that can't be sent at all is refused before any placeholder is filled in.
         for (const Line& l : aLines)
-            if (!l.UnknownChannel.empty()) return Build(aLines, aIsCommander, {}, aCodePage);
+            if (!l.UnknownChannel.empty()) return Build(aLines, aCanBroadcast, {}, aCodePage);
         std::vector<Line> lines = aLines;
         std::vector<Origin> origins(lines.size()); // which bytes came from values
         for (size_t i = 0; i < lines.size(); i++)
@@ -301,7 +342,7 @@ namespace SendPlan
         }
         // Built from the filled-in text, so the 199-character and control character checks are on
         // what's really typed, and a value can't start a command (SEC-013).
-        return Build(lines, aIsCommander, origins, aCodePage);
+        return Build(lines, aCanBroadcast, origins, aCodePage);
     }
 
     std::vector<Typed> Describe(const Plan& aPlan, const std::vector<Line>& aLines)

@@ -147,6 +147,74 @@ static void TestBroadcast()
     CHECK(p.Steps[2].Text == "/d Stack on tag");
 }
 
+static void TestBroadcastTarget()
+{
+    // Can broadcast: the whole message goes into the broadcast box, and the game reads the "/3".
+    const Line sub = L(EChannel::Squad, "/3 Move to B", "", true);
+    Plan p = Bld({sub}, true);
+    CHECK(p.Error.empty() && p.LinesToSend == 1 && p.Steps[0].Type == EStep::OpenSquadBroadcast && p.Steps[2].Text == "/3 Move to B");
+    // Can't: an ordinary squad message, without the target.
+    p = Bld({sub}, false);
+    CHECK(p.Error.empty() && p.Steps[0].Type == EStep::OpenChat && p.Steps[2].Text == "/d Move to B");
+    // Not a target: as written, both ways.
+    for (const char* text : {"/0 hi", "/16 hi", "/01 hi", "/3hi"})
+    {
+        CHECK(Bld({L(EChannel::Squad, text, "", true)}, true).Steps[2].Text == text);
+        CHECK(Bld({L(EChannel::Squad, text, "", true)}, false).Steps[2].Text == std::string("/d ") + text);
+    }
+    // An ordinary squad line, or another channel: never touched.
+    CHECK(Bld({L(EChannel::Squad, "/3 hi")}, true).Steps[2].Text == "/d /3 hi");
+    CHECK(Bld({L(EChannel::Current, "/3 hi", "", true)}, false).Steps[2].Text == "/3 hi");
+
+    // Only a target: an empty line, skipped.
+    for (const bool can : {true, false})
+    {
+        p = Bld({L(EChannel::Squad, "/3 ", "", true), L(EChannel::Say, "x")}, can);
+        CHECK(p.Error.empty() && p.LinesToSend == 1 && p.Steps[0].Type == EStep::OpenChat && p.Steps[2].Text == "/s x");
+        p = Bld({L(EChannel::Squad, "/3", "", true)}, can);
+        CHECK(!p.Error.empty() && p.Steps.empty());
+    }
+
+    // The limit counts the whole text, target included, whoever sends it.
+    for (const bool can : {true, false})
+    {
+        CHECK(Bld({L(EChannel::Squad, "/3 " + std::string(193, 'a'), "", true)}, can).Error.empty());
+        CHECK(!Bld({L(EChannel::Squad, "/3 " + std::string(194, 'a'), "", true)}, can).Error.empty());
+    }
+}
+
+// A target is only what the player wrote: a value never makes one (docs/design.md).
+static void TestTargetFromPlaceholder()
+{
+    std::string value;
+    Placeholders::Context ctx;
+    ctx.MapName = [&value](std::string& aName, std::string&) { aName = value; return true; };
+    const auto prepare = [&ctx](const char* aMessage, bool aCan) { return Prepare({L(EChannel::Squad, aMessage, "", true)}, aCan, ctx); };
+    const auto typed = [](const Plan& p) { for (const Step& s : p.Steps) if (s.Type == EStep::Type) return s.Text; return std::string(); };
+    for (const bool can : {true, false})
+    {
+        value = "/3";
+        CHECK(!prepare("{map} hi", can).Error.empty());  // the whole target
+        value = "3";
+        CHECK(!prepare("/{map} hi", can).Error.empty()); // its number
+        CHECK(!prepare("/{map}", can).Error.empty());    // ... refused, not skipped as an empty line
+        CHECK(!prepare("/1{map} hi", can).Error.empty());
+        value = " go";
+        CHECK(!prepare("/3{map}", can).Error.empty());   // the space that ends it
+        value = "/g hi";
+        CHECK(!prepare("/3 {map}", can).Error.empty());  // a command after the player's own target (SEC-013)
+        // A value behind the player's target is ordinary text.
+        value = "Lion's Arch";
+        const Plan p = prepare("/3 {map}", can);
+        CHECK(p.Error.empty() && typed(p) == (can ? "/3 Lion's Arch" : "/d Lion's Arch"));
+        value = "3";
+        CHECK(typed(prepare("/3 {map} left", can)) == (can ? "/3 3 left" : "/d 3 left"));
+        CHECK(prepare("Group {map} /{map}", can).Error.empty());
+    }
+    // An ordinary squad line isn't read for targets at all.
+    CHECK(Prepare({L(EChannel::Squad, "/{map} hi")}, true, ctx).Error.empty());
+}
+
 static void TestEmptyAndTooLong()
 {
     Plan p = Bld({L(EChannel::Say, ""), L(EChannel::Say, "x")}, false);
@@ -348,6 +416,8 @@ void RunSendPlanTests()
     TestTwoLinesPause();
     TestWhisper();
     TestBroadcast();
+    TestBroadcastTarget();
+    TestTargetFromPlaceholder();
     TestEmptyAndTooLong();
     TestRecipientTooLong();
     TestControlCharacters();

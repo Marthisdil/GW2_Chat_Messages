@@ -12,7 +12,9 @@ paths:
 - `src/ChatLine.*`: the raw text format (parse and serialize, with English, German, French and
   Spanish commands), the text typed into chat, channel colours, and the 199-unit length (UTF-16
   units, as the game counts), splitting a long line (`SplitLong`), and the space-like characters
-  skipped before a `/` (`IsSpaceLike`, also used by `SendPlan` for SEC-013). No Nexus or ImGui
+  skipped before a `/` (`IsSpaceLike`, also used by `SendPlan` for SEC-013). A broadcast's subgroup ("/3 " at the start of the message;
+  `docs/design.md`, "Broadcast targets"): `BroadcastTarget` is the only parser, `IsEmpty` is the question "anything to send?" (never
+  `Message.empty()`), and the editor changes a line through `SetSubgroup`, `SetBroadcast` and `SetChannel`. No Nexus or ImGui
   dependency. Tested by `tests/ChatLineTests.cpp`.
 - `src/Hotkey.*`: the hotkey combo (key + Ctrl/Alt/Shift), its text form for `macros.json`, and
   which keys are refused (`Refusal`; plain Mouse 3/4/5 are kept on load but never fire:
@@ -57,7 +59,8 @@ paths:
   (2026-11-23): a line that still uses one is refused, never sent as typed (`UsesRemoved`). Don't
   add a placeholder that reads files or fetches an address written in a macro.
 - `src/SendPlan.*`: turns a macro's lines into the exact send steps (open chat, wait, clear leftover text with End + Backspace once per box, type, Tab
-  for whispers, Enter, wait) and validates them. No Nexus or ImGui dependency. Tested by
+  for whispers, Enter, wait) and validates them. A subgroup is typed before a pasted message, left out when the player can't
+  broadcast, and refused when a placeholder's value would make it (`ValueMakesTarget`). No Nexus or ImGui dependency. Tested by
   `tests/SendPlanTests.cpp`.
 - `src/CodePage.*`: text as the game gets it when typed (SEC-045): GW2's window isn't a Unicode
   window, so typed text goes as the PC's code page bytes (`ToBytes`, no best-fit guesses, never
@@ -77,6 +80,7 @@ paths:
   window station of its own (never the user's clipboard; skipped without one).
 - `src/Sender.*`: runs a plan on its own thread. Keys and text are executed on the game's window
   thread via a private posted message handled in our WndProc hook (`WndProc_SendToGameOnly`).
+  `CanBroadcast` is the commander flag or `SetLieutenant`, which is never saved.
   In-game checks live in `docs/in-game-tests.md`.
 - `src/ChatLook.*`: how a sent line reads in the game's chat, for **Preview** (`docs/design.md`,
   "Preview in the chat look"): the tag, "You" (never the character's name) and the message with their

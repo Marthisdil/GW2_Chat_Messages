@@ -86,7 +86,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 190; 150 to 159, 178 and 179 were never given).
+  next one (the last given is 192; 150 to 159, 178 and 179 were never given).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -116,6 +116,7 @@ What's left needs the game: one macro selected, with 3-4 lines that nobody minds
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 191 | `broadcast-subgroup.png` | With **Advanced options** off (the same with it on): the macro editor's lines with a squad line whose **Broadcast** is ticked, **Subgroup 3** picked and its dropdown open, and `/3 ` at the start of the message. | Editing macros | Needed |
 | 9 | `send-status.png` | The editor after **Send now**, with the status line ("Sent 3 lines." or "Sending line 2 of 3...") under the header with the **Send now** and **Preview** buttons, in normal text (not yellow, 2026-11-30). A successful send: errors now show in the error window instead. | Sending macros | Needed |
 
 ### 4. The macro editor with Advanced options on
@@ -159,6 +160,7 @@ What's left needs the game or Nexus itself: the game's own mouse cursor for `too
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 192 | `lieutenant-setting.png` | With **Advanced options** off (the same with it on): the settings' **General** tab, **Sending macros**, with **I'm a lieutenant: broadcast too** ticked and its tooltip open. | Sending macros | Needed |
 | 66 | `tooltip-cursor.png` | With **Advanced options** off, the game's **Interface Size** on **Larger** and its mouse contrast on **Low** (as most players don't have it: set them back afterwards): the **Chat Messages settings** window, **Look and language** tab, with the mouse over the **(?)** after **Use Pie UI's colours in this addon's windows**, its tooltip open beside or below the big cursor with none of its text under it. | The macro library | Needed |
 | 5 | `nexus-game-keybinds.png` | Nexus > Options > Game Keybinds, showing the **Chat** (and **Squad Broadcast**) keys set. | Installation | Needed |
 | 146 | `uninstall-nexus.png` | **In the game.** Nexus' **Addons** page with **Chat Messages** and its **Uninstall** in view (don't confirm it). Crop out the names of other addons if you like. | Uninstalling | Needed |
@@ -258,7 +260,7 @@ its row goes back to **Needed** in the list above.
 | 117 | `scheduled-sound-macro.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, with a sound of its own: **Play a sound when it's due** ticked, **Tada** picked, **Play** and **Use General's** beside it. Crop to the **Schedule** section. | Scheduled macros | Captured (2026-12-27) |
 | 118 | `scheduled-own-sounds.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, its list of sounds open: Windows' sounds, then **Your sounds** with Airhorn, Bell tower, Meta fanfare (grey: it's too long), Squad horn (picked) and Whole song, and **Open sounds folder** at its end. Crop to the details pane. | Scheduled macros | Captured (2027-01-01) |
 | 81 | `move-to-chain.png` | With **Advanced options** off: right-click a library macro > **Move to chain...**: the window titled **Move to chain...**, its first line naming the macro, **Chains** with `Meta trains` and its chains listed (each marked "(chain)"), `Meta formups` picked (highlighted) and the loss lines above **Move** / **Cancel**. | Chained macros | Captured (2026-12-26) |
-| 7 | `macro-editor-lines.png` | With **Advanced options** off (the default): the macro editor's **Lines (n)** rows with 3-4 lines, each starting with its grab handle (dots, 2026-12-01): a say line, a whisper with its **Recipient** box in the row, a squad line with **Broadcast** ticked, each with its **Ω** icon (special characters, 2026-12-23), count, up/down arrows and **X** on the right (ideally one long line with a yellow count). | Editing macros | Captured (2026-12-26) |
+| 7 | `macro-editor-lines.png` | With **Advanced options** off (the default): the macro editor's **Lines (n)** rows with 3-4 lines, each starting with its grab handle (dots, 2026-12-01): a say line, a whisper with its **Recipient** box in the row, a squad line with **Broadcast** ticked and its dropdown on **Whole squad** (2027-01-01), each with its **Ω** icon (special characters, 2026-12-23), count, up/down arrows and **X** on the right (ideally one long line with a yellow count). | Editing macros | Captured (2026-12-26) |
 | 71 | `pin-to-favourites-box.png` | With **Advanced options** off: a macro's editor with the **Hotkey and favourite** section open: the **Favourite**, **Pin to Favourites** and **Show a button on the screen** boxes (2026-12-16) all ticked in one row, the mouse over **Pin to Favourites** so its tooltip shows. Crop to that section. | Editing macros | Captured (2026-12-26) |
 | 55 | `line-drag.png` | Dragging line 1 of a 3-line macro by its grab handle: the drop line between lines 2 and 3 (or under 3), and the tooltip with "Line 1:", the line in its channel colour and "Below line 3". | Editing macros | Captured (2026-12-26) |
 | 67 | `random-line.png` | With **Advanced options** off: a macro with 3 greetings to Say and **Send one line at random** ticked above its lines, the grey "Each send picks one of these lines." under it, and in the library its row with `[random (3)]` after the name (channel tags off) or `[random (3), Say]` (on); ideally the status line "Sent line 2 of 3 (picked at random)." after a **Send now**. | Editing macros | Captured (2026-12-26) |
